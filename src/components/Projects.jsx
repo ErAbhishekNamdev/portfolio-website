@@ -81,6 +81,24 @@ const projects = [
     live: '#',
     github: 'https://github.com/ErAbhishekNamdev',
   },
+  {
+    category: 'EdTech & AI Learning Platform',
+    title: 'Astra Academy',
+    desc: 'An interactive tech learning platform combining project-based masterclasses with curated pattern-wise DSA sheets, coding arena practice, AI engineering hubs, and verified certifications.',
+    features: [
+      '50+ interactive courses & project-based masterclasses',
+      'Curated pattern-wise DSA Sheet & coding Arena',
+      'Course Domains & Interactive Learning Hubs',
+      'Autonomous AI & Engineering tracks with certifications',
+      'Responsive modern interface with live support widget',
+    ],
+    stack: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Node.js'],
+    color: '#3B82F6',
+    lightColor: '#2563EB',
+    image: '/project/projectimage5.png',
+    live: 'https://astra-learning-platform.netlify.app/',
+    github: 'https://github.com/ErAbhishekNamdev',
+  },
 ];
 
 export default function Projects() {
