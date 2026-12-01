@@ -124,8 +124,9 @@ export default function Projects() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [zoomProject]);
 
-  const frameBg = dark ? 'bg-[#090D18] border-white/12' : 'bg-white border-slate-200/90';
-  const subtext = dark ? 'text-slate-400' : 'text-slate-600';
+  const frameBg = dark ? 'bg-[#12192B] border-white/15' : 'bg-white border-slate-200/90';
+  const subtext = dark ? 'text-slate-300' : 'text-slate-600';
+  const mutedSubtext = dark ? 'text-slate-400' : 'text-slate-500';
   const heading = dark ? 'text-white' : 'text-slate-900';
 
   const handlePrev = () => {
@@ -141,8 +142,15 @@ export default function Projects() {
   };
 
   return (
-    <section id="projects" className={`relative py-24 px-4 section-spotlight transition-colors duration-300 ${dark ? 'bg-[#0A0F1C]' : 'bg-[#F4F6FB]'}`}>
-      <div className="max-w-[1260px] 2xl:max-w-[1440px] mx-auto px-2 sm:px-4 md:px-6 2xl:px-12">
+    <section id="projects" className={`relative overflow-hidden py-24 px-4 section-spotlight transition-colors duration-300 ${dark ? 'bg-[#0E131F]' : 'bg-[#F4F6FB]'}`}>
+      {dark && (
+        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+          <div className="absolute -top-24 left-1/4 h-80 w-80 rounded-full bg-[#00D4FF]/10 blur-[120px]" />
+          <div className="absolute -bottom-24 right-1/4 h-80 w-80 rounded-full bg-[#7C3AED]/12 blur-[120px]" />
+        </div>
+      )}
+
+      <div className="relative z-10 max-w-[1260px] 2xl:max-w-[1440px] mx-auto px-2 sm:px-4 md:px-6 2xl:px-12">
         <motion.div
           initial={{ opacity: 0, y: 28 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -151,7 +159,7 @@ export default function Projects() {
           className="text-center mb-12"
         >
           <span className={`inline-flex items-center gap-2 px-3.5 py-1 rounded-full border text-[11px] tracking-[2.5px] uppercase font-semibold ${dark
-            ? 'bg-[#00D4FF]/10 border-[#00D4FF]/25 text-[#00D4FF]'
+            ? 'bg-[#00D4FF]/10 border-[#00D4FF]/30 text-[#00D4FF]'
             : 'bg-sky-50 border-sky-200 text-[#0284C7]'
             }`}>
             Featured Work
@@ -160,7 +168,7 @@ export default function Projects() {
             <span className={heading}>Selected </span>
             <span className="gradient-text-cyan-purple">Projects</span>
           </h2>
-          <p className={`mt-3 max-w-xl 2xl:max-w-2xl mx-auto text-sm 2xl:text-base ${subtext}`}>
+          <p className={`mt-3 max-w-xl 2xl:max-w-2xl mx-auto text-sm 2xl:text-base ${mutedSubtext}`}>
             Production-ready web applications engineered with clean architecture, responsive interfaces, and high performance.
           </p>
         </motion.div>
@@ -180,17 +188,16 @@ export default function Projects() {
 
             return (
               <SwiperSlide key={p.title}>
-                <div className="grid lg:grid-cols-[1.3fr_1fr] xl:grid-cols-[1.34fr_1fr] gap-7 lg:gap-10 2xl:gap-12 items-center">
-                  {/* Left Column — Clean Standalone Browser Preview Window */}
+                <div className="grid lg:grid-cols-[1.32fr_1fr] xl:grid-cols-[1.36fr_1fr] gap-7 lg:gap-10 2xl:gap-12 items-center">
+                  {/* Left Column — Full-Width Crisp Browser Preview Window */}
                   <div
-                    className={`relative w-full rounded-2xl overflow-hidden border group transition-colors duration-300 ${frameBg}`}
-                    style={{
-                      borderColor: dark ? 'rgba(255,255,255,0.12)' : 'rgba(226,232,240,0.95)',
-                    }}
+                    className={`relative w-full rounded-2xl overflow-hidden border group transition-colors duration-300 ${frameBg} ${dark ? 'hover:border-[#00D4FF]/45' : 'hover:border-sky-400/70'}`}
                   >
                     {/* Browser Chrome Header */}
                     <div
-                      className={`flex items-center justify-between gap-2.5 px-3.5 sm:px-4 py-2.5 sm:py-3 border-b ${dark ? 'border-white/10 bg-[#0D1322]' : 'border-slate-200/80 bg-slate-50/95'
+                      className={`flex items-center justify-between gap-2.5 px-3.5 sm:px-4 py-2.5 sm:py-3 border-b ${dark
+                        ? 'border-white/10 bg-[#182238]'
+                        : 'border-slate-200/80 bg-slate-50/95'
                         }`}
                     >
                       {/* Traffic lights */}
@@ -202,13 +209,13 @@ export default function Projects() {
 
                       {/* Address Bar with Live Pill */}
                       <div
-                        className={`flex-1 max-w-[260px] sm:max-w-[350px] flex items-center justify-between gap-2 px-3 py-1 rounded-lg border text-[11px] font-fira select-none ${dark
-                          ? 'bg-black/40 border-white/10 text-slate-300'
+                        className={`flex-1 max-w-[260px] sm:max-w-[360px] flex items-center justify-between gap-2 px-3 py-1 rounded-lg border text-[11px] font-fira select-none ${dark
+                          ? 'bg-[#0B1120] border-white/15 text-slate-200'
                           : 'bg-white border-slate-200 text-slate-600'
                           }`}
                       >
                         <span className="flex items-center gap-1.5 min-w-0">
-                          <FaLock className="text-[9px] text-emerald-500 shrink-0" />
+                          <FaLock className="text-[9px] text-emerald-400 shrink-0" />
                           <span className="truncate">
                             {isLive
                               ? p.live.replace('https://', '').replace(/\/$/, '')
@@ -216,12 +223,15 @@ export default function Projects() {
                           </span>
                         </span>
                         {isLive ? (
-                          <span className="inline-flex items-center gap-1 shrink-0 rounded px-1.5 py-0.5 text-[9px] font-bold tracking-wider uppercase bg-emerald-500/15 text-emerald-500">
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                          <span className={`inline-flex items-center gap-1 shrink-0 rounded px-1.5 py-0.5 text-[9px] font-bold tracking-wider uppercase ${dark
+                            ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30'
+                            : 'bg-emerald-500/15 text-emerald-600'
+                            }`}>
+                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                             Live
                           </span>
                         ) : (
-                          <span className={`shrink-0 text-[9px] font-bold tracking-wider uppercase opacity-60 ${subtext}`}>
+                          <span className={`shrink-0 text-[9px] font-bold tracking-wider uppercase opacity-70 ${mutedSubtext}`}>
                             UI
                           </span>
                         )}
@@ -235,7 +245,7 @@ export default function Projects() {
                           title="Expand Screenshot"
                           aria-label={`Expand ${p.title} preview`}
                           className={`p-1.5 rounded-md transition-colors ${dark
-                            ? 'text-slate-400 hover:text-white hover:bg-white/10'
+                            ? 'text-slate-300 hover:text-white hover:bg-white/10'
                             : 'text-slate-500 hover:text-slate-900 hover:bg-slate-200/70'
                             }`}
                         >
@@ -248,7 +258,7 @@ export default function Projects() {
                           title={isLive ? 'Open Live Site' : 'Open GitHub Repository'}
                           aria-label={isLive ? `Open ${p.title} live site` : `Open ${p.title} repository`}
                           className={`p-1.5 rounded-md transition-colors ${dark
-                            ? 'text-slate-400 hover:text-[#00D4FF] hover:bg-white/10'
+                            ? 'text-slate-300 hover:text-[#00D4FF] hover:bg-white/10'
                             : 'text-slate-500 hover:text-[#0284C7] hover:bg-slate-200/70'
                             }`}
                         >
@@ -272,7 +282,7 @@ export default function Projects() {
                       />
 
                       {/* Refined Hover Action Overlay */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-slate-950/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-4 pointer-events-none">
+                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-4 pointer-events-none">
                         <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-950/85 text-white text-xs font-semibold border border-white/15 backdrop-blur-md">
                           <span className="w-2 h-2 rounded-full" style={{ backgroundColor: activeAccent }} />
                           {p.title}
@@ -285,21 +295,21 @@ export default function Projects() {
                     </a>
                   </div>
 
-                  {/* Right Column — Open Editorial Project Details (No Extra Box Divs) */}
+                  {/* Right Column — Open Editorial Project Details */}
                   <div className="w-full">
                     <div className="flex items-center justify-between gap-3 mb-3">
                       <span
                         className="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-xs font-semibold"
                         style={{
-                          backgroundColor: `${activeAccent}15`,
-                          borderColor: `${activeAccent}40`,
+                          backgroundColor: `${activeAccent}18`,
+                          borderColor: `${activeAccent}45`,
                           color: activeAccent,
                         }}
                       >
                         <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: activeAccent }} />
                         <span>{p.category}</span>
                       </span>
-                      <span className={`text-xs font-fira font-semibold ${subtext}`}>
+                      <span className={`text-xs font-fira font-semibold ${mutedSubtext}`}>
                         {slideNum} / {totalNum}
                       </span>
                     </div>
@@ -315,12 +325,12 @@ export default function Projects() {
                     <p className={`text-[13.5px] sm:text-sm leading-relaxed mb-4 sm:mb-5 ${subtext}`}>{p.desc}</p>
 
                     {/* Key Highlights (Open List) */}
-                    <p className={`text-[11px] font-bold tracking-[2px] uppercase mb-2.5 ${subtext}`}>
+                    <p className={`text-[11px] font-bold tracking-[2px] uppercase mb-2.5 ${mutedSubtext}`}>
                       Key Highlights
                     </p>
                     <ul className="space-y-2 mb-5">
                       {p.features.map((f) => (
-                        <li key={f} className={`flex items-start gap-2.5 text-[13.5px] font-medium ${heading}`}>
+                        <li key={f} className={`flex items-start gap-2.5 text-[13.5px] font-medium ${dark ? 'text-slate-100' : 'text-slate-800'}`}>
                           <FaCheckCircle className="mt-1 text-xs shrink-0" style={{ color: activeAccent }} />
                           <span className="leading-snug">{f}</span>
                         </li>
@@ -328,19 +338,19 @@ export default function Projects() {
                     </ul>
 
                     {/* Tech Stack Pills */}
-                    <p className={`text-[11px] font-bold tracking-[2px] uppercase mb-2.5 ${subtext}`}>
+                    <p className={`text-[11px] font-bold tracking-[2px] uppercase mb-2.5 ${mutedSubtext}`}>
                       Tech Stack
                     </p>
                     <div className="flex flex-wrap gap-1.5 mb-6">
                       {p.stack.map((s) => (
                         <span
                           key={s}
-                          className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border text-xs font-fira font-medium transition-colors ${dark
-                            ? 'bg-[#101729] border-white/10 text-slate-200 hover:border-white/25'
+                          className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-[11px] sm:text-xs font-fira font-medium transition-colors ${dark
+                            ? 'bg-[#162038] border-white/15 text-slate-200 hover:border-white/30'
                             : 'bg-white border-slate-200 text-slate-800 hover:border-slate-300'
                             }`}
                         >
-                          <span className="w-1.5 h-1.5 rounded-full opacity-80" style={{ backgroundColor: activeAccent }} />
+                          <span className="w-1.5 h-1.5 rounded-full opacity-85" style={{ backgroundColor: activeAccent }} />
                           {s}
                         </span>
                       ))}
@@ -384,7 +394,7 @@ export default function Projects() {
                         target="_blank"
                         rel="noopener noreferrer"
                         className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full border text-sm font-semibold transition-all duration-300 hover:-translate-y-0.5 ${dark
-                          ? 'border-white/15 bg-[#101729] text-slate-200 hover:border-white/40 hover:bg-white/10'
+                          ? 'border-white/15 bg-[#162038] text-slate-200 hover:border-white/40 hover:bg-white/10'
                           : 'border-slate-300 text-slate-800 bg-white hover:border-slate-400 hover:bg-slate-50'
                           }`}
                       >
@@ -398,15 +408,15 @@ export default function Projects() {
           })}
         </Swiper>
 
-        {/* Clean Centered Bottom Carousel Controls */}
+        {/* Centered Bottom Carousel Controls (Arrows at Bottom) */}
         <div className="mt-8 flex items-center justify-center gap-4">
           <button
             type="button"
             onClick={handlePrev}
             aria-label="Previous Project"
-            className={`w-10 h-10 rounded-full border flex items-center justify-center transition-all hover:scale-105 active:scale-95 ${dark
-              ? 'bg-[#101729] border-white/15 text-slate-200 hover:border-[#00D4FF] hover:text-[#00D4FF]'
-              : 'bg-white border-slate-300 text-slate-700 hover:border-[#0284C7] hover:text-[#0284C7]'
+            className={`w-10 h-10 rounded-full border flex items-center justify-center transition-all hover:scale-105 active:scale-95 outline-none focus-visible:ring-2 ${dark
+              ? 'bg-[#162038] border-white/15 text-slate-200 hover:border-[#00D4FF] hover:text-[#00D4FF] focus-visible:ring-[#00D4FF]/50'
+              : 'bg-white border-slate-300 text-slate-700 hover:border-[#0284C7] hover:text-[#0284C7] focus-visible:ring-[#0284C7]/50'
               }`}
           >
             <FaChevronLeft size={12} />
@@ -422,7 +432,7 @@ export default function Projects() {
                   type="button"
                   onClick={() => swiperRef.current?.slideTo(idx)}
                   aria-label={`Go to ${proj.title}`}
-                  className={`h-2 rounded-full transition-all duration-300 ${isActive ? 'w-8' : 'w-2 opacity-40 hover:opacity-75'}`}
+                  className={`h-2 rounded-full transition-all duration-300 outline-none ${isActive ? 'w-8' : 'w-2 opacity-40 hover:opacity-75'}`}
                   style={{
                     backgroundColor: isActive ? dotColor : dark ? '#94A3B8' : '#64748B',
                   }}
@@ -435,9 +445,9 @@ export default function Projects() {
             type="button"
             onClick={handleNext}
             aria-label="Next Project"
-            className={`w-10 h-10 rounded-full border flex items-center justify-center transition-all hover:scale-105 active:scale-95 ${dark
-              ? 'bg-[#101729] border-white/15 text-slate-200 hover:border-[#00D4FF] hover:text-[#00D4FF]'
-              : 'bg-white border-slate-300 text-slate-700 hover:border-[#0284C7] hover:text-[#0284C7]'
+            className={`w-10 h-10 rounded-full border flex items-center justify-center transition-all hover:scale-105 active:scale-95 outline-none focus-visible:ring-2 ${dark
+              ? 'bg-[#162038] border-white/15 text-slate-200 hover:border-[#00D4FF] hover:text-[#00D4FF] focus-visible:ring-[#00D4FF]/50'
+              : 'bg-white border-slate-300 text-slate-700 hover:border-[#0284C7] hover:text-[#0284C7] focus-visible:ring-[#0284C7]/50'
               }`}
           >
             <FaChevronRight size={12} />
