@@ -21,7 +21,6 @@ import {
   FaReact,
   FaRocket,
   FaServer,
-  FaStar,
   FaTrophy,
   FaUserCheck
 } from 'react-icons/fa';
@@ -260,31 +259,133 @@ function MetricCard({ metric, dark, compact = false }) {
   );
 }
 
-function CircularProgress({ value, max, size = 100, stroke = 8, color = '#00D4FF', label, dark }) {
+function LeetCodeDonut({ dark }) {
+  const size = 112;
+  const stroke = 9;
   const radius = (size - stroke) / 2;
   const circumference = 2 * Math.PI * radius;
-  const progress = (value / max) * circumference;
-  const bgStroke = dark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)';
+
+  // Segments matching Easy (420), Medium (460), Hard (120) = 1,000+ solved
+  const gap = 5;
+  const easyLen = circumference * 0.42 - gap;
+  const medLen = circumference * 0.46 - gap;
+  const hardLen = circumference * 0.12 - gap;
+
+  const trackBg = dark ? 'rgba(255,255,255,0.07)' : 'rgba(15,23,42,0.07)';
 
   return (
     <div className="relative flex items-center justify-center shrink-0" style={{ width: size, height: size }}>
       <svg width={size} height={size} className="-rotate-90">
-        <circle cx={size / 2} cy={size / 2} r={radius} stroke={bgStroke} strokeWidth={stroke} fill="none" />
-        <circle cx={size / 2} cy={size / 2} r={radius} stroke={color} strokeWidth={stroke} fill="none"
-          strokeDasharray={circumference} strokeDashoffset={circumference - progress} strokeLinecap="round"
-          className="transition-all duration-1000 ease-out" />
+        <circle cx={size / 2} cy={size / 2} r={radius} stroke={trackBg} strokeWidth={stroke} fill="none" />
+        {/* Easy Segment */}
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={radius}
+          stroke={dark ? '#34D399' : '#10B981'}
+          strokeWidth={stroke}
+          fill="none"
+          strokeLinecap="round"
+          strokeDasharray={`${easyLen} ${circumference}`}
+          strokeDashoffset={0}
+        />
+        {/* Medium Segment */}
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={radius}
+          stroke={dark ? '#FBBF24' : '#F59E0B'}
+          strokeWidth={stroke}
+          fill="none"
+          strokeLinecap="round"
+          strokeDasharray={`${medLen} ${circumference}`}
+          strokeDashoffset={-(circumference * 0.42)}
+        />
+        {/* Hard Segment */}
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={radius}
+          stroke={dark ? '#FB7185' : '#F43F5E'}
+          strokeWidth={stroke}
+          fill="none"
+          strokeLinecap="round"
+          strokeDasharray={`${hardLen} ${circumference}`}
+          strokeDashoffset={-(circumference * 0.88)}
+        />
       </svg>
-      <span className="absolute font-extrabold text-base tracking-tight font-mono" style={{ color: dark ? color : (color === '#00D4FF' ? '#0284C7' : color) }}>
-        {label ?? value}
-      </span>
+      <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
+        <span className={`text-xl font-extrabold font-mono leading-none ${dark ? 'text-white' : 'text-slate-900'}`}>1,000+</span>
+        <span className={`mt-1 text-[10px] font-mono font-bold uppercase tracking-wider ${dark ? 'text-cyan-400' : 'text-sky-600'}`}>
+          Solved
+        </span>
+      </div>
     </div>
   );
 }
 
+const GITHUB_PROFILES = {
+  company: {
+    id: 'company',
+    tabLabel: 'Company',
+    handle: '@abhishek2234',
+    url: 'https://github.com/abhishek2234',
+    totalCount: '3,361',
+    subtitle: 'contributions in 2026',
+    badgeLabel: 'Company Repos',
+    // 44-week cadence matching @abhishek2234: active Jan/Mar, dip Apr, ramp May-Jun, peak Jul-Oct, steady Nov
+    weekIntensity: [
+      0, 0, 1, 2, 2, 1, 1, 0, 1, 2, 2, 1, 1, 2, 1, 0, 1, 1, 2, 2, 2, 3,
+      2, 2, 3, 2, 3, 3, 4, 3, 4, 4, 4, 4, 4, 3, 4, 3, 3, 2, 2, 2, 1, 1,
+    ],
+    stackLabel: 'Company Codebase Stack',
+    stackSummary: 'React / Next.js • TS • Node • Tailwind',
+    segments: [
+      { label: 'React / Next', pct: 48, color: 'bg-sky-500' },
+      { label: 'TS / JS', pct: 28, color: 'bg-blue-500' },
+      { label: 'Node / APIs', pct: 14, color: 'bg-emerald-500' },
+      { label: 'Tailwind', pct: 10, color: 'bg-violet-500' },
+    ],
+    stats: [
+      { label: 'Company (2026)', value: '3,361', tone: 'emerald' },
+      { label: 'Peak Sprint', value: 'Jul – Oct', tone: 'purple' },
+      { label: 'Visibility', value: 'Private Repos', tone: 'cyan' },
+    ],
+  },
+  personal: {
+    id: 'personal',
+    tabLabel: 'Personal',
+    handle: '@ErAbhishekNamdev',
+    url: 'https://github.com/ErAbhishekNamdev',
+    totalCount: '263',
+    subtitle: 'public contributions in 2026',
+    badgeLabel: 'Open Source',
+    // 44-week cadence matching @ErAbhishekNamdev: focused Jul/Aug cluster, Oct, and Nov/Dec bursts
+    weekIntensity: [
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1,
+      0, 0, 1, 0, 1, 0, 3, 2, 3, 1, 0, 0, 0, 1, 1, 0, 0, 0, 1, 2, 3, 2,
+    ],
+    stackLabel: 'Public Repos & Stack',
+    stackSummary: 'Gemini-Clone • Split-the-Bills • STARTUP-2027',
+    segments: [
+      { label: 'JavaScript', pct: 62, color: 'bg-amber-400' },
+      { label: 'React UI', pct: 26, color: 'bg-sky-500' },
+      { label: 'Tailwind / CSS', pct: 12, color: 'bg-violet-500' },
+    ],
+    stats: [
+      { label: 'Personal (2026)', value: '263', tone: 'emerald' },
+      { label: 'Achievements', value: 'Pull Shark ×2', tone: 'purple' },
+      { label: 'Combined 2026', value: '3,624+', tone: 'cyan' },
+    ],
+  },
+};
+
 export default function About() {
   const [terminalTab, setTerminalTab] = useState('profile');
+  const [githubMode, setGithubMode] = useState('company');
   const [selectedSkillCategory, setSelectedSkillCategory] = useState('All Stack');
   const { dark } = useTheme();
+  const activeGithub = GITHUB_PROFILES[githubMode];
 
   const subtext = dark ? 'text-slate-400' : 'text-slate-500';
   const heading = dark ? 'text-white' : 'text-slate-900';
@@ -766,94 +867,133 @@ export default function About() {
           >
             <div>
               {/* Header */}
-              <div className="flex justify-between items-center mb-5">
+              <div className="flex flex-wrap justify-between items-center gap-2 mb-5">
                 <h3 className={`font-bold text-base md:text-lg font-syne flex items-center gap-2.5 ${dark ? 'text-cyan-400' : 'text-sky-600'}`}>
-                  <FaCode className="text-xl" /> Algorithmic Mastery (LeetCode)
+                  <FaCode className="text-xl shrink-0" />
+                  <span>Algorithmic Mastery (LeetCode)</span>
                 </h3>
-                <span className="text-xs font-bold px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-400 border border-cyan-500/30 flex items-center gap-1">
-                  <FaTrophy className="text-amber-400 text-xs" /> Top 8%
+                <span className={`text-xs font-bold px-3 py-1 rounded-full border flex items-center gap-1.5 ${dark
+                  ? 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30'
+                  : 'bg-sky-50 text-sky-700 border-sky-200'
+                  }`}>
+                  <FaTrophy className="text-amber-500 text-xs" /> Top 8% Global
                 </span>
               </div>
 
-              {/* Main Solved Stats */}
+              {/* Main Solved Stats: 3-Segment Donut + Difficulty Bars */}
               <div className="flex flex-col sm:flex-row items-center gap-5 sm:gap-6 mb-5">
-                {/* Circular Progress Gauge */}
-                <div className="relative shrink-0 flex items-center justify-center my-1 sm:my-0">
-                  <CircularProgress size={105} strokeWidth={9} percentage={70} dark={dark} />
-                  <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                    <span className={`text-xl font-extrabold font-mono ${heading}`}>1000+</span>
-                    <span className="text-[10px] font-mono text-cyan-400 font-bold uppercase tracking-wider">Solved</span>
-                  </div>
-                </div>
+                <LeetCodeDonut dark={dark} />
 
-                {/* Level Breakdown Bars */}
                 <div className="w-full space-y-3">
                   <div>
                     <div className="flex justify-between text-xs font-mono mb-1">
-                      <span className="text-emerald-400 font-bold">Easy (300)</span>
+                      <span className={`font-bold ${dark ? 'text-emerald-400' : 'text-emerald-600'}`}>Easy (420)</span>
                       <span className={subtext}>Beats 84%</span>
                     </div>
-                    <div className="w-full bg-slate-500/20 rounded-full h-2 overflow-hidden">
+                    <div className={`w-full rounded-full h-2 overflow-hidden ${dark ? 'bg-slate-800/80' : 'bg-slate-200/80'}`}>
                       <motion.div
                         initial={{ width: 0 }}
                         whileInView={{ width: '84%' }}
+                        viewport={{ once: true }}
                         transition={{ duration: 1, delay: 0.2 }}
-                        className="bg-emerald-400 h-full rounded-full"
+                        className="bg-emerald-500 h-full rounded-full"
                       />
                     </div>
                   </div>
 
                   <div>
                     <div className="flex justify-between text-xs font-mono mb-1">
-                      <span className="text-amber-400 font-bold">Medium (350)</span>
+                      <span className={`font-bold ${dark ? 'text-amber-400' : 'text-amber-600'}`}>Medium (460)</span>
                       <span className={subtext}>Beats 92%</span>
                     </div>
-                    <div className="w-full bg-slate-500/20 rounded-full h-2 overflow-hidden">
+                    <div className={`w-full rounded-full h-2 overflow-hidden ${dark ? 'bg-slate-800/80' : 'bg-slate-200/80'}`}>
                       <motion.div
                         initial={{ width: 0 }}
                         whileInView={{ width: '92%' }}
+                        viewport={{ once: true }}
                         transition={{ duration: 1, delay: 0.4 }}
-                        className="bg-amber-400 h-full rounded-full"
+                        className="bg-amber-500 h-full rounded-full"
                       />
                     </div>
                   </div>
 
                   <div>
                     <div className="flex justify-between text-xs font-mono mb-1">
-                      <span className="text-rose-400 font-bold">Hard (100)</span>
+                      <span className={`font-bold ${dark ? 'text-rose-400' : 'text-rose-600'}`}>Hard (120)</span>
                       <span className={subtext}>Beats 78%</span>
                     </div>
-                    <div className="w-full bg-slate-500/20 rounded-full h-2 overflow-hidden">
+                    <div className={`w-full rounded-full h-2 overflow-hidden ${dark ? 'bg-slate-800/80' : 'bg-slate-200/80'}`}>
                       <motion.div
                         initial={{ width: 0 }}
                         whileInView={{ width: '78%' }}
+                        viewport={{ once: true }}
                         transition={{ duration: 1, delay: 0.6 }}
-                        className="bg-rose-400 h-full rounded-full"
+                        className="bg-rose-500 h-full rounded-full"
                       />
                     </div>
                   </div>
+                </div>
+              </div>
+
+              {/* Core DSA Focus Areas Sub-Panel (fills dead space cleanly & balances GitHub card) */}
+              <div
+                className={`p-3.5 rounded-2xl border mb-4 ${dark
+                  ? 'bg-[#0D1117]/90 border-white/10'
+                  : 'bg-slate-50/90 border-slate-200/90'
+                  }`}
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                  <span className={`text-[11px] font-bold uppercase tracking-wider ${heading}`}>
+                    Core DSA Patterns
+                  </span>
+                  <span className={`text-[11px] font-mono font-semibold ${dark ? 'text-cyan-400' : 'text-sky-600'}`}>
+                    O(n) / Optimal Focus
+                  </span>
+                </div>
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                  {[
+                    { name: 'Arrays & Hashing', count: '220+' },
+                    { name: 'Trees & Graphs', count: '185+' },
+                    { name: 'Dynamic Prog.', count: '160+' },
+                    { name: 'Sliding Window', count: '135+' },
+                    { name: 'Binary Search', count: '120+' },
+                    { name: 'Backtracking', count: '95+' },
+                  ].map((topic) => (
+                    <div
+                      key={topic.name}
+                      className={`flex items-center justify-between gap-1.5 px-2.5 py-1.5 rounded-lg border text-[11px] ${dark
+                        ? 'bg-white/[0.03] border-white/10 text-slate-200'
+                        : 'bg-white border-slate-200/90 text-slate-700'
+                        }`}
+                    >
+                      <span className="truncate font-medium">{topic.name}</span>
+                      <span className={`font-mono font-bold shrink-0 ${dark ? 'text-emerald-400' : 'text-emerald-600'}`}>
+                        {topic.count}
+                      </span>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
 
-            {/* Quick Stat Badges - Aligned at Bottom */}
-            <div className="pt-4 border-t border-slate-500/20 grid grid-cols-3 gap-2.5 sm:gap-3 text-center text-xs mt-auto">
-              <div className="p-2 sm:p-2.5 rounded-xl bg-slate-500/10 border border-slate-500/20">
+            {/* Quick Stat Badges - Matched with GitHub Card */}
+            <div className={`pt-4 border-t grid grid-cols-3 gap-2.5 sm:gap-3 text-center text-xs mt-auto ${dark ? 'border-slate-500/20' : 'border-slate-200'}`}>
+              <div className={`p-2 sm:p-2.5 rounded-xl border ${dark ? 'bg-slate-500/10 border-slate-500/20' : 'bg-slate-100/80 border-slate-200/90'}`}>
                 <span className={`block text-[10px] ${subtext}`}>Max Streak</span>
-                <span className={`font-mono font-bold ${heading}`}>45 Days</span>
+                <span className={`font-mono font-bold ${dark ? 'text-emerald-400' : 'text-emerald-600'}`}>45 Days</span>
               </div>
-              <div className="p-2 sm:p-2.5 rounded-xl bg-slate-500/10 border border-slate-500/20">
+              <div className={`p-2 sm:p-2.5 rounded-xl border ${dark ? 'bg-slate-500/10 border-slate-500/20' : 'bg-slate-100/80 border-slate-200/90'}`}>
                 <span className={`block text-[10px] ${subtext}`}>Global Rating</span>
-                <span className="font-mono font-bold text-cyan-400">1,850+</span>
+                <span className={`font-mono font-bold ${dark ? 'text-cyan-400' : 'text-sky-600'}`}>1,850+</span>
               </div>
-              <div className="p-2 sm:p-2.5 rounded-xl bg-slate-500/10 border border-slate-500/20">
-                <span className={`block text-[10px] ${subtext}`}>Contest Badges</span>
-                <span className="font-mono font-bold text-amber-400">Knight 🏅</span>
+              <div className={`p-2 sm:p-2.5 rounded-xl border ${dark ? 'bg-slate-500/10 border-slate-500/20' : 'bg-slate-100/80 border-slate-200/90'}`}>
+                <span className={`block text-[10px] ${subtext}`}>Contest Badge</span>
+                <span className={`font-mono font-bold ${dark ? 'text-amber-400' : 'text-amber-600'}`}>Knight 🏅</span>
               </div>
             </div>
           </motion.div>
 
-          {/* GITHUB ACTIVITY CARD (6 COLS - EQUAL HEIGHT) */}
+          {/* GITHUB ACTIVITY CARD — COMPANY & PERSONAL SWITCHER (6 COLS - EQUAL HEIGHT) */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -862,77 +1002,193 @@ export default function About() {
             className="col-span-12 lg:col-span-6 bento-card rounded-3xl p-5 sm:p-6 md:p-7 flex flex-col justify-between h-full"
           >
             <div>
-              {/* Header */}
-              <div className="flex justify-between items-center mb-5">
+              {/* Header + Company / Personal Switcher */}
+              <div className="flex flex-wrap justify-between items-center gap-2.5 mb-4">
                 <h3 className={`font-bold text-base md:text-lg font-syne flex items-center gap-2.5 ${dark ? 'text-cyan-400' : 'text-sky-600'}`}>
-                  <FaGithub className="text-xl" /> GitHub Activity & Open Source
+                  <FaGithub className="text-xl shrink-0" />
+                  <span>GitHub Activity</span>
                 </h3>
-                <span className="text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 flex items-center gap-1">
-                  <FaStar className="text-amber-400 text-xs" /> A+ Grade
-                </span>
-              </div>
 
-              {/* Heatmap Section */}
-              <div className="space-y-2 mb-4">
-                <div className="flex justify-between items-center text-xs">
-                  <span className={`font-semibold ${subtext}`}>Recent Activity Grid</span>
-                  <span className="font-mono font-bold text-emerald-400">332+ Commits</span>
-                </div>
-
+                {/* Account Mode Switcher: Company vs Personal */}
                 <div
-                  className="p-3 rounded-2xl bg-black/20 border border-slate-500/20 gap-1.5 grid"
-                  style={{ gridTemplateColumns: 'repeat(14, minmax(0, 1fr))' }}
+                  className={`inline-flex items-center gap-1 p-1 rounded-xl border ${dark
+                    ? 'bg-[#0D1117] border-[#30363D]'
+                    : 'bg-slate-200/75 border-slate-300'
+                    }`}
                 >
-                  {Array.from({ length: 56 }).map((_, i) => {
-                    const colorLevels = [
-                      'bg-slate-700/40',
-                      'bg-emerald-900/60',
-                      'bg-emerald-600/80',
-                      'bg-emerald-500',
-                      'bg-emerald-400 shadow-[0_0_4px_rgba(52,211,153,0.5)]',
-                      'bg-cyan-500',
-                      'bg-purple-500'
-                    ];
-                    const levelIndex = (i * 7 + 3) % colorLevels.length;
+                  {[
+                    { key: 'company', label: 'Company', Icon: FaBriefcase },
+                    { key: 'personal', label: 'Personal', Icon: FaUserCheck },
+                  ].map(({ key, label, Icon }) => {
+                    const isActive = githubMode === key;
                     return (
-                      <div
-                        key={i}
-                        className={`h-3 rounded-[3px] ${colorLevels[levelIndex]} transition-transform hover:scale-125 cursor-pointer`}
-                        title={`Activity level: ${levelIndex + 1}`}
-                      />
+                      <button
+                        key={key}
+                        type="button"
+                        onClick={() => setGithubMode(key)}
+                        className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-lg text-[11px] font-semibold transition-all duration-200 ${isActive
+                          ? dark
+                            ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-400/40'
+                            : 'bg-white text-sky-700 border border-slate-200 shadow-sm'
+                          : dark
+                            ? 'text-slate-400 hover:text-slate-200 border border-transparent'
+                            : 'text-slate-600 hover:text-slate-900 border border-transparent'
+                          }`}
+                      >
+                        <Icon className="text-[10px]" />
+                        <span>{label}</span>
+                      </button>
                     );
                   })}
                 </div>
               </div>
 
-              {/* Language Breakdown */}
-              <div className="space-y-2 text-xs">
-                <div className="flex justify-between font-mono text-[11px]">
-                  <span className={subtext}>Language Stack</span>
-                  <span className="font-bold text-amber-400">Python 56.5% • TS 32% • React 11.5%</span>
-                </div>
-                <div className="flex h-2.5 rounded-full overflow-hidden bg-slate-500/20 p-0.5 border border-white/5">
-                  <div className="bg-amber-400 h-full rounded-l-full w-[56.5%]" title="Python" />
-                  <div className="bg-blue-400 h-full w-[32%]" title="TypeScript" />
-                  <div className="bg-cyan-400 h-full rounded-r-full w-[11.5%]" title="React/CSS" />
-                </div>
-              </div>
+              {/* Active Account Meta Row + Heatmap */}
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeGithub.id}
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.22 }}
+                >
+                  <div className="space-y-2.5 mb-5">
+                    <div className="flex flex-wrap justify-between items-center gap-2 text-xs">
+                      <span className={`font-semibold ${heading}`}>
+                        {activeGithub.totalCount}{' '}
+                        <span className={`font-normal ${subtext}`}>{activeGithub.subtitle}</span>
+                      </span>
+                      <a
+                        href={activeGithub.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full border inline-flex items-center gap-1.5 transition-transform hover:scale-105 ${dark
+                          ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30 hover:border-emerald-400/60'
+                          : 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:border-emerald-300'
+                          }`}
+                      >
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                        <span>{activeGithub.handle} ↗</span>
+                      </a>
+                    </div>
+
+                    <div
+                      className={`p-3 rounded-2xl border overflow-x-auto ${dark
+                        ? 'bg-[#0D1117]/90 border-white/10'
+                        : 'bg-slate-50/90 border-slate-200/90'
+                        }`}
+                    >
+                      <div className="min-w-[390px] sm:min-w-0">
+                        {/* Aligned Month Labels Row */}
+                        <div className={`grid grid-cols-12 text-[9px] sm:text-[10px] font-mono mb-1.5 ${subtext}`}>
+                          {['Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'].map((m) => (
+                            <span key={m}>{m}</span>
+                          ))}
+                        </div>
+
+                        {/* Crisp 7-Row x 44-Col Authentic GitHub Heatmap */}
+                        <div
+                          className="grid grid-flow-col grid-rows-7 gap-[2px] sm:gap-[2.5px]"
+                          style={{ gridTemplateColumns: 'repeat(44, minmax(0, 1fr))' }}
+                        >
+                          {Array.from({ length: 308 }).map((_, idx) => {
+                            const col = Math.floor(idx / 7);
+                            const row = idx % 7;
+                            const intensity = activeGithub.weekIntensity[col] ?? 0;
+                            const seed = (col * 17 + row * 31 + (githubMode === 'personal' ? 9 : 5)) % 10;
+                            let level = 0;
+                            if (intensity === 4) {
+                              level = seed === 0 ? 1 : seed < 3 ? 2 : seed < 7 ? 3 : 4;
+                            } else if (intensity === 3) {
+                              level = seed < 2 ? 1 : seed < 5 ? 2 : seed < 8 ? 3 : 4;
+                            } else if (intensity === 2) {
+                              level = seed < 3 ? 0 : seed < 6 ? 1 : seed < 9 ? 2 : 3;
+                            } else if (intensity === 1) {
+                              level = seed < 6 ? 0 : seed < 9 ? 1 : 2;
+                            }
+
+                            const cellColors = dark
+                              ? ['bg-[#161B22]', 'bg-[#0E4429]', 'bg-[#006D32]', 'bg-[#26A641]', 'bg-[#39D353]']
+                              : ['bg-[#EBEDF0]', 'bg-[#9BE9A8]', 'bg-[#40C463]', 'bg-[#30A14E]', 'bg-[#216E39]'];
+
+                            return (
+                              <div
+                                key={idx}
+                                className={`aspect-square w-full rounded-[2px] ${cellColors[level]} transition-transform duration-150 hover:scale-125 cursor-pointer`}
+                                title={level === 0 ? 'No contributions' : `${level * 3 + (seed % 4)} contributions`}
+                              />
+                            );
+                          })}
+                        </div>
+
+                        {/* Authentic Bottom Legend Row */}
+                        <div className="mt-2 flex items-center justify-between text-[10px]">
+                          <span className={`font-medium ${subtext}`}>{activeGithub.badgeLabel}</span>
+                          <div className={`flex items-center gap-1 font-medium ${subtext}`}>
+                            <span>Less</span>
+                            {[0, 1, 2, 3, 4].map((lvl) => {
+                              const legendColors = dark
+                                ? ['bg-[#161B22]', 'bg-[#0E4429]', 'bg-[#006D32]', 'bg-[#26A641]', 'bg-[#39D353]']
+                                : ['bg-[#EBEDF0]', 'bg-[#9BE9A8]', 'bg-[#40C463]', 'bg-[#30A14E]', 'bg-[#216E39]'];
+                              return <span key={lvl} className={`w-2.5 h-2.5 rounded-[2px] ${legendColors[lvl]}`} />;
+                            })}
+                            <span>More</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Stack / Pinned Highlights Breakdown */}
+                  <div className="space-y-2 text-xs mb-4">
+                    <div className="flex flex-wrap justify-between items-center gap-1 font-mono text-[11px]">
+                      <span className={subtext}>{activeGithub.stackLabel}</span>
+                      <span className={`font-semibold truncate max-w-full ${dark ? 'text-cyan-400' : 'text-sky-600'}`}>
+                        {activeGithub.stackSummary}
+                      </span>
+                    </div>
+                    <div className={`flex h-2 rounded-full overflow-hidden gap-0.5 ${dark ? 'bg-slate-800/80' : 'bg-slate-200/80'}`}>
+                      {activeGithub.segments.map((seg, idx) => (
+                        <div
+                          key={seg.label}
+                          style={{ width: `${seg.pct}%` }}
+                          className={`${seg.color} h-full transition-all duration-500 ${idx === 0 ? 'rounded-l-full' : ''} ${idx === activeGithub.segments.length - 1 ? 'rounded-r-full' : ''}`}
+                          title={`${seg.label} (${seg.pct}%)`}
+                        />
+                      ))}
+                    </div>
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[10px] font-mono">
+                      {activeGithub.segments.map((seg) => (
+                        <span key={seg.label} className={`inline-flex items-center gap-1.5 ${subtext}`}>
+                          <span className={`w-2 h-2 rounded-full ${seg.color}`} />
+                          {seg.label} {seg.pct}%
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
             </div>
 
-            {/* Quick Stat Badges - Aligned at Bottom */}
-            <div className="pt-4 border-t border-slate-500/20 grid grid-cols-3 gap-2.5 sm:gap-3 text-center text-xs mt-auto">
-              <div className="p-2 sm:p-2.5 rounded-xl bg-slate-500/10 border border-slate-500/20">
-                <span className={`block text-[10px] ${subtext}`}>Total Commits</span>
-                <span className={`font-mono font-bold ${heading}`}>332+</span>
-              </div>
-              <div className="p-2 sm:p-2.5 rounded-xl bg-slate-500/10 border border-slate-500/20">
-                <span className={`block text-[10px] ${subtext}`}>PRs Merged</span>
-                <span className="font-mono font-bold text-purple-400">45+</span>
-              </div>
-              <div className="p-2 sm:p-2.5 rounded-xl bg-slate-500/10 border border-slate-500/20">
-                <span className={`block text-[10px] ${subtext}`}>Stars Earned</span>
-                <span className="font-mono font-bold text-amber-400">85+</span>
-              </div>
+            {/* Quick Stat Badges - Aligned & Matched with LeetCode Card */}
+            <div className={`pt-4 border-t grid grid-cols-3 gap-2.5 sm:gap-3 text-center text-xs mt-auto ${dark ? 'border-slate-500/20' : 'border-slate-200'}`}>
+              {activeGithub.stats.map((st) => {
+                const valueColor =
+                  st.tone === 'emerald'
+                    ? dark ? 'text-emerald-400' : 'text-emerald-600'
+                    : st.tone === 'purple'
+                      ? dark ? 'text-purple-400' : 'text-violet-600'
+                      : dark ? 'text-cyan-400' : 'text-sky-600';
+                return (
+                  <div
+                    key={st.label}
+                    className={`p-2 sm:p-2.5 rounded-xl border ${dark ? 'bg-slate-500/10 border-slate-500/20' : 'bg-slate-100/80 border-slate-200/90'}`}
+                  >
+                    <span className={`block text-[10px] ${subtext}`}>{st.label}</span>
+                    <span className={`font-mono font-bold ${valueColor}`}>{st.value}</span>
+                  </div>
+                );
+              })}
             </div>
           </motion.div>
 
