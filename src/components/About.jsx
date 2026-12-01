@@ -324,68 +324,36 @@ function LeetCodeDonut({ dark }) {
   );
 }
 
-const GITHUB_PROFILES = {
-  company: {
-    id: 'company',
-    tabLabel: 'Company',
-    handle: '@abhishek2234',
-    url: 'https://github.com/abhishek2234',
-    totalCount: '3,361',
-    subtitle: 'contributions in 2026',
-    badgeLabel: 'Company Repos',
-    // 44-week cadence matching @abhishek2234: active Jan/Mar, dip Apr, ramp May-Jun, peak Jul-Oct, steady Nov
-    weekIntensity: [
-      0, 0, 1, 2, 2, 1, 1, 0, 1, 2, 2, 1, 1, 2, 1, 0, 1, 1, 2, 2, 2, 3,
-      2, 2, 3, 2, 3, 3, 4, 3, 4, 4, 4, 4, 4, 3, 4, 3, 3, 2, 2, 2, 1, 1,
-    ],
-    stackLabel: 'Company Codebase Stack',
-    stackSummary: 'React / Next.js • TS • Node • Tailwind',
-    segments: [
-      { label: 'React / Next', pct: 48, color: 'bg-sky-500' },
-      { label: 'TS / JS', pct: 28, color: 'bg-blue-500' },
-      { label: 'Node / APIs', pct: 14, color: 'bg-emerald-500' },
-      { label: 'Tailwind', pct: 10, color: 'bg-violet-500' },
-    ],
-    stats: [
-      { label: 'Company (2026)', value: '3,361', tone: 'emerald' },
-      { label: 'Peak Sprint', value: 'Jul – Oct', tone: 'purple' },
-      { label: 'Visibility', value: 'Private Repos', tone: 'cyan' },
-    ],
-  },
-  personal: {
-    id: 'personal',
-    tabLabel: 'Personal',
-    handle: '@ErAbhishekNamdev',
-    url: 'https://github.com/ErAbhishekNamdev',
-    totalCount: '263',
-    subtitle: 'public contributions in 2026',
-    badgeLabel: 'Open Source',
-    // 44-week cadence matching @ErAbhishekNamdev: focused Jul/Aug cluster, Oct, and Nov/Dec bursts
-    weekIntensity: [
-      0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1,
-      0, 0, 1, 0, 1, 0, 3, 2, 3, 1, 0, 0, 0, 1, 1, 0, 0, 0, 1, 2, 3, 2,
-    ],
-    stackLabel: 'Public Repos & Stack',
-    stackSummary: 'Gemini-Clone • Split-the-Bills • STARTUP-2027',
-    segments: [
-      { label: 'JavaScript', pct: 62, color: 'bg-amber-400' },
-      { label: 'React UI', pct: 26, color: 'bg-sky-500' },
-      { label: 'Tailwind / CSS', pct: 12, color: 'bg-violet-500' },
-    ],
-    stats: [
-      { label: 'Personal (2026)', value: '263', tone: 'emerald' },
-      { label: 'Achievements', value: 'Pull Shark ×2', tone: 'purple' },
-      { label: 'Combined 2026', value: '3,624+', tone: 'cyan' },
-    ],
-  },
+const GITHUB_PROFILE = {
+  handle: '@ErAbhishekNamdev',
+  url: 'https://github.com/ErAbhishekNamdev',
+  totalCount: '263',
+  subtitle: 'public contributions in 2026',
+  badgeLabel: 'Open Source',
+  // 44-week cadence matching @ErAbhishekNamdev: focused Jul/Aug cluster, Oct, and Nov/Dec bursts
+  weekIntensity: [
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1,
+    0, 0, 1, 0, 1, 0, 3, 2, 3, 1, 0, 0, 0, 1, 1, 0, 0, 0, 1, 2, 3, 2,
+  ],
+  stackLabel: 'Public Repos & Stack',
+  stackSummary: 'Gemini-Clone • Split-the-Bills • STARTUP-2027',
+  segments: [
+    { label: 'JavaScript', pct: 62, color: 'bg-amber-400' },
+    { label: 'React UI', pct: 26, color: 'bg-sky-500' },
+    { label: 'Tailwind / CSS', pct: 12, color: 'bg-violet-500' },
+  ],
+  stats: [
+    { label: '2026 Contribs', value: '263', tone: 'emerald' },
+    { label: 'Achievements', value: 'Pull Shark ×2', tone: 'purple' },
+    { label: 'Focus', value: 'Open Source', tone: 'cyan' },
+  ],
 };
 
 export default function About() {
   const [terminalTab, setTerminalTab] = useState('profile');
-  const [githubMode, setGithubMode] = useState('company');
   const [selectedSkillCategory, setSelectedSkillCategory] = useState('All Stack');
   const { dark } = useTheme();
-  const activeGithub = GITHUB_PROFILES[githubMode];
+  const activeGithub = GITHUB_PROFILE;
 
   const subtext = dark ? 'text-slate-400' : 'text-slate-500';
   const heading = dark ? 'text-white' : 'text-slate-900';
@@ -993,7 +961,7 @@ export default function About() {
             </div>
           </motion.div>
 
-          {/* GITHUB ACTIVITY CARD — COMPANY & PERSONAL SWITCHER (6 COLS - EQUAL HEIGHT) */}
+          {/* GITHUB ACTIVITY CARD */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -1002,172 +970,123 @@ export default function About() {
             className="col-span-12 lg:col-span-6 bento-card rounded-3xl p-5 sm:p-6 md:p-7 flex flex-col justify-between h-full"
           >
             <div>
-              {/* Header + Company / Personal Switcher */}
-              <div className="flex flex-wrap justify-between items-center gap-2.5 mb-4">
-                <h3 className={`font-bold text-base md:text-lg font-syne flex items-center gap-2.5 ${dark ? 'text-cyan-400' : 'text-sky-600'}`}>
-                  <FaGithub className="text-xl shrink-0" />
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-2.5">
+                <h3 className={`flex items-center gap-2.5 font-syne text-base font-bold md:text-lg ${dark ? 'text-cyan-400' : 'text-sky-600'}`}>
+                  <FaGithub className="shrink-0 text-xl" />
                   <span>GitHub Activity</span>
                 </h3>
-
-                {/* Account Mode Switcher: Company vs Personal */}
-                <div
-                  className={`inline-flex items-center gap-1 p-1 rounded-xl border ${dark
-                    ? 'bg-[#0D1117] border-[#30363D]'
-                    : 'bg-slate-200/75 border-slate-300'
-                    }`}
+                <a
+                  href={activeGithub.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-bold transition-transform hover:scale-105 ${
+                    dark
+                      ? 'border-emerald-500/30 bg-emerald-500/15 text-emerald-400 hover:border-emerald-400/60'
+                      : 'border-emerald-200 bg-emerald-50 text-emerald-700 hover:border-emerald-300'
+                  }`}
                 >
-                  {[
-                    { key: 'company', label: 'Company', Icon: FaBriefcase },
-                    { key: 'personal', label: 'Personal', Icon: FaUserCheck },
-                  ].map(({ key, label, Icon }) => {
-                    const isActive = githubMode === key;
-                    return (
-                      <button
-                        key={key}
-                        type="button"
-                        onClick={() => setGithubMode(key)}
-                        className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-lg text-[11px] font-semibold transition-all duration-200 ${isActive
-                          ? dark
-                            ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-400/40'
-                            : 'bg-white text-sky-700 border border-slate-200 shadow-sm'
-                          : dark
-                            ? 'text-slate-400 hover:text-slate-200 border border-transparent'
-                            : 'text-slate-600 hover:text-slate-900 border border-transparent'
-                          }`}
-                      >
-                        <Icon className="text-[10px]" />
-                        <span>{label}</span>
-                      </button>
-                    );
-                  })}
-                </div>
+                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
+                  <span>{activeGithub.handle} ↗</span>
+                </a>
               </div>
 
-              {/* Active Account Meta Row + Heatmap */}
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={activeGithub.id}
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.22 }}
+              <div className="mb-5 space-y-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span className={`font-semibold ${heading}`}>
+                    {activeGithub.totalCount}{' '}
+                    <span className={`font-normal ${subtext}`}>{activeGithub.subtitle}</span>
+                  </span>
+                </div>
+
+                <div
+                  className={`overflow-x-auto rounded-2xl border p-3 ${
+                    dark ? 'border-white/10 bg-[#0D1117]/90' : 'border-slate-200/90 bg-slate-50/90'
+                  }`}
                 >
-                  <div className="space-y-2.5 mb-5">
-                    <div className="flex flex-wrap justify-between items-center gap-2 text-xs">
-                      <span className={`font-semibold ${heading}`}>
-                        {activeGithub.totalCount}{' '}
-                        <span className={`font-normal ${subtext}`}>{activeGithub.subtitle}</span>
-                      </span>
-                      <a
-                        href={activeGithub.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={`text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full border inline-flex items-center gap-1.5 transition-transform hover:scale-105 ${dark
-                          ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30 hover:border-emerald-400/60'
-                          : 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:border-emerald-300'
-                          }`}
-                      >
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                        <span>{activeGithub.handle} ↗</span>
-                      </a>
+                  <div className="min-w-[390px] sm:min-w-0">
+                    <div className={`mb-1.5 grid grid-cols-12 font-mono text-[9px] sm:text-[10px] ${subtext}`}>
+                      {['Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'].map((m) => (
+                        <span key={m}>{m}</span>
+                      ))}
                     </div>
 
                     <div
-                      className={`p-3 rounded-2xl border overflow-x-auto ${dark
-                        ? 'bg-[#0D1117]/90 border-white/10'
-                        : 'bg-slate-50/90 border-slate-200/90'
-                        }`}
+                      className="grid grid-flow-col grid-rows-7 gap-[2px] sm:gap-[2.5px]"
+                      style={{ gridTemplateColumns: 'repeat(44, minmax(0, 1fr))' }}
                     >
-                      <div className="min-w-[390px] sm:min-w-0">
-                        {/* Aligned Month Labels Row */}
-                        <div className={`grid grid-cols-12 text-[9px] sm:text-[10px] font-mono mb-1.5 ${subtext}`}>
-                          {['Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'].map((m) => (
-                            <span key={m}>{m}</span>
-                          ))}
-                        </div>
+                      {Array.from({ length: 308 }).map((_, idx) => {
+                        const col = Math.floor(idx / 7);
+                        const row = idx % 7;
+                        const intensity = activeGithub.weekIntensity[col] ?? 0;
+                        const seed = (col * 17 + row * 31 + 9) % 10;
+                        let level = 0;
+                        if (intensity === 4) {
+                          level = seed === 0 ? 1 : seed < 3 ? 2 : seed < 7 ? 3 : 4;
+                        } else if (intensity === 3) {
+                          level = seed < 2 ? 1 : seed < 5 ? 2 : seed < 8 ? 3 : 4;
+                        } else if (intensity === 2) {
+                          level = seed < 3 ? 0 : seed < 6 ? 1 : seed < 9 ? 2 : 3;
+                        } else if (intensity === 1) {
+                          level = seed < 6 ? 0 : seed < 9 ? 1 : 2;
+                        }
 
-                        {/* Crisp 7-Row x 44-Col Authentic GitHub Heatmap */}
-                        <div
-                          className="grid grid-flow-col grid-rows-7 gap-[2px] sm:gap-[2.5px]"
-                          style={{ gridTemplateColumns: 'repeat(44, minmax(0, 1fr))' }}
-                        >
-                          {Array.from({ length: 308 }).map((_, idx) => {
-                            const col = Math.floor(idx / 7);
-                            const row = idx % 7;
-                            const intensity = activeGithub.weekIntensity[col] ?? 0;
-                            const seed = (col * 17 + row * 31 + (githubMode === 'personal' ? 9 : 5)) % 10;
-                            let level = 0;
-                            if (intensity === 4) {
-                              level = seed === 0 ? 1 : seed < 3 ? 2 : seed < 7 ? 3 : 4;
-                            } else if (intensity === 3) {
-                              level = seed < 2 ? 1 : seed < 5 ? 2 : seed < 8 ? 3 : 4;
-                            } else if (intensity === 2) {
-                              level = seed < 3 ? 0 : seed < 6 ? 1 : seed < 9 ? 2 : 3;
-                            } else if (intensity === 1) {
-                              level = seed < 6 ? 0 : seed < 9 ? 1 : 2;
-                            }
+                        const cellColors = dark
+                          ? ['bg-[#161B22]', 'bg-[#0E4429]', 'bg-[#006D32]', 'bg-[#26A641]', 'bg-[#39D353]']
+                          : ['bg-[#EBEDF0]', 'bg-[#9BE9A8]', 'bg-[#40C463]', 'bg-[#30A14E]', 'bg-[#216E39]'];
 
-                            const cellColors = dark
-                              ? ['bg-[#161B22]', 'bg-[#0E4429]', 'bg-[#006D32]', 'bg-[#26A641]', 'bg-[#39D353]']
-                              : ['bg-[#EBEDF0]', 'bg-[#9BE9A8]', 'bg-[#40C463]', 'bg-[#30A14E]', 'bg-[#216E39]'];
+                        return (
+                          <div
+                            key={idx}
+                            className={`aspect-square w-full cursor-pointer rounded-[2px] transition-transform duration-150 hover:scale-125 ${cellColors[level]}`}
+                            title={level === 0 ? 'No contributions' : `${level * 3 + (seed % 4)} contributions`}
+                          />
+                        );
+                      })}
+                    </div>
 
-                            return (
-                              <div
-                                key={idx}
-                                className={`aspect-square w-full rounded-[2px] ${cellColors[level]} transition-transform duration-150 hover:scale-125 cursor-pointer`}
-                                title={level === 0 ? 'No contributions' : `${level * 3 + (seed % 4)} contributions`}
-                              />
-                            );
-                          })}
-                        </div>
-
-                        {/* Authentic Bottom Legend Row */}
-                        <div className="mt-2 flex items-center justify-between text-[10px]">
-                          <span className={`font-medium ${subtext}`}>{activeGithub.badgeLabel}</span>
-                          <div className={`flex items-center gap-1 font-medium ${subtext}`}>
-                            <span>Less</span>
-                            {[0, 1, 2, 3, 4].map((lvl) => {
-                              const legendColors = dark
-                                ? ['bg-[#161B22]', 'bg-[#0E4429]', 'bg-[#006D32]', 'bg-[#26A641]', 'bg-[#39D353]']
-                                : ['bg-[#EBEDF0]', 'bg-[#9BE9A8]', 'bg-[#40C463]', 'bg-[#30A14E]', 'bg-[#216E39]'];
-                              return <span key={lvl} className={`w-2.5 h-2.5 rounded-[2px] ${legendColors[lvl]}`} />;
-                            })}
-                            <span>More</span>
-                          </div>
-                        </div>
+                    <div className="mt-2 flex items-center justify-between text-[10px]">
+                      <span className={`font-medium ${subtext}`}>{activeGithub.badgeLabel}</span>
+                      <div className={`flex items-center gap-1 font-medium ${subtext}`}>
+                        <span>Less</span>
+                        {[0, 1, 2, 3, 4].map((lvl) => {
+                          const legendColors = dark
+                            ? ['bg-[#161B22]', 'bg-[#0E4429]', 'bg-[#006D32]', 'bg-[#26A641]', 'bg-[#39D353]']
+                            : ['bg-[#EBEDF0]', 'bg-[#9BE9A8]', 'bg-[#40C463]', 'bg-[#30A14E]', 'bg-[#216E39]'];
+                          return <span key={lvl} className={`h-2.5 w-2.5 rounded-[2px] ${legendColors[lvl]}`} />;
+                        })}
+                        <span>More</span>
                       </div>
                     </div>
                   </div>
+                </div>
+              </div>
 
-                  {/* Stack / Pinned Highlights Breakdown */}
-                  <div className="space-y-2 text-xs mb-4">
-                    <div className="flex flex-wrap justify-between items-center gap-1 font-mono text-[11px]">
-                      <span className={subtext}>{activeGithub.stackLabel}</span>
-                      <span className={`font-semibold truncate max-w-full ${dark ? 'text-cyan-400' : 'text-sky-600'}`}>
-                        {activeGithub.stackSummary}
-                      </span>
-                    </div>
-                    <div className={`flex h-2 rounded-full overflow-hidden gap-0.5 ${dark ? 'bg-slate-800/80' : 'bg-slate-200/80'}`}>
-                      {activeGithub.segments.map((seg, idx) => (
-                        <div
-                          key={seg.label}
-                          style={{ width: `${seg.pct}%` }}
-                          className={`${seg.color} h-full transition-all duration-500 ${idx === 0 ? 'rounded-l-full' : ''} ${idx === activeGithub.segments.length - 1 ? 'rounded-r-full' : ''}`}
-                          title={`${seg.label} (${seg.pct}%)`}
-                        />
-                      ))}
-                    </div>
-                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[10px] font-mono">
-                      {activeGithub.segments.map((seg) => (
-                        <span key={seg.label} className={`inline-flex items-center gap-1.5 ${subtext}`}>
-                          <span className={`w-2 h-2 rounded-full ${seg.color}`} />
-                          {seg.label} {seg.pct}%
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </motion.div>
-              </AnimatePresence>
+              <div className="mb-4 space-y-2 text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-1 font-mono text-[11px]">
+                  <span className={subtext}>{activeGithub.stackLabel}</span>
+                  <span className={`max-w-full truncate font-semibold ${dark ? 'text-cyan-400' : 'text-sky-600'}`}>
+                    {activeGithub.stackSummary}
+                  </span>
+                </div>
+                <div className={`flex h-2 gap-0.5 overflow-hidden rounded-full ${dark ? 'bg-slate-800/80' : 'bg-slate-200/80'}`}>
+                  {activeGithub.segments.map((seg, idx) => (
+                    <div
+                      key={seg.label}
+                      style={{ width: `${seg.pct}%` }}
+                      className={`${seg.color} h-full transition-all duration-500 ${idx === 0 ? 'rounded-l-full' : ''} ${idx === activeGithub.segments.length - 1 ? 'rounded-r-full' : ''}`}
+                      title={`${seg.label} (${seg.pct}%)`}
+                    />
+                  ))}
+                </div>
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[10px]">
+                  {activeGithub.segments.map((seg) => (
+                    <span key={seg.label} className={`inline-flex items-center gap-1.5 ${subtext}`}>
+                      <span className={`h-2 w-2 rounded-full ${seg.color}`} />
+                      {seg.label} {seg.pct}%
+                    </span>
+                  ))}
+                </div>
+              </div>
             </div>
 
             {/* Quick Stat Badges - Aligned & Matched with LeetCode Card */}
