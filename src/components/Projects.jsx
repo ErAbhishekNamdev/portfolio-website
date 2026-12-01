@@ -87,8 +87,7 @@ export default function Projects() {
   const swiperRef = useRef(null);
   const { dark } = useTheme();
 
-  const frameBg = dark ? 'bg-[#0F1424] border-white/12' : 'bg-white border-slate-200/90';
-  const detailsCardBg = dark ? 'bg-[#121829]/90 border-white/10' : 'bg-white border-slate-200/90';
+  const frameBg = dark ? 'bg-[#0F1424] border-white/15' : 'bg-white border-slate-200';
   const subtext = dark ? 'text-slate-400' : 'text-slate-600';
   const heading = dark ? 'text-white' : 'text-slate-900';
 
@@ -104,11 +103,11 @@ export default function Projects() {
           <p className={`mt-3 max-w-xl 2xl:max-w-2xl mx-auto text-sm 2xl:text-base ${subtext}`}>Explore recent engineering projects highlighting full-stack development, modern UI design, and interactive features.</p>
         </motion.div>
 
-        <div className="relative px-2 sm:px-4 lg:px-12 xl:px-14">
+        <div className="relative px-1 sm:px-4 lg:px-14 xl:px-16">
           {/* Swiper Custom Navigation */}
           <button
             onClick={() => swiperRef.current?.slidePrev()}
-            className={`absolute left-0 lg:left-1 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full border flex items-center justify-center transition-all hidden lg:flex hover:scale-105 active:scale-95 ${dark
+            className={`absolute left-1 lg:left-1.5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full border flex items-center justify-center transition-all hidden lg:flex hover:scale-105 active:scale-95 ${dark
               ? 'bg-[#121829]/95 border-white/15 text-slate-200 hover:border-[#00D4FF] hover:text-[#00D4FF]'
               : 'bg-white border-slate-300 text-slate-700 hover:border-[#0284C7] hover:text-[#0284C7]'
               }`}
@@ -119,7 +118,7 @@ export default function Projects() {
 
           <button
             onClick={() => swiperRef.current?.slideNext()}
-            className={`absolute right-0 lg:right-1 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full border flex items-center justify-center transition-all hidden lg:flex hover:scale-105 active:scale-95 ${dark
+            className={`absolute right-1 lg:right-1.5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full border flex items-center justify-center transition-all hidden lg:flex hover:scale-105 active:scale-95 ${dark
               ? 'bg-[#121829]/95 border-white/15 text-slate-200 hover:border-[#00D4FF] hover:text-[#00D4FF]'
               : 'bg-white border-slate-300 text-slate-700 hover:border-[#0284C7] hover:text-[#0284C7]'
               }`}
@@ -144,14 +143,14 @@ export default function Projects() {
 
               return (
                 <SwiperSlide key={i}>
-                  <div className="grid lg:grid-cols-[1.22fr_1fr] xl:grid-cols-[1.26fr_1fr] 2xl:grid-cols-[1.28fr_1fr] gap-6 lg:gap-8 2xl:gap-10 items-center">
-                    {/* Project Preview Window - Shadow-Free Clean Browser Frame */}
+                  <div className="grid lg:grid-cols-[1.28fr_1fr] xl:grid-cols-[1.3fr_1fr] 2xl:grid-cols-[1.32fr_1fr] gap-7 lg:gap-10 2xl:gap-12 items-center">
+                    {/* Project Preview Window - Clean, Shadow-Free Browser Frame */}
                     <div
                       className={`relative w-full max-w-[650px] mx-auto lg:max-w-none rounded-2xl overflow-hidden border group transition-colors duration-300 ${frameBg} ${dark ? 'hover:border-cyan-400/45' : 'hover:border-sky-400/70'}`}
                     >
                       {/* Browser Title Bar */}
                       <div
-                        className={`flex items-center justify-between gap-3 px-4 py-3 border-b ${dark ? 'border-white/10 bg-[#0B0F1D]' : 'border-slate-200/80 bg-slate-50/90'
+                        className={`flex items-center justify-between gap-3 px-4 py-2.5 sm:py-3 border-b ${dark ? 'border-white/10 bg-[#0B0F1D]' : 'border-slate-200/80 bg-slate-50/95'
                           }`}
                       >
                         {/* Traffic light dots */}
@@ -204,78 +203,48 @@ export default function Projects() {
                           </span>
                         </div>
                       </a>
-
-                      {/* Clean Browser Footer Strip (no external shadow) */}
-                      <div
-                        className={`flex items-center justify-between px-4 py-2.5 border-t text-[11px] select-none ${dark ? 'border-white/10 bg-[#0B0F1D] text-slate-400' : 'border-slate-200/80 bg-slate-50/90 text-slate-600'
-                          }`}
-                      >
-                        <div className="flex items-center gap-2">
-                          <span
-                            className={`w-2 h-2 rounded-full ${isLive ? 'bg-emerald-500 animate-pulse' : ''}`}
-                            style={!isLive ? { backgroundColor: activeAccent } : undefined}
-                          />
-                          <span className="text-[11px] font-medium tracking-wide">
-                            {isLive ? 'Live Deployment' : 'Featured Showcase'}
-                          </span>
-                        </div>
-                        <span className="text-[10px] font-fira uppercase tracking-wider font-semibold opacity-75">
-                          {slideNum} / {totalNum}
-                        </span>
-                      </div>
                     </div>
 
-                    {/* Project Details Panel */}
-                    <div className={`relative rounded-2xl border p-5 sm:p-6 lg:p-7 overflow-hidden transition-colors duration-300 ${detailsCardBg}`}>
-                      {/* Top Accent Line */}
-                      <div
-                        className="absolute top-0 left-0 right-0 h-[3px]"
-                        style={{ background: `linear-gradient(90deg, ${activeAccent}, transparent)` }}
-                      />
-
-                      <div className="flex items-center justify-between gap-3 mb-3.5">
+                    {/* Project Details - Clean Open Editorial Layout */}
+                    <div className="w-full max-w-[650px] mx-auto lg:max-w-none">
+                      <div className="flex items-center justify-between gap-3 mb-3">
                         <span
                           className={`inline-flex items-center gap-2 px-3 py-1 rounded-full border text-xs font-semibold ${dark
-                            ? 'bg-white/[0.04] border-white/10 text-slate-200'
-                            : 'bg-slate-50 border-slate-200 text-slate-700'
+                            ? 'bg-[#121829] border-white/10 text-slate-200'
+                            : 'bg-white border-slate-200 text-slate-700'
                             }`}
                         >
                           <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: activeAccent }} />
                           <span>{p.category}</span>
                         </span>
                         <span className={`text-xs font-fira font-semibold ${subtext}`}>
-                          {slideNum}/{totalNum}
+                          {slideNum} / {totalNum}
                         </span>
                       </div>
 
-                      <h3 className={`text-2xl sm:text-3xl font-bold font-syne mb-2.5 ${heading}`}>{p.title}</h3>
-                      <p className={`text-sm leading-relaxed mb-5 ${subtext}`}>{p.desc}</p>
+                      <h3 className={`text-2xl sm:text-3xl font-bold font-syne mb-2 ${heading}`}>{p.title}</h3>
+                      <p className={`text-sm leading-relaxed mb-4 ${subtext}`}>{p.desc}</p>
 
                       {/* Key Features */}
-                      <p className={`text-[11px] font-bold tracking-[2px] uppercase mb-2.5 ${subtext}`}>Key Features</p>
-                      <ul className="space-y-2 mb-5">
+                      <p className={`text-[11px] font-bold tracking-[2px] uppercase mb-2 ${subtext}`}>Key Features</p>
+                      <ul className="space-y-1.5 mb-4">
                         {p.features.map((f) => (
                           <li key={f} className={`flex items-start gap-2.5 text-[13px] sm:text-sm font-medium ${heading}`}>
-                            <span
-                              className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full"
-                              style={{ backgroundColor: `${activeAccent}1A` }}
-                            >
-                              <FaCheckCircle className="text-[10px]" style={{ color: activeAccent }} />
-                            </span>
+                            <FaCheckCircle className="mt-1 text-xs shrink-0" style={{ color: activeAccent }} />
                             <span className="leading-snug">{f}</span>
                           </li>
                         ))}
                       </ul>
 
                       {/* Tech Stack Pills */}
-                      <p className={`text-[11px] font-bold tracking-[2px] uppercase mb-2.5 ${subtext}`}>Tech Stack</p>
-                      <div className="flex flex-wrap gap-2 mb-6">
+                      <p className={`text-[11px] font-bold tracking-[2px] uppercase mb-2 ${subtext}`}>Tech Stack</p>
+                      <div className="flex flex-wrap gap-1.5 mb-5">
                         {p.stack.map((s) => (
                           <span
                             key={s}
-                            className={`px-3 py-1 rounded-lg border text-xs font-fira font-medium transition-colors ${dark
-                              ? 'bg-[#0B0F1D] border-white/10 text-slate-200 hover:border-white/25'
-                              : 'bg-slate-50 border-slate-200 text-slate-800 hover:border-slate-300'
+                            className={`px-3 py-1 rounded-full border text-xs font-fira font-medium transition-colors ${dark
+                              ? 'bg-[#121829] border-white/12 text-slate-200'
+                              : 'bg-white border-slate-200 text-slate-800'
                               }`}
                           >
                             {s}
@@ -284,7 +253,7 @@ export default function Projects() {
                       </div>
 
                       {/* External Action Links */}
-                      <div className="flex flex-wrap items-center gap-3 pt-1">
+                      <div className="flex flex-wrap items-center gap-3">
                         {isLive ? (
                           <a
                             href={p.live}
@@ -303,7 +272,7 @@ export default function Projects() {
                           target="_blank"
                           rel="noopener noreferrer"
                           className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full border text-sm font-semibold transition-all duration-300 hover:-translate-y-0.5 ${dark
-                            ? 'border-white/15 bg-white/[0.03] text-slate-200 hover:border-white/40 hover:bg-white/10'
+                            ? 'border-white/15 bg-[#121829] text-slate-200 hover:border-white/40 hover:bg-white/10'
                             : 'border-slate-300 text-slate-800 bg-white hover:border-slate-400 hover:bg-slate-50'
                             }`}
                         >
