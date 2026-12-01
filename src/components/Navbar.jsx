@@ -464,9 +464,36 @@ export default function Navbar() {
               <a
                 href="#contact"
                 onClick={() => closeIntroPopup('book_appointment')}
-                className="inline-flex w-full items-center justify-center rounded-full bg-[#F97316] px-5 py-2.5 text-xs font-semibold text-white shadow-[0_12px_30px_rgba(249,115,22,0.25)] transition hover:bg-[#fb8b3a]"
+                className="group relative inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-[#F97316] px-5 py-2.5 text-xs font-semibold text-white shadow-[0_12px_30px_rgba(249,115,22,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(124,58,237,0.45),0_0_20px_rgba(236,72,153,0.3)] active:scale-[0.98]"
               >
-                Book Appointment
+                {/* Left-to-right scrolling color wipe + continuous brand gradient animation */}
+                <span
+                  aria-hidden="true"
+                  className="book-btn-color-layer absolute inset-0 -translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0 group-focus-visible:translate-x-0"
+                />
+
+                {/* Delayed left-to-right glossy light sweep */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 left-0 w-1/2 -translate-x-[160%] skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-700 delay-150 ease-out group-hover:translate-x-[280%] group-focus-visible:translate-x-[280%]"
+                />
+
+                <span className="relative z-10 grid w-full place-items-center overflow-hidden">
+                  {/* Default Label (slides right & fades out on hover) */}
+                  <span className="col-start-1 row-start-1 inline-flex items-center gap-2 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-10 group-hover:opacity-0 group-focus-visible:translate-x-10 group-focus-visible:opacity-0">
+                    <span>Book Appointment</span>
+                    <FaArrowRight className="text-[11px]" />
+                  </span>
+
+                  {/* Hover Label (scrolls in from left-to-right with color sweep) */}
+                  <span
+                    aria-hidden="true"
+                    className="col-start-1 row-start-1 inline-flex items-center gap-2 -translate-x-10 opacity-0 transition-all duration-500 delay-75 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100"
+                  >
+                    <span>Let&apos;s Go</span>
+                    <FaArrowRight className="text-[11px] transition-transform duration-300 delay-150 group-hover:translate-x-1 group-focus-visible:translate-x-1" />
+                  </span>
+                </span>
               </a>
             </div>
           </motion.div>
