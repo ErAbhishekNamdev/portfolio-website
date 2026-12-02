@@ -595,14 +595,125 @@ export default function Hero() {
                 </span>
               </motion.div>
 
-              {/* Mobile paragraph */}
-              <motion.p initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.7, delay: 0.42 }} className={`md:hidden w-full max-w-full text-left text-[13px] leading-[1.8] tracking-normal ${dark ? "text-slate-400" : "text-slate-600"}`} style={{ textAlign: "left", hyphens: "none" }}>
-                I transform ideas into{" "}<span className="font-semibold bg-gradient-to-r from-[#6366F1] to-[#7C3AED] bg-clip-text text-transparent">high-performing digital&nbsp;experiences</span>{" "}that{" "}<span className={dark ? "text-white" : ""}>help startups, businesses, and entrepreneurs grow</span>. I build{" "}<span className="font-semibold bg-gradient-to-r from-[#6366F1] to-[#7C3AED] bg-clip-text text-transparent">fast, scalable, and&nbsp;SEO-friendly</span>{" "}websites and web apps — from{" "}<span className={`font-semibold ${dark ? "text-slate-200" : "text-slate-800"}`}>landing pages to full-featured&nbsp;applications</span>{" "}— with clean code, modern design, and{" "}<span className="font-semibold bg-gradient-to-r from-[#6366F1] to-[#7C3AED] bg-clip-text text-transparent">long-term business&nbsp;growth</span>{" "}in mind.
+              {/* Animated Hero Value Statement — Preserving Exact Copy with Smooth Blur Reveal & Flowing Gradients */}
+              {/* Mobile View */}
+              <motion.p
+                initial={{ opacity: 0, y: 16, filter: "blur(6px)" }}
+                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                transition={{ duration: 0.65, delay: 0.38, ease: [0.22, 1, 0.36, 1] }}
+                className={`md:hidden w-full text-left text-[13.5px] sm:text-[15px] leading-[1.7] tracking-normal text-pretty ${dark ? "text-slate-300" : "text-slate-600"}`}
+              >
+                I transform ideas into{" "}
+                <motion.span
+                  animate={{ backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"] }}
+                  transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+                  style={{ backgroundSize: "200% 200%" }}
+                  className={`font-semibold bg-clip-text text-transparent ${dark
+                    ? "bg-gradient-to-r from-[#00D4FF] via-[#818CF8] to-[#F472B6]"
+                    : "bg-gradient-to-r from-[#0284C7] via-[#4F46E5] to-[#7C3AED]"
+                    }`}
+                >
+                  high-performing digital experiences
+                </motion.span>{" "}
+                that help{" "}
+                <span className={`font-semibold ${dark ? "text-white" : "text-slate-900"}`}>
+                  startups, businesses, and entrepreneurs grow
+                </span>
+                . I build{" "}
+                <motion.span
+                  animate={{ backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"] }}
+                  transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+                  style={{ backgroundSize: "200% 200%" }}
+                  className={`font-semibold bg-clip-text text-transparent ${dark
+                    ? "bg-gradient-to-r from-[#38BDF8] via-[#A855F7] to-[#38BDF8]"
+                    : "bg-gradient-to-r from-[#0284C7] via-[#7C3AED] to-[#0284C7]"
+                    }`}
+                >
+                  fast, scalable, and SEO-friendly
+                </motion.span>{" "}
+                websites and web apps — from{" "}
+                <span className={`font-semibold ${dark ? "text-white" : "text-slate-900"}`}>
+                  landing pages
+                </span>{" "}
+                to{" "}
+                <span className={`font-semibold ${dark ? "text-white" : "text-slate-900"}`}>
+                  full-featured applications
+                </span>{" "}
+                — with clean code, modern design, and{" "}
+                <motion.span
+                  animate={{ backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"] }}
+                  transition={{ duration: 6.5, repeat: Infinity, ease: "easeInOut" }}
+                  style={{ backgroundSize: "200% 200%" }}
+                  className={`font-semibold bg-clip-text text-transparent ${dark
+                    ? "bg-gradient-to-r from-[#00D4FF] via-[#8B5CF6] to-[#00D4FF]"
+                    : "bg-gradient-to-r from-[#0284C7] via-[#6D28D9] to-[#0284C7]"
+                    }`}
+                >
+                  long-term business growth
+                </motion.span>{" "}
+                in mind.
               </motion.p>
 
-              {/* Desktop paragraph */}
-              <motion.p initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.7, delay: 0.42 }} className={`hidden md:block w-full max-w-none text-left md:text-center lg:text-left text-[14.5px] xl:text-[16px] 2xl:text-[21px] 3xl:text-[23px] leading-[1.68] 2xl:leading-[1.78] tracking-normal text-pretty 2xl:max-w-[820px] ${dark ? "text-slate-400" : "text-slate-600"}`}>
-                I transform ideas into{" "}<span className="font-semibold bg-gradient-to-r from-[#00D4FF] via-[#7C3AED] to-[#F472B6] bg-clip-text text-transparent">high-performing digital experiences</span>{" "}that{" "}<span className={dark ? "text-white" : ""}>help startups, businesses, and entrepreneurs grow</span>. Whether you&apos;re{" "}<span className={`font-semibold ${dark ? "text-slate-200" : "text-slate-800"}`}>launching a new business, designing a brand-new website, or redesigning an existing one,</span>{" "}I build{" "}<span className="font-semibold bg-gradient-to-r from-[#6366F1] to-[#7C3AED] bg-clip-text text-transparent">fast, scalable, and SEO-friendly</span>{" "}websites and web apps with clean code, modern design, and a seamless user experience. From{" "}<span className={`font-semibold ${dark ? "text-slate-200" : "text-slate-800"}`}>high-converting landing pages</span>{" "}to{" "}<span className={`font-semibold ${dark ? "text-slate-200" : "text-slate-800"}`}>full-featured web applications</span>{" "}— with{" "}<span className="font-semibold bg-gradient-to-r from-[#00D4FF] to-[#7C3AED] bg-clip-text text-transparent">long-term business growth</span>{" "}in mind.
+              {/* Desktop / Tablet View */}
+              <motion.p
+                initial={{ opacity: 0, y: 18, filter: "blur(6px)" }}
+                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                transition={{ duration: 0.72, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                className={`hidden md:block w-full md:text-center lg:text-left text-[15px] xl:text-[17px] 2xl:text-[22px] leading-[1.75] tracking-normal text-pretty 2xl:max-w-[850px] ${dark ? "text-slate-300" : "text-slate-600"}`}
+              >
+                I transform ideas into{" "}
+                <motion.span
+                  animate={{ backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"] }}
+                  transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+                  style={{ backgroundSize: "200% 200%" }}
+                  className={`font-semibold bg-clip-text text-transparent ${dark
+                    ? "bg-gradient-to-r from-[#00D4FF] via-[#818CF8] to-[#F472B6]"
+                    : "bg-gradient-to-r from-[#0284C7] via-[#4F46E5] to-[#7C3AED]"
+                    }`}
+                >
+                  high-performing digital experiences
+                </motion.span>{" "}
+                that help{" "}
+                <span className={`font-semibold ${dark ? "text-white" : "text-slate-900"}`}>
+                  startups, businesses, and entrepreneurs grow
+                </span>
+                . Whether you&apos;re{" "}
+                <span className={`font-semibold ${dark ? "text-slate-100" : "text-slate-800"}`}>
+                  launching a new business, designing a brand-new website, or redesigning an existing one
+                </span>
+                , I build{" "}
+                <motion.span
+                  animate={{ backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"] }}
+                  transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+                  style={{ backgroundSize: "200% 200%" }}
+                  className={`font-semibold bg-clip-text text-transparent ${dark
+                    ? "bg-gradient-to-r from-[#38BDF8] via-[#A855F7] to-[#38BDF8]"
+                    : "bg-gradient-to-r from-[#0284C7] via-[#7C3AED] to-[#0284C7]"
+                    }`}
+                >
+                  fast, scalable, and SEO-friendly
+                </motion.span>{" "}
+                websites and web apps with clean code, modern design, and a seamless user experience. From{" "}
+                <span className={`font-semibold ${dark ? "text-slate-100" : "text-slate-900"}`}>
+                  high-converting landing pages
+                </span>{" "}
+                to{" "}
+                <span className={`font-semibold ${dark ? "text-slate-100" : "text-slate-900"}`}>
+                  full-featured web applications
+                </span>{" "}
+                — with{" "}
+                <motion.span
+                  animate={{ backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"] }}
+                  transition={{ duration: 6.5, repeat: Infinity, ease: "easeInOut" }}
+                  style={{ backgroundSize: "200% 200%" }}
+                  className={`font-semibold bg-clip-text text-transparent ${dark
+                    ? "bg-gradient-to-r from-[#00D4FF] via-[#8B5CF6] to-[#00D4FF]"
+                    : "bg-gradient-to-r from-[#0284C7] via-[#6D28D9] to-[#0284C7]"
+                    }`}
+                >
+                  long-term business growth
+                </motion.span>{" "}
+                in mind.
               </motion.p>
 
               {/* Buttons */}
