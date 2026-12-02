@@ -375,19 +375,62 @@ export default function About() {
       <div className="max-w-container mx-auto px-4 md:px-6 2xl:px-12 relative z-10 space-y-10 md:space-y-14 2xl:space-y-20">
         {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
+          initial={{ opacity: 0, y: 24, filter: "blur(6px)" }}
+          whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           className="text-center"
         >
+          <motion.span
+            initial={{ opacity: 0, scale: 0.92 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            className={`inline-flex items-center gap-2 px-3.5 py-1 rounded-full border text-[11px] tracking-[2.5px] uppercase font-semibold mb-3 ${dark
+              ? 'bg-[#00D4FF]/10 border-[#00D4FF]/25 text-[#00D4FF]'
+              : 'bg-sky-50 border-sky-200 text-[#0284C7]'
+              }`}
+          >
+            <span className="w-1.5 h-1.5 rounded-full bg-current animate-pulse" />
+            Engineer &amp; Problem Solver
+          </motion.span>
           <h2 className="text-4xl md:text-5xl lg:text-6xl 2xl:text-7xl font-extrabold font-syne tracking-tight">
             <span className={heading}>About </span>
             {/* <span className="gradient-text-cyan-purple">Me</span> */}
           </h2>
-          <p className={`max-w-2xl 2xl:max-w-3xl mx-auto mt-4 text-sm md:text-base 2xl:text-lg font-medium ${subtext}`}>
-            Driven Software Engineer specializing in scalable full-stack web applications, interactive UI components, microservices, and algorithmic problem solving.
-          </p>
+          <motion.p
+            initial={{ opacity: 0, y: 12, filter: "blur(4px)" }}
+            whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.65, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+            className={`max-w-2xl 2xl:max-w-3xl mx-auto mt-4 text-sm md:text-base 2xl:text-lg font-medium leading-relaxed ${subtext}`}
+          >
+            Driven Software Engineer specializing in{' '}
+            <motion.span
+              animate={{ backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"] }}
+              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+              style={{ backgroundSize: "200% 200%" }}
+              className={`font-semibold bg-clip-text text-transparent ${dark
+                ? 'bg-gradient-to-r from-[#00D4FF] via-[#818CF8] to-[#00D4FF]'
+                : 'bg-gradient-to-r from-[#0284C7] via-[#4F46E5] to-[#0284C7]'
+                }`}
+            >
+              scalable full-stack web applications
+            </motion.span>
+            , interactive UI components, microservices, and{' '}
+            <motion.span
+              animate={{ backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"] }}
+              transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+              style={{ backgroundSize: "200% 200%" }}
+              className={`font-semibold bg-clip-text text-transparent ${dark
+                ? 'bg-gradient-to-r from-[#A855F7] via-[#F472B6] to-[#A855F7]'
+                : 'bg-gradient-to-r from-[#7C3AED] via-[#DB2777] to-[#7C3AED]'
+                }`}
+            >
+              algorithmic problem solving
+            </motion.span>
+            .
+          </motion.p>
         </motion.div>
 
         {/* Metric cards — mobile continuous smooth carousel */}
