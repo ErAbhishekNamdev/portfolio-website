@@ -1,4 +1,4 @@
-import { AnimatePresence, motion, useInView } from 'framer-motion';
+import { AnimatePresence, LayoutGroup, motion, useInView } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
 import {
   FaAws,
@@ -781,7 +781,7 @@ export default function About() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
-            className="w-full lg:w-1/2 bento-card rounded-3xl flex flex-col justify-between relative overflow-hidden min-h-0 lg:min-h-[460px] 2xl:min-h-[540px]"
+            className="w-full lg:w-1/2 bento-card hover:!transform-none rounded-3xl flex flex-col justify-between relative overflow-hidden min-h-0 lg:min-h-[460px] 2xl:min-h-[540px]"
           >
             {/* Background Ambient Radial Glow */}
             <div
@@ -805,29 +805,45 @@ export default function About() {
               </div>
 
               {/* Tab switcher on the right side */}
-              <div className={`flex items-center gap-0.5 sm:gap-1 p-0.5 sm:p-1 rounded-lg sm:rounded-xl shrink-0 ${dark ? 'bg-black/30 border border-white/10' : 'bg-slate-200/70 border border-slate-300'}`}>
-                {[
-                  { id: 'profile', label: 'Profile', fullLabel: 'Profile.json' },
-                  { id: 'architecture', label: 'Stack', fullLabel: 'Stack' },
-                  { id: 'philosophy', label: 'Focus', fullLabel: 'Focus' },
-                ].map(t => (
-                  <button
-                    key={t.id}
-                    onClick={() => setTerminalTab(t.id)}
-                    className={`px-1.5 sm:px-3 py-0.5 sm:py-1 rounded-md sm:rounded-lg text-[10px] sm:text-xs font-mono whitespace-nowrap transition-all duration-200 ${terminalTab === t.id
-                      ? dark
-                        ? 'bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold shadow-[0_0_10px_rgba(6,182,212,0.4)]'
-                        : 'bg-white text-sky-700 font-bold shadow-sm border border-sky-200'
-                      : dark
-                        ? 'text-[#8B949E] hover:text-white font-medium'
-                        : 'text-slate-500 hover:text-slate-800 font-medium'
-                      }`}
-                  >
-                    <span className="sm:hidden">{t.label}</span>
-                    <span className="hidden sm:inline">{t.fullLabel}</span>
-                  </button>
-                ))}
-              </div>
+              <LayoutGroup id="about-terminal-tabs">
+                <div className={`flex items-center gap-0.5 sm:gap-1 p-0.5 sm:p-1 rounded-lg sm:rounded-xl shrink-0 ${dark ? 'bg-black/30 border border-white/10' : 'bg-slate-200/70 border border-slate-300'}`}>
+                  {[
+                    { id: 'profile', label: 'Profile', fullLabel: 'Profile.json' },
+                    { id: 'architecture', label: 'Stack', fullLabel: 'Stack' },
+                    { id: 'philosophy', label: 'Focus', fullLabel: 'Focus' },
+                  ].map(t => {
+                    const isActive = terminalTab === t.id;
+                    return (
+                      <button
+                        key={t.id}
+                        type="button"
+                        onClick={() => setTerminalTab(t.id)}
+                        className={`relative px-1.5 sm:px-3 py-0.5 sm:py-1 rounded-md sm:rounded-lg text-[10px] sm:text-xs font-mono whitespace-nowrap transition-colors duration-200 ${isActive
+                          ? dark
+                            ? 'text-white font-bold'
+                            : 'text-sky-700 font-bold'
+                          : dark
+                            ? 'text-[#8B949E] hover:text-white font-medium'
+                            : 'text-slate-500 hover:text-slate-800 font-medium'
+                          }`}
+                      >
+                        {isActive && (
+                          <motion.span
+                            layoutId="aboutTerminalTabPill"
+                            transition={{ type: 'spring', stiffness: 450, damping: 34 }}
+                            className={`absolute inset-0 rounded-md sm:rounded-lg ${dark
+                              ? 'bg-gradient-to-r from-cyan-500 to-blue-600 shadow-[0_0_10px_rgba(6,182,212,0.4)]'
+                              : 'bg-white shadow-sm border border-sky-200'
+                              }`}
+                          />
+                        )}
+                        <span className="relative z-10 sm:hidden">{t.label}</span>
+                        <span className="relative z-10 hidden sm:inline">{t.fullLabel}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </LayoutGroup>
             </div>
 
             {/* Row 3: Tab content via AnimatePresence */}
@@ -941,7 +957,14 @@ export default function About() {
                 )}
 
                 {terminalTab === 'architecture' && (
-                  <motion.div key="arch" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} className="space-y-3 text-xs sm:text-sm p-4 sm:p-6 flex-1 flex flex-col justify-center">
+                  <motion.div
+                    key="arch"
+                    initial={{ opacity: 0, y: 10, filter: "blur(4px)" }}
+                    animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                    exit={{ opacity: 0, y: -8, filter: "blur(4px)" }}
+                    transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                    className="space-y-3 text-xs sm:text-sm p-4 sm:p-6 flex-1 flex flex-col justify-center"
+                  >
                     <div className="flex items-center justify-between gap-2">
                       <h4 className={`font-bold font-syne text-sm sm:text-base ${heading}`}>Core Tech Stack</h4>
                     </div>
@@ -949,15 +972,25 @@ export default function About() {
                       {stackItems.map((item, idx) => {
                         const StackIcon = item.icon;
                         return (
-                          <div
+                          <motion.div
                             key={idx}
-                            className={`p-3 sm:p-3.5 rounded-2xl border transition-colors duration-200 hover:border-cyan-400/30 ${innerBg}`}
+                            initial={{ opacity: 0, y: 12, scale: 0.96 }}
+                            animate={{ opacity: 1, y: 0, scale: 1 }}
+                            transition={{
+                              type: "spring",
+                              stiffness: 260,
+                              damping: 22,
+                              delay: idx * 0.055,
+                            }}
+                            whileHover={{ y: -3, scale: 1.015 }}
+                            className={`group/stack relative overflow-hidden p-3 sm:p-3.5 rounded-2xl border transition-colors duration-200 hover:border-cyan-400/40 ${innerBg}`}
                           >
+                            <div className="pointer-events-none absolute inset-0 -translate-x-full group-hover/stack:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-cyan-400/10 to-transparent" />
                             <span className={`font-bold inline-flex items-center gap-2 mb-1 text-xs sm:text-sm ${item.color}`}>
-                              <StackIcon className="shrink-0" /> {item.title}
+                              <StackIcon className="shrink-0 transition-transform duration-300 group-hover/stack:scale-110" /> {item.title}
                             </span>
                             <span className={`block text-[11px] sm:text-xs leading-relaxed ${subtext}`}>{item.tech}</span>
-                          </div>
+                          </motion.div>
                         );
                       })}
                     </div>
@@ -965,19 +998,39 @@ export default function About() {
                 )}
 
                 {terminalTab === 'philosophy' && (
-                  <motion.div key="phil" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} className="space-y-3 text-xs sm:text-sm p-4 sm:p-6 flex-1 flex flex-col justify-center">
+                  <motion.div
+                    key="phil"
+                    initial={{ opacity: 0, y: 10, filter: "blur(4px)" }}
+                    animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                    exit={{ opacity: 0, y: -8, filter: "blur(4px)" }}
+                    transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                    className="space-y-3 text-xs sm:text-sm p-4 sm:p-6 flex-1 flex flex-col justify-center"
+                  >
                     <h4 className={`font-bold font-syne text-sm sm:text-base ${heading}`}>Engineering Focus</h4>
                     <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
                       {engineeringFocusItems.map((item, idx) => {
                         const FocusIcon = item.icon;
                         return (
-                          <li key={idx} className={`flex items-start gap-2.5 p-2.5 sm:p-3 rounded-xl border ${innerBg}`}>
-                            <FocusIcon className={`${item.iconColor} shrink-0 mt-0.5 text-sm`} />
+                          <motion.li
+                            key={idx}
+                            initial={{ opacity: 0, y: 12, scale: 0.96 }}
+                            animate={{ opacity: 1, y: 0, scale: 1 }}
+                            transition={{
+                              type: "spring",
+                              stiffness: 260,
+                              damping: 22,
+                              delay: idx * 0.055,
+                            }}
+                            whileHover={{ y: -3, scale: 1.015 }}
+                            className={`group/focus relative overflow-hidden flex items-start gap-2.5 p-2.5 sm:p-3 rounded-xl border transition-colors duration-200 hover:border-purple-400/40 ${innerBg}`}
+                          >
+                            <div className="pointer-events-none absolute inset-0 -translate-x-full group-hover/focus:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-purple-400/10 to-transparent" />
+                            <FocusIcon className={`${item.iconColor} shrink-0 mt-0.5 text-sm transition-transform duration-300 group-hover/focus:scale-110`} />
                             <span className={subtext}>
                               <strong className={`block mb-0.5 ${heading}`}>{item.title}</strong>
                               {item.desc}
                             </span>
-                          </li>
+                          </motion.li>
                         );
                       })}
                     </ul>
