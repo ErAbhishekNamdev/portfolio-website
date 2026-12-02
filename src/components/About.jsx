@@ -1,5 +1,5 @@
-import { AnimatePresence, motion } from 'framer-motion';
-import { useState } from 'react';
+import { AnimatePresence, motion, useInView } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
 import {
   FaAws,
   FaBrain,
@@ -141,15 +141,16 @@ const engineeringFocusItems = [
 
 const METRIC_THEMES = {
   cyan: {
+    spotlightRgb: '14, 165, 233',
     dark: {
-      shell: 'border-sky-500/50 hover:border-sky-400/75 bg-gradient-to-br from-sky-950/55 via-[#101929] to-[#0a101c] shadow-[0_8px_32px_rgba(14,165,233,0.18)] hover:shadow-[0_12px_40px_rgba(14,165,233,0.28)]',
+      shell: 'border-sky-500/50 hover:border-sky-400/80 bg-gradient-to-br from-sky-950/55 via-[#101929] to-[#0a101c] shadow-[0_8px_32px_rgba(14,165,233,0.18)] hover:shadow-[0_14px_42px_rgba(14,165,233,0.32)]',
       accentBar: 'bg-gradient-to-b from-sky-300 via-sky-400 to-cyan-500 shadow-[0_0_14px_rgba(14,165,233,0.75)]',
       glow: 'from-sky-400/25 via-sky-500/10 to-transparent',
       icon: 'bg-gradient-to-br from-sky-500/35 to-cyan-600/10 border-sky-400/55 text-sky-300 shadow-[0_0_24px_rgba(14,165,233,0.35)]',
       title: 'text-sky-400',
     },
     light: {
-      shell: 'border-sky-300/90 hover:border-sky-400 bg-gradient-to-br from-sky-50 via-white to-cyan-50 shadow-[0_6px_28px_rgba(14,165,233,0.14)] hover:shadow-[0_10px_36px_rgba(14,165,233,0.2)]',
+      shell: 'border-sky-300/90 hover:border-sky-400 bg-gradient-to-br from-sky-50 via-white to-cyan-50 shadow-[0_6px_28px_rgba(14,165,233,0.14)] hover:shadow-[0_12px_38px_rgba(14,165,233,0.24)]',
       accentBar: 'bg-gradient-to-b from-sky-400 to-cyan-500 shadow-[0_0_8px_rgba(14,165,233,0.45)]',
       glow: 'from-sky-100/90 via-cyan-50/50 to-transparent',
       icon: 'bg-gradient-to-br from-sky-100 to-cyan-100 border-sky-300 text-sky-600 shadow-sm',
@@ -157,15 +158,16 @@ const METRIC_THEMES = {
     },
   },
   indigo: {
+    spotlightRgb: '99, 102, 241',
     dark: {
-      shell: 'border-indigo-500/45 hover:border-indigo-400/70 bg-gradient-to-br from-indigo-950/50 via-[#101929] to-[#0a101c] shadow-[0_8px_32px_rgba(99,102,241,0.12)] hover:shadow-[0_12px_40px_rgba(99,102,241,0.22)]',
+      shell: 'border-indigo-500/45 hover:border-indigo-400/80 bg-gradient-to-br from-indigo-950/50 via-[#101929] to-[#0a101c] shadow-[0_8px_32px_rgba(99,102,241,0.12)] hover:shadow-[0_14px_42px_rgba(99,102,241,0.28)]',
       accentBar: 'bg-gradient-to-b from-indigo-300 via-indigo-400 to-blue-500 shadow-[0_0_12px_rgba(99,102,241,0.6)]',
       glow: 'from-indigo-400/20 via-indigo-500/8 to-transparent',
       icon: 'bg-gradient-to-br from-indigo-500/30 to-indigo-600/10 border-indigo-400/50 text-indigo-300 shadow-[0_0_24px_rgba(99,102,241,0.3)]',
       title: 'text-indigo-300',
     },
     light: {
-      shell: 'border-indigo-300/90 hover:border-indigo-400 bg-gradient-to-br from-indigo-50 via-white to-blue-50 shadow-[0_6px_28px_rgba(99,102,241,0.1)]',
+      shell: 'border-indigo-300/90 hover:border-indigo-400 bg-gradient-to-br from-indigo-50 via-white to-blue-50 shadow-[0_6px_28px_rgba(99,102,241,0.1)] hover:shadow-[0_12px_38px_rgba(99,102,241,0.2)]',
       accentBar: 'bg-gradient-to-b from-indigo-400 to-blue-500',
       glow: 'from-indigo-100/90 via-blue-50/50 to-transparent',
       icon: 'bg-gradient-to-br from-indigo-100 to-blue-100 border-indigo-300 text-indigo-600 shadow-sm',
@@ -173,15 +175,16 @@ const METRIC_THEMES = {
     },
   },
   emerald: {
+    spotlightRgb: '16, 185, 129',
     dark: {
-      shell: 'border-emerald-500/45 hover:border-emerald-400/70 bg-gradient-to-br from-emerald-950/50 via-[#101929] to-[#0a101c] shadow-[0_8px_32px_rgba(16,185,129,0.12)] hover:shadow-[0_12px_40px_rgba(16,185,129,0.22)]',
+      shell: 'border-emerald-500/45 hover:border-emerald-400/80 bg-gradient-to-br from-emerald-950/50 via-[#101929] to-[#0a101c] shadow-[0_8px_32px_rgba(16,185,129,0.12)] hover:shadow-[0_14px_42px_rgba(16,185,129,0.28)]',
       accentBar: 'bg-gradient-to-b from-emerald-300 via-emerald-400 to-teal-500 shadow-[0_0_12px_rgba(16,185,129,0.6)]',
       glow: 'from-emerald-400/20 via-emerald-500/8 to-transparent',
       icon: 'bg-gradient-to-br from-emerald-500/30 to-emerald-600/10 border-emerald-400/50 text-emerald-300 shadow-[0_0_24px_rgba(16,185,129,0.3)]',
       title: 'text-emerald-300',
     },
     light: {
-      shell: 'border-emerald-300/90 hover:border-emerald-400 bg-gradient-to-br from-emerald-50 via-white to-teal-50 shadow-[0_6px_28px_rgba(16,185,129,0.1)]',
+      shell: 'border-emerald-300/90 hover:border-emerald-400 bg-gradient-to-br from-emerald-50 via-white to-teal-50 shadow-[0_6px_28px_rgba(16,185,129,0.1)] hover:shadow-[0_12px_38px_rgba(16,185,129,0.2)]',
       accentBar: 'bg-gradient-to-b from-emerald-400 to-teal-500',
       glow: 'from-emerald-100/90 via-teal-50/50 to-transparent',
       icon: 'bg-gradient-to-br from-emerald-100 to-teal-100 border-emerald-300 text-emerald-600 shadow-sm',
@@ -189,15 +192,16 @@ const METRIC_THEMES = {
     },
   },
   amber: {
+    spotlightRgb: '245, 158, 11',
     dark: {
-      shell: 'border-amber-500/45 hover:border-amber-400/70 bg-gradient-to-br from-amber-950/40 via-[#101929] to-[#0a101c] shadow-[0_8px_32px_rgba(245,158,11,0.12)] hover:shadow-[0_12px_40px_rgba(245,158,11,0.22)]',
+      shell: 'border-amber-500/45 hover:border-amber-400/80 bg-gradient-to-br from-amber-950/40 via-[#101929] to-[#0a101c] shadow-[0_8px_32px_rgba(245,158,11,0.12)] hover:shadow-[0_14px_42px_rgba(245,158,11,0.28)]',
       accentBar: 'bg-gradient-to-b from-amber-300 via-amber-400 to-orange-500 shadow-[0_0_12px_rgba(245,158,11,0.6)]',
       glow: 'from-amber-400/20 via-amber-500/8 to-transparent',
       icon: 'bg-gradient-to-br from-amber-500/30 to-amber-600/10 border-amber-400/50 text-amber-300 shadow-[0_0_24px_rgba(245,158,11,0.3)]',
       title: 'text-amber-300',
     },
     light: {
-      shell: 'border-amber-300/90 hover:border-amber-400 bg-gradient-to-br from-amber-50 via-white to-orange-50 shadow-[0_6px_28px_rgba(245,158,11,0.1)]',
+      shell: 'border-amber-300/90 hover:border-amber-400 bg-gradient-to-br from-amber-50 via-white to-orange-50 shadow-[0_6px_28px_rgba(245,158,11,0.1)] hover:shadow-[0_12px_38px_rgba(245,158,11,0.2)]',
       accentBar: 'bg-gradient-to-b from-amber-400 to-orange-500',
       glow: 'from-amber-100/90 via-orange-50/50 to-transparent',
       icon: 'bg-gradient-to-br from-amber-100 to-orange-100 border-amber-300 text-amber-600 shadow-sm',
@@ -205,15 +209,16 @@ const METRIC_THEMES = {
     },
   },
   violet: {
+    spotlightRgb: '139, 92, 246',
     dark: {
-      shell: 'border-violet-500/45 hover:border-violet-400/70 bg-gradient-to-br from-violet-950/50 via-[#101929] to-[#0a101c] shadow-[0_8px_32px_rgba(139,92,246,0.12)] hover:shadow-[0_12px_40px_rgba(139,92,246,0.22)]',
+      shell: 'border-violet-500/45 hover:border-violet-400/80 bg-gradient-to-br from-violet-950/50 via-[#101929] to-[#0a101c] shadow-[0_8px_32px_rgba(139,92,246,0.12)] hover:shadow-[0_14px_42px_rgba(139,92,246,0.28)]',
       accentBar: 'bg-gradient-to-b from-violet-300 via-violet-400 to-purple-500 shadow-[0_0_12px_rgba(139,92,246,0.6)]',
       glow: 'from-violet-400/20 via-violet-500/8 to-transparent',
       icon: 'bg-gradient-to-br from-violet-500/30 to-violet-600/10 border-violet-400/50 text-violet-300 shadow-[0_0_24px_rgba(139,92,246,0.3)]',
       title: 'text-violet-300',
     },
     light: {
-      shell: 'border-violet-300/90 hover:border-violet-400 bg-gradient-to-br from-violet-50 via-white to-purple-50 shadow-[0_6px_28px_rgba(139,92,246,0.1)]',
+      shell: 'border-violet-300/90 hover:border-violet-400 bg-gradient-to-br from-violet-50 via-white to-purple-50 shadow-[0_6px_28px_rgba(139,92,246,0.1)] hover:shadow-[0_12px_38px_rgba(139,92,246,0.2)]',
       accentBar: 'bg-gradient-to-b from-violet-400 to-purple-500',
       glow: 'from-violet-100/90 via-purple-50/50 to-transparent',
       icon: 'bg-gradient-to-br from-violet-100 to-purple-100 border-violet-300 text-violet-600 shadow-sm',
@@ -223,35 +228,153 @@ const METRIC_THEMES = {
 };
 
 const coreMetrics = [
-  { icon: FaBriefcase, theme: 'cyan', value: '1.5+ Yrs', title: 'Experience', sub: 'Full-Stack & UI' },
-  { icon: FaRocket, theme: 'indigo', value: '20+', title: 'Projects Done', sub: 'Web & AI Apps' },
-  { icon: FaHandshake, theme: 'emerald', value: '15+', title: 'Happy Clients', sub: '100% Client Rating' },
-  { icon: FaFire, theme: 'amber', value: '1,000+', title: 'LeetCode Solved', sub: 'Top 8% Worldwide' },
-  { icon: FaGraduationCap, theme: 'violet', value: '7.0 CGPA', title: 'B.Tech IT IGEC', sub: 'Class of 2024 (MP)' },
+  { icon: FaBriefcase, theme: 'cyan', value: '1.5+ Yrs', count: { target: 1.5, decimals: 1, suffix: '+ Yrs' }, title: 'Experience', sub: 'Full-Stack & UI' },
+  { icon: FaRocket, theme: 'indigo', value: '20+', count: { target: 20, decimals: 0, suffix: '+' }, title: 'Projects Done', sub: 'Web & AI Apps' },
+  { icon: FaHandshake, theme: 'emerald', value: '15+', count: { target: 15, decimals: 0, suffix: '+' }, title: 'Happy Clients', sub: '100% Client Rating' },
+  { icon: FaFire, theme: 'amber', value: '1,000+', count: { target: 1000, decimals: 0, suffix: '+', comma: true }, title: 'LeetCode Solved', sub: 'Top 8% Worldwide' },
+  { icon: FaGraduationCap, theme: 'violet', value: '7.0 CGPA', count: { target: 7.0, decimals: 1, suffix: ' CGPA' }, title: 'B.Tech IT IGEC', sub: 'Class of 2024 (MP)' },
 ];
 
-function MetricCard({ metric, dark, compact = false }) {
+function MetricCard({ metric, dark, compact = false, index = 0 }) {
   const Icon = metric.icon;
-  const t = METRIC_THEMES[metric.theme][dark ? 'dark' : 'light'];
+  const themeGroup = METRIC_THEMES[metric.theme];
+  const t = themeGroup[dark ? 'dark' : 'light'];
+  const cardRef = useRef(null);
+  const inView = useInView(cardRef, { once: true, amount: 0.3 });
+
+  const [displayValue, setDisplayValue] = useState(compact ? metric.value : '0');
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0, x: 50, y: 50, hovered: false });
+
+  useEffect(() => {
+    if (compact) {
+      setDisplayValue(metric.value);
+      return undefined;
+    }
+    if (!inView || !metric.count) return undefined;
+
+    const { target, decimals, suffix, comma } = metric.count;
+    const duration = 1150;
+    let rafId;
+    let delayId;
+    let startTime = null;
+
+    const formatNum = (val) => {
+      const fixed = decimals > 0 ? val.toFixed(decimals) : Math.round(val).toString();
+      if (!comma) return `${fixed}${suffix}`;
+      const [intPart, decPart] = fixed.split('.');
+      const formattedInt = Number(intPart).toLocaleString('en-US');
+      return decPart ? `${formattedInt}.${decPart}${suffix}` : `${formattedInt}${suffix}`;
+    };
+
+    const tick = (now) => {
+      if (startTime === null) startTime = now;
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setDisplayValue(formatNum(target * eased));
+      if (progress < 1) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        setDisplayValue(metric.value);
+      }
+    };
+
+    delayId = window.setTimeout(() => {
+      rafId = requestAnimationFrame(tick);
+    }, index * 90);
+
+    return () => {
+      window.clearTimeout(delayId);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, [inView, compact, metric, index]);
+
+  const handleMouseMove = (e) => {
+    if (compact || !cardRef.current) return;
+    const rect = cardRef.current.getBoundingClientRect();
+    const px = e.clientX - rect.left;
+    const py = e.clientY - rect.top;
+    const rx = -((py - rect.height / 2) / (rect.height / 2)) * 7;
+    const ry = ((px - rect.width / 2) / (rect.width / 2)) * 7;
+    setTilt({ rx, ry, x: px, y: py, hovered: true });
+  };
+
+  const handleMouseLeave = () => {
+    if (compact) return;
+    setTilt((prev) => ({ ...prev, rx: 0, ry: 0, hovered: false }));
+  };
 
   return (
     <div
-      className={`group rounded-2xl flex items-center text-left transition-all duration-300 relative overflow-hidden border backdrop-blur-md hover:-translate-y-1 ${t.shell} ${compact ? 'p-3 gap-2.5 w-[180px] shrink-0' : 'p-4 md:p-5 2xl:p-6 gap-3.5 2xl:gap-4 pl-4 md:pl-5 2xl:pl-6'}`}
+      ref={cardRef}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      style={
+        !compact
+          ? {
+            transform: tilt.hovered
+              ? `perspective(900px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) translateY(-5px) scale(1.02)`
+              : 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px) scale(1)',
+            transition: tilt.hovered
+              ? 'transform 0.12s ease-out, box-shadow 0.3s ease, border-color 0.3s ease'
+              : 'transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease',
+          }
+          : undefined
+      }
+      className={`group rounded-2xl flex items-center text-left relative overflow-hidden border backdrop-blur-md will-change-transform ${t.shell} ${compact ? 'p-3 gap-2.5 w-[180px] shrink-0 transition-all duration-300' : 'p-4 lg:p-3.5 xl:p-4.5 2xl:p-6 gap-3.5 lg:gap-2.5 xl:gap-3.5 2xl:gap-4 pl-4 lg:pl-3.5 xl:pl-4.5 2xl:pl-6'}`}
     >
-      <div className={`absolute left-0 top-2.5 bottom-2.5 w-[4px] rounded-r-full z-[2] ${t.accentBar}`} />
+      {/* Pulsing Left Accent Bar */}
+      <motion.div
+        animate={{ scaleY: [0.82, 1, 0.82], opacity: [0.75, 1, 0.75] }}
+        transition={{ duration: 2.8, repeat: Infinity, ease: 'easeInOut', delay: index * 0.35 }}
+        className={`absolute left-0 top-2.5 bottom-2.5 w-[4px] rounded-r-full z-[2] origin-center ${t.accentBar}`}
+      />
+
+      {/* Base Ambient Tint */}
       <div className={`absolute inset-0 bg-gradient-to-br ${t.glow} pointer-events-none rounded-2xl z-[1]`} />
 
-      <div className={`relative z-[3] rounded-xl flex items-center justify-center shrink-0 border transition-transform duration-300 group-hover:scale-110 ${t.icon} ${compact ? 'w-9 h-9' : 'w-11 h-11 2xl:w-14 2xl:h-14'}`}>
-        <Icon className={compact ? 'text-sm' : 'text-lg 2xl:text-2xl'} />
-      </div>
+      {/* Interactive Cursor-Tracking Spotlight Glow */}
+      {!compact && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-[2] rounded-2xl transition-opacity duration-300"
+          style={{
+            opacity: tilt.hovered ? 1 : 0,
+            background: `radial-gradient(220px circle at ${tilt.x}px ${tilt.y}px, rgba(${themeGroup.spotlightRgb}, ${dark ? 0.25 : 0.16}), transparent 72%)`,
+          }}
+        />
+      )}
+
+      {/* Ambient Periodic Shimmer Sweep + Fast Hover Light Sweep */}
+      <motion.span
+        aria-hidden="true"
+        initial={{ x: '-140%' }}
+        animate={{ x: ['-140%', '260%'] }}
+        transition={{ duration: 1.5, repeat: Infinity, repeatDelay: 4.2, delay: index * 0.65, ease: 'easeInOut' }}
+        className={`pointer-events-none absolute inset-y-0 left-0 w-1/3 skew-x-[-20deg] z-[2] bg-gradient-to-r from-transparent ${dark ? 'via-white/10' : 'via-white/55'} to-transparent`}
+      />
+      <span
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-y-0 left-0 w-1/2 -translate-x-[150%] skew-x-[-20deg] z-[2] bg-gradient-to-r from-transparent ${dark ? 'via-white/20' : 'via-white/70'} to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[260%]`}
+      />
+
+      {/* Floating Animated Icon Badge */}
+      <motion.div
+        animate={compact ? undefined : { y: [0, -2.5, 0] }}
+        transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut', delay: index * 0.35 }}
+        className={`relative z-[3] rounded-xl flex items-center justify-center shrink-0 border transition-all duration-300 group-hover:scale-110 group-hover:-rotate-6 ${t.icon} ${compact ? 'w-9 h-9' : 'w-11 h-11 lg:w-10 lg:h-10 xl:w-11 xl:h-11 2xl:w-14 2xl:h-14'}`}
+      >
+        <Icon className={compact ? 'text-sm' : 'text-lg lg:text-base xl:text-lg 2xl:text-2xl'} />
+      </motion.div>
+
       <div className="relative z-[3] min-w-0 flex-1">
-        <span className={`font-extrabold font-mono tracking-tight block leading-none ${compact ? 'text-base' : 'text-xl md:text-2xl 2xl:text-3xl'} ${dark ? 'text-white' : 'text-slate-900'}`}>
-          {metric.value}
+        <span className={`font-extrabold font-mono tracking-tight block leading-none ${compact ? 'text-base' : 'text-xl lg:text-lg xl:text-2xl 2xl:text-3xl'} ${dark ? 'text-white' : 'text-slate-900'}`}>
+          {displayValue}
         </span>
-        <span className={`font-bold block truncate mt-1 ${compact ? 'text-[10px]' : 'text-xs md:text-sm 2xl:text-base'} ${t.title}`}>
+        <span className={`font-bold block truncate mt-1 ${compact ? 'text-[10px]' : 'text-xs lg:text-[11px] xl:text-sm 2xl:text-base'} ${t.title}`}>
           {metric.title}
         </span>
-        <span className={`block truncate mt-0.5 ${compact ? 'text-[9px]' : 'text-[10px] md:text-xs 2xl:text-sm'} ${dark ? 'text-slate-400' : 'text-slate-500'}`}>
+        <span className={`block truncate mt-0.5 ${compact ? 'text-[9px]' : 'text-[10px] xl:text-xs 2xl:text-sm'} ${dark ? 'text-slate-400' : 'text-slate-500'}`}>
           {metric.sub}
         </span>
       </div>
@@ -451,22 +574,22 @@ export default function About() {
           >
             {[...coreMetrics, ...coreMetrics, ...coreMetrics].map((m, idx) => (
               <SwiperSlide key={idx} className="!w-auto">
-                <MetricCard metric={m} dark={dark} compact />
+                <MetricCard metric={m} dark={dark} compact index={idx % coreMetrics.length} />
               </SwiperSlide>
             ))}
           </Swiper>
         </div>
 
-        <div className="hidden sm:grid grid-cols-2 lg:grid-cols-5 gap-4 md:gap-5 2xl:gap-6">
+        <div className="hidden sm:grid grid-cols-2 lg:grid-cols-5 gap-3.5 xl:gap-5 2xl:gap-6">
           {coreMetrics.map((m, idx) => (
             <motion.div
               key={idx}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: idx * 0.07 }}
+              initial={{ opacity: 0, y: 24, scale: 0.94 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ type: 'spring', stiffness: 260, damping: 22, delay: idx * 0.08 }}
             >
-              <MetricCard metric={m} dark={dark} />
+              <MetricCard metric={m} dark={dark} index={idx} />
             </motion.div>
           ))}
         </div>
