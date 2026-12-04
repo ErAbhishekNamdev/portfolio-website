@@ -28,13 +28,13 @@ export default function ServiceOfferings({ dark }) {
           Services & Pricing
         </p>
         <h2
-          className={`font-syne text-[1.75rem] font-extrabold leading-[1.12] tracking-tight sm:text-4xl 2xl:text-5xl ${
+          className={`font-inter text-3xl sm:text-4xl lg:text-[42px] 2xl:text-5xl font-bold leading-[1.15] tracking-tight ${
             dark ? 'text-white' : 'text-slate-900'
           }`}
         >
-          What I Can Build For You
+          What I Can <span className="gradient-text-cyan-purple">Build For You</span>
         </h2>
-        <p className={`mt-3 text-sm leading-relaxed sm:text-[15px] 2xl:text-base ${dark ? 'text-slate-400' : 'text-slate-600'}`}>
+        <p className={`mt-3 text-sm sm:text-base 2xl:text-lg font-inter font-medium leading-relaxed ${dark ? 'text-slate-400' : 'text-slate-600'}`}>
           Frontend & UI engineering — React, Next.js, and performance work for startups that need
           sharp, high-converting web products.
         </p>
