@@ -389,3 +389,58 @@ function PixelCoderCat({ stepFrame }) {
   );
 }
 
+function PixelTree({ dark, tall = false }) {
+  return (
+    <svg
+      viewBox={tall ? '0 0 16 28' : '0 0 16 20'}
+      className={tall ? 'w-12 h-20 sm:w-16 sm:h-28' : 'w-11 h-14 sm:w-14 sm:h-[72px]'}
+      shapeRendering="crispEdges"
+      aria-hidden="true"
+    >
+      <rect x="6" y={tall ? 18 : 12} width="4" height={tall ? 9 : 7} fill={dark ? '#563928' : '#8B6F47'} />
+      <rect x="7" y={tall ? 19 : 13} width="1" height={tall ? 7 : 5} fill={dark ? '#744F38' : '#A6895B'} />
+      <rect x="3" y="4" width="10" height={tall ? 15 : 9} fill={dark ? '#1F2E14' : '#557A46'} />
+      <rect x="2" y="6" width="12" height={tall ? 11 : 6} fill={dark ? '#314720' : '#6A9356'} />
+      <rect x="4" y="2" width="8" height={tall ? 13 : 8} fill={dark ? '#44632D' : '#85AD6D'} />
+      <rect x="5" y="3" width="4" height={tall ? 8 : 5} fill={dark ? '#597E3D' : '#A4C88B'} />
+    </svg>
+  );
+}
+
+function PixelChest({ dark, active }) {
+  return (
+    <div className="relative flex flex-col items-center">
+      <motion.span
+        animate={{ y: active ? [-2, -7, -2] : [0, -4, 0], scale: active ? 1.1 : 1 }}
+        transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+        className={`mb-1 px-1.5 py-0.5 rounded text-[9px] font-mono font-bold border transition-colors ${active
+          ? dark
+            ? 'bg-emerald-500/25 border-emerald-400 text-emerald-300 shadow-[0_0_16px_rgba(16,185,129,0.65)]'
+            : 'bg-emerald-100 border-emerald-600 text-emerald-800 shadow-md'
+          : dark
+            ? 'bg-[#0B1221]/90 border-cyan-400/50 text-cyan-300 shadow-[0_0_12px_rgba(0,212,255,0.45)]'
+            : 'bg-amber-100 border-amber-400 text-amber-800 shadow-sm'
+          }`}
+      >
+        {active ? 'SHIPPED!' : 'LIVE'}
+      </motion.span>
+      <svg
+        viewBox="0 0 16 14"
+        className="w-10 h-9 sm:w-13 sm:h-11 drop-shadow-[0_4px_6px_rgba(0,0,0,0.35)]"
+        shapeRendering="crispEdges"
+        aria-hidden="true"
+      >
+        <rect x="1" y="2" width="14" height="11" fill="#451A03" />
+        <rect x="2" y={active ? 1 : 3} width="12" height="4" fill="#B45309" />
+        <rect x="2" y="7" width="12" height="5" fill="#92400E" />
+        {active && <rect x="4" y="5" width="8" height="2" fill="#38BDF8" />}
+        <rect x="1" y="6" width="14" height="2" fill="#F59E0B" />
+        <rect x="3" y="3" width="2" height="9" fill="#FBBF24" />
+        <rect x="11" y="3" width="2" height="9" fill="#FBBF24" />
+        <rect x="7" y="5" width="2" height="4" fill="#FDE68A" />
+        <rect x="7" y="7" width="2" height="1" fill="#78350F" />
+      </svg>
+    </div>
+  );
+}
+
