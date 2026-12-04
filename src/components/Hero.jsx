@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   FaArrowRight,
   FaDownload,
@@ -9,7 +9,6 @@ import {
   FaTimes,
   FaRobot,
   FaEnvelope,
-  FaQuoteLeft,
 } from "react-icons/fa";
 import { useTheme } from "../ThemeContext";
 import LaptopScreen from "./LaptopScreen";
@@ -110,136 +109,6 @@ function consumeNextQuote() {
 const ACCENT_COLORS = [
   "#00D4FF", "#7C3AED", "#F472B6", "#10B981", "#F59E0B", "#6366F1", "#C026D3", "#38BDF8",
 ];
-
-// ── Hero Bottom Quote Strip — centered, beautifully styled, clean & subtle ───────────────
-function HeroQuoteStrip({ dark }) {
-  const [quote, setQuote] = useState(() => peekNextQuote());
-  const [visible, setVisible] = useState(true);
-  const [accentIdx, setAccentIdx] = useState(0);
-
-  const accent = ACCENT_COLORS[accentIdx];
-
-  const advanceQuote = () => {
-    setVisible(false);
-    setTimeout(() => {
-      const next = consumeNextQuote();
-      setQuote(next);
-      setAccentIdx((i) => (i + 1) % ACCENT_COLORS.length);
-      setVisible(true);
-    }, 220);
-  };
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      advanceQuote();
-    }, 6500);
-    return () => clearInterval(interval);
-  }, [quote]);
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.7, delay: 1.0 }}
-      className="w-full mt-10 md:mt-14 px-4 md:px-6 2xl:px-12"
-    >
-      <div className="w-full max-w-container mx-auto">
-        {/* Modern Section Divider & Tag */}
-        <div className="flex items-center justify-center gap-3 sm:gap-5 mb-6 sm:mb-8">
-          <div
-            className="flex-1 h-px"
-            style={{
-              background: dark
-                ? "linear-gradient(to right, transparent, rgba(0, 212, 255, 0.3), rgba(255, 255, 255, 0.1))"
-                : "linear-gradient(to right, transparent, rgba(2, 132, 199, 0.3), rgba(0, 0, 0, 0.08))",
-            }}
-          />
-
-          <span
-            className={`inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold tracking-[3px] uppercase border transition-all duration-300 ${dark
-              ? "bg-cyan-500/10 border-cyan-500/25 text-[#00D4FF]"
-              : "bg-sky-50 border-sky-200 text-[#0284C7] shadow-sm"
-              }`}
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-current opacity-80" />
-            Dev Wisdom
-          </span>
-
-          <div
-            className="flex-1 h-px"
-            style={{
-              background: dark
-                ? "linear-gradient(to left, transparent, rgba(168, 85, 247, 0.3), rgba(255, 255, 255, 0.1))"
-                : "linear-gradient(to left, transparent, rgba(168, 85, 247, 0.3), rgba(0, 0, 0, 0.08))",
-            }}
-          />
-        </div>
-
-        {/* Clickable quote area */}
-        <motion.div
-          onClick={advanceQuote}
-          whileTap={{ scale: 0.99 }}
-          className="relative flex flex-col items-center text-center cursor-pointer select-none group max-w-3xl mx-auto px-4"
-          title="Click to see another quote"
-        >
-          {/* Subtle quotation accent pill */}
-          <div className="mb-2 sm:mb-2.5">
-            <span
-              className="inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full border transition-all duration-500 shadow-sm"
-              style={{
-                backgroundColor: `${accent}14`,
-                borderColor: `${accent}40`,
-                color: accent,
-              }}
-            >
-              <FaQuoteLeft className="text-[10px] sm:text-xs" />
-            </span>
-          </div>
-
-          {/* Animated quote text */}
-          <div className="relative min-h-[68px] sm:min-h-[58px] flex items-center justify-center w-full">
-            <AnimatePresence mode="wait">
-              {visible && (
-                <motion.div
-                  key={quote.text}
-                  initial={{ opacity: 0, y: 10, filter: "blur(3px)" }}
-                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                  exit={{ opacity: 0, y: -10, filter: "blur(3px)" }}
-                  transition={{ duration: 0.35, ease: "easeOut" }}
-                >
-                  <blockquote
-                    className={`text-[15px] sm:text-[17px] md:text-[18px] font-medium leading-[1.65] italic tracking-tight ${dark ? "text-slate-200" : "text-slate-700"
-                      }`}
-                  >
-                    &ldquo;{quote.text}&rdquo;
-                  </blockquote>
-
-                  {/* Author */}
-                  <div className="mt-3 flex items-center justify-center gap-2.5">
-                    <span
-                      className="inline-block w-5 sm:w-7 h-[1.5px] rounded-full transition-all duration-500"
-                      style={{ backgroundColor: accent }}
-                    />
-                    <span
-                      className="text-xs sm:text-sm font-bold tracking-wide font-syne transition-colors duration-500"
-                      style={{ color: accent }}
-                    >
-                      {quote.author}
-                    </span>
-                    <span
-                      className="inline-block w-5 sm:w-7 h-[1.5px] rounded-full transition-all duration-500"
-                      style={{ backgroundColor: accent }}
-                    />
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-        </motion.div>
-      </div>
-    </motion.div>
-  );
-}
 
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -758,9 +627,6 @@ export default function Hero() {
 
           </div>
         </div>
-
-        {/* ── Dev Wisdom strip — bottom of hero, full-width centered ── */}
-        <HeroQuoteStrip dark={dark} />
       </div>
 
       {/* ── Chat widget — fixed bottom-right ── */}
