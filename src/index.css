@@ -634,3 +634,19 @@ html.light .skills-header-icon__svg {
 .group:focus-visible .book-btn-color-layer {
   animation: book-btn-color-scroll 2.4s linear infinite;
 }
+
+@keyframes cloud-drift {
+  0% {
+    transform: translate3d(-260px, 0, 0);
+  }
+  100% {
+    transform: translate3d(calc(100vw + 260px), 0, 0);
+  }
+}
+
+.animate-cloud-drift {
+  animation-name: cloud-drift;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
