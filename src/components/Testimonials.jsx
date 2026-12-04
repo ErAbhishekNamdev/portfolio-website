@@ -55,11 +55,11 @@ export default function Testimonials() {
       <div className="max-w-container mx-auto px-4 md:px-6 2xl:px-12">
         <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="text-center mb-14">
           <span className={`text-xs tracking-[3px] uppercase font-semibold ${dark ? 'text-[#00D4FF]' : 'text-[#0284C7]'}`}>Endorsements</span>
-          <h2 className="text-4xl md:text-5xl 2xl:text-6xl font-bold mt-2 font-syne">
+          <h2 className="text-3xl sm:text-4xl lg:text-[42px] 2xl:text-5xl font-bold mt-2 font-inter tracking-tight leading-[1.15]">
             <span className={heading}>Client </span>
             <span className="gradient-text-cyan-purple">Testimonials</span>
           </h2>
-          <p className={`mt-3 max-w-xl 2xl:max-w-2xl mx-auto text-sm 2xl:text-base ${subtext}`}>Feedback from engineering leads, startup founders, and design directors.</p>
+          <p className={`mt-3 max-w-2xl mx-auto text-sm sm:text-base 2xl:text-lg font-inter font-medium leading-relaxed ${subtext}`}>Feedback from engineering leads, startup founders, and design directors.</p>
         </motion.div>
 
         {/* Filter / Selector Pills */}
