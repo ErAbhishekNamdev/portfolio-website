@@ -93,7 +93,7 @@ export default function Experience() {
                       </span>
                     </div>
 
-                    <h3 className={`font-syne font-bold text-xl ${heading}`}>{exp.title}</h3>
+                    <h3 className={`font-inter font-bold tracking-tight text-xl ${heading}`}>{exp.title}</h3>
                     <p className={`text-sm mt-3 leading-relaxed ${subtext}`}>{exp.desc}</p>
 
                     <div className="flex flex-wrap gap-2 mt-5">
