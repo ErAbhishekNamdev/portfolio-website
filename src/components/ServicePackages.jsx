@@ -17,7 +17,7 @@ export default function ServicePackages({ dark }) {
             Packages
           </p>
           <h3
-            className={`font-syne text-xl font-extrabold tracking-tight sm:text-2xl 2xl:text-3xl ${
+            className={`font-inter text-xl font-bold tracking-tight sm:text-2xl 2xl:text-3xl ${
               dark ? 'text-white' : 'text-slate-900'
             }`}
           >
@@ -124,7 +124,7 @@ export default function ServicePackages({ dark }) {
             FAQ
           </p>
           <h3
-            className={`font-syne text-xl font-extrabold tracking-tight sm:text-2xl ${
+            className={`font-inter text-xl font-bold tracking-tight sm:text-2xl ${
               dark ? 'text-white' : 'text-slate-900'
             }`}
           >
