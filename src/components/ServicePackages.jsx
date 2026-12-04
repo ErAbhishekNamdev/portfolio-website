@@ -192,7 +192,7 @@ function CtaStrip({ dark }) {
     >
       <div className="max-w-lg">
         <h3
-          className={`font-syne text-lg font-extrabold tracking-tight sm:text-xl ${
+          className={`font-inter text-lg font-bold tracking-tight sm:text-xl ${
             dark ? 'text-white' : 'text-slate-900'
           }`}
         >
