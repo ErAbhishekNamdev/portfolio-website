@@ -480,3 +480,70 @@ function PixelSignpost({ stage, isActive, dark, onSelect }) {
   );
 }
 
+export default function FrontendAdventureBanner() {
+  const { dark } = useTheme();
+  const [stepFrame, setStepFrame] = useState(0);
+  const [walkPct, setWalkPct] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  const progressRef = useRef(0);
+  const lastFrameTimeRef = useRef(null);
+
+  useEffect(() => {
+    let rafId;
+    const tick = (now) => {
+      if (lastFrameTimeRef.current !== null && !paused) {
+        const dt = now - lastFrameTimeRef.current;
+        progressRef.current = (progressRef.current + (dt / LOOP_DURATION_MS) * 100) % 100;
+        setWalkPct(progressRef.current);
+      }
+      lastFrameTimeRef.current = now;
+      rafId = window.requestAnimationFrame(tick);
+    };
+    rafId = window.requestAnimationFrame(tick);
+
+    const walkTimer = window.setInterval(() => {
+      if (!paused) {
+        setStepFrame((prev) => (prev === 0 ? 1 : 0));
+      }
+    }, 200);
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.clearInterval(walkTimer);
+    };
+  }, [paused]);
+
+  const jumpToPct = (pct) => {
+    progressRef.current = pct;
+    setWalkPct(pct);
+  };
+
+  const activeStage =
+    STAGES.find((s) => walkPct >= s.range[0] && walkPct < s.range[1]) || STAGES[0];
+  const boyLeftPercent = -6 + (walkPct / 100) * 112;
+
+  return (
+    <section
+      aria-label="Hire a Senior Frontend Developer"
+      className={`relative w-full overflow-hidden transition-colors duration-300 ${dark ? 'bg-[#0B1221]' : 'bg-[#DDEAF2]'
+        }`}
+    >
+      {/* SKY BACKDROP LAYER */}
+      <div
+        className={`relative pt-8 md:pt-10 pb-6 sm:pb-7 ${dark
+          ? 'bg-gradient-to-b from-[#0A0D14] via-[#131C2E] to-[#233227]'
+          : 'bg-gradient-to-b from-[#F8FAFC] via-[#E5F0F7] to-[#D8EAF4]'
+          }`}
+      >
+        {/* Ambient Radial Spotlight */}
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute top-4 left-1/2 -translate-x-1/2 w-[540px] h-[220px] rounded-full blur-[90px] ${dark ? 'bg-cyan-500/15' : 'bg-sky-300/30'
+            }`}
+        />
+
+      </div>
+    </section>
+  );
+}
