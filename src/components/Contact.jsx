@@ -27,49 +27,45 @@ export default function Contact() {
   return (
     <section id="contact" className={`py-24 px-4 relative overflow-hidden transition-colors duration-300 ${dark ? 'bg-[#0A0D14]' : 'bg-[#F4F6FB]'}`}>
       {/* Background Ambient Glows */}
-      <div className={`absolute top-0 right-0 w-96 h-96 rounded-full blur-[130px] pointer-events-none ${
-        dark ? 'bg-[#00D4FF]/[0.08]' : 'bg-[#0284C7]/10'
-      }`} />
-      <div className={`absolute bottom-0 left-0 w-96 h-96 rounded-full blur-[130px] pointer-events-none ${
-        dark ? 'bg-[#9B59FF]/[0.08]' : 'bg-[#7C3AED]/10'
-      }`} />
+      <div className={`absolute top-0 right-0 w-96 h-96 rounded-full blur-[130px] pointer-events-none ${dark ? 'bg-[#00D4FF]/[0.08]' : 'bg-[#0284C7]/10'
+        }`} />
+      <div className={`absolute bottom-0 left-0 w-96 h-96 rounded-full blur-[130px] pointer-events-none ${dark ? 'bg-[#9B59FF]/[0.08]' : 'bg-[#7C3AED]/10'
+        }`} />
 
       <div className="max-w-container mx-auto px-4 md:px-6 2xl:px-12 relative z-10">
         <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="text-center mb-14">
           <span className={`text-xs tracking-[3px] uppercase font-semibold ${dark ? 'text-[#00D4FF]' : 'text-[#0284C7]'}`}>Get In Touch</span>
-          <h2 className="text-4xl md:text-5xl 2xl:text-6xl font-bold mt-2 font-syne">
+          <h2 className="text-3xl sm:text-4xl lg:text-[42px] 2xl:text-5xl font-bold mt-2 font-inter tracking-tight leading-[1.15]">
             <span className={heading}>Let's </span>
             <span className="gradient-text-cyan-purple">Connect</span>
           </h2>
-          <p className={`mt-3 max-w-xl 2xl:max-w-2xl mx-auto text-sm 2xl:text-base ${subtext}`}>Have a project in mind, an open role, or want to collaborate? Send a message and let's talk.</p>
+          <p className={`mt-3 max-w-2xl mx-auto text-sm sm:text-base 2xl:text-lg font-inter font-medium leading-relaxed ${subtext}`}>Have a project in mind, an open role, or want to collaborate? Send a message and let's talk.</p>
         </motion.div>
 
         <div className="grid lg:grid-cols-2 gap-10 2xl:gap-16">
           {/* Info Side */}
           <div className="space-y-6">
             <div className={`flex items-center gap-4 rounded-2xl p-6 border card-glow ${cardBg}`}>
-              <div className={`w-12 h-12 rounded-2xl flex items-center justify-center text-xl shrink-0 ${
-                dark ? 'bg-[#00D4FF]/15 text-[#00D4FF]' : 'bg-[#0284C7]/15 text-[#0284C7]'
-              }`}>
+              <div className={`w-12 h-12 rounded-2xl flex items-center justify-center text-xl shrink-0 ${dark ? 'bg-[#00D4FF]/15 text-[#00D4FF]' : 'bg-[#0284C7]/15 text-[#0284C7]'
+                }`}>
                 <FaEnvelope />
               </div>
               <div>
                 <p className={`font-bold text-sm ${heading}`}>Email</p>
-                <a href="mailto:abhishek.namdev@example.com" className={`text-sm hover:underline ${subtext}`}>
-                  abhishek.namdev@example.com
+                <a href="mailto:abhisheknamdev9171@gmail.com" className={`text-sm hover:underline ${subtext}`}>
+                  abhisheknamdev9171@gmail.com
                 </a>
               </div>
             </div>
 
             <div className={`flex items-center gap-4 rounded-2xl p-6 border card-glow ${cardBg}`}>
-              <div className={`w-12 h-12 rounded-2xl flex items-center justify-center text-xl shrink-0 ${
-                dark ? 'bg-[#9B59FF]/15 text-[#9B59FF]' : 'bg-[#7C3AED]/15 text-[#7C3AED]'
-              }`}>
+              <div className={`w-12 h-12 rounded-2xl flex items-center justify-center text-xl shrink-0 ${dark ? 'bg-[#9B59FF]/15 text-[#9B59FF]' : 'bg-[#7C3AED]/15 text-[#7C3AED]'
+                }`}>
                 <FaMapMarkerAlt />
               </div>
               <div>
                 <p className={`font-bold text-sm ${heading}`}>Location</p>
-                <p className={`text-sm ${subtext}`}>New Delhi, India</p>
+                <p className={`text-sm ${subtext}`}>Bhopal, Madhya Pradesh, India</p>
               </div>
             </div>
 
