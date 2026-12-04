@@ -476,6 +476,8 @@ export default function About() {
   const [terminalTab, setTerminalTab] = useState('profile');
   const [selectedSkillCategory, setSelectedSkillCategory] = useState('All Stack');
   const { dark } = useTheme();
+  const skillsSectionRef = useRef(null);
+  const skillsInView = useInView(skillsSectionRef, { once: true, amount: 0.12 });
   const activeGithub = GITHUB_PROFILE;
 
   const subtext = dark ? 'text-slate-400' : 'text-slate-500';
