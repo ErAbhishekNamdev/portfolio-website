@@ -1388,32 +1388,64 @@ export default function About() {
               </LayoutGroup>
             </div>
 
-            {/* Filtered Skill Grid (1 col on mobile, 2 sm, 3 md, 4 lg) */}
-            <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
-              <AnimatePresence>
-                {filteredSkills.map((s) => (
+            {/* Filtered Skill Grid with Clean Wait-Transition, Animated Progress Bars & Hover Shimmer */}
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={selectedSkillCategory}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4"
+              >
+                {filteredSkills.map((s, idx) => (
                   <motion.div
                     key={s.name}
-                    layout
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.9 }}
-                    transition={{ duration: 0.3 }}
-                    className={`p-3.5 rounded-2xl border flex items-center gap-3 transition-all hover:scale-[1.02] ${innerBg}`}
+                    initial={{ opacity: 0, y: 12, scale: 0.96 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    transition={{ type: 'spring', stiffness: 320, damping: 25, delay: idx * 0.03 }}
+                    whileHover={{ y: -3 }}
+                    className={`group relative overflow-hidden p-3.5 rounded-2xl border flex flex-col justify-between gap-3 transition-colors duration-200 ${innerBg}`}
                   >
-                    <div className="text-xl p-2.5 rounded-xl bg-slate-500/10 border border-slate-500/20 shrink-0">
-                      {s.icon}
+                    {/* Hover Light Shimmer Sweep */}
+                    <span
+                      aria-hidden="true"
+                      className={`pointer-events-none absolute inset-y-0 left-0 w-1/2 -translate-x-[150%] skew-x-[-20deg] bg-gradient-to-r from-transparent ${dark ? 'via-white/10' : 'via-white/60'} to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[260%]`}
+                    />
+
+                    <div className="relative z-10 flex items-center gap-2.5">
+                      <div className={`text-lg sm:text-xl p-2 sm:p-2.5 rounded-xl border shrink-0 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6 ${dark ? 'bg-slate-500/10 border-slate-500/20' : 'bg-white border-slate-200 shadow-sm'}`}>
+                        {s.icon}
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-start justify-between gap-1.5">
+                          <h4 className={`text-xs xl:text-[13px] font-bold leading-snug ${heading}`}>{s.name}</h4>
+                          <span className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded shrink-0 ${dark ? 'bg-cyan-500/15 text-cyan-300' : 'bg-sky-100 text-sky-700'}`}>
+                            {s.level}
+                          </span>
+                        </div>
+                        <span className={`text-[10px] block font-mono mt-0.5 truncate ${subtext}`}>
+                          {s.category}
+                        </span>
+                      </div>
                     </div>
-                    <div className="overflow-hidden">
-                      <h4 className={`text-xs sm:text-sm font-bold truncate ${heading}`}>{s.name}</h4>
-                      <span className={`text-[10px] block font-mono font-semibold ${dark ? 'text-cyan-400' : 'text-sky-600'}`}>
-                        {s.level} • {s.category}
-                      </span>
+
+                    {/* Animated Proficiency Progress Bar */}
+                    <div className={`relative z-10 w-full h-1.5 rounded-full overflow-hidden ${dark ? 'bg-slate-800/90' : 'bg-slate-200/80'}`}>
+                      <motion.div
+                        initial={{ width: 0 }}
+                        animate={{ width: skillsInView ? s.level : 0 }}
+                        transition={{ duration: 0.75, delay: 0.06 + idx * 0.035, ease: [0.22, 1, 0.36, 1] }}
+                        className={`h-full rounded-full ${dark
+                          ? 'bg-gradient-to-r from-[#00D4FF] via-[#3B82F6] to-[#9B59FF]'
+                          : 'bg-gradient-to-r from-[#0284C7] via-[#4F46E5] to-[#7C3AED]'
+                          }`}
+                      />
                     </div>
                   </motion.div>
                 ))}
-              </AnimatePresence>
-            </motion.div>
+              </motion.div>
+            </AnimatePresence>
           </motion.div>
 
         </div>
