@@ -11,6 +11,7 @@ import Services from './components/Services';
 import Testimonials from './components/Testimonials';
 import Certificates from './components/Certificates';
 import Contact from './components/Contact';
+import FrontendAdventureBanner from './components/FrontendAdventureBanner';
 import Footer from './components/Footer';
 
 // Home Page with all portfolio sections
@@ -18,6 +19,7 @@ function HomePage() {
   return (
     <>
       <Hero />
+      <FrontendAdventureBanner />
       <About />
       <Projects />
       <Experience />
