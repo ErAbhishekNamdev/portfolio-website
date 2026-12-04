@@ -1,9 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  FaGithub,
-  FaLinkedin,
-  FaTwitter,
   FaArrowRight,
   FaDownload,
   FaPhoneAlt,
@@ -16,7 +13,6 @@ import {
 } from "react-icons/fa";
 import { useTheme } from "../ThemeContext";
 import LaptopScreen from "./LaptopScreen";
-import naukriIcon from "../assets/image copy 2.png";
 
 // ── All developer quotes in one flat pool ──────────────────────────────────
 const ALL_DEV_QUOTES = [
@@ -413,15 +409,6 @@ function useTyping(lines, enabled = true) {
   return text;
 }
 
-const SOCIALS = [
-  { icon: <FaGithub />, href: "https://github.com/ErAbhishekNamdev", label: "GitHub", bg: "#1c1c1e", border: "rgba(255,255,255,0.15)", hoverBorder: "rgba(255,255,255,0.4)", glow: "rgba(255,255,255,0.18)" },
-  { icon: <FaLinkedin />, href: "https://www.linkedin.com/in/abhishek-namdev-software-engineer/", label: "LinkedIn", bg: "#0A66C2", border: "rgba(10,102,194,0.5)", hoverBorder: "rgba(10,102,194,0.9)", glow: "rgba(10,102,194,0.45)" },
-  { icon: <FaTwitter />, href: "https://x.com/Abhishekna78501", label: "Twitter / X", bg: "#1DA1F2", border: "rgba(29,161,242,0.45)", hoverBorder: "rgba(29,161,242,0.9)", glow: "rgba(29,161,242,0.45)" },
-  { icon: <FaWhatsapp />, href: "https://wa.me/917024073871", label: "WhatsApp", bg: "#25D366", border: "rgba(37,211,102,0.45)", hoverBorder: "rgba(37,211,102,0.9)", glow: "rgba(37,211,102,0.45)" },
-  { icon: <FaEnvelope />, href: "mailto:abhisheknamdev9171@gmail.com", label: "Email", bg: "#EA4335", border: "rgba(234,67,53,0.45)", hoverBorder: "rgba(234,67,53,0.9)", glow: "rgba(234,67,53,0.45)" },
-  { icon: <img src={naukriIcon} alt="Naukri" className="w-full h-full object-cover rounded-xl" />, href: "https://www.naukri.com/mnjuser/profile", label: "Naukri", bg: "transparent", border: "rgba(37,99,235,0.4)", hoverBorder: "rgba(37,99,235,0.9)", glow: "rgba(37,99,235,0.5)", isImage: true },
-];
-
 function StatusBadge({ dark, badgeText }) {
   return (
     <div className="fixed top-[72px] md:top-[74px] lg:top-20 2xl:top-[82px] left-1/2 -translate-x-1/2 z-40 flex justify-center pointer-events-none max-md:px-4 max-md:w-full md:w-auto">
@@ -726,25 +713,6 @@ export default function Hero() {
                   <span className="absolute inset-0 bg-gradient-to-r from-transparent via-cyan-400/20 to-transparent translate-x-[-120%] group-hover:translate-x-[120%] transition-transform duration-1000 ease-out pointer-events-none" />
                   <span className="relative z-10 flex items-center gap-2"><FaDownload className="text-xs transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110" /> Download Resume</span>
                 </motion.a>
-              </motion.div>
-
-              {/* Socials */}
-              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.75 }} className="mt-6 md:mt-4 2xl:mt-4.5 flex w-full flex-wrap items-center justify-start md:justify-center lg:justify-start gap-3.5 2xl:gap-5 max-md:justify-center max-md:mx-auto max-md:mb-2 perspective-[1000px]">
-                {SOCIALS.map((s, i) => (
-                  <motion.a key={i} href={s.href} target="_blank" rel="noreferrer" aria-label={s.label} title={s.label}
-                    initial={{ opacity: 0, y: 16, scale: 0.75 }}
-                    animate={{ opacity: 1, y: [0, -4, 0], scale: 1 }}
-                    transition={{ opacity: { delay: 0.78 + i * 0.08, duration: 0.5 }, scale: { delay: 0.78 + i * 0.08, duration: 0.5 }, y: { duration: 3.2 + i * 0.35, repeat: Infinity, ease: "easeInOut", delay: i * 0.15 } }}
-                    whileHover={{ y: -10, scale: 1.28, rotateX: 20, rotateY: -18, rotateZ: 5 }} whileTap={{ scale: 0.88 }}
-                    className="group relative flex h-11 w-11 xl:h-12 xl:w-12 2xl:h-15 2xl:w-15 items-center justify-center rounded-2xl text-[20px] xl:text-[22px] 2xl:text-[26px] text-white border transition-all duration-300 transform-gpu shadow-lg"
-                    style={{ background: s.bg, borderColor: s.border, boxShadow: `0 6px 18px ${s.glow}` }}
-                    onMouseEnter={e => { e.currentTarget.style.borderColor = s.hoverBorder; e.currentTarget.style.boxShadow = `0 0 32px ${s.glow},0 12px 28px ${s.glow}`; }}
-                    onMouseLeave={e => { e.currentTarget.style.borderColor = s.border; e.currentTarget.style.boxShadow = `0 6px 18px ${s.glow}`; }}
-                  >
-                    <span className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-all duration-300 scale-90 group-hover:scale-130" style={{ boxShadow: `0 0 28px ${s.glow}` }} />
-                    <span className="relative z-10 flex items-center justify-center transition-transform duration-300 group-hover:scale-120 group-hover:rotate-6">{s.icon}</span>
-                  </motion.a>
-                ))}
               </motion.div>
             </motion.div>
 
