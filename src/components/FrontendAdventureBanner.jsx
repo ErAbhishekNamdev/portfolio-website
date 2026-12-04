@@ -543,6 +543,58 @@ export default function FrontendAdventureBanner() {
             }`}
         />
 
+        {/* Twinkling Stars (Dark Mode) */}
+        {dark && (
+          <div className="pointer-events-none absolute inset-0 opacity-80" aria-hidden="true">
+            {[
+              { top: '16%', left: '12%', delay: 0 },
+              { top: '28%', left: '30%', delay: 0.7 },
+              { top: '15%', left: '68%', delay: 1.3 },
+              { top: '34%', left: '84%', delay: 0.4 },
+              { top: '20%', left: '92%', delay: 1.1 },
+            ].map((star, idx) => (
+              <motion.span
+                key={idx}
+                animate={{ opacity: [0.3, 1, 0.3], scale: [1, 1.3, 1] }}
+                transition={{ duration: 2.8, repeat: Infinity, delay: star.delay }}
+                style={{ top: star.top, left: star.left }}
+                className="absolute w-1.5 h-1.5 bg-cyan-300"
+              />
+            ))}
+          </div>
+        )}
+
+        {/* Continuous Moving Realistic Clouds across the Sky */}
+        <div className="pointer-events-none absolute inset-0 overflow-hidden z-10" aria-hidden="true">
+          {[
+            { dur: '26s', delay: '-2s', pos: 'top-2 sm:top-3', variant: 'wide', bobY: -5, bobDur: 5 },
+            { dur: '34s', delay: '-7s', pos: 'top-14 sm:top-16 opacity-85 scale-90', variant: 'puff', bobY: 4, bobDur: 6 },
+            { dur: '22s', delay: '-12s', pos: 'bottom-2 sm:bottom-3 opacity-80 scale-75', variant: 'wide', bobY: -4, bobDur: 4.5 },
+            { dur: '30s', delay: '-17s', pos: 'top-4 sm:top-5 opacity-90 scale-95', variant: 'puff', bobY: 5, bobDur: 5.5 },
+            { dur: '28s', delay: '-23s', pos: 'top-20 sm:top-24 opacity-80 scale-75', variant: 'wide', bobY: -4, bobDur: 5.2 },
+            { dur: '36s', delay: '-29s', pos: 'top-8 opacity-85 scale-90', variant: 'puff', bobY: 4, bobDur: 6.2 },
+            { dur: '24s', delay: '-5s', pos: 'hidden sm:block bottom-5 opacity-75 scale-[0.7]', variant: 'puff', bobY: -3, bobDur: 4.8 },
+            { dur: '32s', delay: '-14s', pos: 'hidden sm:block top-1 opacity-85 scale-[0.85]', variant: 'wide', bobY: 4, bobDur: 5.8 },
+            { dur: '25s', delay: '-20s', pos: 'hidden md:block bottom-1 opacity-75 scale-90', variant: 'puff', bobY: -4, bobDur: 5.0 },
+            { dur: '38s', delay: '-33s', pos: 'hidden md:block top-16 opacity-75 scale-105', variant: 'wide', bobY: 5, bobDur: 6.4 },
+            { dur: '21s', delay: '-10s', pos: 'hidden lg:block top-10 opacity-70 scale-[0.68]', variant: 'puff', bobY: -3, bobDur: 4.4 },
+            { dur: '29s', delay: '-25s', pos: 'hidden lg:block bottom-6 opacity-85 scale-80', variant: 'wide', bobY: 4, bobDur: 5.4 },
+          ].map((cloud, idx) => (
+            <div
+              key={idx}
+              style={{ animationDuration: cloud.dur, animationDelay: cloud.delay }}
+              className={`animate-cloud-drift absolute left-0 ${cloud.pos}`}
+            >
+              <motion.div
+                animate={{ y: [0, cloud.bobY, 0] }}
+                transition={{ duration: cloud.bobDur, repeat: Infinity, ease: 'easeInOut' }}
+              >
+                <PixelCloud dark={dark} variant={cloud.variant} />
+              </motion.div>
+            </div>
+          ))}
+        </div>
+
       </div>
     </section>
   );
