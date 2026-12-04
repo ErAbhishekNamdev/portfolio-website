@@ -323,11 +323,11 @@ export default function Hero() {
               className="flex flex-col items-start md:items-center lg:items-start text-left md:text-center lg:text-left w-full gap-3 md:gap-3.5 2xl:gap-4.5 relative group perspective-[1000px] transform-gpu md:max-w-2xl lg:max-w-none md:mx-auto lg:mx-0"
             >
               <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.15 }} className="max-md:mt-2 w-full">
-                <h1 className="text-[21px] md:text-[28px] lg:text-[28px] xl:text-[32px] 2xl:text-[42px] 3xl:text-[48px] font-bold leading-[1.25] tracking-tight min-h-[1.25em] whitespace-normal 2xl:whitespace-nowrap" style={{ fontFamily: "'Syne',sans-serif" }}>
+                <h1 className="text-[24px] sm:text-[30px] md:text-[32px] lg:text-[32px] xl:text-[36px] 2xl:text-[46px] font-bold font-inter leading-[1.2] tracking-tight min-h-[1.2em] whitespace-normal 2xl:whitespace-nowrap">
                   <WelcomeLine1 count={line1Count} dark={dark} showCaret={welcomeTyping && line1Count < WELCOME_LINE1.length} />
                 </h1>
                 {(line1Count >= WELCOME_LINE1.length || line2Count > 0) && (
-                  <p className={`mt-1.5 2xl:mt-3 text-[12px] md:text-[14px] xl:text-[16px] 2xl:text-[21px] 3xl:text-[23px] font-medium leading-[1.5] min-h-[1.5em] ${dark ? "text-white" : "text-slate-700"}`} style={{ fontFamily: "'Syne',sans-serif" }}>
+                  <p className={`mt-1.5 2xl:mt-3 text-[13px] md:text-[15px] xl:text-[17px] 2xl:text-[21px] font-semibold font-inter leading-[1.5] min-h-[1.5em] ${dark ? "text-white" : "text-slate-700"}`}>
                     {WELCOME_LINE2.slice(0, line2Count)}
                     {welcomeTyping && line1Count >= WELCOME_LINE1.length && line2Count < WELCOME_LINE2.length && (
                       <span className={`caret-blink ml-0.5 inline-block h-[1em] w-[2px] shrink-0 rounded-sm align-[-0.05em] ${dark ? "bg-white" : "bg-slate-700"}`} aria-hidden="true" />
@@ -339,7 +339,7 @@ export default function Hero() {
                 )}
               </motion.div>
 
-              <motion.div initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.7, delay: 0.32 }} className="flex flex-wrap items-baseline md:justify-center lg:justify-start gap-x-1.5 gap-y-0.5 text-base md:text-lg xl:text-xl 2xl:text-[30px] 3xl:text-[34px] font-bold max-md:text-sm w-full 2xl:my-2" style={{ fontFamily: "'Syne',sans-serif" }}>
+              <motion.div initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.7, delay: 0.32 }} className="flex flex-wrap items-baseline md:justify-center lg:justify-start gap-x-1.5 gap-y-0.5 text-lg md:text-xl xl:text-2xl 2xl:text-[28px] font-bold font-inter tracking-tight max-md:text-sm w-full 2xl:my-2">
                 <span className={`shrink-0 ${dark ? "text-slate-400" : "text-slate-600"}`}>I am a</span>
                 <span className="relative hidden md:inline-grid [grid-template-areas:'stack'] font-bold">
                   <span className="[grid-area:stack] invisible whitespace-nowrap pointer-events-none select-none" aria-hidden="true">{LONGEST_ROLE}</span>
