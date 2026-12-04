@@ -314,7 +314,7 @@ export default function Projects() {
                       </span>
                     </div>
 
-                    <h3 className={`text-2xl sm:text-3xl lg:text-[34px] font-bold font-syne tracking-tight mb-2 ${heading}`}>
+                    <h3 className={`text-2xl sm:text-3xl font-bold font-inter tracking-tight mb-2 ${heading}`}>
                       {p.title}
                     </h3>
                     <div
@@ -483,7 +483,7 @@ export default function Projects() {
                     className="w-2.5 h-2.5 rounded-full shrink-0"
                     style={{ backgroundColor: dark ? zoomProject.color : zoomProject.lightColor }}
                   />
-                  <span className={`font-syne font-bold text-sm sm:text-base truncate ${heading}`}>
+                  <span className={`font-inter font-bold text-sm sm:text-base truncate ${heading}`}>
                     {zoomProject.title}
                   </span>
                   <span className={`hidden sm:inline text-xs ${subtext}`}>— {zoomProject.category}</span>
