@@ -241,3 +241,58 @@ const STAGES = [
 
 const LOOP_DURATION_MS = 16000;
 
+function PixelCloud({ dark, className = '', variant = 'wide' }) {
+  const modeKey = dark ? 'dark' : 'light';
+  const gradId = variant === 'puff' ? `realCloudPuff-${modeKey}` : `realCloudWide-${modeKey}`;
+  const topColor = dark ? '#7DD3FC' : '#FFFFFF';
+  const midColor = dark ? '#33486E' : '#F8FAFC';
+  const bottomColor = dark ? '#17223B' : '#DCEBF7';
+
+  if (variant === 'puff') {
+    return (
+      <svg
+        viewBox="0 0 180 86"
+        className={`w-36 sm:w-44 h-auto ${dark ? 'opacity-65 drop-shadow-[0_10px_22px_rgba(56,189,248,0.15)]' : 'opacity-95 drop-shadow-[0_10px_18px_rgba(148,163,184,0.28)]'} ${className}`}
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor={topColor} stopOpacity={dark ? 0.65 : 1} />
+            <stop offset="52%" stopColor={midColor} stopOpacity={dark ? 0.85 : 1} />
+            <stop offset="100%" stopColor={bottomColor} stopOpacity={dark ? 0.95 : 1} />
+          </linearGradient>
+        </defs>
+        <path
+          d="M36 70 C20 70 10 60 10 47 C10 35 20 26 32 26 C37 14 50 6 66 6 C84 6 98 16 103 30 C108 26 115 24 122 24 C138 24 150 35 151 49 C162 50 170 58 170 66 C170 72 162 74 150 74 L40 74 C38 74 37 72 36 70 Z"
+          fill={`url(#${gradId})`}
+        />
+        <ellipse cx="68" cy="24" rx="22" ry="11" fill={dark ? 'rgba(186,230,253,0.24)' : 'rgba(255,255,255,0.85)'} />
+        <ellipse cx="122" cy="37" rx="16" ry="8" fill={dark ? 'rgba(165,180,252,0.18)' : 'rgba(255,255,255,0.75)'} />
+      </svg>
+    );
+  }
+
+  return (
+    <svg
+      viewBox="0 0 240 100"
+      className={`w-48 sm:w-60 h-auto ${dark ? 'opacity-70 drop-shadow-[0_12px_24px_rgba(56,189,248,0.16)]' : 'opacity-95 drop-shadow-[0_12px_20px_rgba(148,163,184,0.3)]'} ${className}`}
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor={topColor} stopOpacity={dark ? 0.65 : 1} />
+          <stop offset="52%" stopColor={midColor} stopOpacity={dark ? 0.85 : 1} />
+          <stop offset="100%" stopColor={bottomColor} stopOpacity={dark ? 0.95 : 1} />
+        </linearGradient>
+      </defs>
+      <path
+        d="M34 82 C17 82 6 71 6 57 C6 45 15 35 27 33 C31 19 44 10 60 10 C70 10 79 14 86 20 C95 9 110 3 127 3 C151 3 171 18 176 38 C181 35 188 33 195 33 C214 33 228 46 228 63 C234 65 236 70 236 74 C236 80 228 84 214 84 L42 84 C38 84 36 83 34 82 Z"
+        fill={`url(#${gradId})`}
+      />
+      <ellipse cx="126" cy="22" rx="34" ry="14" fill={dark ? 'rgba(186,230,253,0.26)' : 'rgba(255,255,255,0.9)'} />
+      <ellipse cx="62" cy="26" rx="20" ry="10" fill={dark ? 'rgba(165,180,252,0.18)' : 'rgba(255,255,255,0.8)'} />
+      <ellipse cx="192" cy="48" rx="18" ry="9" fill={dark ? 'rgba(148,163,184,0.16)' : 'rgba(255,255,255,0.75)'} />
+    </svg>
+  );
+}
+
