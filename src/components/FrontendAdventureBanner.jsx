@@ -203,3 +203,41 @@ function DevWisdomStrip({ dark }) {
   );
 }
 
+const STAGES = [
+  {
+    id: 'design',
+    label: 'DESIGN',
+    title: 'Design',
+    detail: 'UI/UX & Wireframes',
+    bubbleLine1: 'UI/UX Design &',
+    bubbleLine2: 'Wireframing >',
+    positionClass: 'left-[17%] sm:left-[18%]',
+    jumpPct: 20,
+    range: [0, 38],
+  },
+  {
+    id: 'developed',
+    label: 'DEVELOPED',
+    title: 'Developed',
+    detail: 'React, TS & Tailwind',
+    bubbleLine1: 'Developed in',
+    bubbleLine2: 'React & Next.js >',
+    positionClass: 'left-[50%]',
+    jumpPct: 50,
+    range: [38, 68],
+  },
+  {
+    id: 'deploy',
+    label: 'DEPLOY',
+    title: 'Deploy',
+    detail: 'Fast Live Production',
+    bubbleLine1: 'Deployed Live',
+    bubbleLine2: '& Lightning Fast >',
+    positionClass: 'left-[80%] sm:left-[81%]',
+    jumpPct: 78,
+    range: [68, 101],
+  },
+];
+
+const LOOP_DURATION_MS = 16000;
+
