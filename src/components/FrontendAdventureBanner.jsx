@@ -622,6 +622,105 @@ export default function FrontendAdventureBanner() {
         </div>
       </div>
 
+      {/* PIXEL MEADOW + 3 SIGNPOST STAGES (DESIGN -> DEVELOPED -> DEPLOY) + CUTE CODER CAT */}
+      <div
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+        className={`relative h-[192px] sm:h-[208px] w-full select-none ${dark
+          ? 'bg-gradient-to-b from-[#334623] via-[#3A5026] to-[#2B3D1C]'
+          : 'bg-gradient-to-b from-[#91B568] via-[#84AA5B] to-[#749B4B]'
+          }`}
+      >
+        {/* Grass horizon blend */}
+        <div
+          className={`absolute top-0 inset-x-0 ${dark
+            ? 'h-6 bg-gradient-to-b from-[#233227] to-transparent'
+            : 'h-2 bg-[#739B49]'
+            }`}
+          aria-hidden="true"
+        />
+
+        {/* Right-side Pixel Trees */}
+        <div className="pointer-events-none absolute right-2 sm:right-10 -top-6 sm:-top-8 flex items-end gap-1 sm:gap-2 z-[5] opacity-95">
+          <PixelTree dark={dark} />
+          <PixelTree dark={dark} tall />
+          <PixelTree dark={dark} />
+          <PixelTree dark={dark} tall />
+        </div>
+
+        {/* 3 Clickable Wooden Pixel Signposts: DESIGN, DEVELOPED, DEPLOY */}
+        {STAGES.map((stage) => (
+          <PixelSignpost
+            key={stage.id}
+            stage={stage}
+            isActive={activeStage.id === stage.id}
+            dark={dark}
+            onSelect={jumpToPct}
+          />
+        ))}
+
+        {/* Continuous Horizontal Pixel Stone Road */}
+        <div
+          className={`absolute inset-x-0 top-[108px] sm:top-[116px] h-11 sm:h-12 border-y-2 z-10 overflow-hidden ${dark ? 'bg-[#63666D] border-[#26282E]' : 'bg-[#B2B7BE] border-[#888E96]'
+            }`}
+          style={{
+            boxShadow: dark ? 'inset 0 3px 0 rgba(0,0,0,0.28), inset 0 -3px 0 rgba(0,0,0,0.35)' : undefined,
+            backgroundImage: dark
+              ? 'repeating-linear-gradient(90deg, rgba(0,0,0,0.14) 0px, rgba(0,0,0,0.14) 2px, transparent 2px, transparent 28px), repeating-linear-gradient(0deg, rgba(255,255,255,0.06) 0px, rgba(255,255,255,0.06) 2px, transparent 2px, transparent 20px)'
+              : 'repeating-linear-gradient(90deg, rgba(0,0,0,0.12) 0px, rgba(0,0,0,0.12) 2px, transparent 2px, transparent 28px), repeating-linear-gradient(0deg, rgba(255,255,255,0.25) 0px, rgba(255,255,255,0.25) 2px, transparent 2px, transparent 20px)',
+          }}
+          aria-hidden="true"
+        />
+
+        {/* Far-Right Live Treasure Chest */}
+        <div className="pointer-events-none absolute right-2 sm:right-8 top-[68px] sm:top-[74px] z-20">
+          <PixelChest dark={dark} active={activeStage.id === 'deploy'} />
+        </div>
+
+        {/* CUTE WALKING PIXEL CODER CAT MOVING FROM START TO END ACROSS ALL 3 STAGES */}
+        <div
+          style={{ left: `${boyLeftPercent}%` }}
+          className="absolute top-[60px] sm:top-[62px] z-20 flex items-end will-change-[left]"
+        >
+          <motion.div
+            animate={{ y: paused ? 0 : [0, -3.5, 0] }}
+            transition={{ duration: 0.4, repeat: Infinity, ease: 'easeInOut' }}
+            className="relative flex items-end"
+          >
+            <PixelCoderCat stepFrame={stepFrame} />
+
+            {/* Big 2-Line Retro RPG Speech Bubble */}
+            <div
+              className={`absolute bottom-8 sm:bottom-9 px-4 sm:px-6 py-2.5 sm:py-3.5 border-[3px] font-mono text-xs sm:text-sm font-bold leading-snug text-center whitespace-nowrap ${walkPct > 68 ? 'right-full mr-3' : 'left-full ml-3'
+                } ${dark
+                  ? 'bg-white border-[#1F1814] text-[#1E140F] shadow-[6px_6px_0px_rgba(0,0,0,0.42)]'
+                  : 'bg-white border-[#291C16] text-[#291C16] shadow-[6px_6px_0px_rgba(41,28,22,0.22)]'
+                }`}
+            >
+              <span
+                className={`absolute bottom-4 w-3.5 h-3.5 rotate-45 ${walkPct > 68
+                  ? '-right-[9px] border-r-[3px] border-t-[3px]'
+                  : '-left-[9px] border-l-[3px] border-b-[3px]'
+                  } ${dark ? 'bg-white border-[#1F1814]' : 'bg-white border-[#291C16]'}`}
+                aria-hidden="true"
+              />
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeStage.id}
+                  initial={{ opacity: 0, y: 4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -4 }}
+                  transition={{ duration: 0.18 }}
+                  className="relative z-10"
+                >
+                  <span className="block">{activeStage.bubbleLine1}</span>
+                  <span className="block">{activeStage.bubbleLine2}</span>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </motion.div>
+        </div>
+      </div>
     </section>
   );
 }
