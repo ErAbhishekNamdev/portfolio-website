@@ -164,11 +164,11 @@ export default function Projects() {
             }`}>
             Featured Work
           </span>
-          <h2 className="text-4xl md:text-5xl 2xl:text-6xl font-bold mt-3 font-syne tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-[42px] 2xl:text-5xl font-bold mt-3 font-inter tracking-tight leading-[1.15]">
             <span className={heading}>Selected </span>
             <span className="gradient-text-cyan-purple">Projects</span>
           </h2>
-          <p className={`mt-3 max-w-xl 2xl:max-w-2xl mx-auto text-sm 2xl:text-base ${mutedSubtext}`}>
+          <p className={`mt-3 max-w-2xl mx-auto text-sm sm:text-base 2xl:text-lg font-inter font-medium leading-relaxed ${mutedSubtext}`}>
             Production-ready web applications engineered with clean architecture, responsive interfaces, and high performance.
           </p>
         </motion.div>
