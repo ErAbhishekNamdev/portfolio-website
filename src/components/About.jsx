@@ -519,7 +519,7 @@ export default function About() {
             <span className="w-1.5 h-1.5 rounded-full bg-current animate-pulse" />
             Engineer &amp; Problem Solver
           </motion.span>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl 2xl:text-7xl font-extrabold font-syne tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-[42px] 2xl:text-5xl font-bold font-inter tracking-tight leading-[1.15]">
             <span className={heading}>About </span>
             {/* <span className="gradient-text-cyan-purple">Me</span> */}
           </h2>
@@ -528,7 +528,7 @@ export default function About() {
             whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             viewport={{ once: true }}
             transition={{ duration: 0.65, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-            className={`max-w-2xl 2xl:max-w-3xl mx-auto mt-4 text-sm md:text-base 2xl:text-lg font-medium leading-relaxed ${subtext}`}
+            className={`max-w-2xl mx-auto mt-3 text-sm sm:text-base 2xl:text-lg font-inter font-medium leading-relaxed ${subtext}`}
           >
             Driven Software Engineer specializing in{' '}
             <motion.span
