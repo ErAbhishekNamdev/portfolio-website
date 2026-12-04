@@ -619,7 +619,7 @@ export default function About() {
             <div className="w-full flex items-center justify-center sm:justify-start mb-2 z-10 border-b pb-3 border-slate-500/20">
               <div className="flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse" />
-                <h3 className={`font-bold font-syne text-base md:text-lg 2xl:text-xl text-center sm:text-left ${heading}`}>
+                <h3 className={`font-bold font-inter tracking-tight text-base md:text-lg text-center sm:text-left ${heading}`}>
                   Interactive Tech Orbit
                 </h3>
               </div>
@@ -728,11 +728,10 @@ export default function About() {
 
                   {/* Full Name clearly visible in both dark & light mode */}
                   <span
-                    className={`relative text-[11.5px] sm:text-[13px] md:text-[14px] font-bold tracking-tight leading-tight block w-full whitespace-nowrap text-center ${dark
+                    className={`relative text-[11.5px] sm:text-[13px] md:text-[14px] font-bold font-inter tracking-tight leading-tight block w-full whitespace-nowrap text-center ${dark
                       ? 'text-white drop-shadow-[0_2px_8px_rgba(0,212,255,0.4)]'
                       : 'text-slate-900'
                       }`}
-                    style={{ fontFamily: "'Syne', sans-serif" }}
                   >
                     Abhishek Namdev
                   </span>
@@ -968,7 +967,7 @@ export default function About() {
                     className="space-y-3 text-xs sm:text-sm p-4 sm:p-6 flex-1 flex flex-col justify-center"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <h4 className={`font-bold font-syne text-sm sm:text-base ${heading}`}>Core Tech Stack</h4>
+                      <h4 className={`font-bold font-inter tracking-tight text-sm sm:text-base ${heading}`}>Core Tech Stack</h4>
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
                       {stackItems.map((item, idx) => {
@@ -1008,7 +1007,7 @@ export default function About() {
                     transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                     className="space-y-3 text-xs sm:text-sm p-4 sm:p-6 flex-1 flex flex-col justify-center"
                   >
-                    <h4 className={`font-bold font-syne text-sm sm:text-base ${heading}`}>Engineering Focus</h4>
+                    <h4 className={`font-bold font-inter tracking-tight text-sm sm:text-base ${heading}`}>Engineering Focus</h4>
                     <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
                       {engineeringFocusItems.map((item, idx) => {
                         const FocusIcon = item.icon;
@@ -1057,7 +1056,7 @@ export default function About() {
             <div>
               {/* Header */}
               <div className="flex flex-wrap justify-between items-center gap-2 mb-5">
-                <h3 className={`font-bold text-base md:text-lg font-syne flex items-center gap-2.5 ${dark ? 'text-cyan-400' : 'text-sky-600'}`}>
+                <h3 className={`font-bold text-base md:text-lg font-inter tracking-tight flex items-center gap-2.5 ${dark ? 'text-cyan-400' : 'text-sky-600'}`}>
                   <FaCode className="text-xl shrink-0" />
                   <span>Algorithmic Mastery (LeetCode)</span>
                 </h3>
@@ -1192,7 +1191,7 @@ export default function About() {
           >
             <div>
               <div className="mb-4 flex flex-wrap items-center justify-between gap-2.5">
-                <h3 className={`flex items-center gap-2.5 font-syne text-base font-bold md:text-lg ${dark ? 'text-cyan-400' : 'text-sky-600'}`}>
+                <h3 className={`flex items-center gap-2.5 font-inter tracking-tight text-base font-bold md:text-lg ${dark ? 'text-cyan-400' : 'text-sky-600'}`}>
                   <FaGithub className="shrink-0 text-xl" />
                   <span>GitHub Activity</span>
                 </h3>
