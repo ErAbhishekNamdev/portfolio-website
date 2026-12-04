@@ -1333,40 +1333,59 @@ export default function About() {
 
           {/* 4. CORE COMPETENCIES & TECHNICAL SKILLS FILTER (HIDDEN ON MOBILE SCREEN DEVICES) */}
           <motion.div
+            ref={skillsSectionRef}
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
-            className="hidden sm:block col-span-12 bento-card rounded-3xl p-6 md:p-8"
+            className="hidden sm:block col-span-12 bento-card hover:!transform-none rounded-3xl p-6 md:p-8"
           >
             <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
               <div>
-                <h3 className={`text-xl font-bold font-syne ${heading}`}>
-                  Core Competencies & Technical Skills
+                <h3 className={`text-base md:text-lg font-bold font-inter tracking-tight flex items-center gap-2.5 ${heading}`}>
+                  <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
+                  <span>Core Competencies &amp; Technical Skills</span>
                 </h3>
-                <p className={`text-xs ${subtext}`}>Explore Abhishek's technical toolkit filtered by specialization</p>
+                <p className={`text-xs mt-1 ${subtext}`}>
+                  Explore Abhishek&apos;s technical toolkit filtered by specialization
+                </p>
               </div>
 
-              {/* Filter Pills — styled to match the IDE card tab switcher */}
-              <div className={`flex items-center gap-0.5 sm:gap-1 p-0.5 sm:p-1 rounded-lg sm:rounded-xl shrink-0 ${dark ? 'bg-[#0D1117] border border-[#30363D]' : 'bg-slate-200/70 border border-slate-300'}`}>
-                {skillCategories.map(cat => (
-                  <button
-                    key={cat}
-                    type="button"
-                    onClick={() => setSelectedSkillCategory(cat)}
-                    className={`px-1.5 sm:px-3 py-0.5 sm:py-1 rounded-md sm:rounded-lg text-[10px] sm:text-xs font-mono whitespace-nowrap transition-all duration-200 ${selectedSkillCategory === cat
-                      ? dark
-                        ? 'bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold shadow-[0_0_10px_rgba(6,182,212,0.4)]'
-                        : 'bg-white text-sky-700 font-bold shadow-sm border border-sky-200'
-                      : dark
-                        ? 'text-[#8B949E] hover:text-white font-medium'
-                        : 'text-slate-500 hover:text-slate-800 font-medium'
-                      }`}
-                  >
-                    <span>{cat}</span>
-                  </button>
-                ))}
-              </div>
+              {/* Filter Pills with Smooth Sliding Active Pill */}
+              <LayoutGroup id="about-skills-filter-group">
+                <div className={`flex flex-wrap items-center gap-1 p-1 rounded-xl shrink-0 max-w-full ${dark ? 'bg-[#0D1117] border border-[#30363D]' : 'bg-slate-200/70 border border-slate-300'}`}>
+                  {skillCategories.map(cat => {
+                    const isActive = selectedSkillCategory === cat;
+                    return (
+                      <button
+                        key={cat}
+                        type="button"
+                        onClick={() => setSelectedSkillCategory(cat)}
+                        className={`relative px-2.5 sm:px-3 py-1.5 rounded-lg text-[10px] sm:text-xs font-mono whitespace-nowrap transition-colors duration-200 ${isActive
+                          ? dark
+                            ? 'text-white font-bold'
+                            : 'text-sky-700 font-bold'
+                          : dark
+                            ? 'text-[#8B949E] hover:text-white font-medium'
+                            : 'text-slate-500 hover:text-slate-800 font-medium'
+                          }`}
+                      >
+                        {isActive && (
+                          <motion.span
+                            layoutId="aboutSkillFilterPill"
+                            transition={{ type: 'spring', stiffness: 450, damping: 34 }}
+                            className={`absolute inset-0 rounded-lg ${dark
+                              ? 'bg-gradient-to-r from-cyan-500 to-blue-600 shadow-[0_0_12px_rgba(6,182,212,0.4)]'
+                              : 'bg-white shadow-sm border border-sky-200'
+                              }`}
+                          />
+                        )}
+                        <span className="relative z-10">{cat}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </LayoutGroup>
             </div>
 
             {/* Filtered Skill Grid (1 col on mobile, 2 sm, 3 md, 4 lg) */}
