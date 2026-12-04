@@ -595,7 +595,33 @@ export default function FrontendAdventureBanner() {
           ))}
         </div>
 
+        {/* CENTERED SENIOR FRONTEND DEVELOPER HIRING CTA & STACK PILLS */}
+        <div className="max-w-container mx-auto px-4 md:px-6 2xl:px-12 relative z-20 text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            className="max-w-3xl mx-auto"
+          >
+            <h2 className="text-3xl sm:text-4xl lg:text-[42px] 2xl:text-5xl font-bold font-inter tracking-tight leading-[1.15]">
+              <span className={dark ? 'text-white' : 'text-[#0F172A]'}>Hire a </span>
+              <span className="gradient-text-cyan-purple">Senior Frontend Developer</span>
+            </h2>
+
+            <p
+              className={`mt-3 text-sm sm:text-base 2xl:text-lg max-w-2xl mx-auto leading-relaxed font-inter font-medium ${dark ? 'text-slate-300' : 'text-slate-600'
+                }`}
+            >
+              Need clean architecture, fast Core Web Vitals, and pixel-perfect React &amp; Next.js UI? I take products smoothly from design to live deploy.
+            </p>
+
+            {/* Dev Wisdom Quote Carousel */}
+            <DevWisdomStrip dark={dark} />
+          </motion.div>
+        </div>
       </div>
+
     </section>
   );
 }
