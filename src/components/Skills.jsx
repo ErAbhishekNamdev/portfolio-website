@@ -275,13 +275,13 @@ export default function Skills() {
           className="text-center mb-10 md:mb-14"
         >
           {/* Main Title */}
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold font-syne tracking-tight leading-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-[42px] 2xl:text-5xl font-bold font-inter tracking-tight leading-[1.15]">
             <span className={dark ? 'text-white' : 'text-slate-900'}>Skills </span>
             <span className="gradient-text-cyan-purple drop-shadow-[0_0_24px_rgba(0,212,255,0.25)]">Playground</span>
           </h2>
 
           {/* Subtitle */}
-          <p className={`mt-3.5 sm:mt-4 max-w-xl 2xl:max-w-2xl mx-auto text-sm sm:text-base md:text-lg font-medium leading-relaxed ${dark ? 'text-slate-400' : 'text-slate-600'}`}>
+          <p className={`mt-3 max-w-2xl mx-auto text-sm sm:text-base 2xl:text-lg font-inter font-medium leading-relaxed ${dark ? 'text-slate-400' : 'text-slate-600'}`}>
             Drag, throw, and interact with technology tiles in real time.
           </p>
 
