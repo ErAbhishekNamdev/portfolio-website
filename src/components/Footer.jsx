@@ -141,7 +141,7 @@ const Footer = () => {
                 />
               </div>
               <div className="text-center sm:text-left">
-                <h3 className="text-xl font-bold font-syne tracking-tight text-white">Abhishek Namdev</h3>
+                <h3 className="text-xl font-bold font-inter tracking-tight text-white">Abhishek Namdev</h3>
                 <p className="text-xs font-semibold text-sky-400 tracking-wide mt-0.5">Specialist Frontend Developer</p>
               </div>
             </div>
@@ -189,7 +189,7 @@ const Footer = () => {
           <div className="lg:col-span-3 flex flex-col items-center sm:items-start">
             <div className="flex items-center justify-center sm:justify-start gap-2 mb-5">
               <span className="text-base">⚡</span>
-              <h4 className="text-[15px] font-bold font-syne text-white">What I build</h4>
+              <h4 className="text-[15px] font-bold font-inter tracking-tight text-white">What I build</h4>
             </div>
             <ul className="flex flex-col gap-0.5 items-center sm:items-start w-full">
               {whatIBuild.map((item, idx) => (
@@ -214,7 +214,7 @@ const Footer = () => {
           <div className="lg:col-span-2 flex flex-col items-center sm:items-start">
             <div className="flex items-center justify-center sm:justify-start gap-2 mb-5">
               <span className="text-base">🏢</span>
-              <h4 className="text-[15px] font-bold font-syne text-white">Company</h4>
+              <h4 className="text-[15px] font-bold font-inter tracking-tight text-white">Company</h4>
             </div>
             <ul className="flex flex-col gap-0.5 items-center sm:items-start w-full">
               {companyLinks.map((item, idx) => (
@@ -239,7 +239,7 @@ const Footer = () => {
           <div className="lg:col-span-2 flex flex-col items-center sm:items-start">
             <div className="flex items-center justify-center sm:justify-start gap-2 mb-5">
               <span className="text-base">🛡️</span>
-              <h4 className="text-[15px] font-bold font-syne text-white">Support</h4>
+              <h4 className="text-[15px] font-bold font-inter tracking-tight text-white">Support</h4>
             </div>
             <ul className="flex flex-col gap-0.5 items-center sm:items-start w-full">
               {supportLinks.map((item, idx) => (
