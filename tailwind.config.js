@@ -36,7 +36,7 @@ export default {
         },
       },
       fontFamily: {
-        syne: ['Syne', 'sans-serif'],
+        syne: ['Inter', 'sans-serif'],
         inter: ['Inter', 'sans-serif'],
         fira: ['Fira Code', 'monospace'],
       },
