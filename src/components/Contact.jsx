@@ -70,28 +70,53 @@ export default function Contact() {
             </div>
 
             <div className={`rounded-2xl p-6 border card-glow ${cardBg}`}>
-              <p className={`font-bold text-sm mb-3 ${heading}`}>Connect on Social Media</p>
-              <div className="flex gap-4">
-                {[
-                  { icon: <FaGithub />, href: '#', color: dark ? '#00D4FF' : '#0284C7', label: 'GitHub' },
-                  { icon: <FaLinkedin />, href: '#', color: dark ? '#9B59FF' : '#7C3AED', label: 'LinkedIn' },
-                  { icon: <FaTwitter />, href: '#', color: dark ? '#FF6EC7' : '#C026D3', label: 'Twitter' },
-                ].map((s, i) => (
-                  <a
-                    key={i}
+              <p className={`font-bold text-sm mb-4 ${heading}`}>Connect on Social Media</p>
+              <motion.div
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.15 }}
+                className="flex w-full flex-wrap items-center justify-start gap-3.5 2xl:gap-5 perspective-[1000px]"
+              >
+                {SOCIALS.map((s, i) => (
+                  <motion.a
+                    key={s.label}
                     href={s.href}
+                    target="_blank"
+                    rel="noreferrer"
                     aria-label={s.label}
-                    className={`w-11 h-11 rounded-xl border flex items-center justify-center text-lg transition-all duration-300 ${
-                      dark
-                        ? 'bg-[#111118] border-white/10 hover:border-white/30'
-                        : 'bg-slate-100 border-slate-300 hover:border-slate-400 shadow-sm'
-                    }`}
-                    style={{ color: s.color }}
+                    title={s.label}
+                    initial={{ opacity: 0, y: 16, scale: 0.75 }}
+                    whileInView={{ opacity: 1, y: [0, -4, 0], scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{
+                      opacity: { delay: 0.12 + i * 0.07, duration: 0.45 },
+                      scale: { delay: 0.12 + i * 0.07, duration: 0.45 },
+                      y: { duration: 3.2 + i * 0.35, repeat: Infinity, ease: 'easeInOut', delay: i * 0.15 },
+                    }}
+                    whileHover={{ y: -10, scale: 1.28, rotateX: 20, rotateY: -18, rotateZ: 5 }}
+                    whileTap={{ scale: 0.88 }}
+                    className="group relative flex h-11 w-11 xl:h-12 xl:w-12 2xl:h-15 2xl:w-15 items-center justify-center rounded-2xl text-[20px] xl:text-[22px] 2xl:text-[26px] text-white border transition-all duration-300 transform-gpu shadow-lg"
+                    style={{ background: s.bg, borderColor: s.border, boxShadow: `0 6px 18px ${s.glow}` }}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.borderColor = s.hoverBorder;
+                      e.currentTarget.style.boxShadow = `0 0 32px ${s.glow},0 12px 28px ${s.glow}`;
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.borderColor = s.border;
+                      e.currentTarget.style.boxShadow = `0 6px 18px ${s.glow}`;
+                    }}
                   >
-                    {s.icon}
-                  </a>
+                    <span
+                      className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-all duration-300 scale-90 group-hover:scale-130"
+                      style={{ boxShadow: `0 0 28px ${s.glow}` }}
+                    />
+                    <span className="relative z-10 flex items-center justify-center transition-transform duration-300 group-hover:scale-120 group-hover:rotate-6">
+                      {s.icon}
+                    </span>
+                  </motion.a>
                 ))}
-              </div>
+              </motion.div>
             </div>
           </div>
 
