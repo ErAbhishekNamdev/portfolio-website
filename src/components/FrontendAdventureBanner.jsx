@@ -56,3 +56,45 @@ const ALL_DEV_QUOTES = [
   { text: "An API that isn't comprehensible isn't usable.", author: 'James Gosling' },
 ];
 
+function shuffleQuotes(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+const QUOTE_LS_KEY = 'devQuoteQueue';
+
+function getOrInitQuoteQueue() {
+  try {
+    const raw = localStorage.getItem(QUOTE_LS_KEY);
+    if (raw) {
+      const q = JSON.parse(raw);
+      if (Array.isArray(q) && q.length > 0) return q;
+    }
+  } catch { /* ignore */ }
+  const fresh = shuffleQuotes(ALL_DEV_QUOTES.map((_, i) => i));
+  try { localStorage.setItem(QUOTE_LS_KEY, JSON.stringify(fresh)); } catch { /* ignore */ }
+  return fresh;
+}
+
+function consumeNextQuote(currentText = '') {
+  let queue = getOrInitQuoteQueue();
+  let idx = queue.shift();
+  if (queue.length === 0) queue = shuffleQuotes(ALL_DEV_QUOTES.map((_, i) => i));
+  let picked = ALL_DEV_QUOTES[idx] || ALL_DEV_QUOTES[0];
+  if (currentText && picked.text === currentText && ALL_DEV_QUOTES.length > 1) {
+    idx = queue.shift();
+    if (queue.length === 0) queue = shuffleQuotes(ALL_DEV_QUOTES.map((_, i) => i));
+    picked = ALL_DEV_QUOTES[idx] || ALL_DEV_QUOTES[1];
+  }
+  try { localStorage.setItem(QUOTE_LS_KEY, JSON.stringify(queue)); } catch { /* ignore */ }
+  return picked;
+}
+
+const WISDOM_ACCENT_COLORS = [
+  '#00D4FF', '#7C3AED', '#F472B6', '#10B981', '#F59E0B', '#6366F1', '#C026D3', '#38BDF8',
+];
+
