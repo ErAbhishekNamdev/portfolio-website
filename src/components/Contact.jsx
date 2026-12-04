@@ -15,7 +15,42 @@ const SOCIALS = [
 
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', message: '' });
+  const [loading, setLoading] = useState(false);
+  const [success, setSuccess] = useState(false);
+  const [error, setError] = useState('');
   const { dark } = useTheme();
+
+  async function handleContactSubmit(e) {
+    e.preventDefault();
+    setLoading(true);
+    setError('');
+    const formData = new FormData(e.target);
+    formData.append('access_key', 'ab110ab7-2adf-4524-8baa-91916758c32c');
+    formData.append('subject', '📩 New Contact Message — Portfolio');
+    formData.append('from_name', 'Portfolio Contact Form');
+
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: formData,
+      });
+      const data = await res.json();
+      if (data.success) {
+        setSuccess(true);
+        setForm({ name: '', email: '', message: '' });
+        e.target.reset();
+        setTimeout(() => {
+          setSuccess(false);
+        }, 4000);
+      } else {
+        setError(data.message || 'Something went wrong. Please try again.');
+      }
+    } catch {
+      setError('Network error. Please try again.');
+    } finally {
+      setLoading(false);
+    }
+  }
 
   const heading = dark ? 'text-white' : 'text-slate-900';
   const subtext = dark ? 'text-slate-400' : 'text-slate-600';
@@ -121,63 +156,83 @@ export default function Contact() {
           </div>
 
           {/* Form Side */}
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              alert('Thank you for your message! Abhishek will get back to you soon.');
-              setForm({ name: '', email: '', message: '' });
-            }}
-            className={`rounded-2xl p-8 border card-glow space-y-5 ${cardBg}`}
-          >
-            <div className="grid md:grid-cols-2 gap-5">
-              <div>
-                <label className={`block text-xs font-semibold uppercase tracking-wider mb-2 ${subtext}`}>Your Name</label>
-                <input
-                  type="text"
-                  required
-                  placeholder="John Doe"
-                  value={form.name}
-                  onChange={e => setForm({ ...form, name: e.target.value })}
-                  className={`w-full rounded-xl px-4 py-3 text-sm focus:outline-none transition-colors border ${inputBg}`}
-                />
+          {success ? (
+            <div className={`rounded-2xl p-8 border card-glow flex flex-col items-center justify-center gap-3 text-center min-h-[380px] ${cardBg}`}>
+              <span className="text-4xl">✅</span>
+              <p className="text-lg font-bold text-emerald-500">Message Sent!</p>
+              <p className={`text-sm max-w-sm ${subtext}`}>
+                Thank you for reaching out. I&apos;ll get back to you shortly at your email.
+              </p>
+            </div>
+          ) : (
+            <form
+              onSubmit={handleContactSubmit}
+              className={`rounded-2xl p-8 border card-glow space-y-5 ${cardBg}`}
+            >
+              <div className="grid md:grid-cols-2 gap-5">
+                <div>
+                  <label className={`block text-xs font-semibold uppercase tracking-wider mb-2 ${subtext}`}>Your Name</label>
+                  <input
+                    name="name"
+                    type="text"
+                    required
+                    placeholder="John Doe"
+                    value={form.name}
+                    onChange={e => setForm({ ...form, name: e.target.value })}
+                    className={`w-full rounded-xl px-4 py-3 text-sm focus:outline-none transition-colors border ${inputBg}`}
+                  />
+                </div>
+
+                <div>
+                  <label className={`block text-xs font-semibold uppercase tracking-wider mb-2 ${subtext}`}>Your Email</label>
+                  <input
+                    name="email"
+                    type="email"
+                    required
+                    placeholder="john@example.com"
+                    value={form.email}
+                    onChange={e => setForm({ ...form, email: e.target.value })}
+                    className={`w-full rounded-xl px-4 py-3 text-sm focus:outline-none transition-colors border ${inputBg}`}
+                  />
+                </div>
               </div>
 
               <div>
-                <label className={`block text-xs font-semibold uppercase tracking-wider mb-2 ${subtext}`}>Your Email</label>
-                <input
-                  type="email"
+                <label className={`block text-xs font-semibold uppercase tracking-wider mb-2 ${subtext}`}>Your Message</label>
+                <textarea
+                  name="message"
+                  rows={5}
                   required
-                  placeholder="john@example.com"
-                  value={form.email}
-                  onChange={e => setForm({ ...form, email: e.target.value })}
-                  className={`w-full rounded-xl px-4 py-3 text-sm focus:outline-none transition-colors border ${inputBg}`}
+                  placeholder="Hi Abhishek, I would like to discuss a project..."
+                  value={form.message}
+                  onChange={e => setForm({ ...form, message: e.target.value })}
+                  className={`w-full rounded-xl px-4 py-3 text-sm focus:outline-none transition-colors resize-none border ${inputBg}`}
                 />
               </div>
-            </div>
 
-            <div>
-              <label className={`block text-xs font-semibold uppercase tracking-wider mb-2 ${subtext}`}>Your Message</label>
-              <textarea
-                rows={5}
-                required
-                placeholder="Hi Abhishek, I would like to discuss a project..."
-                value={form.message}
-                onChange={e => setForm({ ...form, message: e.target.value })}
-                className={`w-full rounded-xl px-4 py-3 text-sm focus:outline-none transition-colors resize-none border ${inputBg}`}
-              />
-            </div>
+              {error && <p className="text-xs text-red-500 font-medium">{error}</p>}
 
-            <button
-              type="submit"
-              className={`inline-flex items-center justify-center gap-2.5 w-full py-4 rounded-xl text-white font-semibold text-sm transition-all duration-300 ${
-                dark
+              <button
+                type="submit"
+                disabled={loading}
+                className={`inline-flex items-center justify-center gap-2.5 w-full py-4 rounded-xl text-white font-semibold text-sm transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed ${dark
                   ? 'bg-gradient-to-r from-[#00D4FF] to-[#00B8E0] text-slate-950 font-bold shadow-[0_0_25px_rgba(0,212,255,0.3)] hover:shadow-[0_0_35px_rgba(0,212,255,0.5)]'
                   : 'bg-gradient-to-r from-[#0284C7] to-[#7C3AED] shadow-lg shadow-indigo-500/25 hover:opacity-95'
-              }`}
-            >
-              <FaPaperPlane /> Send Message
-            </button>
-          </form>
+                  }`}
+              >
+                {loading ? (
+                  <>
+                    <span className="inline-block h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
+                    <span>Sending...</span>
+                  </>
+                ) : (
+                  <>
+                    <FaPaperPlane /> Send Message
+                  </>
+                )}
+              </button>
+            </form>
+          )}
         </div>
       </div>
     </section>
