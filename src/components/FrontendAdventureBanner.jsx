@@ -296,3 +296,96 @@ function PixelCloud({ dark, className = '', variant = 'wide' }) {
   );
 }
 
+function PixelCoderCat({ stepFrame }) {
+  return (
+    <svg
+      viewBox="0 0 22 24"
+      className="w-16 h-[74px] sm:w-[74px] sm:h-[84px] drop-shadow-[0_4px_6px_rgba(0,0,0,0.32)]"
+      shapeRendering="crispEdges"
+      aria-label="Cute pixel coder cat walking"
+    >
+      {/* Ground shadow */}
+      <rect x="5" y="22" width="11" height="2" fill="rgba(0,0,0,0.26)" />
+
+      {/* Cute wagging tail (alternates height with walk frame) */}
+      <rect x="2" y={stepFrame === 0 ? 15 : 14} width="2" height="2" fill="#D97706" />
+      <rect x="1" y={stepFrame === 0 ? 13 : 11} width="2" height="3" fill="#F59E0B" />
+      <rect x="1" y={stepFrame === 0 ? 12 : 10} width="1" height="1" fill="#FEF3C7" />
+
+      {/* Tiny cute wizard / coder hat with gold emblem */}
+      <rect x="9" y="0" width="4" height="1" fill="#4C1D95" />
+      <rect x="8" y="1" width="6" height="2" fill="#6D28D9" />
+      <rect x="10" y="2" width="2" height="1" fill="#FBBF24" />
+      <rect x="5" y="3" width="12" height="2" fill="#5B21B6" />
+      <rect x="6" y="4" width="10" height="1" fill="#00D4FF" />
+
+      {/* Cute Kitty Ears peeking on both sides */}
+      <rect x="5" y="4" width="2" height="2" fill="#F59E0B" />
+      <rect x="6" y="5" width="1" height="1" fill="#FDE68A" />
+      <rect x="14" y="4" width="2" height="2" fill="#F59E0B" />
+      <rect x="14" y="5" width="1" height="1" fill="#FDE68A" />
+
+      {/* Fluffy Kitty Head & Face */}
+      <rect x="5" y="5" width="11" height="6" fill="#FBBF24" />
+      <rect x="6" y="6" width="9" height="4" fill="#FDE68A" />
+      {/* Top forehead tabby stripes */}
+      <rect x="9" y="5" width="1" height="1" fill="#B45309" />
+      <rect x="11" y="5" width="1" height="1" fill="#B45309" />
+
+      {/* Big Cute Shiny Eyes */}
+      <rect x="7" y="7" width="2" height="2" fill="#0F172A" />
+      <rect x="7" y="7" width="1" height="1" fill="#FFFFFF" />
+      <rect x="12" y="7" width="2" height="2" fill="#0F172A" />
+      <rect x="12" y="7" width="1" height="1" fill="#FFFFFF" />
+
+      {/* Rosy Kawaii Cheeks */}
+      <rect x="6" y="9" width="2" height="1" fill="#FB7185" />
+      <rect x="13" y="9" width="2" height="1" fill="#FB7185" />
+
+      {/* Cute Pink Nose & ":3" Smile */}
+      <rect x="10" y="8" width="1" height="1" fill="#F43F5E" />
+      <rect x="9" y="9" width="3" height="1" fill="#92400E" />
+
+      {/* Cozy Violet/Indigo Coder Robe & Cyan Neck Ribbon */}
+      <rect x="5" y="11" width="11" height="1" fill="#00D4FF" />
+      <rect x="5" y="12" width="11" height="6" fill="#6D28D9" />
+      <rect x="6" y="12" width="9" height="5" fill="#7C3AED" />
+      {/* Gold star/code buttons down center */}
+      <rect x="10" y="13" width="1" height="1" fill="#FDE047" />
+      <rect x="10" y="15" width="1" height="1" fill="#FDE047" />
+
+      {/* Cute Paw holding a Glowing Cyan Code Crystal / Orb */}
+      <rect
+        x={stepFrame === 0 ? 15 : 14}
+        y="13"
+        width="2"
+        height="2"
+        fill="#FDE68A"
+      />
+      <rect x="17" y="11" width="4" height="4" fill="#0EA5E9" />
+      <rect x="18" y="12" width="2" height="2" fill="#67E8F9" />
+      <rect x="18" y="12" width="1" height="1" fill="#FFFFFF" />
+
+      {/* Cute Animated Kitty Paws (2-frame walk stride) */}
+      {stepFrame === 0 ? (
+        <>
+          {/* Front paw step forward */}
+          <rect x="6" y="18" width="3" height="3" fill="#F59E0B" />
+          <rect x="6" y="21" width="4" height="1" fill="#FEF3C7" />
+          {/* Back paw tucked slightly up */}
+          <rect x="12" y="18" width="3" height="2" fill="#D97706" />
+          <rect x="12" y="20" width="3" height="1" fill="#FEF3C7" />
+        </>
+      ) : (
+        <>
+          {/* Left paw tucked, right paw step forward */}
+          <rect x="7" y="18" width="3" height="2" fill="#D97706" />
+          <rect x="7" y="20" width="3" height="1" fill="#FEF3C7" />
+          <rect x="11" y="18" width="3" height="3" fill="#F59E0B" />
+          <rect x="11" y="21" width="4" height="1" fill="#FEF3C7" />
+        </>
+      )}
+    </svg>
+  );
+}
+
