@@ -1,7 +1,17 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { FaGithub, FaLinkedin, FaTwitter, FaEnvelope, FaMapMarkerAlt, FaPaperPlane } from 'react-icons/fa';
+import { FaGithub, FaLinkedin, FaTwitter, FaWhatsapp, FaEnvelope, FaMapMarkerAlt, FaPaperPlane } from 'react-icons/fa';
 import { useTheme } from '../ThemeContext';
+import naukriIcon from '../assets/image copy 2.png';
+
+const SOCIALS = [
+  { icon: <FaGithub />, href: 'https://github.com/ErAbhishekNamdev', label: 'GitHub', bg: '#1c1c1e', border: 'rgba(255,255,255,0.15)', hoverBorder: 'rgba(255,255,255,0.4)', glow: 'rgba(255,255,255,0.18)' },
+  { icon: <FaLinkedin />, href: 'https://www.linkedin.com/in/abhishek-namdev-software-engineer/', label: 'LinkedIn', bg: '#0A66C2', border: 'rgba(10,102,194,0.5)', hoverBorder: 'rgba(10,102,194,0.9)', glow: 'rgba(10,102,194,0.45)' },
+  { icon: <FaTwitter />, href: 'https://x.com/Abhishekna78501', label: 'Twitter / X', bg: '#1DA1F2', border: 'rgba(29,161,242,0.45)', hoverBorder: 'rgba(29,161,242,0.9)', glow: 'rgba(29,161,242,0.45)' },
+  { icon: <FaWhatsapp />, href: 'https://wa.me/917024073871', label: 'WhatsApp', bg: '#25D366', border: 'rgba(37,211,102,0.45)', hoverBorder: 'rgba(37,211,102,0.9)', glow: 'rgba(37,211,102,0.45)' },
+  { icon: <FaEnvelope />, href: 'mailto:abhisheknamdev9171@gmail.com', label: 'Email', bg: '#EA4335', border: 'rgba(234,67,53,0.45)', hoverBorder: 'rgba(234,67,53,0.9)', glow: 'rgba(234,67,53,0.45)' },
+  { icon: <img src={naukriIcon} alt="Naukri" className="w-full h-full object-cover rounded-xl" />, href: 'https://www.naukri.com/mnjuser/profile', label: 'Naukri', bg: 'transparent', border: 'rgba(37,99,235,0.4)', hoverBorder: 'rgba(37,99,235,0.9)', glow: 'rgba(37,99,235,0.5)', isImage: true },
+];
 
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', message: '' });
