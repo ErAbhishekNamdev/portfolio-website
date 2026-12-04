@@ -444,3 +444,39 @@ function PixelChest({ dark, active }) {
   );
 }
 
+function PixelSignpost({ stage, isActive, dark, onSelect }) {
+  return (
+    <motion.button
+      type="button"
+      onClick={() => onSelect(stage.jumpPct)}
+      animate={{ y: isActive ? -3 : 0, scale: isActive ? 1.07 : 1 }}
+      whileHover={{ y: -4, scale: 1.08 }}
+      whileTap={{ scale: 0.96 }}
+      transition={{ type: 'spring', stiffness: 320, damping: 22 }}
+      title={`${stage.title}: ${stage.detail}`}
+      className={`group absolute -translate-x-1/2 top-[44px] sm:top-[48px] z-20 flex flex-col items-center cursor-pointer focus:outline-none ${stage.positionClass}`}
+    >
+      <div
+        className={`px-2.5 sm:px-4 py-1 sm:py-1.5 border-2 font-mono text-[9px] sm:text-xs font-extrabold tracking-[1.5px] uppercase shadow-md transition-all duration-300 ${isActive
+          ? dark
+            ? 'bg-[#865E40] border-amber-300/80 text-[#FEF3C7] shadow-[0_0_14px_rgba(251,191,36,0.3)]'
+            : 'bg-[#A17855] border-[#1E1008] text-[#1E1008]'
+          : dark
+            ? 'bg-[#6E4D34] border-[#26180F] text-[#1C120B] group-hover:border-amber-300/60'
+            : 'bg-[#8B684C] border-[#4A3222] text-[#2C1810] group-hover:bg-[#9B7456]'
+          }`}
+        style={{
+          clipPath: 'polygon(0% 0%, 88% 0%, 100% 50%, 88% 100%, 0% 100%)',
+        }}
+      >
+        {stage.label}
+      </div>
+
+      <div
+        className={`w-2 sm:w-2.5 h-10 sm:h-11 border-x-2 ${dark ? 'bg-[#543A26] border-[#26180F]' : 'bg-[#6F523B] border-[#4A3222]'
+          }`}
+      />
+    </motion.button>
+  );
+}
+
