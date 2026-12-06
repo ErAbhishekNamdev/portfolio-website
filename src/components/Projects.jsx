@@ -158,12 +158,6 @@ export default function Projects() {
           transition={{ duration: 0.65 }}
           className="text-center mb-12"
         >
-          <span className={`inline-flex items-center gap-2 px-3.5 py-1 rounded-full border text-[11px] tracking-[2.5px] uppercase font-semibold ${dark
-            ? 'bg-[#00D4FF]/10 border-[#00D4FF]/30 text-[#00D4FF]'
-            : 'bg-sky-50 border-sky-200 text-[#0284C7]'
-            }`}>
-            Featured Work
-          </span>
           <h2 className="text-3xl sm:text-4xl lg:text-[42px] 2xl:text-5xl font-bold mt-3 font-inter tracking-tight leading-[1.15]">
             <span className={heading}>Selected </span>
             <span className="gradient-text-cyan-purple">Projects</span>
