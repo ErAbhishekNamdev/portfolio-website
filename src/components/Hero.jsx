@@ -12,6 +12,7 @@ import {
 } from "react-icons/fa";
 import { useTheme } from "../ThemeContext";
 import LaptopScreen from "./LaptopScreen";
+import FireworksCelebration from "./FireworksCelebration";
 
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -254,6 +255,21 @@ function Hero3DCanvas({ dark }) {
 
 export default function Hero() {
   const { dark, introPopupOpen } = useTheme();
+  const [welcomeBoom, setWelcomeBoom] = useState(false);
+  const wasIntroOpenRef = useRef(introPopupOpen);
+  const hasPlayedWelcomeBoomRef = useRef(false);
+
+  useEffect(() => {
+    const prevOpen = wasIntroOpenRef.current;
+    wasIntroOpenRef.current = introPopupOpen;
+    if (prevOpen && !introPopupOpen && !hasPlayedWelcomeBoomRef.current) {
+      hasPlayedWelcomeBoomRef.current = true;
+      setWelcomeBoom(true);
+      const timer = window.setTimeout(() => setWelcomeBoom(false), 1750);
+      return () => window.clearTimeout(timer);
+    }
+  }, [introPopupOpen]);
+
   const badgeText = useTyping(BADGE_MESSAGES, !introPopupOpen);
   const roleText = useTyping(ROLE_LINES, !introPopupOpen);
   const { line1Count, line2Count, isComplete: welcomeComplete, isTyping: welcomeTyping, speechFinished } = useWelcomeIntro(!introPopupOpen);
@@ -292,9 +308,12 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className={`relative min-h-0 md:min-h-screen flex flex-col justify-start overflow-hidden transition-colors duration-300 ${dark ? "bg-[#0A0D14]" : "bg-[#F8FAFC]"}`}
+      className={`relative min-h-0 flex flex-col justify-start overflow-hidden transition-colors duration-300 ${dark ? "bg-[#0A0D14]" : "bg-[#F8FAFC]"}`}
     >
       <Hero3DCanvas dark={dark} />
+
+      {/* Welcome Fireworks Celebration Once When Intro Popup Closes */}
+      <FireworksCelebration dark={dark} active={welcomeBoom} loop={false} zIndexClass="z-30" />
 
       {/* Grid */}
       <div className="absolute inset-0 pointer-events-none" style={{ backgroundImage: dark ? `linear-gradient(rgba(99,102,241,0.06) 1px,transparent 1px),linear-gradient(90deg,rgba(99,102,241,0.06) 1px,transparent 1px)` : "none", backgroundSize: "44px 44px" }} />
@@ -308,7 +327,7 @@ export default function Hero() {
       {!introPopupOpen && <StatusBadge dark={dark} badgeText={badgeText} />}
 
       {/* ── Main content ── */}
-      <div className="relative z-10 w-full flex flex-col justify-start py-4 max-md:pt-[94px] max-md:pb-4 md:pt-[118px] lg:pt-[114px] xl:pt-[118px] 2xl:pt-[122px] pb-10 md:pb-14 2xl:pb-16">
+      <div className="relative z-10 w-full flex flex-col justify-start pt-4 max-md:pt-[94px] max-md:pb-6 md:pt-[118px] lg:pt-[114px] xl:pt-[118px] 2xl:pt-[122px] pb-8 md:pb-10 2xl:pb-12">
         <div className="w-full max-w-container mx-auto px-4 md:px-6 2xl:px-12">
           <div className="w-full grid grid-cols-1 lg:grid-cols-[50%_50%] 2xl:grid-cols-[51%_49%] gap-6 lg:gap-8 2xl:gap-12 items-center">
 

@@ -506,19 +506,6 @@ export default function About() {
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           className="text-center"
         >
-          <motion.span
-            initial={{ opacity: 0, scale: 0.92 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className={`inline-flex items-center gap-2 px-3.5 py-1 rounded-full border text-[11px] tracking-[2.5px] uppercase font-semibold mb-3 ${dark
-              ? 'bg-[#00D4FF]/10 border-[#00D4FF]/25 text-[#00D4FF]'
-              : 'bg-sky-50 border-sky-200 text-[#0284C7]'
-              }`}
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-current animate-pulse" />
-            Engineer &amp; Problem Solver
-          </motion.span>
           <h2 className="text-3xl sm:text-4xl lg:text-[42px] 2xl:text-5xl font-bold font-inter tracking-tight leading-[1.15]">
             <span className={heading}>About </span>
             {/* <span className="gradient-text-cyan-purple">Me</span> */}
@@ -1199,11 +1186,10 @@ export default function About() {
                   href={activeGithub.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-bold transition-transform hover:scale-105 ${
-                    dark
-                      ? 'border-emerald-500/30 bg-emerald-500/15 text-emerald-400 hover:border-emerald-400/60'
-                      : 'border-emerald-200 bg-emerald-50 text-emerald-700 hover:border-emerald-300'
-                  }`}
+                  className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-bold transition-transform hover:scale-105 ${dark
+                    ? 'border-emerald-500/30 bg-emerald-500/15 text-emerald-400 hover:border-emerald-400/60'
+                    : 'border-emerald-200 bg-emerald-50 text-emerald-700 hover:border-emerald-300'
+                    }`}
                 >
                   <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
                   <span>{activeGithub.handle} ↗</span>
@@ -1219,9 +1205,8 @@ export default function About() {
                 </div>
 
                 <div
-                  className={`overflow-x-auto rounded-2xl border p-3 ${
-                    dark ? 'border-white/10 bg-[#0D1117]/90' : 'border-slate-200/90 bg-slate-50/90'
-                  }`}
+                  className={`overflow-x-auto rounded-2xl border p-3 ${dark ? 'border-white/10 bg-[#0D1117]/90' : 'border-slate-200/90 bg-slate-50/90'
+                    }`}
                 >
                   <div className="min-w-[390px] sm:min-w-0">
                     <div className={`mb-1.5 grid grid-cols-12 font-mono text-[9px] sm:text-[10px] ${subtext}`}>

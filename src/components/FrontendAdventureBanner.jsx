@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
 import { FaQuoteLeft } from 'react-icons/fa';
 import { useTheme } from '../ThemeContext';
+import FireworksCelebration from './FireworksCelebration';
 
 const ALL_DEV_QUOTES = [
   { text: 'First, solve the problem. Then, write the code.', author: 'John Johnson' },
@@ -300,7 +301,7 @@ function PixelCoderCat({ stepFrame }) {
   return (
     <svg
       viewBox="0 0 22 24"
-      className="w-16 h-[74px] sm:w-[74px] sm:h-[84px] drop-shadow-[0_4px_6px_rgba(0,0,0,0.32)]"
+      className="w-[70px] h-[78px] sm:w-[82px] sm:h-[92px] drop-shadow-[0_4px_6px_rgba(0,0,0,0.32)]"
       shapeRendering="crispEdges"
       aria-label="Cute pixel coder cat walking"
     >
@@ -426,7 +427,7 @@ function PixelChest({ dark, active }) {
       </motion.span>
       <svg
         viewBox="0 0 16 14"
-        className="w-10 h-9 sm:w-13 sm:h-11 drop-shadow-[0_4px_6px_rgba(0,0,0,0.35)]"
+        className="w-11 h-10 sm:w-14 sm:h-12 drop-shadow-[0_4px_6px_rgba(0,0,0,0.35)]"
         shapeRendering="crispEdges"
         aria-hidden="true"
       >
@@ -444,38 +445,340 @@ function PixelChest({ dark, active }) {
   );
 }
 
+function GreenCodeJourney({ dark }) {
+  const uid = dark ? 'dark' : 'light';
+  return (
+    <div
+      className="pointer-events-none select-none flex items-center justify-center"
+      aria-hidden="true"
+    >
+      <svg
+        viewBox="0 0 260 150"
+        className="w-[122px] h-[70px] sm:w-[196px] sm:h-[112px] lg:w-[228px] lg:h-[130px] overflow-visible"
+      >
+        <defs>
+          <radialGradient id={`meadowMist-${uid}`} cx="50%" cy="56%" r="50%">
+            <stop offset="0%" stopColor={dark ? '#4ADE80' : '#DCFCE7'} stopOpacity={dark ? '0.26' : '0.48'} />
+            <stop offset="65%" stopColor={dark ? '#16A34A' : '#86EFAC'} stopOpacity={dark ? '0.1' : '0.18'} />
+            <stop offset="100%" stopColor="#22C55E" stopOpacity="0" />
+          </radialGradient>
+
+          <linearGradient id={`padTop-${uid}`} x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#86EFAC" />
+            <stop offset="55%" stopColor="#22C55E" />
+            <stop offset="100%" stopColor="#15803D" />
+          </linearGradient>
+
+          <linearGradient id={`roadPath-${uid}`} x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#16A34A" />
+            <stop offset="50%" stopColor="#22C55E" />
+            <stop offset="100%" stopColor="#86EFAC" />
+          </linearGradient>
+
+          <linearGradient id={`peakLit-${uid}`} x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#BBF7D0" />
+            <stop offset="45%" stopColor="#4ADE80" />
+            <stop offset="100%" stopColor="#16A34A" />
+          </linearGradient>
+
+          <linearGradient id={`peakShade-${uid}`} x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#22C55E" />
+            <stop offset="100%" stopColor="#14532D" />
+          </linearGradient>
+        </defs>
+
+        {/* Soft luminous green hillside backdrop */}
+        <ellipse cx="132" cy="84" rx="116" ry="56" fill={`url(#meadowMist-${uid})`} />
+
+        {/* Orbiting dotted branch arcs around the S-curve (coding pipeline milestones) */}
+        <path
+          d="M 48 104 C 14 70, 32 34, 92 26"
+          fill="none"
+          stroke={dark ? '#86EFAC' : '#166534'}
+          strokeOpacity={dark ? '0.35' : '0.35'}
+          strokeWidth="1.4"
+          strokeDasharray="3 4"
+        />
+        <path
+          d="M 116 66 C 174 52, 226 84, 212 118 C 194 140, 118 140, 74 126"
+          fill="none"
+          stroke={dark ? '#86EFAC' : '#166534'}
+          strokeOpacity={dark ? '0.35' : '0.35'}
+          strokeWidth="1.4"
+          strokeDasharray="3 4"
+        />
+        <path
+          d="M 96 92 C 138 112, 198 110, 224 88"
+          fill="none"
+          stroke={dark ? '#4ADE80' : '#15803D'}
+          strokeOpacity={dark ? '0.3' : '0.28'}
+          strokeWidth="1.2"
+          strokeDasharray="2.5 3.5"
+        />
+
+        {/* 3D Sculpted Green Code Summit Peak */}
+        <g transform="translate(0, 2)">
+          {/* Mountain soft ground shadow */}
+          <ellipse cx="198" cy="64" rx="34" ry="8" fill={dark ? 'rgba(0,0,0,0.35)' : 'rgba(20,83,45,0.22)'} />
+          {/* Left lit emerald slope */}
+          <path
+            d="M 164 62 Q 186 52 198 20 L 201 66 Q 182 67 164 62 Z"
+            fill={`url(#peakLit-${uid})`}
+          />
+          {/* Right shaded forest slope */}
+          <path
+            d="M 198 20 Q 212 52 234 62 Q 216 68 201 66 Z"
+            fill={`url(#peakShade-${uid})`}
+          />
+          {/* Subtle ridge highlight */}
+          <path
+            d="M 198 20 L 194 42 L 201 58"
+            fill="none"
+            stroke="#ECFDF5"
+            strokeOpacity="0.6"
+            strokeWidth="1.3"
+            strokeLinecap="round"
+          />
+
+          {/* Flagpole + Waving Green Production Flag */}
+          <rect x="197" y="4" width="2.2" height="17" rx="1" fill={dark ? '#DCFCE7' : '#14532D'} />
+          <circle cx="198.1" cy="20" r="2.6" fill="#4ADE80" stroke={dark ? '#052E16' : '#14532D'} strokeWidth="1" />
+          <motion.path
+            d="M 199 4.5 Q 210 2.5 220 5.5 L 214 9.5 L 220 13.5 Q 210 11 199 13 Z"
+            fill="#22C55E"
+            stroke={dark ? '#ECFDF5' : '#14532D'}
+            strokeWidth="0.9"
+            animate={{ skewY: [0, -4, 2, 0] }}
+            transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
+            style={{ transformOrigin: '199px 9px' }}
+          />
+        </g>
+
+        {/* Smooth S-Curve Winding Pipeline Path (Extruded 3D edge + top gradient + glowing data pulse) */}
+        <path
+          d="M 68 119 C 122 126, 178 116, 166 93 C 154 71, 68 74, 82 54 C 95 36, 152 38, 180 56"
+          fill="none"
+          stroke={dark ? '#052E16' : '#14532D'}
+          strokeWidth="13"
+          strokeLinecap="round"
+          transform="translate(0, 3.5)"
+        />
+        <path
+          d="M 68 119 C 122 126, 178 116, 166 93 C 154 71, 68 74, 82 54 C 95 36, 152 38, 180 56"
+          fill="none"
+          stroke={`url(#roadPath-${uid})`}
+          strokeWidth="10.5"
+          strokeLinecap="round"
+        />
+        <motion.path
+          d="M 68 119 C 122 126, 178 116, 166 93 C 154 71, 68 74, 82 54 C 95 36, 152 38, 180 56"
+          fill="none"
+          stroke="#ECFDF5"
+          strokeOpacity="0.82"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          strokeDasharray="6 14"
+          animate={{ strokeDashoffset: [40, 0] }}
+          transition={{ duration: 2.4, repeat: Infinity, ease: 'linear' }}
+        />
+
+        {/* Milestone Nodes on Winding Curve & Orbit Branches */}
+        {[
+          { cx: 165, cy: 96, tag: '{}' },
+          { cx: 83, cy: 55, tag: '<>' },
+          { cx: 42, cy: 56, tag: 'git' },
+          { cx: 212, cy: 112, tag: '⚡' },
+        ].map((node, idx) => (
+          <g key={idx}>
+            <circle
+              cx={node.cx}
+              cy={node.cy}
+              r="7.5"
+              fill={dark ? '#064E3B' : '#DCFCE7'}
+              stroke="#22C55E"
+              strokeWidth="1.6"
+            />
+            <text
+              x={node.cx}
+              y={node.cy + 2.4}
+              textAnchor="middle"
+              fontSize="6.4"
+              fontWeight="800"
+              fontFamily="monospace"
+              fill={dark ? '#86EFAC' : '#14532D'}
+            >
+              {node.tag}
+            </text>
+          </g>
+        ))}
+
+        {/* Bottom-Left 3D Glowing Green Code Launch Platform (< />) */}
+        <g transform="translate(48, 114)">
+          <ellipse cx="0" cy="6" rx="30" ry="13.5" fill={dark ? 'rgba(0,0,0,0.4)' : 'rgba(20,83,45,0.25)'} />
+          <ellipse cx="0" cy="4" rx="28" ry="12.5" fill="#14532D" />
+          <ellipse cx="0" cy="0" rx="28" ry="12.5" fill={`url(#padTop-${uid})`} stroke="#BBF7D0" strokeWidth="1.1" />
+          <ellipse cx="0" cy="0" rx="19" ry="8" fill="#052E16" fillOpacity="0.35" />
+
+          {/* Glowing Floating Code Core Badge (</>) */}
+          <motion.g
+            animate={{ y: [-1, -4, -1] }}
+            transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
+          >
+            <rect
+              x="-11"
+              y="-9"
+              width="22"
+              height="13"
+              rx="3.5"
+              fill="#ECFDF5"
+              stroke="#16A34A"
+              strokeWidth="1.5"
+            />
+            <text
+              x="0"
+              y="0.5"
+              textAnchor="middle"
+              fontSize="7.8"
+              fontWeight="900"
+              fontFamily="monospace"
+              fill="#15803D"
+            >
+              &lt;/&gt;
+            </text>
+          </motion.g>
+        </g>
+      </svg>
+    </div>
+  );
+}
+
 function PixelSignpost({ stage, isActive, dark, onSelect }) {
+  const palette = isActive
+    ? dark
+      ? {
+          board: '#8B6242',
+          highlight: '#B0825B',
+          shadow: '#5C3D26',
+          border: '#FCD34D',
+          grain: '#6E4B30',
+          post: '#5F412B',
+          postHighlight: '#7E593D',
+          postBorder: '#26180F',
+          text: 'text-[#FEF3C7]',
+        }
+      : {
+          board: '#A87C56',
+          highlight: '#C79B74',
+          shadow: '#755236',
+          border: '#24140B',
+          grain: '#855E3E',
+          post: '#76563D',
+          postHighlight: '#967152',
+          postBorder: '#3B2516',
+          text: 'text-[#1E1008]',
+        }
+    : dark
+      ? {
+          board: '#6F4E35',
+          highlight: '#896346',
+          shadow: '#4C3320',
+          border: '#26180F',
+          grain: '#573B26',
+          post: '#543A26',
+          postHighlight: '#6D4D34',
+          postBorder: '#26180F',
+          text: 'text-[#FDE68A]/90',
+        }
+      : {
+          board: '#8F6B4D',
+          highlight: '#AF8868',
+          shadow: '#664830',
+          border: '#3B2516',
+          grain: '#725137',
+          post: '#6F523B',
+          postHighlight: '#8D6B4F',
+          postBorder: '#3B2516',
+          text: 'text-[#24140B]',
+        };
+
   return (
     <motion.button
       type="button"
       onClick={() => onSelect(stage.jumpPct)}
-      animate={{ y: isActive ? -3 : 0, scale: isActive ? 1.07 : 1 }}
-      whileHover={{ y: -4, scale: 1.08 }}
+      animate={{ y: isActive ? -3 : 0, scale: isActive ? 1.06 : 1 }}
+      whileHover={{ y: -4, scale: 1.07 }}
       whileTap={{ scale: 0.96 }}
       transition={{ type: 'spring', stiffness: 320, damping: 22 }}
       title={`${stage.title}: ${stage.detail}`}
-      className={`group absolute -translate-x-1/2 top-[44px] sm:top-[48px] z-20 flex flex-col items-center cursor-pointer focus:outline-none ${stage.positionClass}`}
+      className={`group absolute -translate-x-1/2 top-[40px] sm:top-[44px] z-20 flex flex-col items-center cursor-pointer focus:outline-none ${stage.positionClass}`}
     >
+      {/* Top wooden post finial knob */}
       <div
-        className={`px-2.5 sm:px-4 py-1 sm:py-1.5 border-2 font-mono text-[9px] sm:text-xs font-extrabold tracking-[1.5px] uppercase shadow-md transition-all duration-300 ${isActive
-          ? dark
-            ? 'bg-[#865E40] border-amber-300/80 text-[#FEF3C7] shadow-[0_0_14px_rgba(251,191,36,0.3)]'
-            : 'bg-[#A17855] border-[#1E1008] text-[#1E1008]'
-          : dark
-            ? 'bg-[#6E4D34] border-[#26180F] text-[#1C120B] group-hover:border-amber-300/60'
-            : 'bg-[#8B684C] border-[#4A3222] text-[#2C1810] group-hover:bg-[#9B7456]'
-          }`}
-        style={{
-          clipPath: 'polygon(0% 0%, 88% 0%, 100% 50%, 88% 100%, 0% 100%)',
-        }}
+        className="w-3 sm:w-3.5 h-2 sm:h-2.5 border-2 border-b-0"
+        style={{ backgroundColor: palette.post, borderColor: palette.postBorder }}
+        aria-hidden="true"
+      />
+
+      {/* Proper Wooden Arrow Signboard with Complete Outline & Wood Grain */}
+      <div
+        className={`relative w-[114px] h-[38px] sm:w-[152px] sm:h-[48px] flex items-center justify-center transition-all duration-300 ${
+          isActive && dark ? 'drop-shadow-[0_0_12px_rgba(251,191,36,0.32)]' : 'drop-shadow-[0_4px_4px_rgba(0,0,0,0.28)]'
+        }`}
       >
-        {stage.label}
+        <svg
+          viewBox="0 0 156 50"
+          className="absolute inset-0 w-full h-full"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          {/* Main arrow plank body */}
+          <polygon
+            points="3,3 122,3 152,25 122,47 3,47"
+            fill={palette.board}
+          />
+          {/* Top wood bevel highlight */}
+          <polygon
+            points="6,6 121,6 146,24 140,24 120,10 6,10"
+            fill={palette.highlight}
+          />
+          {/* Bottom wood bevel shadow */}
+          <polygon
+            points="6,44 121,44 146,26 140,26 120,40 6,40"
+            fill={palette.shadow}
+          />
+          {/* Subtle wood grain & post rivets */}
+          <rect x="14" y="13" width="16" height="2" fill={palette.grain} opacity="0.55" />
+          <rect x="86" y="34" width="22" height="2" fill={palette.grain} opacity="0.55" />
+          <rect x="11" y="14" width="3" height="3" fill={palette.postBorder} opacity="0.65" />
+          <rect x="11" y="33" width="3" height="3" fill={palette.postBorder} opacity="0.65" />
+          {/* Crisp continuous outer border including the angled arrow tip */}
+          <polygon
+            points="3,3 122,3 152,25 122,47 3,47"
+            fill="none"
+            stroke={palette.border}
+            strokeWidth="3.2"
+            strokeLinejoin="miter"
+          />
+        </svg>
+
+        <span
+          className={`relative z-10 pr-4 sm:pr-5 font-mono text-[10.5px] sm:text-[13px] font-extrabold tracking-[1.5px] uppercase leading-none transition-colors duration-300 ${palette.text}`}
+        >
+          {stage.label}
+        </span>
       </div>
 
+      {/* Wooden Support Post */}
       <div
-        className={`w-2 sm:w-2.5 h-10 sm:h-11 border-x-2 ${dark ? 'bg-[#543A26] border-[#26180F]' : 'bg-[#6F523B] border-[#4A3222]'
-          }`}
-      />
+        className="relative w-3 sm:w-3.5 h-11 sm:h-14 border-x-2"
+        style={{ backgroundColor: palette.post, borderColor: palette.postBorder }}
+        aria-hidden="true"
+      >
+        <div
+          className="absolute inset-y-0 left-0 w-1 opacity-75"
+          style={{ backgroundColor: palette.postHighlight }}
+        />
+      </div>
     </motion.button>
   );
 }
@@ -529,9 +832,12 @@ export default function FrontendAdventureBanner() {
       className={`relative w-full overflow-hidden transition-colors duration-300 ${dark ? 'bg-[#0B1221]' : 'bg-[#DDEAF2]'
         }`}
     >
+      {/* Full-Banner Fireworks & Crackers Celebration on Completing Step 3 (Deploy) */}
+      <FireworksCelebration dark={dark} active={walkPct >= 81} loop zIndexClass="z-40" />
+
       {/* SKY BACKDROP LAYER */}
       <div
-        className={`relative pt-8 md:pt-10 pb-6 sm:pb-7 ${dark
+        className={`relative pt-4 md:pt-6 pb-6 sm:pb-7 ${dark
           ? 'bg-gradient-to-b from-[#0A0D14] via-[#131C2E] to-[#233227]'
           : 'bg-gradient-to-b from-[#F8FAFC] via-[#E5F0F7] to-[#D8EAF4]'
           }`}
@@ -626,7 +932,7 @@ export default function FrontendAdventureBanner() {
       <div
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
-        className={`relative h-[192px] sm:h-[208px] w-full select-none ${dark
+        className={`relative h-[220px] sm:h-[246px] w-full select-none ${dark
           ? 'bg-gradient-to-b from-[#334623] via-[#3A5026] to-[#2B3D1C]'
           : 'bg-gradient-to-b from-[#91B568] via-[#84AA5B] to-[#749B4B]'
           }`}
@@ -639,6 +945,11 @@ export default function FrontendAdventureBanner() {
             }`}
           aria-hidden="true"
         />
+
+        {/* Green Coding Journey Peak & S-Curve Pipeline (inspired by green milestone trail) */}
+        <div className="pointer-events-none absolute left-[64.5%] -translate-x-1/2 top-[6px] sm:top-[6px] z-[4]">
+          <GreenCodeJourney dark={dark} />
+        </div>
 
         {/* Right-side Pixel Trees */}
         <div className="pointer-events-none absolute right-2 sm:right-10 -top-6 sm:-top-8 flex items-end gap-1 sm:gap-2 z-[5] opacity-95">
@@ -661,7 +972,7 @@ export default function FrontendAdventureBanner() {
 
         {/* Continuous Horizontal Pixel Stone Road */}
         <div
-          className={`absolute inset-x-0 top-[108px] sm:top-[116px] h-11 sm:h-12 border-y-2 z-10 overflow-hidden ${dark ? 'bg-[#63666D] border-[#26282E]' : 'bg-[#B2B7BE] border-[#888E96]'
+          className={`absolute inset-x-0 top-[128px] sm:top-[142px] h-12 sm:h-14 border-y-2 z-10 overflow-hidden ${dark ? 'bg-[#63666D] border-[#26282E]' : 'bg-[#B2B7BE] border-[#888E96]'
             }`}
           style={{
             boxShadow: dark ? 'inset 0 3px 0 rgba(0,0,0,0.28), inset 0 -3px 0 rgba(0,0,0,0.35)' : undefined,
@@ -673,14 +984,14 @@ export default function FrontendAdventureBanner() {
         />
 
         {/* Far-Right Live Treasure Chest */}
-        <div className="pointer-events-none absolute right-2 sm:right-8 top-[68px] sm:top-[74px] z-20">
+        <div className="pointer-events-none absolute right-2 sm:right-8 top-[86px] sm:top-[94px] z-20">
           <PixelChest dark={dark} active={activeStage.id === 'deploy'} />
         </div>
 
         {/* CUTE WALKING PIXEL CODER CAT MOVING FROM START TO END ACROSS ALL 3 STAGES */}
         <div
           style={{ left: `${boyLeftPercent}%` }}
-          className="absolute top-[60px] sm:top-[62px] z-20 flex items-end will-change-[left]"
+          className="absolute top-[74px] sm:top-[78px] z-30 flex items-end will-change-[left]"
         >
           <motion.div
             animate={{ y: paused ? 0 : [0, -3.5, 0] }}
@@ -691,7 +1002,7 @@ export default function FrontendAdventureBanner() {
 
             {/* Big 2-Line Retro RPG Speech Bubble */}
             <div
-              className={`absolute bottom-8 sm:bottom-9 px-4 sm:px-6 py-2.5 sm:py-3.5 border-[3px] font-mono text-xs sm:text-sm font-bold leading-snug text-center whitespace-nowrap ${walkPct > 68 ? 'right-full mr-3' : 'left-full ml-3'
+              className={`absolute bottom-9 sm:bottom-11 px-4 sm:px-6 py-2.5 sm:py-3.5 border-[3px] font-mono text-xs sm:text-sm font-bold leading-snug text-center whitespace-nowrap ${walkPct > 68 ? 'right-full mr-3' : 'left-full ml-3'
                 } ${dark
                   ? 'bg-white border-[#1F1814] text-[#1E140F] shadow-[6px_6px_0px_rgba(0,0,0,0.42)]'
                   : 'bg-white border-[#291C16] text-[#291C16] shadow-[6px_6px_0px_rgba(41,28,22,0.22)]'
