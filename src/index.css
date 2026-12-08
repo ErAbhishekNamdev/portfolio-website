@@ -619,6 +619,7 @@ html.light .skills-header-icon__svg {
   0% {
     background-position: 200% 50%;
   }
+
   100% {
     background-position: 0% 50%;
   }
@@ -639,6 +640,7 @@ html.light .skills-header-icon__svg {
   0% {
     transform: translate3d(-260px, 0, 0);
   }
+
   100% {
     transform: translate3d(calc(100vw + 260px), 0, 0);
   }
