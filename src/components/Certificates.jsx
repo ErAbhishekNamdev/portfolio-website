@@ -150,7 +150,6 @@ export default function Certificates() {
     <section id="certificates" className={`py-24 px-4 section-spotlight transition-colors duration-300 ${dark ? 'bg-[#0A0D14]' : 'bg-[#F4F6FB]'}`}>
       <div className="max-w-container mx-auto px-4 md:px-6 2xl:px-12">
         <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="text-center mb-14">
-          <span className={`text-xs tracking-[3px] uppercase font-semibold ${dark ? 'text-[#00D4FF]' : 'text-[#0284C7]'}`}>Credentials</span>
           <h2 className="text-3xl sm:text-4xl lg:text-[42px] 2xl:text-5xl font-bold mt-2 font-inter tracking-tight leading-[1.15]">
             <span className={heading}>Verified </span>
             <span className="gradient-text-cyan-purple">Certificates</span>
@@ -161,11 +160,10 @@ export default function Certificates() {
         <div className="relative">
           <button
             onClick={() => swiperRef.current?.slidePrev()}
-            className={`absolute -left-5 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full border flex items-center justify-center transition-all hidden lg:flex ${
-              dark
-                ? 'bg-[#111118] border-white/15 text-slate-200 hover:border-[#00D4FF] hover:text-[#00D4FF] shadow-lg shadow-black/40'
-                : 'bg-white border-slate-300 text-slate-700 hover:border-[#0284C7] hover:text-[#0284C7] shadow-md'
-            }`}
+            className={`absolute -left-5 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full border flex items-center justify-center transition-all hidden lg:flex ${dark
+              ? 'bg-[#111118] border-white/15 text-slate-200 hover:border-[#00D4FF] hover:text-[#00D4FF] shadow-lg shadow-black/40'
+              : 'bg-white border-slate-300 text-slate-700 hover:border-[#0284C7] hover:text-[#0284C7] shadow-md'
+              }`}
             aria-label="Previous Certificate"
           >
             <FaChevronLeft size={14} />
@@ -173,11 +171,10 @@ export default function Certificates() {
 
           <button
             onClick={() => swiperRef.current?.slideNext()}
-            className={`absolute -right-5 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full border flex items-center justify-center transition-all hidden lg:flex ${
-              dark
-                ? 'bg-[#111118] border-white/15 text-slate-200 hover:border-[#00D4FF] hover:text-[#00D4FF] shadow-lg shadow-black/40'
-                : 'bg-white border-slate-300 text-slate-700 hover:border-[#0284C7] hover:text-[#0284C7] shadow-md'
-            }`}
+            className={`absolute -right-5 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full border flex items-center justify-center transition-all hidden lg:flex ${dark
+              ? 'bg-[#111118] border-white/15 text-slate-200 hover:border-[#00D4FF] hover:text-[#00D4FF] shadow-lg shadow-black/40'
+              : 'bg-white border-slate-300 text-slate-700 hover:border-[#0284C7] hover:text-[#0284C7] shadow-md'
+              }`}
             aria-label="Next Certificate"
           >
             <FaChevronRight size={14} />
