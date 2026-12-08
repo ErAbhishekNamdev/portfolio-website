@@ -43,7 +43,6 @@ export default function Experience() {
     <section id="experience" className={`py-24 px-4 section-spotlight transition-colors duration-300 ${dark ? 'bg-[#0A0D14]' : 'bg-[#F4F6FB]'}`}>
       <div className="max-w-container mx-auto px-4 md:px-6 2xl:px-12">
         <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="text-center mb-16">
-          <span className={`text-xs tracking-[3px] uppercase font-semibold ${dark ? 'text-[#00D4FF]' : 'text-[#0284C7]'}`}>Career Path</span>
           <h2 className="text-3xl sm:text-4xl lg:text-[42px] 2xl:text-5xl font-bold mt-2 font-inter tracking-tight leading-[1.15]">
             <span className={heading}>Work </span>
             <span className="gradient-text-cyan-purple">Experience</span>
@@ -83,9 +82,8 @@ export default function Experience() {
                 <div className={`ml-14 md:ml-0 md:w-[46%] ${exp.side === 'right' ? 'md:ml-auto md:pl-8' : 'md:mr-auto md:pr-8'}`}>
                   <div className={`rounded-2xl p-6 border card-glow ${cardBg}`}>
                     <div className="flex items-center justify-between gap-2 flex-wrap mb-2">
-                      <span className={`text-xs font-bold px-3 py-1 rounded-full ${
-                        dark ? 'bg-[#00D4FF]/15 text-[#00D4FF]' : 'bg-[#0284C7]/15 text-[#0284C7]'
-                      }`}>
+                      <span className={`text-xs font-bold px-3 py-1 rounded-full ${dark ? 'bg-[#00D4FF]/15 text-[#00D4FF]' : 'bg-[#0284C7]/15 text-[#0284C7]'
+                        }`}>
                         {exp.date}
                       </span>
                       <span className={`text-xs font-semibold ${dark ? 'text-[#9B59FF]' : 'text-[#7C3AED]'}`}>
@@ -100,11 +98,10 @@ export default function Experience() {
                       {exp.tags.map((t) => (
                         <span
                           key={t}
-                          className={`px-3 py-1 rounded-full border text-xs font-fira font-medium ${
-                            dark
-                              ? 'bg-[#111118] border-white/10 text-slate-300'
-                              : 'bg-slate-100 border-slate-200 text-slate-800'
-                          }`}
+                          className={`px-3 py-1 rounded-full border text-xs font-fira font-medium ${dark
+                            ? 'bg-[#111118] border-white/10 text-slate-300'
+                            : 'bg-slate-100 border-slate-200 text-slate-800'
+                            }`}
                         >
                           {t}
                         </span>
@@ -115,11 +112,10 @@ export default function Experience() {
 
                 {/* Node Circle */}
                 <div
-                  className={`absolute left-6 md:left-1/2 top-6 -translate-x-1/2 w-11 h-11 rounded-full border-2 flex items-center justify-center text-lg z-10 transition-all duration-300 ${
-                    dark
-                      ? 'bg-[#0A0A14] border-[#00D4FF]/60 shadow-[0_0_20px_rgba(0,212,255,0.3)]'
-                      : 'bg-white border-[#0284C7]/60 shadow-md shadow-slate-200'
-                  }`}
+                  className={`absolute left-6 md:left-1/2 top-6 -translate-x-1/2 w-11 h-11 rounded-full border-2 flex items-center justify-center text-lg z-10 transition-all duration-300 ${dark
+                    ? 'bg-[#0A0A14] border-[#00D4FF]/60 shadow-[0_0_20px_rgba(0,212,255,0.3)]'
+                    : 'bg-white border-[#0284C7]/60 shadow-md shadow-slate-200'
+                    }`}
                 >
                   {exp.icon}
                 </div>
