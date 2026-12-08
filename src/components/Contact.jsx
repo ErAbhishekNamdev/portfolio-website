@@ -69,7 +69,6 @@ export default function Contact() {
 
       <div className="max-w-container mx-auto px-4 md:px-6 2xl:px-12 relative z-10">
         <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="text-center mb-14">
-          <span className={`text-xs tracking-[3px] uppercase font-semibold ${dark ? 'text-[#00D4FF]' : 'text-[#0284C7]'}`}>Get In Touch</span>
           <h2 className="text-3xl sm:text-4xl lg:text-[42px] 2xl:text-5xl font-bold mt-2 font-inter tracking-tight leading-[1.15]">
             <span className={heading}>Let's </span>
             <span className="gradient-text-cyan-purple">Connect</span>
@@ -111,7 +110,7 @@ export default function Contact() {
                 whileInView={{ opacity: 1 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.15 }}
-                className="flex w-full flex-wrap items-center justify-start gap-3.5 2xl:gap-5 perspective-[1000px]"
+                className="flex w-full flex-nowrap items-center justify-between gap-1.5 sm:justify-start sm:gap-3.5 2xl:gap-5 perspective-[1000px]"
               >
                 {SOCIALS.map((s, i) => (
                   <motion.a
@@ -131,7 +130,7 @@ export default function Contact() {
                     }}
                     whileHover={{ y: -10, scale: 1.28, rotateX: 20, rotateY: -18, rotateZ: 5 }}
                     whileTap={{ scale: 0.88 }}
-                    className="group relative flex h-11 w-11 xl:h-12 xl:w-12 2xl:h-15 2xl:w-15 items-center justify-center rounded-2xl text-[20px] xl:text-[22px] 2xl:text-[26px] text-white border transition-all duration-300 transform-gpu shadow-lg"
+                    className="group relative flex h-9 w-9 shrink-0 sm:h-11 sm:w-11 xl:h-12 xl:w-12 2xl:h-15 2xl:w-15 items-center justify-center rounded-xl sm:rounded-2xl text-[16px] sm:text-[20px] xl:text-[22px] 2xl:text-[26px] text-white border transition-all duration-300 transform-gpu shadow-lg"
                     style={{ background: s.bg, borderColor: s.border, boxShadow: `0 6px 18px ${s.glow}` }}
                     onMouseEnter={(e) => {
                       e.currentTarget.style.borderColor = s.hoverBorder;
