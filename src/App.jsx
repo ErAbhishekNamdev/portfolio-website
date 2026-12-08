@@ -11,6 +11,7 @@ import Services from './components/Services';
 import Testimonials from './components/Testimonials';
 import Certificates from './components/Certificates';
 import Contact from './components/Contact';
+import PromoShowcaseBanner from './components/PromoShowcaseBanner';
 import FrontendAdventureBanner from './components/FrontendAdventureBanner';
 import Footer from './components/Footer';
 
@@ -19,7 +20,7 @@ function HomePage() {
   return (
     <>
       <Hero />
-      <FrontendAdventureBanner />
+      <PromoShowcaseBanner />
       <About />
       <Projects />
       <Experience />
@@ -28,6 +29,7 @@ function HomePage() {
       <Testimonials />
       <Certificates />
       <Contact />
+      <FrontendAdventureBanner />
     </>
   );
 }
