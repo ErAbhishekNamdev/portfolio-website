@@ -212,7 +212,7 @@ const STAGES = [
     detail: 'UI/UX & Wireframes',
     bubbleLine1: 'UI/UX Design &',
     bubbleLine2: 'Wireframing >',
-    positionClass: 'left-[17%] sm:left-[18%]',
+    positionClass: 'left-[13%] sm:left-[18%]',
     jumpPct: 20,
     range: [0, 38],
   },
@@ -223,7 +223,7 @@ const STAGES = [
     detail: 'React, TS & Tailwind',
     bubbleLine1: 'Developed in',
     bubbleLine2: 'React & Next.js >',
-    positionClass: 'left-[50%]',
+    positionClass: 'left-[42%] sm:left-[50%]',
     jumpPct: 50,
     range: [38, 68],
   },
@@ -234,7 +234,7 @@ const STAGES = [
     detail: 'Fast Live Production',
     bubbleLine1: 'Deployed Live',
     bubbleLine2: '& Lightning Fast >',
-    positionClass: 'left-[80%] sm:left-[81%]',
+    positionClass: 'left-[70%] sm:left-[81%]',
     jumpPct: 78,
     range: [68, 101],
   },
@@ -710,18 +710,18 @@ function PixelSignpost({ stage, isActive, dark, onSelect }) {
       whileTap={{ scale: 0.96 }}
       transition={{ type: 'spring', stiffness: 320, damping: 22 }}
       title={`${stage.title}: ${stage.detail}`}
-      className={`group absolute -translate-x-1/2 top-[40px] sm:top-[44px] z-20 flex flex-col items-center cursor-pointer focus:outline-none ${stage.positionClass}`}
+      className={`group absolute -translate-x-1/2 top-[62px] sm:top-[44px] z-20 flex flex-col items-center cursor-pointer focus:outline-none ${stage.positionClass}`}
     >
       {/* Top wooden post finial knob */}
       <div
-        className="w-3 sm:w-3.5 h-2 sm:h-2.5 border-2 border-b-0"
+        className="w-2 sm:w-3.5 h-1.5 sm:h-2.5 border-2 border-b-0"
         style={{ backgroundColor: palette.post, borderColor: palette.postBorder }}
         aria-hidden="true"
       />
 
       {/* Proper Wooden Arrow Signboard with Complete Outline & Wood Grain */}
       <div
-        className={`relative w-[114px] h-[38px] sm:w-[152px] sm:h-[48px] flex items-center justify-center transition-all duration-300 ${
+        className={`relative w-[70px] h-[24px] sm:w-[132px] sm:h-[44px] md:w-[152px] md:h-[48px] flex items-center justify-center transition-all duration-300 ${
           isActive && dark ? 'drop-shadow-[0_0_12px_rgba(251,191,36,0.32)]' : 'drop-shadow-[0_4px_4px_rgba(0,0,0,0.28)]'
         }`}
       >
@@ -762,7 +762,7 @@ function PixelSignpost({ stage, isActive, dark, onSelect }) {
         </svg>
 
         <span
-          className={`relative z-10 pr-4 sm:pr-5 font-mono text-[10.5px] sm:text-[13px] font-extrabold tracking-[1.5px] uppercase leading-none transition-colors duration-300 ${palette.text}`}
+          className={`relative z-10 pr-2 sm:pr-4 md:pr-5 font-mono text-[7.5px] sm:text-[11.5px] md:text-[13px] font-extrabold tracking-[0.6px] sm:tracking-[1.5px] uppercase leading-none transition-colors duration-300 ${palette.text}`}
         >
           {stage.label}
         </span>
@@ -770,7 +770,7 @@ function PixelSignpost({ stage, isActive, dark, onSelect }) {
 
       {/* Wooden Support Post */}
       <div
-        className="relative w-3 sm:w-3.5 h-11 sm:h-14 border-x-2"
+        className="relative w-2 sm:w-3.5 h-8 sm:h-12 md:h-14 border-x-2"
         style={{ backgroundColor: palette.post, borderColor: palette.postBorder }}
         aria-hidden="true"
       >
@@ -910,7 +910,7 @@ export default function FrontendAdventureBanner() {
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             className="max-w-3xl mx-auto"
           >
-            <h2 className="text-3xl sm:text-4xl lg:text-[42px] 2xl:text-5xl font-bold font-inter tracking-tight leading-[1.15]">
+            <h2 className="text-2xl sm:text-4xl lg:text-[42px] 2xl:text-5xl font-bold font-inter tracking-tight leading-[1.15]">
               <span className={dark ? 'text-white' : 'text-[#0F172A]'}>Hire a </span>
               <span className="gradient-text-cyan-purple">Senior Frontend Developer</span>
             </h2>
@@ -947,16 +947,16 @@ export default function FrontendAdventureBanner() {
         />
 
         {/* Green Coding Journey Peak & S-Curve Pipeline (inspired by green milestone trail) */}
-        <div className="pointer-events-none absolute left-[64.5%] -translate-x-1/2 top-[6px] sm:top-[6px] z-[4]">
+        <div className="pointer-events-none absolute left-[64%] sm:left-[64.5%] -translate-x-1/2 top-[12px] sm:top-[6px] z-[4] scale-[0.65] sm:scale-90 md:scale-100 origin-top">
           <GreenCodeJourney dark={dark} />
         </div>
 
         {/* Right-side Pixel Trees */}
-        <div className="pointer-events-none absolute right-2 sm:right-10 -top-6 sm:-top-8 flex items-end gap-1 sm:gap-2 z-[5] opacity-95">
+        <div className="pointer-events-none absolute right-2 sm:right-10 -top-5 sm:-top-8 flex items-end gap-1 sm:gap-2 z-[5] opacity-95 scale-90 sm:scale-100 origin-bottom-right">
           <PixelTree dark={dark} />
           <PixelTree dark={dark} tall />
-          <PixelTree dark={dark} />
-          <PixelTree dark={dark} tall />
+          <span className="hidden sm:inline-flex"><PixelTree dark={dark} /></span>
+          <span className="hidden sm:inline-flex"><PixelTree dark={dark} tall /></span>
         </div>
 
         {/* 3 Clickable Wooden Pixel Signposts: DESIGN, DEVELOPED, DEPLOY */}
@@ -984,14 +984,14 @@ export default function FrontendAdventureBanner() {
         />
 
         {/* Far-Right Live Treasure Chest */}
-        <div className="pointer-events-none absolute right-2 sm:right-8 top-[86px] sm:top-[94px] z-20">
+        <div className="pointer-events-none absolute right-1.5 sm:right-8 top-[96px] sm:top-[94px] z-20 scale-[0.78] sm:scale-100 origin-bottom-right">
           <PixelChest dark={dark} active={activeStage.id === 'deploy'} />
         </div>
 
         {/* CUTE WALKING PIXEL CODER CAT MOVING FROM START TO END ACROSS ALL 3 STAGES */}
         <div
           style={{ left: `${boyLeftPercent}%` }}
-          className="absolute top-[74px] sm:top-[78px] z-30 flex items-end will-change-[left]"
+          className="absolute top-[84px] sm:top-[78px] z-30 flex items-end will-change-[left] scale-[0.84] sm:scale-100 origin-bottom-left"
         >
           <motion.div
             animate={{ y: paused ? 0 : [0, -3.5, 0] }}
@@ -1002,16 +1002,16 @@ export default function FrontendAdventureBanner() {
 
             {/* Big 2-Line Retro RPG Speech Bubble */}
             <div
-              className={`absolute bottom-9 sm:bottom-11 px-4 sm:px-6 py-2.5 sm:py-3.5 border-[3px] font-mono text-xs sm:text-sm font-bold leading-snug text-center whitespace-nowrap ${walkPct > 68 ? 'right-full mr-3' : 'left-full ml-3'
+              className={`absolute bottom-[46px] sm:bottom-11 px-2 sm:px-5 md:px-6 py-1 sm:py-3 border-2 sm:border-[3px] font-mono text-[8.5px] sm:text-xs md:text-sm font-bold leading-snug text-center whitespace-nowrap ${walkPct > 55 ? 'right-full mr-2 sm:mr-3' : 'left-full ml-2 sm:ml-3'
                 } ${dark
-                  ? 'bg-white border-[#1F1814] text-[#1E140F] shadow-[6px_6px_0px_rgba(0,0,0,0.42)]'
-                  : 'bg-white border-[#291C16] text-[#291C16] shadow-[6px_6px_0px_rgba(41,28,22,0.22)]'
+                  ? 'bg-white border-[#1F1814] text-[#1E140F] shadow-[3px_3px_0px_rgba(0,0,0,0.42)] sm:shadow-[6px_6px_0px_rgba(0,0,0,0.42)]'
+                  : 'bg-white border-[#291C16] text-[#291C16] shadow-[3px_3px_0px_rgba(41,28,22,0.22)] sm:shadow-[6px_6px_0px_rgba(41,28,22,0.22)]'
                 }`}
             >
               <span
-                className={`absolute bottom-4 w-3.5 h-3.5 rotate-45 ${walkPct > 68
-                  ? '-right-[9px] border-r-[3px] border-t-[3px]'
-                  : '-left-[9px] border-l-[3px] border-b-[3px]'
+                className={`absolute bottom-3 sm:bottom-4 w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 rotate-45 ${walkPct > 55
+                  ? '-right-[7px] sm:-right-[9px] border-r-2 sm:border-r-[3px] border-t-2 sm:border-t-[3px]'
+                  : '-left-[7px] sm:-left-[9px] border-l-2 sm:border-l-[3px] border-b-2 sm:border-b-[3px]'
                   } ${dark ? 'bg-white border-[#1F1814]' : 'bg-white border-[#291C16]'}`}
                 aria-hidden="true"
               />
