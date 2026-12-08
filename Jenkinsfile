@@ -6,8 +6,6 @@ pipeline {
     }
 
     environment {
-        NETLIFY_AUTH_TOKEN = credentials('NETLIFY_AUTH_TOKEN')
-        NETLIFY_SITE_ID = credentials('PORTFOLIO_WEBSITE')
         CI = 'true'
     }
 
@@ -15,7 +13,6 @@ pipeline {
         stage('Checkout') {
             steps {
                 echo 'Checking out source code...'
-                // Uses the configured branch from the Jenkins job (supports main or feature/portfolio)
                 checkout scm
             }
         }
@@ -47,10 +44,13 @@ pipeline {
         }
 
         stage('Deploy to Netlify') {
+            environment {
+                NETLIFY_AUTH_TOKEN = credentials('NETLIFY_AUTH_TOKEN')
+                NETLIFY_SITE_ID = credentials('PORTFOLIO_WEBSITE')
+            }
             steps {
                 echo 'Deploying website to Netlify...'
                 script {
-                    // NETLIFY_AUTH_TOKEN and NETLIFY_SITE_ID are read automatically from environment
                     if (isUnix()) {
                         sh 'npx --yes netlify-cli deploy --dir=dist --functions=netlify/functions --prod'
                     } else {
@@ -70,9 +70,9 @@ pipeline {
             echo 'Build or Deployment Failed!'
         }
 
-        always {
+        cleanup {
             echo 'Cleaning Jenkins workspace...'
-            cleanWs()
+            deleteDir()
         }
     }
 }
