@@ -286,24 +286,24 @@ export default function Skills() {
           </p>
 
           {/* Feature Pills Matching Uploaded Reference */}
-          <div className="flex items-center justify-center gap-3 sm:gap-4 mt-5 sm:mt-6 flex-wrap">
+          <div className="flex items-center justify-center gap-2 sm:gap-4 mt-5 sm:mt-6 flex-nowrap sm:flex-wrap">
             <div
-              className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-[13px] font-semibold transition-all duration-300 ${dark
+              className={`inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 sm:px-5 sm:py-2.5 rounded-full text-[11px] sm:text-[13px] font-semibold whitespace-nowrap transition-all duration-300 ${dark
                 ? 'bg-[#13192B]/90 border border-white/15 text-slate-100 shadow-[0_4px_20px_rgba(0,0,0,0.45)] backdrop-blur-md hover:border-cyan-400/40'
                 : 'bg-white border border-slate-200/60 text-slate-700 shadow-md shadow-slate-200/50'
                 }`}
             >
-              <span className="text-[#00D4FF] text-sm drop-shadow-[0_0_8px_rgba(0,212,255,0.7)]">✦</span>
+              <span className="text-[#00D4FF] text-xs sm:text-sm drop-shadow-[0_0_8px_rgba(0,212,255,0.7)]">✦</span>
               <span>Drag & Toss Physics</span>
             </div>
 
             <div
-              className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-[13px] font-semibold transition-all duration-300 ${dark
+              className={`inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 sm:px-5 sm:py-2.5 rounded-full text-[11px] sm:text-[13px] font-semibold whitespace-nowrap transition-all duration-300 ${dark
                 ? 'bg-[#13192B]/90 border border-white/15 text-slate-100 shadow-[0_4px_20px_rgba(0,0,0,0.45)] backdrop-blur-md hover:border-purple-400/40'
                 : 'bg-white border border-slate-200/60 text-slate-700 shadow-md shadow-slate-200/50'
                 }`}
             >
-              <span className="text-[#C084FC] text-xs drop-shadow-[0_0_8px_rgba(192,132,252,0.7)]">●</span>
+              <span className="text-[#C084FC] text-[10px] sm:text-xs drop-shadow-[0_0_8px_rgba(192,132,252,0.7)]">●</span>
               <span>50+ Tech Stack</span>
             </div>
           </div>
