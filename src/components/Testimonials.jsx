@@ -54,7 +54,6 @@ export default function Testimonials() {
     <section id="testimonials" className={`py-24 px-4 section-spotlight transition-colors duration-300 ${dark ? 'bg-[#0E131F]' : 'bg-[#F4F6FB]'}`}>
       <div className="max-w-container mx-auto px-4 md:px-6 2xl:px-12">
         <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="text-center mb-14">
-          <span className={`text-xs tracking-[3px] uppercase font-semibold ${dark ? 'text-[#00D4FF]' : 'text-[#0284C7]'}`}>Endorsements</span>
           <h2 className="text-3xl sm:text-4xl lg:text-[42px] 2xl:text-5xl font-bold mt-2 font-inter tracking-tight leading-[1.15]">
             <span className={heading}>Client </span>
             <span className="gradient-text-cyan-purple">Testimonials</span>
@@ -72,15 +71,14 @@ export default function Testimonials() {
               <button
                 key={i}
                 onClick={() => setActive(i)}
-                className={`flex items-center gap-3 px-4 py-2.5 rounded-xl border transition-all duration-300 shrink-0 ${
-                  isActive
-                    ? dark
-                      ? 'bg-[#111118] border-[#00D4FF]/60 shadow-[0_0_15px_rgba(0,212,255,0.2)]'
-                      : 'bg-white border-[#0284C7]/60 shadow-md'
-                    : dark
-                      ? 'bg-[#0A0A14]/80 border-white/10 hover:border-white/20'
-                      : 'bg-white/70 border-slate-200 hover:border-slate-300'
-                }`}
+                className={`flex items-center gap-3 px-4 py-2.5 rounded-xl border transition-all duration-300 shrink-0 ${isActive
+                  ? dark
+                    ? 'bg-[#111118] border-[#00D4FF]/60 shadow-[0_0_15px_rgba(0,212,255,0.2)]'
+                    : 'bg-white border-[#0284C7]/60 shadow-md'
+                  : dark
+                    ? 'bg-[#0A0A14]/80 border-white/10 hover:border-white/20'
+                    : 'bg-white/70 border-slate-200 hover:border-slate-300'
+                  }`}
               >
                 <div
                   className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold text-slate-950"
@@ -110,13 +108,12 @@ export default function Testimonials() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.1 }}
-                className={`border rounded-2xl p-7 transition-all duration-300 card-glow relative ${cardBg} ${
-                  isFeatured
-                    ? dark
-                      ? 'border-[#00D4FF]/40 shadow-[0_0_30px_rgba(0,212,255,0.12)]'
-                      : 'border-[#0284C7]/40 shadow-lg shadow-slate-200'
-                    : ''
-                }`}
+                className={`border rounded-2xl p-7 transition-all duration-300 card-glow relative ${cardBg} ${isFeatured
+                  ? dark
+                    ? 'border-[#00D4FF]/40 shadow-[0_0_30px_rgba(0,212,255,0.12)]'
+                    : 'border-[#0284C7]/40 shadow-lg shadow-slate-200'
+                  : ''
+                  }`}
               >
                 <FaQuoteLeft className={`text-3xl mb-4 ${dark ? 'text-[#00D4FF]/40' : 'text-[#0284C7]/40'}`} />
 
