@@ -195,21 +195,21 @@ export default function Projects() {
                         }`}
                     >
                       {/* Traffic lights */}
-                      <div className="flex items-center gap-1.5 shrink-0">
-                        <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#FF5F56] inline-block" />
-                        <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#FFBD2E] inline-block" />
-                        <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#27C93F] inline-block" />
+                      <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
+                        <span className="w-2 h-2 sm:w-3 sm:h-3 rounded-full bg-[#FF5F56] inline-block" />
+                        <span className="w-2 h-2 sm:w-3 sm:h-3 rounded-full bg-[#FFBD2E] inline-block" />
+                        <span className="w-2 h-2 sm:w-3 sm:h-3 rounded-full bg-[#27C93F] inline-block" />
                       </div>
 
                       {/* Address Bar with Live Pill */}
                       <div
-                        className={`flex-1 max-w-[260px] sm:max-w-[360px] flex items-center justify-between gap-2 px-3 py-1 rounded-lg border text-[11px] font-fira select-none ${dark
+                        className={`min-w-0 flex-1 max-w-[190px] sm:max-w-[360px] flex items-center justify-between gap-1.5 sm:gap-2 px-2 sm:px-3 py-0.5 sm:py-1 rounded-md sm:rounded-lg border text-[9.5px] sm:text-[11px] font-fira select-none ${dark
                           ? 'bg-[#0B1120] border-white/15 text-slate-200'
                           : 'bg-white border-slate-200 text-slate-600'
                           }`}
                       >
-                        <span className="flex items-center gap-1.5 min-w-0">
-                          <FaLock className="text-[9px] text-emerald-400 shrink-0" />
+                        <span className="flex items-center gap-1 sm:gap-1.5 min-w-0">
+                          <FaLock className="text-[8px] sm:text-[9px] text-emerald-400 shrink-0" />
                           <span className="truncate">
                             {isLive
                               ? p.live.replace('https://', '').replace(/\/$/, '')
@@ -217,7 +217,7 @@ export default function Projects() {
                           </span>
                         </span>
                         {isLive ? (
-                          <span className={`inline-flex items-center gap-1 shrink-0 rounded px-1.5 py-0.5 text-[9px] font-bold tracking-wider uppercase ${dark
+                          <span className={`inline-flex items-center gap-1 shrink-0 rounded px-1 sm:px-1.5 py-0.5 text-[8px] sm:text-[9px] font-bold tracking-wider uppercase ${dark
                             ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30'
                             : 'bg-emerald-500/15 text-emerald-600'
                             }`}>
@@ -225,25 +225,25 @@ export default function Projects() {
                             Live
                           </span>
                         ) : (
-                          <span className={`shrink-0 text-[9px] font-bold tracking-wider uppercase opacity-70 ${mutedSubtext}`}>
+                          <span className={`shrink-0 text-[8px] sm:text-[9px] font-bold tracking-wider uppercase opacity-70 ${mutedSubtext}`}>
                             UI
                           </span>
                         )}
                       </div>
 
                       {/* Header Actions: Fullscreen Preview + External Link */}
-                      <div className="flex items-center gap-1.5 shrink-0">
+                      <div className="flex items-center gap-0.5 sm:gap-1.5 shrink-0">
                         <button
                           type="button"
                           onClick={() => setZoomProject(p)}
                           title="Expand Screenshot"
                           aria-label={`Expand ${p.title} preview`}
-                          className={`p-1.5 rounded-md transition-colors ${dark
+                          className={`p-1 sm:p-1.5 rounded-md transition-colors ${dark
                             ? 'text-slate-300 hover:text-white hover:bg-white/10'
                             : 'text-slate-500 hover:text-slate-900 hover:bg-slate-200/70'
                             }`}
                         >
-                          <FaExpand className="text-[11px]" />
+                          <FaExpand className="text-[10px] sm:text-[11px]" />
                         </button>
                         <a
                           href={isLive ? p.live : githubUrl}
@@ -251,12 +251,12 @@ export default function Projects() {
                           rel="noopener noreferrer"
                           title={isLive ? 'Open Live Site' : 'Open GitHub Repository'}
                           aria-label={isLive ? `Open ${p.title} live site` : `Open ${p.title} repository`}
-                          className={`p-1.5 rounded-md transition-colors ${dark
+                          className={`p-1 sm:p-1.5 rounded-md transition-colors ${dark
                             ? 'text-slate-300 hover:text-[#00D4FF] hover:bg-white/10'
                             : 'text-slate-500 hover:text-[#0284C7] hover:bg-slate-200/70'
                             }`}
                         >
-                          <FaExternalLinkAlt className="text-[11px]" />
+                          <FaExternalLinkAlt className="text-[10px] sm:text-[11px]" />
                         </a>
                       </div>
                     </div>
