@@ -9,17 +9,9 @@ export default function ServicePackages({ dark }) {
       {/* Packages */}
       <div>
         <header className="mx-auto mb-8 max-w-xl 2xl:max-w-2xl text-center">
-          <p
-            className={`mb-2 text-[11px] font-semibold uppercase tracking-[0.2em] ${
-              dark ? 'text-sky-400' : 'text-sky-700'
-            }`}
-          >
-            Packages
-          </p>
           <h3
-            className={`font-inter text-xl font-bold tracking-tight sm:text-2xl 2xl:text-3xl ${
-              dark ? 'text-white' : 'text-slate-900'
-            }`}
+            className={`font-inter text-xl font-bold tracking-tight sm:text-2xl 2xl:text-3xl ${dark ? 'text-white' : 'text-slate-900'
+              }`}
           >
             Bundled delivery, clear scope
           </h3>
@@ -32,35 +24,38 @@ export default function ServicePackages({ dark }) {
           {PACKAGES.map((pkg) => (
             <div
               key={pkg.id}
-              className={`relative flex flex-col rounded-2xl border p-5 transition-colors duration-300 ${
-                pkg.popular
-                  ? dark
-                    ? 'border-sky-400/45 bg-gradient-to-b from-sky-500/10 to-[#0C121C]'
-                    : 'border-sky-400 bg-gradient-to-b from-sky-50 to-white'
-                  : dark
-                    ? 'border-white/[0.08] bg-[#0C121C]'
-                    : 'border-slate-200 bg-white'
-              }`}
+              className={`relative flex flex-col overflow-hidden rounded-2xl border p-5 transition-all duration-300 hover:-translate-y-1 ${pkg.popular
+                ? dark
+                  ? 'border-sky-400/50 bg-gradient-to-b from-sky-500/15 via-[#131C30] to-[#0B101B] shadow-[0_14px_36px_rgba(14,165,233,0.16)]'
+                  : 'border-sky-400 bg-gradient-to-b from-sky-50/90 to-white shadow-[0_14px_34px_rgba(14,165,233,0.12)]'
+                : dark
+                  ? 'border-white/[0.1] bg-gradient-to-b from-[#131C30]/95 to-[#0B101B]/98 shadow-[0_10px_28px_rgba(0,0,0,0.35)] hover:border-white/25'
+                  : 'border-slate-200/90 bg-white shadow-[0_6px_22px_rgba(15,23,42,0.05)] hover:border-slate-300'
+                }`}
             >
+              {pkg.popular && (
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-[2.5px] bg-gradient-to-r from-sky-400 via-cyan-400 to-indigo-400"
+                />
+              )}
               <div className="mb-3 flex items-center justify-between gap-2">
                 <span
-                  className={`text-[10px] font-bold uppercase tracking-[0.14em] ${
-                    pkg.popular
-                      ? dark
-                        ? 'text-sky-300'
-                        : 'text-sky-700'
-                      : dark
-                        ? 'text-slate-500'
-                        : 'text-slate-400'
-                  }`}
+                  className={`text-[10px] font-bold uppercase tracking-[0.14em] ${pkg.popular
+                    ? dark
+                      ? 'text-sky-300'
+                      : 'text-sky-700'
+                    : dark
+                      ? 'text-slate-500'
+                      : 'text-slate-400'
+                    }`}
                 >
                   {pkg.badge}
                 </span>
                 {pkg.popular && (
                   <span
-                    className={`rounded-md px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide ${
-                      dark ? 'bg-sky-400 text-slate-950' : 'bg-sky-600 text-white'
-                    }`}
+                    className={`rounded-md px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide ${dark ? 'bg-sky-400 text-slate-950' : 'bg-sky-600 text-white'
+                      }`}
                   >
                     Popular
                   </span>
@@ -71,9 +66,8 @@ export default function ServicePackages({ dark }) {
                 {pkg.name}
               </h4>
               <p
-                className={`mt-1.5 font-mono text-sm font-semibold ${
-                  dark ? 'text-sky-400' : 'text-sky-700'
-                }`}
+                className={`mt-1.5 font-mono text-sm font-semibold ${dark ? 'text-sky-400' : 'text-sky-700'
+                  }`}
               >
                 {pkg.price}
               </p>
@@ -96,15 +90,14 @@ export default function ServicePackages({ dark }) {
 
               <a
                 href="/#contact"
-                className={`mt-auto block rounded-xl py-2.5 text-center text-[12px] font-bold transition ${
-                  pkg.popular
-                    ? dark
-                      ? 'bg-sky-400 text-slate-950 hover:bg-sky-300'
-                      : 'bg-sky-600 text-white hover:bg-sky-500'
-                    : dark
-                      ? 'bg-white/[0.06] text-white hover:bg-white/10'
-                      : 'bg-slate-100 text-slate-800 hover:bg-slate-200'
-                }`}
+                className={`mt-auto block rounded-xl py-2.5 text-center text-[12px] font-bold transition ${pkg.popular
+                  ? dark
+                    ? 'bg-sky-400 text-slate-950 hover:bg-sky-300'
+                    : 'bg-sky-600 text-white hover:bg-sky-500'
+                  : dark
+                    ? 'bg-white/[0.06] text-white hover:bg-white/10'
+                    : 'bg-slate-100 text-slate-800 hover:bg-slate-200'
+                  }`}
               >
                 Select package
               </a>
@@ -117,16 +110,14 @@ export default function ServicePackages({ dark }) {
       <div className="grid gap-8 lg:grid-cols-[minmax(0,280px)_minmax(0,1fr)] lg:gap-12">
         <header className="lg:pt-1">
           <p
-            className={`mb-2 text-[11px] font-semibold uppercase tracking-[0.2em] ${
-              dark ? 'text-sky-400' : 'text-sky-700'
-            }`}
+            className={`mb-2 text-[11px] font-semibold uppercase tracking-[0.2em] ${dark ? 'text-sky-400' : 'text-sky-700'
+              }`}
           >
             FAQ
           </p>
           <h3
-            className={`font-inter text-xl font-bold tracking-tight sm:text-2xl ${
-              dark ? 'text-white' : 'text-slate-900'
-            }`}
+            className={`font-inter text-xl font-bold tracking-tight sm:text-2xl ${dark ? 'text-white' : 'text-slate-900'
+              }`}
           >
             Before you reach out
           </h3>
@@ -184,17 +175,15 @@ function CtaStrip({ dark }) {
 
   return (
     <div
-      className={`flex flex-col items-start justify-between gap-6 rounded-2xl border px-5 py-6 sm:flex-row sm:items-center sm:px-7 sm:py-7 ${
-        dark
-          ? 'border-sky-400/20 bg-gradient-to-r from-sky-500/[0.08] via-[#0C121C] to-[#0C121C]'
-          : 'border-sky-200 bg-gradient-to-r from-sky-50 via-white to-white'
-      }`}
+      className={`flex flex-col items-start justify-between gap-6 rounded-2xl border px-5 py-6 sm:flex-row sm:items-center sm:px-7 sm:py-7 ${dark
+        ? 'border-sky-400/20 bg-gradient-to-r from-sky-500/[0.08] via-[#0C121C] to-[#0C121C]'
+        : 'border-sky-200 bg-gradient-to-r from-sky-50 via-white to-white'
+        }`}
     >
       <div className="max-w-lg">
         <h3
-          className={`font-inter text-lg font-bold tracking-tight sm:text-xl ${
-            dark ? 'text-white' : 'text-slate-900'
-          }`}
+          className={`font-inter text-lg font-bold tracking-tight sm:text-xl ${dark ? 'text-white' : 'text-slate-900'
+            }`}
         >
           Let&apos;s build something that converts
         </h3>
@@ -206,11 +195,10 @@ function CtaStrip({ dark }) {
       <div className="flex flex-wrap items-center gap-2.5">
         <a
           href="/#contact"
-          className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-[13px] font-bold transition ${
-            dark
-              ? 'bg-sky-400 text-slate-950 hover:bg-sky-300'
-              : 'bg-sky-600 text-white hover:bg-sky-500'
-          }`}
+          className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-[13px] font-bold transition ${dark
+            ? 'bg-sky-400 text-slate-950 hover:bg-sky-300'
+            : 'bg-sky-600 text-white hover:bg-sky-500'
+            }`}
         >
           Start a project
           <FaArrowRight className="text-[10px]" />
@@ -219,11 +207,10 @@ function CtaStrip({ dark }) {
           href="https://wa.me/917024073871"
           target="_blank"
           rel="noreferrer"
-          className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-[13px] font-semibold transition ${
-            dark
-              ? 'border-white/12 text-white hover:bg-white/[0.06]'
-              : 'border-slate-200 text-slate-800 hover:bg-slate-50'
-          }`}
+          className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-[13px] font-semibold transition ${dark
+            ? 'border-white/12 text-white hover:bg-white/[0.06]'
+            : 'border-slate-200 text-slate-800 hover:bg-slate-50'
+            }`}
         >
           <FaWhatsapp className="text-emerald-500" />
           WhatsApp
@@ -231,11 +218,10 @@ function CtaStrip({ dark }) {
         <button
           type="button"
           onClick={copyEmail}
-          className={`inline-flex items-center rounded-xl border px-4 py-2.5 text-[13px] font-medium transition ${
-            dark
-              ? 'border-white/12 text-slate-300 hover:text-white'
-              : 'border-slate-200 text-slate-600 hover:text-slate-900'
-          }`}
+          className={`inline-flex items-center rounded-xl border px-4 py-2.5 text-[13px] font-medium transition ${dark
+            ? 'border-white/12 text-slate-300 hover:text-white'
+            : 'border-slate-200 text-slate-600 hover:text-slate-900'
+            }`}
         >
           {copied ? 'Copied' : 'Copy email'}
         </button>
