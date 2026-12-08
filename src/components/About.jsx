@@ -61,6 +61,41 @@ const skillsMatrix = [
   { name: 'Machine Learning Basics', category: 'AI & Core CS', icon: <FaCubes className="text-pink-400" />, level: '78%' },
 ];
 
+const SKILL_CATEGORY_STYLES = {
+  'Frontend & UI': {
+    darkAccent: '#38BDF8',
+    lightAccent: '#0284C7',
+    barDark: 'from-cyan-400 via-sky-400 to-blue-500',
+    barLight: 'from-sky-500 via-blue-500 to-indigo-500',
+    badgeDark: 'bg-sky-500/15 text-sky-300 border-sky-400/30',
+    badgeLight: 'bg-sky-50 text-sky-700 border-sky-200',
+  },
+  'Backend & APIs': {
+    darkAccent: '#34D399',
+    lightAccent: '#059669',
+    barDark: 'from-emerald-400 via-teal-400 to-cyan-400',
+    barLight: 'from-emerald-500 via-teal-500 to-cyan-600',
+    badgeDark: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30',
+    badgeLight: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+  },
+  'Cloud & DevOps': {
+    darkAccent: '#FB923C',
+    lightAccent: '#EA580C',
+    barDark: 'from-amber-400 via-orange-400 to-rose-400',
+    barLight: 'from-amber-500 via-orange-500 to-rose-500',
+    badgeDark: 'bg-orange-500/15 text-orange-300 border-orange-400/30',
+    badgeLight: 'bg-orange-50 text-orange-700 border-orange-200',
+  },
+  'AI & Core CS': {
+    darkAccent: '#A78BFA',
+    lightAccent: '#7C3AED',
+    barDark: 'from-violet-400 via-purple-400 to-pink-400',
+    barLight: 'from-violet-500 via-purple-500 to-fuchsia-500',
+    badgeDark: 'bg-violet-500/15 text-violet-300 border-violet-400/30',
+    badgeLight: 'bg-violet-50 text-violet-700 border-violet-200',
+  },
+};
+
 const stackItems = [
   {
     icon: FaReact,
@@ -1319,26 +1354,35 @@ export default function About() {
           {/* 4. CORE COMPETENCIES & TECHNICAL SKILLS FILTER (HIDDEN ON MOBILE SCREEN DEVICES) */}
           <motion.div
             ref={skillsSectionRef}
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            className="hidden sm:block col-span-12 bento-card hover:!transform-none rounded-3xl p-6 md:p-8"
+            transition={{ duration: 0.6 }}
+            className={`hidden sm:block col-span-12 rounded-2xl p-5 md:p-6 border transition-colors duration-300 ${
+              dark
+                ? 'bg-[#0B1120]/95 border-white/10'
+                : 'bg-white border-slate-200/90 shadow-sm'
+            }`}
           >
-            <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+            <div className={`flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b ${dark ? 'border-white/[0.08]' : 'border-slate-200/80'}`}>
               <div>
-                <h3 className={`text-base md:text-lg font-bold font-inter tracking-tight flex items-center gap-2.5 ${heading}`}>
-                  <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
-                  <span>Core Competencies &amp; Technical Skills</span>
+                <h3 className={`text-base md:text-lg font-bold font-inter tracking-tight ${heading}`}>
+                  Core Competencies &amp; Technical Skills
                 </h3>
-                <p className={`text-xs mt-1 ${subtext}`}>
-                  Explore Abhishek&apos;s technical toolkit filtered by specialization
+                <p className={`text-xs mt-0.5 ${subtext}`}>
+                  Technical toolkit filtered by specialization
                 </p>
               </div>
 
-              {/* Filter Pills with Smooth Sliding Active Pill */}
+              {/* Clean Segmented Filter Pills */}
               <LayoutGroup id="about-skills-filter-group">
-                <div className={`flex flex-wrap items-center gap-1 p-1 rounded-xl shrink-0 max-w-full ${dark ? 'bg-[#0D1117] border border-[#30363D]' : 'bg-slate-200/70 border border-slate-300'}`}>
+                <div
+                  className={`flex flex-wrap items-center gap-1 p-1 rounded-xl shrink-0 max-w-full border ${
+                    dark
+                      ? 'bg-white/[0.03] border-white/10'
+                      : 'bg-slate-100 border-slate-200/80'
+                  }`}
+                >
                   {skillCategories.map(cat => {
                     const isActive = selectedSkillCategory === cat;
                     return (
@@ -1346,23 +1390,25 @@ export default function About() {
                         key={cat}
                         type="button"
                         onClick={() => setSelectedSkillCategory(cat)}
-                        className={`relative px-2.5 sm:px-3 py-1.5 rounded-lg text-[10px] sm:text-xs font-mono whitespace-nowrap transition-colors duration-200 ${isActive
-                          ? dark
-                            ? 'text-white font-bold'
-                            : 'text-sky-700 font-bold'
-                          : dark
-                            ? 'text-[#8B949E] hover:text-white font-medium'
-                            : 'text-slate-500 hover:text-slate-800 font-medium'
-                          }`}
+                        className={`relative px-2.5 sm:px-3 py-1.5 rounded-lg text-[10px] sm:text-xs font-medium whitespace-nowrap transition-colors duration-200 ${
+                          isActive
+                            ? dark
+                              ? 'text-white font-semibold'
+                              : 'text-slate-900 font-semibold'
+                            : dark
+                              ? 'text-slate-400 hover:text-slate-200'
+                              : 'text-slate-500 hover:text-slate-900'
+                        }`}
                       >
                         {isActive && (
                           <motion.span
                             layoutId="aboutSkillFilterPill"
                             transition={{ type: 'spring', stiffness: 450, damping: 34 }}
-                            className={`absolute inset-0 rounded-lg ${dark
-                              ? 'bg-gradient-to-r from-cyan-500 to-blue-600 shadow-[0_0_12px_rgba(6,182,212,0.4)]'
-                              : 'bg-white shadow-sm border border-sky-200'
-                              }`}
+                            className={`absolute inset-0 rounded-lg ${
+                              dark
+                                ? 'bg-white/[0.12] border border-white/15'
+                                : 'bg-white shadow-sm border border-slate-200/80'
+                            }`}
                           />
                         )}
                         <span className="relative z-10">{cat}</span>
@@ -1373,58 +1419,59 @@ export default function About() {
               </LayoutGroup>
             </div>
 
-            {/* Filtered Skill Grid with Clean Wait-Transition, Animated Progress Bars & Hover Shimmer */}
+            {/* Clean Minimal Skill Grid */}
             <AnimatePresence mode="wait">
               <motion.div
                 key={selectedSkillCategory}
-                initial={{ opacity: 0, y: 8 }}
+                initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-                className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4"
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+                className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3"
               >
                 {filteredSkills.map((s, idx) => (
                   <motion.div
                     key={s.name}
-                    initial={{ opacity: 0, y: 12, scale: 0.96 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    transition={{ type: 'spring', stiffness: 320, damping: 25, delay: idx * 0.03 }}
-                    whileHover={{ y: -3 }}
-                    className={`group relative overflow-hidden p-3.5 rounded-2xl border flex flex-col justify-between gap-3 transition-colors duration-200 ${innerBg}`}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.25, delay: idx * 0.025 }}
+                    className={`group p-3.5 rounded-xl border flex flex-col justify-between gap-3 transition-colors duration-200 ${
+                      dark
+                        ? 'bg-white/[0.03] border-white/[0.08] hover:bg-white/[0.05] hover:border-white/20'
+                        : 'bg-slate-50/70 border-slate-200/80 hover:bg-white hover:border-slate-300'
+                    }`}
                   >
-                    {/* Hover Light Shimmer Sweep */}
-                    <span
-                      aria-hidden="true"
-                      className={`pointer-events-none absolute inset-y-0 left-0 w-1/2 -translate-x-[150%] skew-x-[-20deg] bg-gradient-to-r from-transparent ${dark ? 'via-white/10' : 'via-white/60'} to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[260%]`}
-                    />
-
-                    <div className="relative z-10 flex items-center gap-2.5">
-                      <div className={`text-lg sm:text-xl p-2 sm:p-2.5 rounded-xl border shrink-0 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6 ${dark ? 'bg-slate-500/10 border-slate-500/20' : 'bg-white border-slate-200 shadow-sm'}`}>
-                        {s.icon}
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-start justify-between gap-1.5">
-                          <h4 className={`text-xs xl:text-[13px] font-bold leading-snug ${heading}`}>{s.name}</h4>
-                          <span className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded shrink-0 ${dark ? 'bg-cyan-500/15 text-cyan-300' : 'bg-sky-100 text-sky-700'}`}>
-                            {s.level}
-                          </span>
+                    <div className="flex items-center justify-between gap-2.5">
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <div
+                          className={`text-base sm:text-lg w-8 h-8 rounded-lg border flex items-center justify-center shrink-0 ${
+                            dark
+                              ? 'bg-white/[0.04] border-white/10'
+                              : 'bg-white border-slate-200/90 shadow-sm'
+                          }`}
+                        >
+                          {s.icon}
                         </div>
-                        <span className={`text-[10px] block font-mono mt-0.5 truncate ${subtext}`}>
-                          {s.category}
-                        </span>
+                        <h4 className={`text-xs xl:text-[13px] font-semibold leading-snug truncate ${heading}`}>
+                          {s.name}
+                        </h4>
                       </div>
+                      <span
+                        className={`text-[11px] font-mono font-semibold shrink-0 tabular-nums ${
+                          dark ? 'text-slate-300' : 'text-slate-600'
+                        }`}
+                      >
+                        {s.level}
+                      </span>
                     </div>
 
-                    {/* Animated Proficiency Progress Bar */}
-                    <div className={`relative z-10 w-full h-1.5 rounded-full overflow-hidden ${dark ? 'bg-slate-800/90' : 'bg-slate-200/80'}`}>
+                    {/* Clean Progress Bar */}
+                    <div className={`w-full h-1.5 rounded-full overflow-hidden ${dark ? 'bg-white/[0.08]' : 'bg-slate-200/80'}`}>
                       <motion.div
                         initial={{ width: 0 }}
                         animate={{ width: skillsInView ? s.level : 0 }}
-                        transition={{ duration: 0.75, delay: 0.06 + idx * 0.035, ease: [0.22, 1, 0.36, 1] }}
-                        className={`h-full rounded-full ${dark
-                          ? 'bg-gradient-to-r from-[#00D4FF] via-[#3B82F6] to-[#9B59FF]'
-                          : 'bg-gradient-to-r from-[#0284C7] via-[#4F46E5] to-[#7C3AED]'
-                          }`}
+                        transition={{ duration: 0.7, delay: 0.05 + idx * 0.03, ease: [0.22, 1, 0.36, 1] }}
+                        className={`h-full rounded-full ${dark ? 'bg-sky-400' : 'bg-sky-600'}`}
                       />
                     </div>
                   </motion.div>
