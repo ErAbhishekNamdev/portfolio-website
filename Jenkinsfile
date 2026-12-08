@@ -1,4 +1,3 @@
-
 pipeline {
     agent any
 
@@ -9,46 +8,55 @@ pipeline {
     environment {
         NETLIFY_AUTH_TOKEN = credentials('NETLIFY_AUTH_TOKEN')
         NETLIFY_SITE_ID = credentials('PORTFOLIO_WEBSITE')
+        CI = 'true'
     }
 
     stages {
-
         stage('Checkout') {
             steps {
                 echo 'Checking out source code...'
-
-                git branch: 'main',
-                    url: 'https://github.com/ErAbhishekNamdev/portfolio-website.git'
+                // Uses the configured branch from the Jenkins job (supports main or feature/portfolio)
+                checkout scm
             }
         }
 
         stage('Install Dependencies') {
             steps {
                 echo 'Installing dependencies...'
-
-                bat 'npm ci'
+                script {
+                    if (isUnix()) {
+                        sh 'npm ci || npm install'
+                    } else {
+                        bat 'npm ci || npm install'
+                    }
+                }
             }
         }
 
         stage('Build') {
             steps {
                 echo 'Building portfolio website...'
-
-                bat 'npm run build'
+                script {
+                    if (isUnix()) {
+                        sh 'npm run build'
+                    } else {
+                        bat 'npm run build'
+                    }
+                }
             }
         }
 
         stage('Deploy to Netlify') {
             steps {
                 echo 'Deploying website to Netlify...'
-
-                bat '''
-                    npx netlify deploy ^
-                    --dir=dist ^
-                    --prod ^
-                    --site=%NETLIFY_SITE_ID% ^
-                    --auth=%NETLIFY_AUTH_TOKEN%
-                '''
+                script {
+                    // NETLIFY_AUTH_TOKEN and NETLIFY_SITE_ID are read automatically from environment
+                    if (isUnix()) {
+                        sh 'npx --yes netlify-cli deploy --dir=dist --functions=netlify/functions --prod'
+                    } else {
+                        bat 'npx --yes netlify-cli deploy --dir=dist --functions=netlify/functions --prod'
+                    }
+                }
             }
         }
     }
