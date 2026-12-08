@@ -1360,7 +1360,7 @@ export default function About() {
             transition={{ duration: 0.6 }}
             className={`hidden sm:block col-span-12 rounded-2xl p-5 md:p-6 border transition-colors duration-300 ${
               dark
-                ? 'bg-[#0B1120]/95 border-white/10'
+                ? 'bg-gradient-to-br from-[#0F172A]/95 via-[#111C35]/95 to-[#0B1120] border-white/[0.12] shadow-[0_14px_40px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.06)]'
                 : 'bg-white border-slate-200/90 shadow-sm'
             }`}
           >
@@ -1379,7 +1379,7 @@ export default function About() {
                 <div
                   className={`flex flex-wrap items-center gap-1 p-1 rounded-xl shrink-0 max-w-full border ${
                     dark
-                      ? 'bg-white/[0.03] border-white/10'
+                      ? 'bg-[#090E1B]/90 border-white/10'
                       : 'bg-slate-100 border-slate-200/80'
                   }`}
                 >
@@ -1393,11 +1393,11 @@ export default function About() {
                         className={`relative px-2.5 sm:px-3 py-1.5 rounded-lg text-[10px] sm:text-xs font-medium whitespace-nowrap transition-colors duration-200 ${
                           isActive
                             ? dark
-                              ? 'text-white font-semibold'
-                              : 'text-slate-900 font-semibold'
+                              ? 'text-slate-950 font-bold'
+                              : 'text-white font-semibold'
                             : dark
-                              ? 'text-slate-400 hover:text-slate-200'
-                              : 'text-slate-500 hover:text-slate-900'
+                              ? 'text-slate-400 hover:text-white'
+                              : 'text-slate-600 hover:text-slate-900'
                         }`}
                       >
                         {isActive && (
@@ -1406,8 +1406,8 @@ export default function About() {
                             transition={{ type: 'spring', stiffness: 450, damping: 34 }}
                             className={`absolute inset-0 rounded-lg ${
                               dark
-                                ? 'bg-white/[0.12] border border-white/15'
-                                : 'bg-white shadow-sm border border-slate-200/80'
+                                ? 'bg-gradient-to-r from-[#00D4FF] to-[#3B82F6] shadow-[0_0_14px_rgba(0,212,255,0.35)]'
+                                : 'bg-gradient-to-r from-sky-600 to-indigo-600 shadow-sm'
                             }`}
                           />
                         )}
@@ -1429,57 +1429,59 @@ export default function About() {
                 transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
                 className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3"
               >
-                {filteredSkills.map((s, idx) => (
-                  <motion.div
-                    key={s.name}
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.25, delay: idx * 0.025 }}
-                    className={`group p-3.5 rounded-xl border flex flex-col justify-between gap-3 transition-colors duration-200 ${
-                      dark
-                        ? 'bg-white/[0.03] border-white/[0.08] hover:bg-white/[0.05] hover:border-white/20'
-                        : 'bg-slate-50/70 border-slate-200/80 hover:bg-white hover:border-slate-300'
-                    }`}
-                  >
-                    <div className="flex items-center justify-between gap-2.5">
-                      <div className="flex items-center gap-2.5 min-w-0">
-                        <div
-                          className={`text-base sm:text-lg w-8 h-8 rounded-lg border flex items-center justify-center shrink-0 ${
-                            dark
-                              ? 'bg-white/[0.04] border-white/10'
-                              : 'bg-white border-slate-200/90 shadow-sm'
+                {filteredSkills.map((s, idx) => {
+                  const catStyle = SKILL_CATEGORY_STYLES[s.category] || SKILL_CATEGORY_STYLES['Frontend & UI'];
+                  return (
+                    <motion.div
+                      key={s.name}
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.25, delay: idx * 0.025 }}
+                      className={`group p-3.5 rounded-xl border flex flex-col justify-between gap-3 transition-all duration-200 ${
+                        dark
+                          ? 'bg-[#141E36]/85 border-white/[0.1] hover:bg-[#182440] hover:border-cyan-400/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]'
+                          : 'bg-slate-50/75 border-slate-200/85 hover:bg-white hover:border-sky-300 hover:shadow-sm'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-2.5">
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          <div
+                            className={`text-base sm:text-lg w-8 h-8 rounded-lg border flex items-center justify-center shrink-0 ${
+                              dark
+                                ? 'bg-[#0C1324] border-white/10'
+                                : 'bg-white border-slate-200/90 shadow-sm'
+                            }`}
+                          >
+                            {s.icon}
+                          </div>
+                          <h4 className={`text-xs xl:text-[13px] font-semibold leading-snug truncate ${heading}`}>
+                            {s.name}
+                          </h4>
+                        </div>
+                        <span
+                          className={`text-[11px] font-mono font-bold shrink-0 tabular-nums ${
+                            dark ? 'text-cyan-300' : 'text-sky-700'
                           }`}
                         >
-                          {s.icon}
-                        </div>
-                        <h4 className={`text-xs xl:text-[13px] font-semibold leading-snug truncate ${heading}`}>
-                          {s.name}
-                        </h4>
+                          {s.level}
+                        </span>
                       </div>
-                      <span
-                        className={`text-[11px] font-mono font-semibold shrink-0 tabular-nums ${
-                          dark ? 'text-slate-300' : 'text-slate-600'
-                        }`}
-                      >
-                        {s.level}
-                      </span>
-                    </div>
 
-                    {/* Clean Progress Bar */}
-                    <div className={`w-full h-1.5 rounded-full overflow-hidden ${dark ? 'bg-white/[0.08]' : 'bg-slate-200/80'}`}>
-                      <motion.div
-                        initial={{ width: 0 }}
-                        animate={{ width: skillsInView ? s.level : 0 }}
-                        transition={{ duration: 0.7, delay: 0.05 + idx * 0.03, ease: [0.22, 1, 0.36, 1] }}
-                        className={`h-full rounded-full ${dark ? 'bg-sky-400' : 'bg-sky-600'}`}
-                      />
-                    </div>
-                  </motion.div>
-                ))}
+                      {/* Vibrant Gradient Progress Bar */}
+                      <div className={`w-full h-1.5 rounded-full overflow-hidden ${dark ? 'bg-slate-800/90' : 'bg-slate-200/80'}`}>
+                        <motion.div
+                          initial={{ width: 0 }}
+                          animate={{ width: skillsInView ? s.level : 0 }}
+                          transition={{ duration: 0.7, delay: 0.05 + idx * 0.03, ease: [0.22, 1, 0.36, 1] }}
+                          className={`h-full rounded-full bg-gradient-to-r ${dark ? `${catStyle.barDark} shadow-[0_0_8px_rgba(56,189,248,0.4)]` : catStyle.barLight}`}
+                        />
+                      </div>
+                    </motion.div>
+                  );
+                })}
               </motion.div>
             </AnimatePresence>
           </motion.div>
-
         </div>
       </div>
     </section>
