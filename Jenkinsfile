@@ -13,6 +13,10 @@ pipeline {
         stage('Checkout') {
             steps {
                 echo 'Checking out source code...'
+<<<<<<< HEAD
+=======
+                // Uses the configured branch from the Jenkins job (supports main or feature/portfolio)
+>>>>>>> 985cccdd5038e51ae305101490e9e6400e2fa827
                 checkout scm
             }
         }
