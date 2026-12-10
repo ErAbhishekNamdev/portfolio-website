@@ -1173,7 +1173,11 @@ function HirePathCard({
 function CtaScene({ isMobile, active, dark }: { isMobile: boolean; active: boolean; dark: boolean }) {
   return (
     <SceneShell dark={dark}>
-      <div className="h-full w-full flex flex-col gap-1 md:gap-2 px-3 md:px-5 py-2 md:py-3.5 min-h-0 overflow-hidden justify-between">
+      <div
+        className={`relative h-full w-full flex flex-col gap-1 md:gap-1.5 px-3 md:px-5 py-1.5 md:py-2.5 min-h-0 overflow-y-auto overflow-x-hidden justify-between ${
+          dark ? "bg-[radial-gradient(ellipse_at_top,rgba(56,189,248,0.08),transparent_60%)]" : ""
+        }`}
+      >
         {/* Header */}
         <motion.div
           initial={isMobile ? false : { opacity: 0, y: -6 }}
@@ -1234,12 +1238,12 @@ function CtaScene({ isMobile, active, dark }: { isMobile: boolean; active: boole
         </div>
 
         {/* CTA Buttons */}
-        <div className="shrink-0 flex flex-col gap-1 md:gap-1.5">
+        <div className="shrink-0 flex flex-col gap-1 pt-0.5">
           <button
             type="button"
             onClick={scrollToContact}
-            className={`w-full inline-flex items-center justify-center gap-1.5 rounded-lg md:rounded-xl py-1 md:py-2 font-bold text-[7.5px] md:text-[11px] uppercase tracking-wide transition-all cursor-pointer ${dark
-              ? "text-slate-950 bg-gradient-to-r from-[#00D4FF] via-[#38BDF8] to-[#818CF8] hover:brightness-110 shadow-[0_4px_20px_rgba(56,189,248,0.35)]"
+            className={`w-full inline-flex items-center justify-center gap-1.5 rounded-lg md:rounded-xl py-1 md:py-1.5 font-bold text-[7.5px] md:text-[10.5px] uppercase tracking-wide transition-all cursor-pointer ${dark
+              ? "text-slate-950 bg-gradient-to-r from-[#00D4FF] via-[#38BDF8] to-[#818CF8] hover:brightness-110 shadow-[0_4px_18px_rgba(56,189,248,0.32)]"
               : "text-white bg-gradient-to-r from-sky-600 to-indigo-600 hover:brightness-110 shadow-sm"
               }`}
           >
@@ -1250,8 +1254,8 @@ function CtaScene({ isMobile, active, dark }: { isMobile: boolean; active: boole
             <button
               type="button"
               onClick={scrollToContact}
-              className={`inline-flex items-center justify-center gap-1 text-[6px] md:text-[8.5px] font-bold py-1 md:py-1.5 rounded-lg border transition-colors cursor-pointer ${dark
-                ? "text-slate-200 bg-white/5 border-white/15 hover:bg-white/10"
+              className={`inline-flex items-center justify-center gap-1 text-[6px] md:text-[8px] font-bold py-0.5 md:py-1 rounded-lg border transition-colors cursor-pointer ${dark
+                ? "text-slate-200 bg-white/[0.06] border-white/15 hover:bg-white/10"
                 : "text-slate-700 bg-white border-slate-200 hover:bg-slate-50 shadow-sm"
                 }`}
             >
@@ -1261,7 +1265,7 @@ function CtaScene({ isMobile, active, dark }: { isMobile: boolean; active: boole
             <button
               type="button"
               onClick={scrollToContact}
-              className={`inline-flex items-center justify-center gap-1 text-[6px] md:text-[8.5px] font-bold py-1 md:py-1.5 rounded-lg border transition-colors cursor-pointer ${dark
+              className={`inline-flex items-center justify-center gap-1 text-[6px] md:text-[8px] font-bold py-0.5 md:py-1 rounded-lg border transition-colors cursor-pointer ${dark
                 ? "text-emerald-300 bg-emerald-500/15 border-emerald-400/35 hover:bg-emerald-500/25"
                 : "text-emerald-700 bg-emerald-50 border-emerald-200 hover:bg-emerald-100"
                 }`}

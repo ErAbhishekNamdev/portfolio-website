@@ -417,17 +417,27 @@ function MetricCard({ metric, dark, compact = false, index = 0 }) {
   );
 }
 
-function LeetCodeDonut({ dark }) {
+function LeetCodeDonut({
+  dark,
+  totalLabel = '1,000+',
+  easy = 420,
+  medium = 460,
+  hard = 120,
+}) {
   const size = 112;
   const stroke = 9;
   const radius = (size - stroke) / 2;
   const circumference = 2 * Math.PI * radius;
 
-  // Segments matching Easy (420), Medium (460), Hard (120) = 1,000+ solved
+  const sum = Math.max(1, easy + medium + hard);
+  const easyRatio = easy / sum;
+  const medRatio = medium / sum;
+  const hardRatio = hard / sum;
+
   const gap = 5;
-  const easyLen = circumference * 0.42 - gap;
-  const medLen = circumference * 0.46 - gap;
-  const hardLen = circumference * 0.12 - gap;
+  const easyLen = Math.max(0, circumference * easyRatio - gap);
+  const medLen = Math.max(0, circumference * medRatio - gap);
+  const hardLen = Math.max(0, circumference * hardRatio - gap);
 
   const trackBg = dark ? 'rgba(255,255,255,0.07)' : 'rgba(15,23,42,0.07)';
 
@@ -457,7 +467,7 @@ function LeetCodeDonut({ dark }) {
           fill="none"
           strokeLinecap="round"
           strokeDasharray={`${medLen} ${circumference}`}
-          strokeDashoffset={-(circumference * 0.42)}
+          strokeDashoffset={-(circumference * easyRatio)}
         />
         {/* Hard Segment */}
         <circle
@@ -469,11 +479,13 @@ function LeetCodeDonut({ dark }) {
           fill="none"
           strokeLinecap="round"
           strokeDasharray={`${hardLen} ${circumference}`}
-          strokeDashoffset={-(circumference * 0.88)}
+          strokeDashoffset={-(circumference * (easyRatio + medRatio))}
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-        <span className={`text-xl font-extrabold font-mono leading-none ${dark ? 'text-white' : 'text-slate-900'}`}>1,000+</span>
+        <span className={`text-xl font-extrabold font-mono leading-none ${dark ? 'text-white' : 'text-slate-900'}`}>
+          {totalLabel}
+        </span>
         <span className={`mt-1 text-[10px] font-mono font-bold uppercase tracking-wider ${dark ? 'text-cyan-400' : 'text-sky-600'}`}>
           Solved
         </span>
@@ -507,13 +519,231 @@ const GITHUB_PROFILE = {
   ],
 };
 
+const GITHUB_USERNAME = 'ErAbhishekNamdev';
+const LEETCODE_USERNAME = 'ErAbhishekNamdev'; // Update if your LeetCode username differs
+
+const LEETCODE_FALLBACK = {
+  totalLabel: '1,000+',
+  easy: 420,
+  medium: 460,
+  hard: 120,
+  easyPct: 84,
+  mediumPct: 92,
+  hardPct: 78,
+  easyMeta: 'Beats 84%',
+  mediumMeta: 'Beats 92%',
+  hardMeta: 'Beats 78%',
+  badgeText: 'Top 8% Global',
+  streak: '45 Days',
+  rating: '1,850+',
+  contestBadge: 'Knight 🏅',
+};
+
+const LANGUAGE_COLOR_MAP = {
+  JavaScript: 'bg-amber-400',
+  TypeScript: 'bg-blue-500',
+  Python: 'bg-emerald-500',
+  CSS: 'bg-violet-500',
+  HTML: 'bg-orange-400',
+  Shell: 'bg-teal-500',
+  Dockerfile: 'bg-sky-500',
+};
+
+const FALLBACK_SEGMENT_COLORS = ['bg-amber-400', 'bg-sky-500', 'bg-violet-500'];
+
 export default function About() {
   const [terminalTab, setTerminalTab] = useState('profile');
   const [selectedSkillCategory, setSelectedSkillCategory] = useState('All Stack');
   const { dark } = useTheme();
   const skillsSectionRef = useRef(null);
   const skillsInView = useInView(skillsSectionRef, { once: true, amount: 0.12 });
-  const activeGithub = GITHUB_PROFILE;
+  const [activeGithub, setActiveGithub] = useState(GITHUB_PROFILE);
+  const [activeLeetcode, setActiveLeetcode] = useState(LEETCODE_FALLBACK);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function loadLeetcodeData() {
+      const endpoints = [
+        `https://leetcode-api-faisalshohag.vercel.app/${LEETCODE_USERNAME}`,
+        `https://leetcode-stats-api.herokuapp.com/${LEETCODE_USERNAME}`,
+      ];
+
+      for (const url of endpoints) {
+        try {
+          const res = await fetch(url, { signal: controller.signal });
+          if (!res.ok) continue;
+          const data = await res.json();
+          if (typeof data?.totalSolved === 'number' && data.totalSolved > 0) {
+            const easy = data.easySolved ?? LEETCODE_FALLBACK.easy;
+            const medium = data.mediumSolved ?? LEETCODE_FALLBACK.medium;
+            const hard = data.hardSolved ?? LEETCODE_FALLBACK.hard;
+            const totalEasy = Math.max(easy, data.totalEasy || 850);
+            const totalMedium = Math.max(medium, data.totalMedium || 1750);
+            const totalHard = Math.max(hard, data.totalHard || 780);
+
+            const easyPct = Math.min(100, Math.max(12, Math.round((easy / totalEasy) * 100)));
+            const mediumPct = Math.min(100, Math.max(12, Math.round((medium / totalMedium) * 100)));
+            const hardPct = Math.min(100, Math.max(12, Math.round((hard / totalHard) * 100)));
+
+            setActiveLeetcode((prev) => ({
+              ...prev,
+              totalLabel: data.totalSolved.toLocaleString(),
+              easy,
+              medium,
+              hard,
+              easyPct,
+              mediumPct,
+              hardPct,
+              easyMeta: `${easy}/${totalEasy} solved`,
+              mediumMeta: `${medium}/${totalMedium} solved`,
+              hardMeta: `${hard}/${totalHard} solved`,
+              badgeText:
+                typeof data.ranking === 'number' && data.ranking > 0
+                  ? `Rank #${data.ranking.toLocaleString()}`
+                  : prev.badgeText,
+              rating:
+                typeof data.acceptanceRate === 'number'
+                  ? `${data.acceptanceRate.toFixed(1)}% Acc.`
+                  : prev.rating,
+            }));
+            return;
+          }
+        } catch (err) {
+          if (err?.name === 'AbortError') return;
+        }
+      }
+    }
+
+    loadLeetcodeData();
+    return () => controller.abort();
+  }, []);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function loadGithubData() {
+      try {
+        const [contribRes, reposRes] = await Promise.allSettled([
+          fetch(`https://github-contributions-api.jogruber.de/v4/${GITHUB_USERNAME}?y=last`, {
+            signal: controller.signal,
+          }),
+          fetch(`https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=15`, {
+            signal: controller.signal,
+          }),
+        ]);
+
+        let nextPatch = {};
+
+        if (contribRes.status === 'fulfilled' && contribRes.value.ok) {
+          const contribData = await contribRes.value.json();
+          const allDays = Array.isArray(contribData?.contributions) ? contribData.contributions : [];
+          if (allDays.length > 0) {
+            const recentDays = allDays.slice(-308);
+            const total =
+              typeof contribData?.total?.lastYear === 'number'
+                ? contribData.total.lastYear
+                : allDays.reduce((acc, d) => acc + (d.count || 0), 0);
+
+            const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+            const months = [];
+            for (let col = 0; col < 44; col += 4) {
+              const day = recentDays[col * 7];
+              if (day?.date) {
+                const mIdx = new Date(`${day.date}T00:00:00Z`).getUTCMonth();
+                months.push(monthNames[mIdx] || '');
+              }
+            }
+
+            nextPatch = {
+              ...nextPatch,
+              totalCount: String(total),
+              subtitle: 'public contributions (last 12 mos)',
+              days: recentDays,
+              months: months.length === 11 ? [...months, monthNames[new Date().getUTCMonth()]] : undefined,
+            };
+          }
+        }
+
+        if (reposRes.status === 'fulfilled' && reposRes.value.ok) {
+          const repos = await reposRes.value.json();
+          if (Array.isArray(repos) && repos.length > 0) {
+            const ownRepos = repos.filter((r) => !r.fork);
+            const sourceRepos = ownRepos.length > 0 ? ownRepos : repos;
+            const topThreeNames = sourceRepos
+              .slice(0, 3)
+              .map((r) => r.name)
+              .filter(Boolean);
+
+            const langCounts = {};
+            for (const repo of sourceRepos) {
+              if (repo.language) {
+                langCounts[repo.language] = (langCounts[repo.language] || 0) + 1;
+              }
+            }
+
+            const sortedLangs = Object.entries(langCounts)
+              .sort((a, b) => b[1] - a[1])
+              .slice(0, 3);
+            const totalLangRepos = sortedLangs.reduce((acc, [, count]) => acc + count, 0);
+
+            const segments =
+              totalLangRepos > 0
+                ? sortedLangs.map(([label, count], idx) => {
+                    const pct =
+                      idx === sortedLangs.length - 1
+                        ? Math.max(
+                            1,
+                            100 -
+                              sortedLangs
+                                .slice(0, -1)
+                                .reduce((sum, [, c]) => sum + Math.round((c / totalLangRepos) * 100), 0),
+                          )
+                        : Math.round((count / totalLangRepos) * 100);
+                    return {
+                      label,
+                      pct,
+                      color: LANGUAGE_COLOR_MAP[label] || FALLBACK_SEGMENT_COLORS[idx] || 'bg-cyan-500',
+                    };
+                  })
+                : GITHUB_PROFILE.segments;
+
+            nextPatch = {
+              ...nextPatch,
+              stackSummary: topThreeNames.length > 0 ? topThreeNames.join(' • ') : GITHUB_PROFILE.stackSummary,
+              segments,
+              repoCount: sourceRepos.length,
+              topLanguage: sortedLangs[0]?.[0] || 'JavaScript',
+            };
+          }
+        }
+
+        if (Object.keys(nextPatch).length > 0) {
+          setActiveGithub((prev) => {
+            const updatedTotal = nextPatch.totalCount || prev.totalCount;
+            const updatedRepos = nextPatch.repoCount ? `${nextPatch.repoCount}+` : prev.stats[1]?.value;
+            const updatedTopLang = nextPatch.topLanguage || prev.stats[2]?.value;
+            return {
+              ...prev,
+              ...nextPatch,
+              stats: [
+                { label: 'Last 12 Mos', value: updatedTotal, tone: 'emerald' },
+                { label: 'Public Repos', value: updatedRepos, tone: 'purple' },
+                { label: 'Top Stack', value: updatedTopLang, tone: 'cyan' },
+              ],
+            };
+          });
+        }
+      } catch (err) {
+        if (err?.name !== 'AbortError') {
+          // Keep static fallback GITHUB_PROFILE if offline or rate-limited
+        }
+      }
+    }
+
+    loadGithubData();
+    return () => controller.abort();
+  }, []);
 
   const subtext = dark ? 'text-slate-400' : 'text-slate-500';
   const heading = dark ? 'text-white' : 'text-slate-900';
@@ -1086,24 +1316,30 @@ export default function About() {
                   ? 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30'
                   : 'bg-sky-50 text-sky-700 border-sky-200'
                   }`}>
-                  <FaTrophy className="text-amber-500 text-xs" /> Top 8% Global
+                  <FaTrophy className="text-amber-500 text-xs" /> {activeLeetcode.badgeText}
                 </span>
               </div>
 
               {/* Main Solved Stats: 3-Segment Donut + Difficulty Bars */}
               <div className="flex flex-col sm:flex-row items-center gap-5 sm:gap-6 mb-5">
-                <LeetCodeDonut dark={dark} />
+                <LeetCodeDonut
+                  dark={dark}
+                  totalLabel={activeLeetcode.totalLabel}
+                  easy={activeLeetcode.easy}
+                  medium={activeLeetcode.medium}
+                  hard={activeLeetcode.hard}
+                />
 
                 <div className="w-full space-y-3">
                   <div>
                     <div className="flex justify-between text-xs font-mono mb-1">
-                      <span className={`font-bold ${dark ? 'text-emerald-400' : 'text-emerald-600'}`}>Easy (420)</span>
-                      <span className={subtext}>Beats 84%</span>
+                      <span className={`font-bold ${dark ? 'text-emerald-400' : 'text-emerald-600'}`}>Easy ({activeLeetcode.easy})</span>
+                      <span className={subtext}>{activeLeetcode.easyMeta}</span>
                     </div>
                     <div className={`w-full rounded-full h-2 overflow-hidden ${dark ? 'bg-slate-800/80' : 'bg-slate-200/80'}`}>
                       <motion.div
                         initial={{ width: 0 }}
-                        whileInView={{ width: '84%' }}
+                        whileInView={{ width: `${activeLeetcode.easyPct}%` }}
                         viewport={{ once: true }}
                         transition={{ duration: 1, delay: 0.2 }}
                         className="bg-emerald-500 h-full rounded-full"
@@ -1113,13 +1349,13 @@ export default function About() {
 
                   <div>
                     <div className="flex justify-between text-xs font-mono mb-1">
-                      <span className={`font-bold ${dark ? 'text-amber-400' : 'text-amber-600'}`}>Medium (460)</span>
-                      <span className={subtext}>Beats 92%</span>
+                      <span className={`font-bold ${dark ? 'text-amber-400' : 'text-amber-600'}`}>Medium ({activeLeetcode.medium})</span>
+                      <span className={subtext}>{activeLeetcode.mediumMeta}</span>
                     </div>
                     <div className={`w-full rounded-full h-2 overflow-hidden ${dark ? 'bg-slate-800/80' : 'bg-slate-200/80'}`}>
                       <motion.div
                         initial={{ width: 0 }}
-                        whileInView={{ width: '92%' }}
+                        whileInView={{ width: `${activeLeetcode.mediumPct}%` }}
                         viewport={{ once: true }}
                         transition={{ duration: 1, delay: 0.4 }}
                         className="bg-amber-500 h-full rounded-full"
@@ -1129,13 +1365,13 @@ export default function About() {
 
                   <div>
                     <div className="flex justify-between text-xs font-mono mb-1">
-                      <span className={`font-bold ${dark ? 'text-rose-400' : 'text-rose-600'}`}>Hard (120)</span>
-                      <span className={subtext}>Beats 78%</span>
+                      <span className={`font-bold ${dark ? 'text-rose-400' : 'text-rose-600'}`}>Hard ({activeLeetcode.hard})</span>
+                      <span className={subtext}>{activeLeetcode.hardMeta}</span>
                     </div>
                     <div className={`w-full rounded-full h-2 overflow-hidden ${dark ? 'bg-slate-800/80' : 'bg-slate-200/80'}`}>
                       <motion.div
                         initial={{ width: 0 }}
-                        whileInView={{ width: '78%' }}
+                        whileInView={{ width: `${activeLeetcode.hardPct}%` }}
                         viewport={{ once: true }}
                         transition={{ duration: 1, delay: 0.6 }}
                         className="bg-rose-500 h-full rounded-full"
@@ -1190,15 +1426,15 @@ export default function About() {
             <div className={`pt-4 border-t grid grid-cols-3 gap-2.5 sm:gap-3 text-center text-xs mt-auto ${dark ? 'border-slate-500/20' : 'border-slate-200'}`}>
               <div className={`p-2 sm:p-2.5 rounded-xl border ${dark ? 'bg-slate-500/10 border-slate-500/20' : 'bg-slate-100/80 border-slate-200/90'}`}>
                 <span className={`block text-[10px] ${subtext}`}>Max Streak</span>
-                <span className={`font-mono font-bold ${dark ? 'text-emerald-400' : 'text-emerald-600'}`}>45 Days</span>
+                <span className={`font-mono font-bold ${dark ? 'text-emerald-400' : 'text-emerald-600'}`}>{activeLeetcode.streak}</span>
               </div>
               <div className={`p-2 sm:p-2.5 rounded-xl border ${dark ? 'bg-slate-500/10 border-slate-500/20' : 'bg-slate-100/80 border-slate-200/90'}`}>
                 <span className={`block text-[10px] ${subtext}`}>Global Rating</span>
-                <span className={`font-mono font-bold ${dark ? 'text-cyan-400' : 'text-sky-600'}`}>1,850+</span>
+                <span className={`font-mono font-bold ${dark ? 'text-cyan-400' : 'text-sky-600'}`}>{activeLeetcode.rating}</span>
               </div>
               <div className={`p-2 sm:p-2.5 rounded-xl border ${dark ? 'bg-slate-500/10 border-slate-500/20' : 'bg-slate-100/80 border-slate-200/90'}`}>
                 <span className={`block text-[10px] ${subtext}`}>Contest Badge</span>
-                <span className={`font-mono font-bold ${dark ? 'text-amber-400' : 'text-amber-600'}`}>Knight 🏅</span>
+                <span className={`font-mono font-bold ${dark ? 'text-amber-400' : 'text-amber-600'}`}>{activeLeetcode.contestBadge}</span>
               </div>
             </div>
           </motion.div>
@@ -1245,8 +1481,8 @@ export default function About() {
                 >
                   <div className="min-w-[390px] sm:min-w-0">
                     <div className={`mb-1.5 grid grid-cols-12 font-mono text-[9px] sm:text-[10px] ${subtext}`}>
-                      {['Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'].map((m) => (
-                        <span key={m}>{m}</span>
+                      {(activeGithub.months || ['Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov']).map((m, idx) => (
+                        <span key={`${m}-${idx}`}>{m}</span>
                       ))}
                     </div>
 
@@ -1255,12 +1491,16 @@ export default function About() {
                       style={{ gridTemplateColumns: 'repeat(44, minmax(0, 1fr))' }}
                     >
                       {Array.from({ length: 308 }).map((_, idx) => {
+                        const liveDay = activeGithub.days?.[idx];
                         const col = Math.floor(idx / 7);
                         const row = idx % 7;
                         const intensity = activeGithub.weekIntensity[col] ?? 0;
                         const seed = (col * 17 + row * 31 + 9) % 10;
                         let level = 0;
-                        if (intensity === 4) {
+
+                        if (liveDay) {
+                          level = Math.min(4, Math.max(0, liveDay.level ?? 0));
+                        } else if (intensity === 4) {
                           level = seed === 0 ? 1 : seed < 3 ? 2 : seed < 7 ? 3 : 4;
                         } else if (intensity === 3) {
                           level = seed < 2 ? 1 : seed < 5 ? 2 : seed < 8 ? 3 : 4;
@@ -1274,11 +1514,17 @@ export default function About() {
                           ? ['bg-[#161B22]', 'bg-[#0E4429]', 'bg-[#006D32]', 'bg-[#26A641]', 'bg-[#39D353]']
                           : ['bg-[#EBEDF0]', 'bg-[#9BE9A8]', 'bg-[#40C463]', 'bg-[#30A14E]', 'bg-[#216E39]'];
 
+                        const tooltip = liveDay
+                          ? `${liveDay.date}: ${liveDay.count} ${liveDay.count === 1 ? 'contribution' : 'contributions'}`
+                          : level === 0
+                            ? 'No contributions'
+                            : `${level * 3 + (seed % 4)} contributions`;
+
                         return (
                           <div
                             key={idx}
                             className={`aspect-square w-full cursor-pointer rounded-[2px] transition-transform duration-150 hover:scale-125 ${cellColors[level]}`}
-                            title={level === 0 ? 'No contributions' : `${level * 3 + (seed % 4)} contributions`}
+                            title={tooltip}
                           />
                         );
                       })}
