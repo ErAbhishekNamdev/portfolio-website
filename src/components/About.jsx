@@ -520,7 +520,8 @@ const GITHUB_PROFILE = {
 };
 
 const GITHUB_USERNAME = 'ErAbhishekNamdev';
-const LEETCODE_USERNAME = 'ErAbhishekNamdev'; // Update if your LeetCode username differs
+const LEETCODE_USERNAME = 'code_until_die';
+const LEETCODE_PROFILE_URL = `https://leetcode.com/u/${LEETCODE_USERNAME}/`;
 
 const LEETCODE_FALLBACK = {
   totalLabel: '1,000+',
@@ -574,17 +575,17 @@ export default function About() {
           const res = await fetch(url, { signal: controller.signal });
           if (!res.ok) continue;
           const data = await res.json();
-          if (typeof data?.totalSolved === 'number' && data.totalSolved > 0) {
-            const easy = data.easySolved ?? LEETCODE_FALLBACK.easy;
-            const medium = data.mediumSolved ?? LEETCODE_FALLBACK.medium;
-            const hard = data.hardSolved ?? LEETCODE_FALLBACK.hard;
-            const totalEasy = Math.max(easy, data.totalEasy || 850);
-            const totalMedium = Math.max(medium, data.totalMedium || 1750);
-            const totalHard = Math.max(hard, data.totalHard || 780);
+          if (typeof data?.totalSolved === 'number') {
+            const easy = data.easySolved ?? 0;
+            const medium = data.mediumSolved ?? 0;
+            const hard = data.hardSolved ?? 0;
+            const totalEasy = Math.max(1, data.totalEasy || 980);
+            const totalMedium = Math.max(1, data.totalMedium || 2162);
+            const totalHard = Math.max(1, data.totalHard || 1000);
 
-            const easyPct = Math.min(100, Math.max(12, Math.round((easy / totalEasy) * 100)));
-            const mediumPct = Math.min(100, Math.max(12, Math.round((medium / totalMedium) * 100)));
-            const hardPct = Math.min(100, Math.max(12, Math.round((hard / totalHard) * 100)));
+            const easyPct = easy > 0 ? Math.min(100, Math.max(6, Math.round((easy / totalEasy) * 100))) : 0;
+            const mediumPct = medium > 0 ? Math.min(100, Math.max(6, Math.round((medium / totalMedium) * 100))) : 0;
+            const hardPct = hard > 0 ? Math.min(100, Math.max(6, Math.round((hard / totalHard) * 100))) : 0;
 
             setActiveLeetcode((prev) => ({
               ...prev,
@@ -601,11 +602,17 @@ export default function About() {
               badgeText:
                 typeof data.ranking === 'number' && data.ranking > 0
                   ? `Rank #${data.ranking.toLocaleString()}`
-                  : prev.badgeText,
+                  : 'Active',
+              streak: `${data.contributionPoint ?? 0} Pts`,
               rating:
-                typeof data.acceptanceRate === 'number'
-                  ? `${data.acceptanceRate.toFixed(1)}% Acc.`
-                  : prev.rating,
+                typeof data.ranking === 'number' && data.ranking > 0
+                  ? `#${data.ranking.toLocaleString()}`
+                  : 'N/A',
+              badge: `${data.reputation ?? 0} Rep`,
+              topics: (prev.topics || []).map((t) => ({
+                ...t,
+                count: data.totalSolved === 0 ? '0' : t.count,
+              })),
             }));
             return;
           }
@@ -1308,10 +1315,15 @@ export default function About() {
             <div>
               {/* Header */}
               <div className="flex flex-wrap justify-between items-center gap-2 mb-5">
-                <h3 className={`font-bold text-base md:text-lg font-inter tracking-tight flex items-center gap-2.5 ${dark ? 'text-cyan-400' : 'text-sky-600'}`}>
+                <a
+                  href={LEETCODE_PROFILE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`font-bold text-base md:text-lg font-inter tracking-tight flex items-center gap-2.5 hover:underline ${dark ? 'text-cyan-400' : 'text-sky-600'}`}
+                >
                   <FaCode className="text-xl shrink-0" />
                   <span>Algorithmic Mastery (LeetCode)</span>
-                </h3>
+                </a>
                 <span className={`text-xs font-bold px-3 py-1 rounded-full border flex items-center gap-1.5 ${dark
                   ? 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30'
                   : 'bg-sky-50 text-sky-700 border-sky-200'

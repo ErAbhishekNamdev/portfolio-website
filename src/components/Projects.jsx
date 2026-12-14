@@ -115,6 +115,65 @@ export default function Projects() {
   const [zoomProject, setZoomProject] = useState(null);
   const { dark } = useTheme();
 
+  const [projectList, setProjectList] = useState(projects);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    async function loadGitHubProjects() {
+      try {
+        const res = await fetch(
+          'https://api.github.com/users/RajpootEnterprise/repos?sort=updated&per_page=12',
+          { signal: controller.signal }
+        );
+        if (!res.ok) return;
+        const repos = await res.json();
+        if (!Array.isArray(repos) || repos.length === 0) return;
+
+        const mapped = repos
+          .filter((r) => !r.fork)
+          .map((repo) => {
+            const existing = projects.find(
+              (p) =>
+                p.github?.toLowerCase().includes(repo.name.toLowerCase()) ||
+                p.title.toLowerCase() === repo.name.toLowerCase()
+            );
+            if (existing) {
+              return {
+                ...existing,
+                github: repo.html_url || existing.github,
+                live: repo.homepage || existing.live,
+              };
+            }
+            return {
+              title: repo.name.replace(/[-_]/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()),
+              category: repo.language || 'Web Application',
+              desc: repo.description || 'Open-source project built and maintained on GitHub.',
+              features: [
+                repo.homepage ? `Deployed live at ${repo.homepage}` : 'Clean modular architecture',
+                `Primary stack: ${repo.language || 'JavaScript / React'}`,
+                `Stars: ${repo.stargazers_count ?? 0} • Forks: ${repo.forks_count ?? 0}`,
+              ],
+              tech: [repo.language || 'JavaScript', ...(repo.topics || []).slice(0, 4)],
+              live: repo.homepage || repo.html_url,
+              github: repo.html_url,
+              accent: '#0284C7',
+              image: projects[0]?.image,
+            };
+          });
+
+        if (mapped.length > 0) {
+          setProjectList(mapped);
+        }
+      } catch (err) {
+        if (err?.name !== 'AbortError') {
+          // Keep curated fallback projects on network error
+        }
+      }
+    }
+    loadGitHubProjects();
+    return () => controller.abort();
+  }, []);
+
   useEffect(() => {
     if (!zoomProject) return undefined;
     const onKeyDown = (e) => {
@@ -131,13 +190,13 @@ export default function Projects() {
 
   const handlePrev = () => {
     if (!swiperRef.current) return;
-    const prevIdx = activeIndex === 0 ? projects.length - 1 : activeIndex - 1;
+    const prevIdx = activeIndex === 0 ? projectList.length - 1 : activeIndex - 1;
     swiperRef.current.slideTo(prevIdx);
   };
 
   const handleNext = () => {
     if (!swiperRef.current) return;
-    const nextIdx = activeIndex === projects.length - 1 ? 0 : activeIndex + 1;
+    const nextIdx = activeIndex === projectList.length - 1 ? 0 : activeIndex + 1;
     swiperRef.current.slideTo(nextIdx);
   };
 
@@ -173,11 +232,11 @@ export default function Projects() {
           onSwiper={(s) => { swiperRef.current = s; }}
           onSlideChange={(s) => setActiveIndex(s.activeIndex)}
         >
-          {projects.map((p, i) => {
+          {projectList.map((p, i) => {
             const activeAccent = dark ? p.color : p.lightColor;
             const isLive = Boolean(p.live && p.live !== '#');
             const slideNum = String(i + 1).padStart(2, '0');
-            const totalNum = String(projects.length).padStart(2, '0');
+            const totalNum = String(projectList.length).padStart(2, '0');
             const githubUrl = p.github && p.github !== '#' ? p.github : 'https://github.com/ErAbhishekNamdev';
 
             return (
@@ -417,7 +476,7 @@ export default function Projects() {
           </button>
 
           <div className="flex items-center gap-2">
-            {projects.map((proj, idx) => {
+            {projectList.map((proj, idx) => {
               const isActive = activeIndex === idx;
               const dotColor = dark ? proj.color : proj.lightColor;
               return (
