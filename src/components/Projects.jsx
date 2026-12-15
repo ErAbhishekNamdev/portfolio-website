@@ -113,16 +113,25 @@ export default function Projects() {
   const swiperRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [zoomProject, setZoomProject] = useState(null);
+  const [detailProject, setDetailProject] = useState(null);
   const { dark } = useTheme();
 
   useEffect(() => {
-    if (!zoomProject) return undefined;
+    if (!zoomProject && !detailProject) return undefined;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const onKeyDown = (e) => {
-      if (e.key === 'Escape') setZoomProject(null);
+      if (e.key === 'Escape') {
+        setZoomProject(null);
+        setDetailProject(null);
+      }
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [zoomProject]);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [zoomProject, detailProject]);
 
   const frameBg = dark ? 'bg-[#12192B] border-white/15' : 'bg-white border-slate-200/90';
   const subtext = dark ? 'text-slate-300' : 'text-slate-600';
@@ -316,7 +325,18 @@ export default function Projects() {
                       style={{ background: `linear-gradient(90deg, ${activeAccent}, #9B59FF, transparent)` }}
                     />
 
-                    <p className={`text-[13.5px] sm:text-sm leading-relaxed mb-4 sm:mb-5 ${subtext}`}>{p.desc}</p>
+                    <p className={`text-[13.5px] sm:text-sm leading-relaxed mb-2.5 ${subtext}`}>{p.desc}</p>
+                    <button
+                      type="button"
+                      onClick={() => setDetailProject(p)}
+                      className={`inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-1.5 rounded-full border mb-4 transition-all cursor-pointer ${dark
+                        ? 'bg-cyan-500/10 text-cyan-300 border-cyan-500/30 hover:bg-cyan-500/20'
+                        : 'bg-sky-50 text-sky-700 border-sky-200 hover:bg-sky-100'
+                        }`}
+                    >
+                      <span>Read More</span>
+                      <span aria-hidden="true">→</span>
+                    </button>
 
                     {/* Key Highlights (Open List) */}
                     <p className={`text-[11px] font-bold tracking-[2px] uppercase mb-2.5 ${mutedSubtext}`}>
@@ -500,6 +520,127 @@ export default function Projects() {
                   alt={zoomProject.title}
                   className="w-full h-auto block select-none"
                 />
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Project Details Modal */}
+      <AnimatePresence>
+        {detailProject && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setDetailProject(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 backdrop-blur-md p-4"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 12 }}
+              transition={{ duration: 0.2 }}
+              onClick={(e) => e.stopPropagation()}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="project-detail-title"
+              className={`w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-2xl border p-6 sm:p-7 shadow-2xl ${dark
+                ? 'bg-[#111827] border-white/15 text-white'
+                : 'bg-white border-slate-200 text-slate-900'
+                }`}
+            >
+              <div className="flex items-start justify-between gap-4 mb-4">
+                <div>
+                  <span
+                    className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border mb-2.5 ${dark
+                      ? 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30'
+                      : 'bg-sky-50 text-sky-700 border-sky-200'
+                      }`}
+                  >
+                    {detailProject.category}
+                  </span>
+                  <h3 id="project-detail-title" className="text-2xl font-bold tracking-tight">
+                    {detailProject.title}
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setDetailProject(null)}
+                  aria-label="Close project details"
+                  className={`w-9 h-9 rounded-full border flex items-center justify-center text-sm font-bold cursor-pointer transition-colors ${dark
+                    ? 'bg-white/5 border-white/15 text-slate-300 hover:bg-white/10'
+                    : 'bg-slate-100 border-slate-200 text-slate-600 hover:bg-slate-200'
+                    }`}
+                >
+                  ✕
+                </button>
+              </div>
+
+              <p className={`text-sm leading-relaxed mb-6 ${subtext}`}>
+                {detailProject.longDesc || detailProject.desc}
+              </p>
+
+              <div className="mb-6">
+                <p className={`text-[11px] font-bold tracking-[2px] uppercase mb-3 ${mutedSubtext}`}>
+                  Key Highlights
+                </p>
+                <ul className="space-y-2.5">
+                  {(detailProject.features || []).map((f) => (
+                    <li
+                      key={f}
+                      className={`flex items-start gap-2.5 text-sm font-medium ${dark ? 'text-slate-200' : 'text-slate-800'}`}
+                    >
+                      <FaCheckCircle className="mt-1 text-xs shrink-0 text-sky-500" />
+                      <span>{f}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="mb-6">
+                <p className={`text-[11px] font-bold tracking-[2px] uppercase mb-3 ${mutedSubtext}`}>
+                  Tech Stack
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {(detailProject.stack || []).map((s) => (
+                    <span
+                      key={s}
+                      className={`px-3 py-1 rounded-lg border text-xs font-medium ${dark
+                        ? 'bg-[#162038] border-white/15 text-slate-200'
+                        : 'bg-slate-50 border-slate-200 text-slate-800'
+                        }`}
+                    >
+                      {s}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className={`flex flex-wrap items-center justify-end gap-3 pt-4 border-t ${dark ? 'border-white/10' : 'border-slate-200'}`}>
+                {detailProject.github && (
+                  <a
+                    href={detailProject.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`px-4 py-2 rounded-full border text-xs font-bold transition-colors ${dark
+                      ? 'border-white/15 text-slate-200 hover:bg-white/10'
+                      : 'border-slate-200 text-slate-800 hover:bg-slate-100'
+                      }`}
+                  >
+                    Source Code
+                  </a>
+                )}
+                {detailProject.live && (
+                  <a
+                    href={detailProject.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-4 py-2 rounded-full bg-gradient-to-r from-sky-500 to-indigo-600 text-white text-xs font-bold hover:opacity-90 transition-opacity"
+                  >
+                    Live Demo →
+                  </a>
+                )}
               </div>
             </motion.div>
           </motion.div>
