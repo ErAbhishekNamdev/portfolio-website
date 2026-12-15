@@ -3,7 +3,10 @@ import {
   FaArrowRight,
   FaBriefcase,
   FaGithub,
+  FaHeadset,
+  FaLayerGroup,
   FaLinkedin,
+  FaRocket,
   FaTwitter,
   FaWhatsapp,
   FaCheckCircle,
@@ -188,7 +191,9 @@ const Footer = () => {
           {/* Column 2: What I build */}
           <div className="lg:col-span-3 flex flex-col items-center sm:items-start">
             <div className="flex items-center justify-center sm:justify-start gap-2 mb-5">
-              <span className="text-base">⚡</span>
+              <span className="w-8 h-8 rounded-lg bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center shrink-0">
+                <FaRocket className="text-cyan-400 text-sm" />
+              </span>
               <h4 className="text-[15px] font-bold font-inter tracking-tight text-white">What I build</h4>
             </div>
             <ul className="flex flex-col gap-0.5 items-center sm:items-start w-full">
@@ -213,7 +218,9 @@ const Footer = () => {
           {/* Column 3: Company */}
           <div className="lg:col-span-2 flex flex-col items-center sm:items-start">
             <div className="flex items-center justify-center sm:justify-start gap-2 mb-5">
-              <span className="text-base">🏢</span>
+              <span className="w-8 h-8 rounded-lg bg-indigo-500/15 border border-indigo-400/30 flex items-center justify-center shrink-0">
+                <FaLayerGroup className="text-indigo-400 text-sm" />
+              </span>
               <h4 className="text-[15px] font-bold font-inter tracking-tight text-white">Company</h4>
             </div>
             <ul className="flex flex-col gap-0.5 items-center sm:items-start w-full">
@@ -238,7 +245,9 @@ const Footer = () => {
           {/* Column 4: Support */}
           <div className="lg:col-span-2 flex flex-col items-center sm:items-start">
             <div className="flex items-center justify-center sm:justify-start gap-2 mb-5">
-              <span className="text-base">🛡️</span>
+              <span className="w-8 h-8 rounded-lg bg-sky-500/15 border border-sky-400/30 flex items-center justify-center shrink-0">
+                <FaHeadset className="text-sky-400 text-sm" />
+              </span>
               <h4 className="text-[15px] font-bold font-inter tracking-tight text-white">Support</h4>
             </div>
             <ul className="flex flex-col gap-0.5 items-center sm:items-start w-full">
