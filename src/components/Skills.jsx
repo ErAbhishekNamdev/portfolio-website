@@ -147,9 +147,8 @@ function SkillTile({ skill, index, dark }) {
       onDragStart={() => setIsDragging(true)}
       onDragEnd={handleDragEnd}
       animate={controls}
-      initial={{ opacity: 0, y: -40, scale: 0.7 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true }}
+      initial={false}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ type: 'spring', stiffness: 160, damping: 16, delay: index * 0.04 }}
       style={{
         cursor: isDragging ? 'grabbing' : 'grab',
@@ -268,9 +267,8 @@ export default function Skills() {
 
       <div className="relative z-10 max-w-container mx-auto px-4 md:px-6 2xl:px-12">
         <motion.div
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          initial={false}
+          animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           className="text-center mb-10 md:mb-14"
         >
