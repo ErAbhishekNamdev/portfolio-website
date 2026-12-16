@@ -12,6 +12,7 @@ import {
   FaDocker,
   FaFire,
   FaGitAlt,
+  FaExternalLinkAlt,
   FaGithub,
   FaGraduationCap,
   FaHandshake,
@@ -1314,17 +1315,18 @@ export default function About() {
           >
             <div>
               {/* Header */}
-              <div className="flex flex-wrap justify-between items-center gap-2 mb-5">
+              <div className="flex justify-between items-center gap-2 mb-5 flex-nowrap">
                 <a
                   href={LEETCODE_PROFILE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`font-bold text-base md:text-lg font-inter tracking-tight flex items-center gap-2.5 hover:underline ${dark ? 'text-cyan-400' : 'text-sky-600'}`}
+                  className={`font-bold text-sm sm:text-base md:text-lg font-inter tracking-tight flex items-center gap-2 min-w-0 truncate hover:underline ${dark ? 'text-cyan-400' : 'text-sky-600'}`}
                 >
-                  <FaCode className="text-xl shrink-0" />
-                  <span>Algorithmic Mastery (LeetCode)</span>
+                  <FaCode className="text-lg shrink-0" />
+                  <span className="sm:hidden">LeetCode Mastery</span>
+                  <span className="hidden sm:inline">Algorithmic Mastery (LeetCode)</span>
                 </a>
-                <span className={`text-xs font-bold px-3 py-1 rounded-full border flex items-center gap-1.5 ${dark
+                <span className={`text-[11px] sm:text-xs font-bold px-2.5 sm:px-3 py-1 rounded-full border flex items-center gap-1.5 shrink-0 whitespace-nowrap ${dark
                   ? 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30'
                   : 'bg-sky-50 text-sky-700 border-sky-200'
                   }`}>
@@ -1460,22 +1462,26 @@ export default function About() {
             className="col-span-12 lg:col-span-6 bento-card rounded-3xl p-5 sm:p-6 md:p-7 flex flex-col justify-between h-full"
           >
             <div>
-              <div className="mb-4 flex flex-wrap items-center justify-between gap-2.5">
-                <h3 className={`flex items-center gap-2.5 font-inter tracking-tight text-base font-bold md:text-lg ${dark ? 'text-cyan-400' : 'text-sky-600'}`}>
-                  <FaGithub className="shrink-0 text-xl" />
-                  <span>GitHub Activity</span>
+              <div className="mb-4 flex flex-nowrap items-center justify-between gap-2">
+                <h3 className={`flex items-center gap-2 font-inter tracking-tight text-sm sm:text-base font-bold md:text-lg min-w-0 truncate ${dark ? 'text-cyan-400' : 'text-sky-600'}`}>
+                  <FaGithub className="shrink-0 text-lg" />
+                  <span className="truncate">GitHub Activity</span>
                 </h3>
                 <a
                   href={activeGithub.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-bold transition-transform hover:scale-105 ${dark
-                    ? 'border-emerald-500/30 bg-emerald-500/15 text-emerald-400 hover:border-emerald-400/60'
-                    : 'border-emerald-200 bg-emerald-50 text-emerald-700 hover:border-emerald-300'
-                    }`}
+                  aria-label="Open GitHub Profile"
+                  className={`shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-full border transition-colors ${
+                    dark
+                      ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30 hover:bg-emerald-500/25'
+                      : 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100'
+                  }`}
                 >
-                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
-                  <span>{activeGithub.handle} ↗</span>
+                  <FaGithub className="text-xs shrink-0" />
+                  <span className="sm:hidden">GitHub</span>
+                  <span className="hidden sm:inline">@{activeGithub.username || 'ErAbhishekNamdev'}</span>
+                  <FaExternalLinkAlt className="text-[10px] shrink-0" aria-hidden="true" />
                 </a>
               </div>
 
