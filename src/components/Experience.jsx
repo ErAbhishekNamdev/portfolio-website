@@ -1,4 +1,4 @@
-﻿import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   FaArrowLeft,
   FaArrowRight,
@@ -33,13 +33,13 @@ const PROJECTS = [
   {
     id: 'admin',
     title: 'BRN Admin Panel',
-    repo: 'BRN_Admin_Panel_UI Â· Control plane',
+    repo: 'BRN_Admin_Panel_UI Ã‚Â· Control plane',
     badge: 'Connected',
     isSeparate: false,
     icon: FaServer,
     summary:
       'Ops console I worked on for agents, KB, MCP marketplace, workflow studio, notifications, billing, developer portal, and HITL live agents.',
-    protocol: 'Shared Admin â†” Channel / Widget Loop',
+    protocol: 'Shared Admin Ã¢â€ â€ Channel / Widget Loop',
     caps: [
       { name: 'Workflow Studio', desc: 'Visual stages, HITL/KB/LLM tools, version history, publish & rollback.' },
       { name: 'MCP Integrations', desc: 'Per-agent MCP servers, OAuth / Bearer / JWT, marketplace & tools wizard.' },
@@ -50,7 +50,7 @@ const PROJECTS = [
   {
     id: 'channel',
     title: 'BRN Chatbot Channel',
-    repo: 'BRN_Chatbot_Channel_UI Â· Full-page chat',
+    repo: 'BRN_Chatbot_Channel_UI Ã‚Â· Full-page chat',
     badge: 'Connected',
     isSeparate: false,
     icon: FaComments,
@@ -67,12 +67,12 @@ const PROJECTS = [
   {
     id: 'widget',
     title: 'BRN Chatbot Widget',
-    repo: 'BRN_Chatbot_Widget_UI Â· Embeddable widget',
+    repo: 'BRN_Chatbot_Widget_UI Ã‚Â· Embeddable widget',
     badge: 'Connected',
     isSeparate: false,
     icon: FaCommentDots,
     summary:
-      'Embeddable widget driven by Admin channelToken â€” same chat protocol as Channel for stream, payloads, HITL, voice, and branding.',
+      'Embeddable widget driven by Admin channelToken Ã¢â‚¬â€ same chat protocol as Channel for stream, payloads, HITL, voice, and branding.',
     protocol: 'Admin channelToken + Embed Bundle',
     caps: [
       { name: 'Zero-Friction Embed', desc: 'Drop-in script & channelToken config for third-party host sites.' },
@@ -84,12 +84,12 @@ const PROJECTS = [
   {
     id: 'ats',
     title: 'AI Agent4 Frontend',
-    repo: 'AI_AGENT4_UI_FrontEnd Â· ATS product',
+    repo: 'AI_AGENT4_UI_FrontEnd Ã‚Â· ATS product',
     badge: 'Separate',
     isSeparate: true,
     icon: FaUserTie,
     summary:
-      'Separate recruiting / ATS product under the same company â€” not wired into the BroadChat admin â†” chat loop.',
+      'Separate recruiting / ATS product under the same company Ã¢â‚¬â€ not wired into the BroadChat admin Ã¢â€ â€ chat loop.',
     protocol: 'Independent Recruiting / ATS Stack',
     caps: [
       { name: 'Candidate Pipelines', desc: 'Applicant tracking stages, resume parsing & AI-assisted screening.' },
@@ -108,41 +108,86 @@ const DOMAIN_TABS = [
   { id: 'developer', label: 'Developer & IAM' },
 ];
 
+const FEATURE_COLORS = [
+  'bg-violet-50 text-violet-600 dark:bg-violet-500/15 dark:text-violet-300',
+  'bg-sky-50 text-sky-600 dark:bg-sky-500/15 dark:text-sky-300',
+  'bg-emerald-50 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-300',
+  'bg-amber-50 text-amber-600 dark:bg-amber-500/15 dark:text-amber-300',
+  'bg-rose-50 text-rose-600 dark:bg-rose-500/15 dark:text-rose-300',
+  'bg-indigo-50 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-300',
+  'bg-teal-50 text-teal-600 dark:bg-teal-500/15 dark:text-teal-300',
+  'bg-fuchsia-50 text-fuchsia-600 dark:bg-fuchsia-500/15 dark:text-fuchsia-300',
+];
+
 const FEATURES = [
-  { title: 'MCP Integrations', tag: 'Agent4', footer: 'OAuth / JWT Â· Tools Wizard', domains: ['ai'], icon: FaNetworkWired, desc: 'Per-agent MCP servers, OAuth / Bearer / JWT, marketplace & tools wizard.' },
-  { title: 'MCP Notifications', tag: 'Channel', footer: 'WhatsApp Â· Email Â· In-App', domains: ['ai', 'channel'], icon: FaBell, desc: 'Templates, in-app / WhatsApp / email delivery, HITL routing & live updates.' },
-  { title: 'Developer Portal', tag: 'Portal', footer: 'API Keys Â· Webhooks Â· Docs', domains: ['developer'], icon: FaKey, desc: 'API keys, usage, webhooks, scopes, interactive API & workflow docs.' },
-  { title: 'Billing Types', tag: 'Admin', footer: 'PAYG Â· Custom Â· Invoices', domains: ['platform'], icon: FaCreditCard, desc: 'PAYG vs Custom plans, addons, invoices, payment methods & usage.' },
-  { title: 'Dark Mode', tag: 'Widget + App', footer: 'Light / Dark Â· Branding', domains: ['channel', 'platform'], icon: FaMoon, desc: 'App-wide dark mode plus channel light / dark / system & widget branding.' },
-  { title: 'Streaming Responses', tag: 'Real-Time', footer: 'WebSockets Â· Markdown', domains: ['ai', 'channel'], icon: FaCommentDots, desc: 'Chunked WebSocket replies with typewriter playback & markdown.' },
-  { title: 'Knowledge Base', tag: 'Agent4', footer: 'Crawl Â· Train-Now Â· Retries', domains: ['ai', 'platform'], icon: FaBook, desc: 'Upload, crawl, train-now with live progress, assign agents & retries.' },
-  { title: 'Live Agent / HITL', tag: 'HITL', footer: 'Handoff Â· Operator Inbox', domains: ['channel', 'platform'], icon: FaHeadset, desc: 'Handoff offer, operator console, transfer, resolve & history.' },
-  { title: 'Agent Opening', tag: 'Agent4', footer: 'Multi-Step Â· Activation', domains: ['ai'], icon: FaRobot, desc: 'Multi-step create, configure, train, KB attach & channel activation.' },
-  { title: 'Workflow Studio', tag: 'Studio', footer: 'Visual Canvas Â· Rollback', domains: ['ai'], icon: FaSitemap, desc: 'Visual stages, HITL/KB/LLM tools, versions, publish & rollback.' },
-  { title: 'Rich Payloads', tag: 'Channel + Widget', footer: 'Carousel Â· Cards Â· Tables', domains: ['channel'], icon: FaLayerGroup, desc: 'Carousel, cards, table, list picker & buttons on Channel + Widget.' },
-  { title: 'Voice Chat', tag: 'Voice', footer: 'STT Input Â· Streaming TTS', domains: ['ai', 'channel'], icon: FaMicrophone, desc: 'STT input and full AI voice mode with streaming TTS.' },
-  { title: 'Elicitation Forms', tag: 'Schema UI', footer: 'RJSF Â· JSON Schema', domains: ['developer', 'ai'], icon: FaWpforms, desc: 'RJSF schema forms + AI free-test for structured tool inputs.' },
-  { title: 'Channels & Embed', tag: 'Channel', footer: 'Embed Script Â· Token', domains: ['channel'], icon: FaPlug, desc: 'Channel CRUD, branding, embed code & channelToken config.' },
-  { title: 'Auth & IAM', tag: 'Security', footer: 'RBAC Â· OTP Â· Scopes', domains: ['developer', 'platform'], icon: FaShieldAlt, desc: 'Companies, roles, OTP auth, sandbox gates & API key scopes.' },
-  { title: 'Analytics', tag: 'Admin', footer: 'Token Cost Â· Logs Â· ROI', domains: ['platform'], icon: FaChartBar, desc: 'Sessions, devices, feedback, credit/token cost, logs & ROI.' },
+  { title: 'MCP Integrations', tag: 'Agent4', footer: 'OAuth / JWT Ã‚Â· Tools Wizard', domains: ['ai'], icon: FaNetworkWired, desc: 'Per-agent MCP servers, OAuth / Bearer / JWT, marketplace & tools wizard.' },
+  { title: 'MCP Notifications', tag: 'Channel', footer: 'WhatsApp Ã‚Â· Email Ã‚Â· In-App', domains: ['ai', 'channel'], icon: FaBell, desc: 'Templates, in-app / WhatsApp / email delivery, HITL routing & live updates.' },
+  { title: 'Developer Portal', tag: 'Portal', footer: 'API Keys Ã‚Â· Webhooks Ã‚Â· Docs', domains: ['developer'], icon: FaKey, desc: 'API keys, usage, webhooks, scopes, interactive API & workflow docs.' },
+  { title: 'Billing Types', tag: 'Admin', footer: 'PAYG Ã‚Â· Custom Ã‚Â· Invoices', domains: ['platform'], icon: FaCreditCard, desc: 'PAYG vs Custom plans, addons, invoices, payment methods & usage.' },
+  { title: 'Dark Mode', tag: 'Widget + App', footer: 'Light / Dark Ã‚Â· Branding', domains: ['channel', 'platform'], icon: FaMoon, desc: 'App-wide dark mode plus channel light / dark / system & widget branding.' },
+  { title: 'Streaming Responses', tag: 'Real-Time', footer: 'WebSockets Ã‚Â· Markdown', domains: ['ai', 'channel'], icon: FaCommentDots, desc: 'Chunked WebSocket replies with typewriter playback & markdown.' },
+  { title: 'Knowledge Base', tag: 'Agent4', footer: 'Crawl Ã‚Â· Train-Now Ã‚Â· Retries', domains: ['ai', 'platform'], icon: FaBook, desc: 'Upload, crawl, train-now with live progress, assign agents & retries.' },
+  { title: 'Live Agent / HITL', tag: 'HITL', footer: 'Handoff Ã‚Â· Operator Inbox', domains: ['channel', 'platform'], icon: FaHeadset, desc: 'Handoff offer, operator console, transfer, resolve & history.' },
+  { title: 'Agent Opening', tag: 'Agent4', footer: 'Multi-Step Ã‚Â· Activation', domains: ['ai'], icon: FaRobot, desc: 'Multi-step create, configure, train, KB attach & channel activation.' },
+  { title: 'Workflow Studio', tag: 'Studio', footer: 'Visual Canvas Ã‚Â· Rollback', domains: ['ai'], icon: FaSitemap, desc: 'Visual stages, HITL/KB/LLM tools, versions, publish & rollback.' },
+  { title: 'Rich Payloads', tag: 'Channel + Widget', footer: 'Carousel Ã‚Â· Cards Ã‚Â· Tables', domains: ['channel'], icon: FaLayerGroup, desc: 'Carousel, cards, table, list picker & buttons on Channel + Widget.' },
+  { title: 'Voice Chat', tag: 'Voice', footer: 'STT Input Ã‚Â· Streaming TTS', domains: ['ai', 'channel'], icon: FaMicrophone, desc: 'STT input and full AI voice mode with streaming TTS.' },
+  { title: 'Elicitation Forms', tag: 'Schema UI', footer: 'RJSF Ã‚Â· JSON Schema', domains: ['developer', 'ai'], icon: FaWpforms, desc: 'RJSF schema forms + AI free-test for structured tool inputs.' },
+  { title: 'Channels & Embed', tag: 'Channel', footer: 'Embed Script Ã‚Â· Token', domains: ['channel'], icon: FaPlug, desc: 'Channel CRUD, branding, embed code & channelToken config.' },
+  { title: 'Auth & IAM', tag: 'Security', footer: 'RBAC Ã‚Â· OTP Ã‚Â· Scopes', domains: ['developer', 'platform'], icon: FaShieldAlt, desc: 'Companies, roles, OTP auth, sandbox gates & API key scopes.' },
+  { title: 'Analytics', tag: 'Admin', footer: 'Token Cost Ã‚Â· Logs Ã‚Â· ROI', domains: ['platform'], icon: FaChartBar, desc: 'Sessions, devices, feedback, credit/token cost, logs & ROI.' },
 ];
 
 export default function Experience() {
   const [selectedRole, setSelectedRole] = useState('hightech');
   const [currentIdx, setCurrentIdx] = useState(0);
   const [activeDomain, setActiveDomain] = useState('all');
+  const featureCarouselRef = useRef(null);
   const { dark } = useTheme();
+
+  useEffect(() => {
+    const el = featureCarouselRef.current;
+    if (!el) return undefined;
+    let rafId;
+    let paused = false;
+    let lastTime = performance.now();
+
+    const onTouchStart = () => { paused = true; };
+    const onTouchEnd = () => { paused = false; lastTime = performance.now(); };
+    el.addEventListener('touchstart', onTouchStart, { passive: true });
+    el.addEventListener('touchend', onTouchEnd, { passive: true });
+
+    const step = (now) => {
+      const dt = Math.min(now - lastTime, 50);
+      lastTime = now;
+      if (!paused && window.innerWidth < 1024) {
+        const maxScroll = el.scrollWidth - el.clientWidth;
+        if (maxScroll > 0) {
+          const next = el.scrollLeft + (dt / 16.67) * 1.1;
+          el.scrollLeft = next >= maxScroll - 1 ? 0 : next;
+        }
+      }
+      rafId = requestAnimationFrame(step);
+    };
+    rafId = requestAnimationFrame(step);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      el.removeEventListener('touchstart', onTouchStart);
+      el.removeEventListener('touchend', onTouchEnd);
+    };
+  }, [activeDomain]);
 
   const internshipProjects = [
     {
       id: 'pk-ui',
-      title: 'Patilkaki Web Storefront',
-      repo: 'Frontend Developer Intern Â· E-Commerce UI',
+      title: 'MediBook â€” Doctor & Prescription App',
+      repo: 'Frontend Developer Intern Ã‚Â· E-Commerce UI',
       badge: 'Internship',
       isSeparate: true,
       icon: FaLayerGroup,
       summary:
-        'Built responsive product pages, category filters, and cart/checkout UI components during my Frontend Developer Internship at Patilkaki Software Company.',
+        'Built the responsive doctor appointment booking and digital prescription management frontend during my Frontend Developer Internship at Patilkaki Software Company.',
       protocol: 'React + Tailwind CSS + REST APIs',
       caps: [
         { name: 'Responsive Product UI', desc: 'Mobile-first product cards, detail pages, and image galleries.' },
@@ -189,7 +234,7 @@ export default function Experience() {
         {/* Alternating Role Timeline (2 Roles) */}
         <div className="relative py-2">
           <div
-            className="hidden md:block absolute left-1/2 top-0 bottom-0 w-0.5 -translate-x-1/2"
+            className="absolute left-4 md:left-1/2 top-0 bottom-0 w-0.5 -translate-x-1/2"
             style={{
               background: dark
                 ? 'linear-gradient(to bottom, #9B59FF, #00D4FF, #10B981)'
@@ -199,9 +244,9 @@ export default function Experience() {
 
           <div className="flex flex-col gap-8">
             {/* Role 1 (Right): HighTech Info System */}
-            <div className="relative flex flex-col md:flex-row md:justify-end">
+            <div className="relative flex flex-col md:flex-row md:justify-end pl-10 md:pl-0">
               <div
-                className={`hidden md:flex absolute left-1/2 top-6 -translate-x-1/2 w-10 h-10 rounded-full border-2 items-center justify-center z-10 ${dark ? 'bg-[#0B0F1A] border-sky-400 text-sky-400' : 'bg-white border-[#0037B0] text-[#0037B0]'
+                className={`flex absolute left-4 md:left-1/2 top-6 -translate-x-1/2 w-8 h-8 md:w-10 md:h-10 rounded-full border-2 items-center justify-center z-10 ${dark ? 'bg-[#0B0F1A] border-sky-400 text-sky-400' : 'bg-white border-[#0037B0] text-[#0037B0]'
                   }`}
               >
                 <FaBuilding className="text-sm" />
@@ -225,7 +270,7 @@ export default function Experience() {
                     className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold ${dark ? 'bg-sky-500/15 text-sky-300' : 'bg-[#EFEFFF] text-[#0037B0]'
                       }`}
                   >
-                    2024 – Present
+                    2024 â€“ Present
                   </span>
                   <span className={`text-xs font-bold ${dark ? 'text-sky-400' : 'text-[#0037B0]'}`}>
                     HighTech Info System
@@ -250,9 +295,9 @@ export default function Experience() {
             </div>
 
             {/* Role 2 (Left): Patilkaki Software Company */}
-            <div className="relative flex flex-col md:flex-row md:justify-start">
+            <div className="relative flex flex-col md:flex-row md:justify-start pl-10 md:pl-0">
               <div
-                className={`hidden md:flex absolute left-1/2 top-6 -translate-x-1/2 w-10 h-10 rounded-full border-2 items-center justify-center z-10 ${dark ? 'bg-[#0B0F1A] border-emerald-400 text-emerald-400' : 'bg-white border-[#047857] text-[#047857]'
+                className={`flex absolute left-4 md:left-1/2 top-6 -translate-x-1/2 w-8 h-8 md:w-10 md:h-10 rounded-full border-2 items-center justify-center z-10 ${dark ? 'bg-[#0B0F1A] border-emerald-400 text-emerald-400' : 'bg-white border-[#047857] text-[#047857]'
                   }`}
               >
                 <FaCode className="text-sm" />
@@ -303,7 +348,7 @@ export default function Experience() {
         </div>
 
         {/* Architecture Map (Left 5 cols) + Interactive Project Stage (Right 7 cols) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Left: Interactive System Topology */}
           <aside
             className={`lg:col-span-5 rounded-2xl border p-6 flex flex-col gap-5 shadow-sm ${cardBg}`}
@@ -314,144 +359,198 @@ export default function Experience() {
                 <h3 className={`text-base font-bold ${heading}`}>System Architecture</h3>
                 <p className={`text-xs ${subtext}`}>Select any app node to inspect my work</p>
               </div>
-              <span className={`text-xs font-semibold ${dark ? 'text-sky-400' : 'text-[#0037B0]'}`}>4 Apps</span>
+              <span className={`text-xs font-semibold ${dark ? 'text-sky-400' : 'text-[#0037B0]'}`}>
+                {selectedRole === 'hightech' ? '4 Apps' : '1 App'}
+              </span>
             </div>
 
-            {/* Connected BroadChat Loop Group */}
-            <div className={`rounded-xl border p-4 flex flex-col gap-3.5 ${innerCardBg}`}>
-              <div className="flex items-center justify-between">
-                <span className={`text-[11px] font-bold uppercase tracking-wider ${dark ? 'text-sky-400' : 'text-[#0037B0]'}`}>
-                  BroadChat Connected Loop
-                </span>
-                <span
-                  className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${dark ? 'bg-indigo-500/20 text-indigo-300' : 'bg-[#EFEFFF] text-[#1D2C63]'
-                    }`}
-                >
-                  3 Apps
-                </span>
-              </div>
-
-              {/* Node 0: Admin Panel */}
-              <button
-                type="button"
-                onClick={() => setCurrentIdx(0)}
-                className={`w-full rounded-xl p-3.5 flex items-center justify-between gap-3 text-left transition-all cursor-pointer ${currentIdx === 0
-                  ? dark
-                    ? 'border-2 border-sky-400 bg-[#151E32]'
-                    : 'border-2 border-[#0037B0] bg-white'
-                  : dark
-                    ? 'border border-white/10 bg-[#121828] hover:border-sky-400/50'
-                    : 'border border-[#C4C5D7] bg-white hover:border-[#0037B0]'
-                  }`}
-              >
-                <div className="flex items-center gap-3">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#0037B0] text-white">
-                    <FaServer className="text-sm" />
-                  </span>
-                  <div>
-                    <div className={`text-sm font-bold ${heading}`}>BRN Admin Panel</div>
-                    <div className={`text-xs ${subtext}`}>Control Plane Â· Ops &amp; Studio</div>
-                  </div>
-                </div>
-                <FaArrowRight className={`text-xs ${currentIdx === 0 ? 'text-[#0037B0] dark:text-sky-400' : subtext}`} />
-              </button>
-
-              {/* Protocol Connector */}
-              <div className="flex items-center justify-center gap-2 py-0.5" aria-hidden="true">
-                <span className={`h-px flex-1 ${dark ? 'bg-white/15' : 'bg-[#C4C5D7]'}`} />
-                <span
-                  className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${dark ? 'border-white/15 bg-[#121828] text-slate-300' : 'border-[#C4C5D7] bg-white text-[#434655]'
-                    }`}
-                >
-                  channelToken Â· WebSocket
-                </span>
-                <span className={`h-px flex-1 ${dark ? 'bg-white/15' : 'bg-[#C4C5D7]'}`} />
-              </div>
-
-              {/* Nodes 1 & 2: Channel + Widget */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                {[1, 2].map((idx) => {
-                  const item = PROJECTS[idx];
-                  const Icon = item.icon;
-                  const isActive = currentIdx === idx;
-                  const filteredFeatures =
-                    activeDomain === 'all' ? FEATURES : FEATURES.filter((f) => f.domains.includes(activeDomain));
-
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => setCurrentIdx(idx)}
-                      className={`rounded-xl p-3 flex flex-col gap-1.5 text-left transition-all cursor-pointer ${isActive
-                        ? dark
-                          ? 'border-2 border-sky-400 bg-[#151E32]'
-                          : 'border-2 border-[#0037B0] bg-white'
-                        : dark
-                          ? 'border border-white/10 bg-[#121828] hover:border-sky-400/50'
-                          : 'border border-[#C4C5D7] bg-white hover:border-[#0037B0]'
+            {selectedRole === 'hightech' ? (
+              <>
+                {/* Connected BroadChat Loop Group */}
+                <div className={`rounded-xl border p-4 flex flex-col gap-3.5 ${innerCardBg}`}>
+                  <div className="flex items-center justify-between">
+                    <span className={`text-[11px] font-bold uppercase tracking-wider ${dark ? 'text-sky-400' : 'text-[#0037B0]'}`}>
+                      BroadChat Connected Loop
+                    </span>
+                    <span
+                      className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${dark ? 'bg-indigo-500/20 text-indigo-300' : 'bg-[#EFEFFF] text-[#1D2C63]'
                         }`}
                     >
-                      <div className="flex items-center justify-between">
-                        <span
-                          className={`flex h-7 w-7 items-center justify-center rounded-lg ${dark ? 'bg-indigo-500/20 text-indigo-300' : 'bg-[#EFEFFF] text-[#1D2C63]'
-                            }`}
-                        >
-                          <Icon className="text-xs" />
-                        </span>
-                        <span className={`text-[11px] font-medium ${subtext}`}>
-                          {idx === 1 ? 'Full-Page' : 'Embed'}
-                        </span>
-                      </div>
-                      <div className={`text-sm font-semibold ${heading}`}>
-                        {idx === 1 ? 'Chatbot Channel' : 'Chatbot Widget'}
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+                      3 Apps
+                    </span>
+                  </div>
 
-            {/* Separate Product Group */}
-            <div className={`rounded-xl border p-4 flex flex-col gap-2.5 mt-auto ${dark ? 'border-white/10 bg-[#0E1422]' : 'border-[#C4C5D7] bg-[#FAF8FF]'}`}>
-              <div className="flex items-center justify-between">
-                <span className={`text-[11px] font-bold uppercase tracking-wider ${dark ? 'text-emerald-300' : 'text-[#065F46]'}`}>
-                  Independent Product
-                </span>
-                <span
-                  className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${dark ? 'bg-emerald-500/15 text-emerald-300' : 'bg-[#ECFDF5] text-[#065F46]'
-                    }`}
-                >
-                  Separate Ã—1
-                </span>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setCurrentIdx(3)}
-                className={`w-full rounded-xl p-3.5 flex items-center justify-between gap-3 text-left transition-all cursor-pointer ${currentIdx === 3
-                  ? dark
-                    ? 'border-2 border-emerald-400 bg-[#151E32]'
-                    : 'border-2 border-[#047857] bg-white'
-                  : dark
-                    ? 'border border-white/10 bg-[#121828] hover:border-emerald-400/50'
-                    : 'border border-[#C4C5D7] bg-white hover:border-[#047857]'
-                  }`}
-              >
-                <div className="flex items-center gap-3">
-                  <span
-                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${dark ? 'bg-emerald-500/20 text-emerald-300' : 'bg-[#ECFDF5] text-[#065F46]'
+                  {/* Node 0: Admin Panel */}
+                  <button
+                    type="button"
+                    onClick={() => setCurrentIdx(0)}
+                    className={`w-full rounded-xl p-3.5 flex items-center justify-between gap-3 text-left transition-all cursor-pointer ${currentIdx === 0
+                      ? dark
+                        ? 'border-2 border-sky-400 bg-[#151E32]'
+                        : 'border-2 border-[#0037B0] bg-white'
+                      : dark
+                        ? 'border border-white/10 bg-[#121828] hover:border-sky-400/50'
+                        : 'border border-[#C4C5D7] bg-white hover:border-[#0037B0]'
                       }`}
                   >
-                    <FaUserTie className="text-sm" />
-                  </span>
-                  <div>
-                    <div className={`text-sm font-bold ${heading}`}>AI Agent4 Frontend</div>
-                    <div className={`text-xs ${subtext}`}>Recruiting / ATS Platform</div>
+                    <div className="flex items-center gap-3">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#0037B0] text-white">
+                        <FaServer className="text-sm" />
+                      </span>
+                      <div>
+                        <div className={`text-sm font-bold ${heading}`}>BRN Admin Panel</div>
+                        <div className={`text-xs ${subtext}`}>Control Plane Ã‚Â· Ops &amp; Studio</div>
+                      </div>
+                    </div>
+                    <FaArrowRight className={`text-xs ${currentIdx === 0 ? 'text-[#0037B0] dark:text-sky-400' : subtext}`} />
+                  </button>
+
+                  {/* Protocol Connector */}
+                  <div className="flex items-center justify-center gap-2 py-0.5" aria-hidden="true">
+                    <span className={`h-px flex-1 ${dark ? 'bg-white/15' : 'bg-[#C4C5D7]'}`} />
+                    <span
+                      className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${dark ? 'border-white/15 bg-[#121828] text-slate-300' : 'border-[#C4C5D7] bg-white text-[#434655]'
+                        }`}
+                    >
+                      channelToken Ã‚Â· WebSocket
+                    </span>
+                    <span className={`h-px flex-1 ${dark ? 'bg-white/15' : 'bg-[#C4C5D7]'}`} />
+                  </div>
+
+                  {/* Nodes 1 & 2: Channel + Widget */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    {[1, 2].map((idx) => {
+                      const item = PROJECTS[idx];
+                      const Icon = item.icon;
+                      const isActive = currentIdx === idx;
+                      const filteredFeatures =
+                        activeDomain === 'all' ? FEATURES : FEATURES.filter((f) => f.domains.includes(activeDomain));
+
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onClick={() => setCurrentIdx(idx)}
+                          className={`rounded-xl p-3 flex flex-col gap-1.5 text-left transition-all cursor-pointer ${isActive
+                            ? dark
+                              ? 'border-2 border-sky-400 bg-[#151E32]'
+                              : 'border-2 border-[#0037B0] bg-white'
+                            : dark
+                              ? 'border border-white/10 bg-[#121828] hover:border-sky-400/50'
+                              : 'border border-[#C4C5D7] bg-white hover:border-[#0037B0]'
+                            }`}
+                        >
+                          <div className="flex items-center justify-between">
+                            <span
+                              className={`flex h-7 w-7 items-center justify-center rounded-lg ${dark ? 'bg-indigo-500/20 text-indigo-300' : 'bg-[#EFEFFF] text-[#1D2C63]'
+                                }`}
+                            >
+                              <Icon className="text-xs" />
+                            </span>
+                            <span className={`text-[11px] font-medium ${subtext}`}>
+                              {idx === 1 ? 'Full-Page' : 'Embed'}
+                            </span>
+                          </div>
+                          <div className={`text-sm font-semibold ${heading}`}>
+                            {idx === 1 ? 'Chatbot Channel' : 'Chatbot Widget'}
+                          </div>
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
-                <FaArrowRight className={`text-xs ${currentIdx === 3 ? 'text-emerald-500' : subtext}`} />
-              </button>
-            </div>
+
+                {/* Separate Product Group */}
+                <div className={`rounded-xl border p-4 flex flex-col gap-2.5 mt-auto ${dark ? 'border-white/10 bg-[#0E1422]' : 'border-[#C4C5D7] bg-[#FAF8FF]'}`}>
+                  <div className="flex items-center justify-between">
+                    <span className={`text-[11px] font-bold uppercase tracking-wider ${dark ? 'text-emerald-300' : 'text-[#065F46]'}`}>
+                      Independent Product
+                    </span>
+                    <span
+                      className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${dark ? 'bg-emerald-500/15 text-emerald-300' : 'bg-[#ECFDF5] text-[#065F46]'
+                        }`}
+                    >
+                      Separate Ãƒâ€”1
+                    </span>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => setCurrentIdx(3)}
+                    className={`w-full rounded-xl p-3.5 flex items-center justify-between gap-3 text-left transition-all cursor-pointer ${currentIdx === 3
+                      ? dark
+                        ? 'border-2 border-emerald-400 bg-[#151E32]'
+                        : 'border-2 border-[#047857] bg-white'
+                      : dark
+                        ? 'border border-white/10 bg-[#121828] hover:border-emerald-400/50'
+                        : 'border border-[#C4C5D7] bg-white hover:border-[#047857]'
+                      }`}
+                  >
+                    <div className="flex items-center gap-3">
+                      <span
+                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${dark ? 'bg-emerald-500/20 text-emerald-300' : 'bg-[#ECFDF5] text-[#065F46]'
+                          }`}
+                      >
+                        <FaUserTie className="text-sm" />
+                      </span>
+                      <div>
+                        <div className={`text-sm font-bold ${heading}`}>AI Agent4 Frontend</div>
+                        <div className={`text-xs ${subtext}`}>Recruiting / ATS Platform</div>
+                      </div>
+                    </div>
+                    <FaArrowRight className={`text-xs ${currentIdx === 3 ? 'text-emerald-500' : subtext}`} />
+                  </button>
+                </div>
+              </>
+            ) : (
+              <div className={`rounded-xl border p-4 flex flex-col gap-3 ${dark ? 'border-white/10 bg-[#0E1422]' : 'border-[#C4C5D7] bg-[#FAF8FF]'}`}>
+                <div className="flex items-center justify-between">
+                  <span className={`text-[11px] font-bold uppercase tracking-wider ${dark ? 'text-emerald-300' : 'text-[#065F46]'}`}>
+                    Patilkaki Software Company
+                  </span>
+                  <span
+                    className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${dark ? 'bg-emerald-500/15 text-emerald-300' : 'bg-[#ECFDF5] text-[#065F46]'
+                      }`}
+                  >
+                    1 App
+                  </span>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setCurrentIdx(0)}
+                  className={`w-full rounded-xl p-3.5 flex items-center justify-between gap-3 text-left transition-all cursor-pointer ${dark
+                    ? 'border-2 border-emerald-400 bg-[#151E32]'
+                    : 'border-2 border-[#047857] bg-white'
+                    }`}
+                >
+                  <div className="flex items-center gap-3">
+                    <span
+                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${dark ? 'bg-emerald-500/20 text-emerald-300' : 'bg-[#ECFDF5] text-[#065F46]'
+                        }`}
+                    >
+                      <FaLayerGroup className="text-sm" />
+                    </span>
+                    <div>
+                      <div className={`text-sm font-bold ${heading}`}>MediBook â€” Doctor &amp; Prescription App</div>
+                      <div className={`text-xs ${subtext}`}>Healthcare &amp; Telemedicine UI</div>
+                    </div>
+                  </div>
+                  <FaArrowRight className="text-xs text-emerald-500" />
+                </button>
+
+                <div className={`mt-2 pt-3 border-t grid grid-cols-2 gap-2 text-xs ${dark ? 'border-white/10' : 'border-[#C4C5D7]'}`}>
+                  <div className={`rounded-lg p-2.5 ${dark ? 'bg-[#121828]' : 'bg-white border border-[#C4C5D7]'}`}>
+                    <div className={`text-[10px] uppercase font-bold ${subtext}`}>Role</div>
+                    <div className={`font-semibold mt-0.5 ${heading}`}>Frontend Intern</div>
+                  </div>
+                  <div className={`rounded-lg p-2.5 ${dark ? 'bg-[#121828]' : 'bg-white border border-[#C4C5D7]'}`}>
+                    <div className={`text-[10px] uppercase font-bold ${subtext}`}>Primary Stack</div>
+                    <div className={`font-semibold mt-0.5 ${heading}`}>React Â· Tailwind</div>
+                  </div>
+                </div>
+              </div>
+            )}
           </aside>
 
           {/* Right: Active Project Deep-Dive Stage */}
@@ -544,99 +643,72 @@ export default function Experience() {
 
         {/* Features I Shipped in This Role */}
         <div className="pt-8 flex flex-col gap-6">
-          <div className={`flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b pb-6 ${dark ? 'border-white/10' : 'border-[#C4C5D7]'}`}>
-            <div className="flex flex-col gap-1.5 max-w-2xl">
-              <span className={`text-xs font-bold uppercase tracking-wider ${dark ? 'text-sky-400' : 'text-[#0037B0]'}`}>
-                Production Engineering Impact
-              </span>
-              <h3 className={`text-2xl sm:text-3xl font-bold tracking-tight ${heading}`}>
-                Features I shipped in this role
-              </h3>
-              <p className={`text-sm sm:text-base ${subtext}`}>
-                Across Admin, Channel, Widget, and Agent4 â€” MCP, developer portal, billing, dark mode, knowledge base, live agent handoff, voice, and analytics.
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-2">
-              {['Next.js', 'React', 'TypeScript', 'Vite'].map((t) => (
-                <span
-                  key={t}
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium ${dark ? 'border-white/15 bg-white/5 text-slate-200' : 'border-[#C4C5D7] bg-white text-[#1A1B23]'
-                    }`}
-                >
-                  <FaCode className={`text-[11px] ${dark ? 'text-sky-400' : 'text-[#0037B0]'}`} />
-                  {t}
-                </span>
-              ))}
-            </div>
+          <div className="text-center max-w-2xl mx-auto flex flex-col items-center gap-2">
+            <span
+              className={`inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider border ${
+                dark ? 'bg-sky-500/10 border-sky-400/25 text-sky-300' : 'bg-[#EFEFFF] border-[#C4C5D7] text-[#0037B0]'
+              }`}
+            >
+              Production Engineering
+            </span>
+            <h3 className={`text-2xl sm:text-3xl font-bold tracking-tight ${heading}`}>
+              Features I <span className="text-[#0037B0] dark:text-sky-400">Shipped</span>
+            </h3>
+            <p className={`text-xs sm:text-sm leading-relaxed ${subtext}`}>
+              Across Admin, Channel, Widget, and Agent4: MCP, developer portal, billing, dark mode, knowledge base, live agent handoff, voice, and analytics.
+            </p>
           </div>
 
           {/* Filter Tabs */}
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter features by domain">
-              {DOMAIN_TABS.map((tab) => {
-                const isActive = activeDomain === tab.id;
-                const filteredFeatures =
-                  activeDomain === 'all' ? FEATURES : FEATURES.filter((f) => f.domains.includes(activeDomain));
-
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => setActiveDomain(tab.id)}
-                    className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${isActive
-                      ? 'bg-[#0037B0] text-white'
-                      : dark
-                        ? 'border border-white/15 bg-white/5 text-slate-300 hover:bg-white/10'
-                        : 'border border-[#C4C5D7] bg-white text-[#434655] hover:bg-[#F3F2FE]'
-                      }`}
-                  >
-                    {tab.label}
-                  </button>
-                );
-              })}
-            </div>
-            <div className={`text-xs font-medium ${subtext}`}>
-              Showing <span className={`font-bold ${heading}`}>{filteredFeatures.length}</span> shipped modules
-            </div>
+          <div
+            className="flex overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden items-center lg:justify-center gap-2 pb-1"
+            role="group"
+            aria-label="Filter features by domain"
+          >
+            {DOMAIN_TABS.map((tab) => {
+              const isActive = activeDomain === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setActiveDomain(tab.id)}
+                  className={`shrink-0 whitespace-nowrap rounded-full px-4 py-1.5 text-xs font-semibold transition-colors cursor-pointer focus:outline-none ${isActive
+                    ? 'bg-[#0037B0] text-white'
+                    : dark
+                      ? 'border border-white/15 bg-white/5 text-slate-300 hover:bg-white/10'
+                      : 'border border-[#C4C5D7] bg-white text-[#434655] hover:bg-[#F3F2FE]'
+                    }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
           </div>
-
-          {/* 4-Column Feature Cards Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
-            {filteredFeatures.map((feat) => {
+          {/* 4-Column Feature Cards Grid (Continuous Peek Carousel on Mobile) */}
+          <div
+            ref={featureCarouselRef}
+            className="flex overflow-x-auto gap-3.5 px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:grid lg:grid-cols-4 lg:gap-4 lg:overflow-visible lg:px-0 items-stretch"
+          >
+            {filteredFeatures.map((feat, idx) => {
               const Icon = feat.icon;
+              const iconColor = FEATURE_COLORS[idx % FEATURE_COLORS.length];
               const filteredFeatures =
                 activeDomain === 'all' ? FEATURES : FEATURES.filter((f) => f.domains.includes(activeDomain));
 
               return (
                 <article
                   key={feat.title}
-                  className={`rounded-xl border p-5 flex flex-col gap-2.5 h-full transition-colors ${dark
-                    ? 'border-white/10 bg-[#121828] hover:border-sky-400/50'
-                    : 'border-[#C4C5D7] bg-white hover:border-[#0037B0]'
-                    }`}
+                  className={`shrink-0 w-[68%] sm:w-[44%] lg:w-auto min-h-[150px] rounded-[12px] border p-4 flex flex-col items-center justify-center text-center gap-2.5 shadow-sm transition hover:-translate-y-0.5 ${
+                    dark
+                      ? 'border-white/10 bg-[#121828] hover:border-[#9b91ef]'
+                      : 'border-slate-200/90 bg-white hover:border-[#9b91ef]'
+                  }`}
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <span
-                      className={`flex h-9 w-9 items-center justify-center rounded-lg ${dark ? 'bg-indigo-500/20 text-indigo-300' : 'bg-[#EFEFFF] text-[#1D2C63]'
-                        }`}
-                    >
-                      <Icon className="text-sm" />
-                    </span>
-                    <span
-                      className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium ${dark ? 'bg-white/10 text-slate-300' : 'bg-[#EDEDF9] text-[#434655]'
-                        }`}
-                    >
-                      {feat.tag}
-                    </span>
-                  </div>
-                  <h4 className={`text-sm font-bold ${heading}`}>{feat.title}</h4>
-                  <p className={`text-xs leading-relaxed ${subtext}`}>{feat.desc}</p>
-                  <div
-                    className={`mt-auto pt-2.5 border-t text-[11px] font-medium ${dark ? 'border-white/10 text-slate-400' : 'border-[#C4C5D7] text-[#434655]'
-                      }`}
-                  >
-                    {feat.footer}
-                  </div>
+                  <span className={`grid h-10 w-10 place-items-center rounded-[10px] ${iconColor}`}>
+                    <Icon className="h-5 w-5" />
+                  </span>
+                  <h4 className={`text-xs sm:text-sm font-bold leading-snug ${heading}`}>{feat.title}</h4>
+                  <p className={`text-[11px] leading-relaxed line-clamp-2 ${subtext}`}>{feat.desc}</p>
                 </article>
               );
             })}
@@ -646,3 +718,4 @@ export default function Experience() {
     </section>
   );
 }
+
