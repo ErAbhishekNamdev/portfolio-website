@@ -1,6 +1,6 @@
 import { useId } from 'react';
 
-const FEATURE_IMAGE_PATHS = {
+export const FEATURE_IMAGE_PATHS = {
   'mcp-integrations': '/images/features/mcp-integrations.jpg',
   'mcp-notifications': '/images/features/mcp-notifications.jpg',
   'billing-plans': '/images/features/billing-plans.jpg',
@@ -13,6 +13,28 @@ const FEATURE_IMAGE_PATHS = {
   'rich-payloads': '/images/features/rich-payloads.jpg',
   'elicitation-forms': '/images/features/elicitation-forms.jpg',
 };
+
+export const FEATURE_HOVER_IMAGE_PATHS = {
+  'mcp-integrations': '/images/features/mcp-integrations-alt.jpg',
+  'mcp-notifications': '/images/features/mcp-notifications-alt.jpg',
+  'billing-plans': '/images/features/billing-plans-alt.jpg',
+  'theme-system': '/images/features/theme-system-alt.jpg',
+  'knowledge-base': '/images/features/knowledge-base-alt.jpg',
+  'live-agent-hitl': '/images/features/live-agent-hitl-alt.jpg',
+  'workflow-studio': '/images/features/workflow-studio-alt.jpg',
+  'rich-payloads': '/images/features/rich-payloads-alt.jpg',
+  'voice-interaction': '/images/features/voice-interaction-alt.jpg',
+  'elicitation-forms': '/images/features/elicitation-forms-alt.jpg',
+  'auth-iam': '/images/features/auth-iam-alt.jpg',
+  'cost-analytics': '/images/features/cost-analytics-alt.jpg',
+};
+
+export const FEATURE_HOVER_SVG_IDS = new Set([
+  'developer-portal',
+  'streaming-replies',
+  'agent-onboarding',
+  'channels-embed',
+]);
 
 function renderStudioScene(id, uid, dark) {
   const cardBg = dark ? '#0F1E36' : '#FFFFFF';
@@ -168,32 +190,261 @@ function renderStudioScene(id, uid, dark) {
   }
 }
 
-export default function ShippedFeatureVisual({ id, title = 'Shipped feature preview', dark, className = '' }) {
+function renderHoverScene(id, uid, dark) {
+  const dropId = `hdrop-${uid}`;
+  const gradId = `hgrad-${uid}`;
+
+  switch (id) {
+    case 'developer-portal':
+      return (
+        <>
+          <defs>
+            <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#059669" />
+              <stop offset="100%" stopColor="#0EA5E9" />
+            </linearGradient>
+            <filter id={dropId} x="-15%" y="-15%" width="130%" height="140%">
+              <feDropShadow dx="0" dy="4" stdDeviation="4" floodColor="#0F172A" floodOpacity="0.14" />
+            </filter>
+          </defs>
+          <rect width="140" height="106" fill={dark ? '#071722' : '#F2FBF7'} />
+
+          {/* Dark REST / Webhook Explorer Card */}
+          <rect x="10" y="13" width="120" height="44" rx="8" fill="#0F172A" filter={`url(#${dropId})`} />
+          <rect x="17" y="21" width="24" height="10" rx="3.5" fill="#10B981" fillOpacity="0.22" />
+          <text x="29" y="27.8" textAnchor="middle" fontSize="4.6" fontWeight="700" fontFamily="monospace" fill="#34D399">POST</text>
+          <text x="46" y="27.8" fontSize="5.2" fontFamily="monospace" fill="#E2E8F0">/v1/webhooks/test</text>
+          <rect x="17" y="36" width="52" height="3.2" rx="1.6" fill="#334155" />
+          <rect x="17" y="43" width="38" height="3.2" rx="1.6" fill="#38BDF8" fillOpacity="0.7" />
+          <rect x="86" y="35" width="36" height="12" rx="6" fill={`url(#${gradId})`} />
+          <text x="104" y="42.8" textAnchor="middle" fontSize="4.8" fontWeight="700" fill="#FFFFFF">200 OK</text>
+
+          {/* Webhook Delivery Log Rows */}
+          <rect x="10" y="63" width="120" height="31" rx="8" fill={dark ? '#0F1E36' : '#FFFFFF'} filter={`url(#${dropId})`} />
+          <circle cx="19" cy="73" r="2.2" fill="#10B981" />
+          <text x="25" y="74.8" fontSize="4.8" fontWeight="600" fontFamily="monospace" fill={dark ? '#E2E8F0' : '#0F172A'}>agent.completed</text>
+          <text x="122" y="74.8" textAnchor="end" fontSize="4.6" fontFamily="monospace" fill="#059669">42ms</text>
+
+          <line x1="17" y1="79" x2="123" y2="79" stroke={dark ? '#1E314D' : '#E2E8F0'} strokeWidth="0.8" />
+
+          <circle cx="19" cy="86" r="2.2" fill="#0EA5E9" />
+          <text x="25" y="87.8" fontSize="4.8" fontWeight="600" fontFamily="monospace" fill={dark ? '#E2E8F0' : '#0F172A'}>key.rotated_live</text>
+          <text x="122" y="87.8" textAnchor="end" fontSize="4.6" fontFamily="monospace" fill="#0284C7">18ms</text>
+        </>
+      );
+
+    case 'streaming-replies':
+      return (
+        <>
+          <defs>
+            <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#4F46E5" />
+              <stop offset="100%" stopColor="#06B6D4" />
+            </linearGradient>
+            <filter id={dropId} x="-15%" y="-15%" width="130%" height="140%">
+              <feDropShadow dx="0" dy="4" stdDeviation="4" floodColor="#0F172A" floodOpacity="0.12" />
+            </filter>
+          </defs>
+          <rect width="140" height="106" fill={dark ? '#0B162C' : '#F4F6FF'} />
+          <rect x="11" y="13" width="118" height="80" rx="10" fill={dark ? '#0F1E36' : '#FFFFFF'} filter={`url(#${dropId})`} />
+          <circle cx="24" cy="26" r="6" fill={`url(#${gradId})`} />
+          <path d="M24 23 l1 2.2 l2.2 0.8 l-2.2 0.8 l-1 2.2 l-1 -2.2 l-2.2 -0.8 l2.2 -0.8 z" fill="#FFFFFF" />
+          <rect x="35" y="23" width="52" height="4" rx="2" fill={dark ? '#CBD5E1' : '#334155'} />
+          <rect x="94" y="21" width="27" height="10" rx="5" fill="#ECFDF5" />
+          <circle cx="100" cy="26" r="1.8" fill="#10B981" />
+          <text x="110" y="28" textAnchor="middle" fontSize="4.6" fontWeight="700" fill="#047857">WS</text>
+
+          <rect x="19" y="38" width="102" height="42" rx="6" fill="#0F172A" />
+          <text x="26" y="49" fontSize="5" fontFamily="monospace" fill="#60A5FA">const</text>
+          <text x="45" y="49" fontSize="5" fontFamily="monospace" fill="#E2E8F0">stream =</text>
+          <text x="73" y="49" fontSize="5" fontFamily="monospace" fill="#34D399">await</text>
+          <text x="92" y="49" fontSize="5" fontFamily="monospace" fill="#FBBF24">chat()</text>
+          <rect x="26" y="55" width="58" height="3.2" rx="1.6" fill="#475569" />
+          <rect x="26" y="62" width="44" height="3.2" rx="1.6" fill="#38BDF8" fillOpacity="0.85" />
+          <rect x="73" y="61" width="2.6" height="5.5" rx="1" fill="#22D3EE" />
+          <rect x="26" y="70" width="70" height="3.2" rx="1.6" fill="#334155" />
+
+          <rect x="19" y="84" width="38" height="4" rx="2" fill={dark ? '#334155' : '#E2E8F0'} />
+          <rect x="61" y="84" width="22" height="4" rx="2" fill="#818CF8" fillOpacity="0.6" />
+        </>
+      );
+
+    case 'agent-onboarding':
+      return (
+        <>
+          <defs>
+            <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#1D4ED8" />
+              <stop offset="100%" stopColor="#6366F1" />
+            </linearGradient>
+            <filter id={dropId} x="-15%" y="-15%" width="130%" height="140%">
+              <feDropShadow dx="0" dy="4" stdDeviation="4" floodColor="#0F172A" floodOpacity="0.11" />
+            </filter>
+          </defs>
+          <rect width="140" height="106" fill={dark ? '#0B162C' : '#F3F6FF'} />
+          <rect x="10" y="14" width="120" height="78" rx="10" fill={dark ? '#0F1E36' : '#FFFFFF'} filter={`url(#${dropId})`} />
+
+          {/* Stepper Line */}
+          <line x1="28" y1="32" x2="112" y2="32" stroke={dark ? '#243B5E' : '#DCE4F2'} strokeWidth="2.4" strokeLinecap="round" />
+          <line x1="28" y1="32" x2="88" y2="32" stroke="#2563EB" strokeWidth="2.4" strokeLinecap="round" />
+
+          {[28, 56, 84].map((cx) => (
+            <g key={cx}>
+              <circle cx={cx} cy="32" r="7" fill="#10B981" />
+              <path d={`M${cx - 2.6} 32 l1.8 2 l3.4 -3.8`} fill="none" stroke="#FFFFFF" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </g>
+          ))}
+          <circle cx="112" cy="32" r="7.5" fill={`url(#${gradId})`} />
+          <circle cx="112" cy="32" r="3" fill="#FFFFFF" />
+
+          <text x="28" y="46" textAnchor="middle" fontSize="4.6" fontWeight="600" fill={dark ? '#94A3B8' : '#64748B'}>Role</text>
+          <text x="56" y="46" textAnchor="middle" fontSize="4.6" fontWeight="600" fill={dark ? '#94A3B8' : '#64748B'}>Rules</text>
+          <text x="84" y="46" textAnchor="middle" fontSize="4.6" fontWeight="600" fill={dark ? '#94A3B8' : '#64748B'}>KB</text>
+          <text x="112" y="46" textAnchor="middle" fontSize="4.6" fontWeight="700" fill="#2563EB">Live</text>
+
+          {/* Activated Agent Preview Card */}
+          <rect x="20" y="54" width="100" height="29" rx="7" fill={dark ? '#162447' : '#F1F5FF'} stroke={dark ? '#2B4275' : '#D9E3FF'} strokeWidth="1" />
+          <circle cx="34" cy="68.5" r="8" fill={`url(#${gradId})`} />
+          <rect x="30.5" y="65.5" width="7" height="5.5" rx="1.6" fill="#FFFFFF" />
+          <rect x="48" y="63" width="38" height="4" rx="2" fill={dark ? '#DCE1FF' : '#1E293B'} />
+          <rect x="48" y="70" width="26" height="3.2" rx="1.6" fill={dark ? '#64748B' : '#94A3B8'} />
+          <rect x="91" y="62.5" width="23" height="12" rx="6" fill="#10B981" />
+          <text x="102.5" y="70" textAnchor="middle" fontSize="4.8" fontWeight="700" fill="#FFFFFF">Ready</text>
+        </>
+      );
+
+    case 'channels-embed':
+    default:
+      return (
+        <>
+          <defs>
+            <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#059669" />
+              <stop offset="100%" stopColor="#2563EB" />
+            </linearGradient>
+            <filter id={dropId} x="-15%" y="-15%" width="130%" height="140%">
+              <feDropShadow dx="0" dy="4" stdDeviation="4" floodColor="#0F172A" floodOpacity="0.12" />
+            </filter>
+          </defs>
+          <rect width="140" height="106" fill={dark ? '#081D1A' : '#F1FBF7'} />
+          <rect x="10" y="14" width="102" height="66" rx="9" fill={dark ? '#0F1E36' : '#FFFFFF'} filter={`url(#${dropId})`} />
+          <circle cx="19" cy="22" r="2" fill="#FF5F56" />
+          <circle cx="25" cy="22" r="2" fill="#FFBD2E" />
+          <circle cx="31" cy="22" r="2" fill="#27C93F" />
+          <rect x="64" y="18" width="40" height="9" rx="4.5" fill="#ECFDF5" />
+          <text x="84" y="24" textAnchor="middle" fontSize="4.4" fontWeight="700" fill="#047857">channelToken</text>
+
+          <rect x="17" y="32" width="88" height="24" rx="5.5" fill="#0F172A" />
+          <text x="23" y="42" fontSize="4.8" fontFamily="monospace" fill="#34D399">&lt;script</text>
+          <text x="48" y="42" fontSize="4.8" fontFamily="monospace" fill="#60A5FA">src=&quot;embed.js&quot;</text>
+          <text x="23" y="50" fontSize="4.8" fontFamily="monospace" fill="#E2E8F0">token=&quot;ch_9f2a&quot;</text>
+          <text x="72" y="50" fontSize="4.8" fontFamily="monospace" fill="#34D399">/&gt;</text>
+
+          <rect x="17" y="62" width="52" height="11" rx="5" fill={dark ? '#162447' : '#F1F5F9'} />
+          <text x="43" y="69" textAnchor="middle" fontSize="4.8" fontWeight="700" fill={dark ? '#93C5FD' : '#334155'}>Copy Snippet</text>
+
+          {/* Floating Launcher Widget */}
+          <circle cx="114" cy="76" r="15" fill={`url(#${gradId})`} filter={`url(#${dropId})`} />
+          <rect x="106.5" y="70.5" width="15" height="9.5" rx="3" fill="#FFFFFF" />
+          <path d="M110 80 L108.5 83.5 L113.5 80" fill="#FFFFFF" />
+        </>
+      );
+  }
+}
+
+export default function ShippedFeatureVisual({
+  id,
+  title = 'Shipped feature preview',
+  dark,
+  className = '',
+  hoverSwap = false,
+  fit = 'cover',
+  useHoverImage = false,
+}) {
   const uid = useId().replace(/:/g, '');
-  const imageSrc = FEATURE_IMAGE_PATHS[id];
+  const primarySrc = FEATURE_IMAGE_PATHS[id];
+  const hoverSrc = FEATURE_HOVER_IMAGE_PATHS[id];
+  const hasHoverSvg = FEATURE_HOVER_SVG_IDS.has(id);
+  const hasHoverAlt = Boolean(hoverSrc || hasHoverSvg);
+  const imgFit = fit === 'contain' ? 'object-contain' : 'object-cover';
+
+  const showAltInMain = useHoverImage && hasHoverAlt;
 
   return (
     <div
-      className={`overflow-hidden rounded-xl border ${
+      className={`relative overflow-hidden rounded-xl border ${
         dark
           ? 'border-[#1E314D] bg-gradient-to-br from-[#071529] to-[#0B1E38]'
           : 'border-[#E2E8F0] bg-gradient-to-br from-[#F8FAFF] to-[#EEF2FF]/75'
       } ${className}`}
     >
-      {imageSrc ? (
-        <img
-          src={imageSrc}
-          alt={title}
-          loading="lazy"
-          decoding="async"
-          className={`block h-full w-full object-cover ${
-            dark ? 'brightness-[0.93] contrast-[1.04]' : ''
-          }`}
-        />
-      ) : (
-        <svg viewBox="0 0 140 106" className="block h-full w-full" aria-hidden="true">
-          {renderStudioScene(id, uid, dark)}
-        </svg>
+      {/* Primary Layer */}
+      <div
+        className={`h-full w-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          hoverSwap && hasHoverAlt ? 'group-hover:-translate-y-4 group-hover:scale-[1.03]' : ''
+        }`}
+      >
+        {showAltInMain ? (
+          hoverSrc ? (
+            <img
+              src={hoverSrc}
+              alt={`${title} alternate view`}
+              loading="eager"
+              decoding="async"
+              className={`block h-full w-full ${imgFit} ${
+                dark ? 'brightness-[0.94] contrast-[1.04]' : ''
+              }`}
+            />
+          ) : (
+            <svg viewBox="0 0 140 106" className="block h-full w-full" aria-hidden="true">
+              {renderHoverScene(id, uid, dark)}
+            </svg>
+          )
+        ) : primarySrc ? (
+          <img
+            src={primarySrc}
+            alt={title}
+            loading="eager"
+            decoding="async"
+            className={`block h-full w-full ${imgFit} ${
+              dark ? 'brightness-[0.94] contrast-[1.04]' : ''
+            }`}
+          />
+        ) : (
+          <svg viewBox="0 0 140 106" className="block h-full w-full" aria-hidden="true">
+            {renderStudioScene(id, uid, dark)}
+          </svg>
+        )}
+      </div>
+
+      {/* Topic-Matched Alternate View Sliding Up Smoothly From Bottom to Top on Card Hover */}
+      {hoverSwap && hasHoverAlt && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 translate-y-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0"
+        >
+          {hoverSrc ? (
+            <img
+              src={hoverSrc}
+              alt=""
+              loading="eager"
+              decoding="async"
+              className={`block h-full w-full object-cover ${
+                dark ? 'brightness-[0.94] contrast-[1.04]' : ''
+              }`}
+            />
+          ) : (
+            <svg viewBox="0 0 140 106" className="block h-full w-full" aria-hidden="true">
+              {renderHoverScene(id, `${uid}-alt`, dark)}
+            </svg>
+          )}
+          <div className="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-slate-950/60 via-slate-950/20 to-transparent flex items-end justify-between px-2.5 pb-2">
+            <span className="text-[9.5px] font-semibold tracking-wide text-white/95">
+              Preview Alt View
+            </span>
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+          </div>
+        </div>
       )}
     </div>
   );
