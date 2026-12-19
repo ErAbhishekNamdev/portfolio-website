@@ -149,13 +149,13 @@ export default function Certificates() {
   return (
     <section id="certificates" className={`py-24 section-spotlight transition-colors duration-300 ${dark ? 'bg-[#0A0D14]' : 'bg-[#F4F6FB]'}`}>
       <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="text-center mb-14">
+        <div className="text-center mb-14">
           <h2 className="text-3xl sm:text-4xl lg:text-[42px] 2xl:text-5xl font-bold mt-2 font-inter tracking-tight leading-[1.15]">
             <span className={heading}>Verified </span>
             <span className="gradient-text-cyan-purple">Certificates</span>
           </h2>
           <p className={`mt-3 max-w-2xl mx-auto text-sm sm:text-base 2xl:text-lg font-inter font-medium leading-relaxed ${subtext}`}>Professional certifications and specialized training credentials. Hover to reveal certificate detail.</p>
-        </motion.div>
+        </div>
 
         <div className="relative">
           <button

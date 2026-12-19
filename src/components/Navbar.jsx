@@ -124,8 +124,16 @@ export default function Navbar() {
   const autoCroppedLogo = useCroppedLogo(logoicons);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    window.addEventListener('scroll', onScroll);
+    let wasScrolled = window.scrollY > 40;
+    setScrolled(wasScrolled);
+    const onScroll = () => {
+      const next = window.scrollY > 40;
+      if (next !== wasScrolled) {
+        wasScrolled = next;
+        setScrolled(next);
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
@@ -168,8 +176,8 @@ export default function Navbar() {
         transition={{ duration: 0.6, ease: 'easeOut' }}
         className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${scrolled
           ? dark
-            ? 'bg-[#131A2B]/95 backdrop-blur-xl border-b border-[#00D4FF]/25 shadow-[0_8px_32px_rgba(0,0,0,0.6)]'
-            : 'bg-white/90 backdrop-blur-xl border-b border-slate-200/80 shadow-[0_8px_30px_rgba(148,163,184,0.15)]'
+            ? 'bg-[#131A2B]/96 backdrop-blur-sm border-b border-[#00D4FF]/25 shadow-[0_8px_32px_rgba(0,0,0,0.6)]'
+            : 'bg-white/95 backdrop-blur-sm border-b border-slate-200/80 shadow-[0_8px_30px_rgba(148,163,184,0.15)]'
           : dark
             ? 'bg-[#0F131F]/90 backdrop-blur-md border-b border-white/10 shadow-[0_4px_24px_rgba(0,0,0,0.45)]'
             : 'bg-transparent border-b border-transparent'
@@ -260,7 +268,7 @@ export default function Navbar() {
             {/* Theme Toggle Button */}
             <button
               onClick={toggle}
-              className={`p-2 2xl:p-2.5 rounded-full border backdrop-blur-xl transition-all duration-300 flex items-center justify-center ${dark
+              className={`p-2 2xl:p-2.5 rounded-full border transition-all duration-300 flex items-center justify-center ${dark
                 ? 'bg-white/10 border-white/20 text-amber-400 hover:border-amber-400/60 hover:scale-110 shadow-[0_0_15px_rgba(251,191,36,0.3)]'
                 : 'bg-slate-100 border-slate-300 text-indigo-600 hover:border-indigo-400 hover:scale-110 shadow-sm'
                 }`}

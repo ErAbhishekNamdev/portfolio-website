@@ -105,11 +105,13 @@ export default function PromoShowcaseBanner() {
         <>
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-24 left-[18%] h-72 w-72 rounded-full bg-sky-500/15 blur-[110px]"
+            className="pointer-events-none absolute -top-28 left-[15%] h-96 w-96 rounded-full"
+            style={{ background: 'radial-gradient(circle, rgba(14,165,233,0.14) 0%, transparent 68%)' }}
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -bottom-24 right-[35%] h-72 w-72 rounded-full bg-indigo-600/20 blur-[120px]"
+            className="pointer-events-none absolute -bottom-28 right-[32%] h-96 w-96 rounded-full"
+            style={{ background: 'radial-gradient(circle, rgba(79,70,229,0.18) 0%, transparent 68%)' }}
           />
         </>
       )}
@@ -209,7 +211,7 @@ export default function PromoShowcaseBanner() {
       {/* 3 Floating Circular Skill Badges */}
       <div
         className={`pointer-events-none absolute left-[61.5%] top-[86px] z-[6] hidden h-14 w-14 items-center justify-center rounded-full lg:flex ${dark
-          ? 'bg-[#121C36]/90 text-[#38BDF8] shadow-[0_10px_25px_rgba(0,0,0,0.45)] ring-1 ring-sky-400/30 backdrop-blur-md'
+          ? 'bg-[#121C36]/95 text-[#38BDF8] shadow-[0_10px_25px_rgba(0,0,0,0.45)] ring-1 ring-sky-400/30'
           : 'bg-white text-[#0066FF] shadow-lg shadow-blue-900/10 ring-1 ring-blue-100/80'
           }`}
         aria-hidden="true"
@@ -224,7 +226,7 @@ export default function PromoShowcaseBanner() {
       </div>
       <div
         className={`pointer-events-none absolute left-[64.5%] top-[170px] z-[6] hidden h-14 w-14 items-center justify-center rounded-full lg:flex ${dark
-          ? 'bg-[#121C36]/90 text-[#38BDF8] shadow-[0_10px_25px_rgba(0,0,0,0.45)] ring-1 ring-sky-400/30 backdrop-blur-md'
+          ? 'bg-[#121C36]/95 text-[#38BDF8] shadow-[0_10px_25px_rgba(0,0,0,0.45)] ring-1 ring-sky-400/30'
           : 'bg-white text-[#0066FF] shadow-lg shadow-blue-900/10 ring-1 ring-blue-100/80'
           }`}
         aria-hidden="true"
@@ -236,7 +238,7 @@ export default function PromoShowcaseBanner() {
       </div>
       <div
         className={`pointer-events-none absolute left-[61.8%] top-[256px] z-[6] hidden h-14 w-14 items-center justify-center rounded-full lg:flex ${dark
-          ? 'bg-[#121C36]/90 text-[#38BDF8] shadow-[0_10px_25px_rgba(0,0,0,0.45)] ring-1 ring-sky-400/30 backdrop-blur-md'
+          ? 'bg-[#121C36]/95 text-[#38BDF8] shadow-[0_10px_25px_rgba(0,0,0,0.45)] ring-1 ring-sky-400/30'
           : 'bg-white text-[#0066FF] shadow-lg shadow-blue-900/10 ring-1 ring-blue-100/80'
           }`}
         aria-hidden="true"

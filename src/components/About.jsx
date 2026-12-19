@@ -276,7 +276,7 @@ function MetricCard({ metric, dark, compact = false, index = 0 }) {
   const themeGroup = METRIC_THEMES[metric.theme];
   const t = themeGroup[dark ? 'dark' : 'light'];
   const cardRef = useRef(null);
-  const inView = useInView(cardRef, { once: true, amount: 0.3 });
+  const inView = useInView(cardRef, { once: true, margin: '300px 0px' });
 
   const [displayValue, setDisplayValue] = useState(compact ? metric.value : '0');
   const [tilt, setTilt] = useState({ rx: 0, ry: 0, x: 50, y: 50, hovered: false });
@@ -357,13 +357,11 @@ function MetricCard({ metric, dark, compact = false, index = 0 }) {
           }
           : undefined
       }
-      className={`group rounded-2xl flex items-center text-left relative overflow-hidden border backdrop-blur-md will-change-transform ${t.shell} ${compact ? 'p-3 gap-2.5 w-[180px] shrink-0 transition-all duration-300' : 'p-4 lg:p-3.5 xl:p-4.5 2xl:p-6 gap-3.5 lg:gap-2.5 xl:gap-3.5 2xl:gap-4 pl-4 lg:pl-3.5 xl:pl-4.5 2xl:pl-6'}`}
+      className={`group rounded-2xl flex items-center text-left relative overflow-hidden border ${t.shell} ${compact ? 'p-3 gap-2.5 w-[180px] shrink-0 transition-all duration-300' : 'p-4 lg:p-3.5 xl:p-4.5 2xl:p-6 gap-3.5 lg:gap-2.5 xl:gap-3.5 2xl:gap-4 pl-4 lg:pl-3.5 xl:pl-4.5 2xl:pl-6'}`}
     >
-      {/* Pulsing Left Accent Bar */}
-      <motion.div
-        animate={{ scaleY: [0.82, 1, 0.82], opacity: [0.75, 1, 0.75] }}
-        transition={{ duration: 2.8, repeat: Infinity, ease: 'easeInOut', delay: index * 0.35 }}
-        className={`absolute left-0 top-2.5 bottom-2.5 w-[4px] rounded-r-full z-[2] origin-center ${t.accentBar}`}
+      {/* Left Accent Bar */}
+      <div
+        className={`absolute left-0 top-2.5 bottom-2.5 w-[4px] rounded-r-full z-[2] ${t.accentBar}`}
       />
 
       {/* Base Ambient Tint */}
@@ -381,27 +379,18 @@ function MetricCard({ metric, dark, compact = false, index = 0 }) {
         />
       )}
 
-      {/* Ambient Periodic Shimmer Sweep + Fast Hover Light Sweep */}
-      <motion.span
-        aria-hidden="true"
-        initial={{ x: '-140%' }}
-        animate={{ x: ['-140%', '260%'] }}
-        transition={{ duration: 1.5, repeat: Infinity, repeatDelay: 4.2, delay: index * 0.65, ease: 'easeInOut' }}
-        className={`pointer-events-none absolute inset-y-0 left-0 w-1/3 skew-x-[-20deg] z-[2] bg-gradient-to-r from-transparent ${dark ? 'via-white/10' : 'via-white/55'} to-transparent`}
-      />
+      {/* Hover Light Sweep */}
       <span
         aria-hidden="true"
         className={`pointer-events-none absolute inset-y-0 left-0 w-1/2 -translate-x-[150%] skew-x-[-20deg] z-[2] bg-gradient-to-r from-transparent ${dark ? 'via-white/20' : 'via-white/70'} to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[260%]`}
       />
 
-      {/* Floating Animated Icon Badge */}
-      <motion.div
-        animate={compact ? undefined : { y: [0, -2.5, 0] }}
-        transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut', delay: index * 0.35 }}
+      {/* Icon Badge */}
+      <div
         className={`relative z-[3] rounded-xl flex items-center justify-center shrink-0 border transition-all duration-300 group-hover:scale-110 group-hover:-rotate-6 ${t.icon} ${compact ? 'w-9 h-9' : 'w-11 h-11 lg:w-10 lg:h-10 xl:w-11 xl:h-11 2xl:w-14 2xl:h-14'}`}
       >
         <Icon className={compact ? 'text-sm' : 'text-lg lg:text-base xl:text-lg 2xl:text-2xl'} />
-      </motion.div>
+      </div>
 
       <div className="relative z-[3] min-w-0 flex-1">
         <span className={`font-extrabold font-mono tracking-tight block leading-none ${compact ? 'text-base' : 'text-xl lg:text-lg xl:text-2xl 2xl:text-3xl'} ${dark ? 'text-white' : 'text-slate-900'}`}>
@@ -444,83 +433,158 @@ function LeetCodeBrandIcon({ dark = false, className = 'h-4 w-4' }) {
 
 function LeetCodeDonut({
   dark,
+  totalSolved = 0,
+  totalQuestions = 3500,
   totalLabel = '0',
   easy = 0,
   medium = 0,
   hard = 0,
 }) {
-  const size = 112;
-  const stroke = 9;
+  const donutRef = useRef(null);
+  const inView = useInView(donutRef, { once: true, margin: '80px 0px' });
+  const [displayCount, setDisplayCount] = useState(0);
+
+  const size = 122;
+  const stroke = 10;
   const radius = (size - stroke) / 2;
   const circumference = 2 * Math.PI * radius;
 
-  const rawSum = easy + medium + hard;
-  const sum = Math.max(1, rawSum);
-  const easyRatio = easy / sum;
-  const medRatio = medium / sum;
-  const hardRatio = hard / sum;
+  const rawSum = Math.max(totalSolved, easy + medium + hard);
+  const denom = Math.max(1, totalQuestions);
+  const completionRatio = Math.min(1, rawSum / denom);
+  const completionPct = rawSum === 0 ? '0%' : completionRatio < 0.01 ? `${(completionRatio * 100).toFixed(2)}%` : `${(completionRatio * 100).toFixed(1)}%`;
+
+  // Honest arc sizing: proportional to totalQuestions so 1/3500 shows a crisp visible arc instead of a full circle
   const activeSegments = [easy, medium, hard].filter((v) => v > 0).length;
   const gap = activeSegments > 1 ? 5 : 0;
+  const minArc = 14;
+  const rawEasyArc = easy > 0 ? Math.max(minArc, (easy / denom) * circumference) : 0;
+  const rawMedArc = medium > 0 ? Math.max(minArc, (medium / denom) * circumference) : 0;
+  const rawHardArc = hard > 0 ? Math.max(minArc, (hard / denom) * circumference) : 0;
+  const rawTotalArc = rawEasyArc + rawMedArc + rawHardArc + gap * activeSegments;
+  const scale = rawTotalArc > circumference ? circumference / rawTotalArc : 1;
 
-  const easyLen = easy > 0 ? Math.max(0, circumference * easyRatio - gap) : 0;
-  const medLen = medium > 0 ? Math.max(0, circumference * medRatio - gap) : 0;
-  const hardLen = hard > 0 ? Math.max(0, circumference * hardRatio - gap) : 0;
+  const easyLen = rawEasyArc * scale;
+  const medLen = rawMedArc * scale;
+  const hardLen = rawHardArc * scale;
 
-  const trackBg = dark ? 'rgba(255,255,255,0.07)' : 'rgba(15,23,42,0.07)';
+  const easyOffset = 0;
+  const medOffset = easy > 0 ? -(easyLen + gap * scale) : 0;
+  const hardOffset = -(easyLen + medLen + (easy > 0 ? gap * scale : 0) + (medium > 0 ? gap * scale : 0));
+
+  useEffect(() => {
+    if (!inView) return undefined;
+    if (rawSum === 0) {
+      setDisplayCount(0);
+      return undefined;
+    }
+    const duration = 1000;
+    const startTime = performance.now();
+    let rafId;
+    const tick = (now) => {
+      const progress = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setDisplayCount(Math.round(eased * rawSum));
+      if (progress < 1) {
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [inView, rawSum]);
+
+  const trackBg = dark ? 'rgba(255,255,255,0.09)' : 'rgba(15,23,42,0.08)';
 
   return (
-    <div className="relative flex items-center justify-center shrink-0" style={{ width: size, height: size }}>
-      <svg width={size} height={size} className="-rotate-90">
-        <circle cx={size / 2} cy={size / 2} r={radius} stroke={trackBg} strokeWidth={stroke} fill="none" />
-        {/* Easy Segment */}
+    <div
+      ref={donutRef}
+      className="relative flex items-center justify-center shrink-0 w-[94px] h-[94px] sm:w-[122px] sm:h-[122px]"
+      aria-label={`${totalLabel} of ${totalQuestions.toLocaleString()} problems solved (${completionPct})`}
+    >
+      <svg viewBox={`0 0 ${size} ${size}`} className="w-full h-full -rotate-90">
+        {/* Background Full Track */}
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={radius}
+          stroke={trackBg}
+          strokeWidth={stroke}
+          fill="none"
+        />
+
+        {/* Easy Segment — Animated Start-to-End */}
         {easy > 0 && (
-          <circle
+          <motion.circle
             cx={size / 2}
             cy={size / 2}
             r={radius}
             stroke={dark ? '#34D399' : '#10B981'}
             strokeWidth={stroke}
             fill="none"
-            strokeLinecap={activeSegments > 1 ? 'round' : 'butt'}
-            strokeDasharray={`${easyLen} ${circumference}`}
-            strokeDashoffset={0}
+            strokeLinecap="round"
+            initial={{ strokeDasharray: `0 ${circumference}` }}
+            animate={
+              inView
+                ? { strokeDasharray: `${easyLen} ${circumference}` }
+                : { strokeDasharray: `0 ${circumference}` }
+            }
+            transition={{ duration: 0.9, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            strokeDashoffset={easyOffset}
           />
         )}
-        {/* Medium Segment */}
+
+        {/* Medium Segment — Animated Start-to-End */}
         {medium > 0 && (
-          <circle
+          <motion.circle
             cx={size / 2}
             cy={size / 2}
             r={radius}
             stroke={dark ? '#FBBF24' : '#F59E0B'}
             strokeWidth={stroke}
             fill="none"
-            strokeLinecap={activeSegments > 1 ? 'round' : 'butt'}
-            strokeDasharray={`${medLen} ${circumference}`}
-            strokeDashoffset={-(circumference * easyRatio)}
+            strokeLinecap="round"
+            initial={{ strokeDasharray: `0 ${circumference}` }}
+            animate={
+              inView
+                ? { strokeDasharray: `${medLen} ${circumference}` }
+                : { strokeDasharray: `0 ${circumference}` }
+            }
+            transition={{ duration: 0.9, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            strokeDashoffset={medOffset}
           />
         )}
-        {/* Hard Segment */}
+
+        {/* Hard Segment — Animated Start-to-End */}
         {hard > 0 && (
-          <circle
+          <motion.circle
             cx={size / 2}
             cy={size / 2}
             r={radius}
             stroke={dark ? '#FB7185' : '#F43F5E'}
             strokeWidth={stroke}
             fill="none"
-            strokeLinecap={activeSegments > 1 ? 'round' : 'butt'}
-            strokeDasharray={`${hardLen} ${circumference}`}
-            strokeDashoffset={-(circumference * (easyRatio + medRatio))}
+            strokeLinecap="round"
+            initial={{ strokeDasharray: `0 ${circumference}` }}
+            animate={
+              inView
+                ? { strokeDasharray: `${hardLen} ${circumference}` }
+                : { strokeDasharray: `0 ${circumference}` }
+            }
+            transition={{ duration: 0.9, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            strokeDashoffset={hardOffset}
           />
         )}
       </svg>
+
       <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-        <span className={`text-xl font-extrabold font-mono leading-none ${dark ? 'text-white' : 'text-slate-900'}`}>
-          {totalLabel}
+        <span className={`text-lg sm:text-2xl font-extrabold font-mono leading-none tabular-nums ${dark ? 'text-white' : 'text-slate-900'}`}>
+          {inView ? displayCount.toLocaleString() : '0'}
         </span>
-        <span className={`mt-1 text-[10px] font-mono font-bold uppercase tracking-wider ${dark ? 'text-cyan-400' : 'text-sky-600'}`}>
+        <span className={`mt-0.5 sm:mt-1 text-[8px] sm:text-[9.5px] font-mono font-bold uppercase tracking-wider ${dark ? 'text-cyan-400' : 'text-sky-600'}`}>
           Solved
+        </span>
+        <span className={`mt-0.5 text-[8px] sm:text-[9px] font-mono tabular-nums ${dark ? 'text-slate-400' : 'text-slate-500'}`}>
+          {completionPct}
         </span>
       </div>
     </div>
@@ -573,7 +637,7 @@ export default function About() {
   const [selectedSkillCategory, setSelectedSkillCategory] = useState('All Stack');
   const { dark } = useTheme();
   const skillsSectionRef = useRef(null);
-  const skillsInView = useInView(skillsSectionRef, { once: true, amount: 0.12 });
+  const skillsInView = useInView(skillsSectionRef, { once: true, margin: '300px 0px' });
   const [activeGithub, setActiveGithub] = useState(GITHUB_PROFILE);
   const [activeLeetcode, setActiveLeetcode] = useState(null);
   const [leetcodeStatus, setLeetcodeStatus] = useState('loading');
@@ -629,6 +693,8 @@ export default function About() {
               : [];
 
             setActiveLeetcode({
+              totalSolvedNum: data.totalSolved,
+              totalQuestionsNum: totalQuestions,
               totalLabel: data.totalSolved.toLocaleString(),
               totalQuestions: totalQuestions.toLocaleString(),
               easy,
@@ -800,57 +866,47 @@ export default function About() {
 
   return (
     <section id="about" className={`py-16 md:py-24 section-spotlight transition-colors duration-300 relative overflow-x-hidden ${dark ? 'bg-[#05070E]' : 'bg-[#F4F6FB]'}`}>
-      {/* Enhanced Background Ambient Glowing Spotlights */}
-      <div className="absolute top-10 -left-20 w-[500px] h-[500px] bg-cyan-500/20 blur-[160px] rounded-full pointer-events-none" />
-      <div className="absolute bottom-10 -right-20 w-[500px] h-[500px] bg-purple-600/20 blur-[160px] rounded-full pointer-events-none" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-blue-600/10 blur-[180px] rounded-full pointer-events-none" />
+      {/* Enhanced Background Ambient Glowing Spotlights (pure radial gradients — zero blur cost) */}
+      <div className="absolute top-0 -left-24 w-[620px] h-[620px] rounded-full pointer-events-none" style={{ background: 'radial-gradient(circle, rgba(6,182,212,0.14) 0%, transparent 68%)' }} />
+      <div className="absolute bottom-0 -right-24 w-[620px] h-[620px] rounded-full pointer-events-none" style={{ background: 'radial-gradient(circle, rgba(147,51,234,0.14) 0%, transparent 68%)' }} />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[720px] h-[720px] rounded-full pointer-events-none" style={{ background: 'radial-gradient(circle, rgba(37,99,235,0.08) 0%, transparent 68%)' }} />
 
       <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-10 md:space-y-14">
         {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 24, filter: "blur(6px)" }}
-          whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          initial={false}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '300px 0px' }}
+          transition={{ duration: 0.25 }}
           className="text-center"
         >
           <h2 className="text-3xl sm:text-4xl lg:text-[42px] 2xl:text-5xl font-bold font-inter tracking-tight leading-[1.15]">
             <span className={heading}>About </span>
             {/* <span className="gradient-text-cyan-purple">Me</span> */}
           </h2>
-          <motion.p
-            initial={{ opacity: 0, y: 12, filter: "blur(4px)" }}
-            whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.65, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+          <p
             className={`max-w-2xl mx-auto mt-3 text-sm sm:text-base 2xl:text-lg font-inter font-medium leading-relaxed ${subtext}`}
           >
             Driven Software Engineer specializing in{' '}
-            <motion.span
-              animate={{ backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"] }}
-              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-              style={{ backgroundSize: "200% 200%" }}
+            <span
               className={`font-semibold bg-clip-text text-transparent ${dark
                 ? 'bg-gradient-to-r from-[#00D4FF] via-[#818CF8] to-[#00D4FF]'
                 : 'bg-gradient-to-r from-[#0284C7] via-[#4F46E5] to-[#0284C7]'
                 }`}
             >
               scalable full-stack web applications
-            </motion.span>
+            </span>
             , interactive UI components, microservices, and{' '}
-            <motion.span
-              animate={{ backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"] }}
-              transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-              style={{ backgroundSize: "200% 200%" }}
+            <span
               className={`font-semibold bg-clip-text text-transparent ${dark
                 ? 'bg-gradient-to-r from-[#A855F7] via-[#F472B6] to-[#A855F7]'
                 : 'bg-gradient-to-r from-[#7C3AED] via-[#DB2777] to-[#7C3AED]'
                 }`}
             >
               algorithmic problem solving
-            </motion.span>
+            </span>
             .
-          </motion.p>
+          </p>
         </motion.div>
 
         {/* Metric cards — mobile continuous smooth carousel */}
@@ -879,28 +935,20 @@ export default function About() {
 
         <div className="hidden sm:grid grid-cols-2 lg:grid-cols-5 gap-3.5 xl:gap-5 2xl:gap-6">
           {coreMetrics.map((m, idx) => (
-            <motion.div
-              key={idx}
-              initial={{ opacity: 0, y: 24, scale: 0.94 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ type: 'spring', stiffness: 260, damping: 22, delay: idx * 0.08 }}
-            >
+            <div key={idx}>
               <MetricCard metric={m} dark={dark} index={idx} />
-            </motion.div>
+            </div>
           ))}
         </div>
 
+        {/* UNIFIED 2×2 BENTO GRID: TOP (ORBIT + CONFIG) & BOTTOM (LEETCODE + GITHUB) */}
+        <div className="space-y-5 md:space-y-6">
         {/* 2. MAIN SPLIT SECTION: ORBIT ON LEFT, DEVELOPER_CONFIG.TS ON RIGHT */}
-        <div className="flex flex-col lg:flex-row gap-6 md:gap-8 2xl:gap-10 w-full items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 md:gap-6 items-stretch">
 
           {/* LEFT SIDE: INTERACTIVE TECH ORBIT CARD */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            className="w-full lg:w-1/2 bento-card rounded-3xl p-5 md:p-7 2xl:p-9 flex flex-col items-center justify-between relative overflow-hidden min-h-0 lg:min-h-[460px] 2xl:min-h-[540px]"
+          <div
+            className="w-full h-full bento-card rounded-3xl p-5 sm:p-6 md:p-7 flex flex-col items-center justify-between relative overflow-hidden min-h-0 lg:min-h-[460px] 2xl:min-h-[540px]"
           >
             {/* Background Ambient Radial Glow */}
             <div
@@ -981,7 +1029,7 @@ export default function About() {
                 />
 
                 <div
-                  className={`relative w-[145px] h-[145px] sm:w-[155px] sm:h-[155px] md:w-[165px] md:h-[165px] 2xl:w-[175px] 2xl:h-[175px] rounded-full flex flex-col items-center justify-center text-center px-2 py-2.5 sm:px-3 sm:py-3 overflow-hidden backdrop-blur-2xl transition-all duration-300 group-hover:scale-105 ${dark
+                  className={`relative w-[145px] h-[145px] sm:w-[155px] sm:h-[155px] md:w-[165px] md:h-[165px] 2xl:w-[175px] 2xl:h-[175px] rounded-full flex flex-col items-center justify-center text-center px-2 py-2.5 sm:px-3 sm:py-3 overflow-hidden transition-all duration-300 group-hover:scale-105 ${dark
                     ? 'bg-gradient-to-b from-[#141f38]/95 via-[#0e1629]/95 to-[#080d19]/98 border-2 border-cyan-400/40 shadow-[0_0_40px_rgba(0,212,255,0.3),inset_0_1px_2px_rgba(255,255,255,0.25)]'
                     : 'bg-gradient-to-b from-white/95 via-sky-50/95 to-indigo-50/90 border-2 border-sky-300 shadow-[0_12px_40px_rgba(14,165,233,0.25),inset_0_1px_2px_rgba(255,255,255,0.9)]'
                     }`}
@@ -1069,15 +1117,11 @@ export default function About() {
                 </div>
               ))}
             </div>
-          </motion.div>
+          </div>
 
           {/* RIGHT SIDE: DEVELOPER_CONFIG.TS TERMINAL CARD */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            className="w-full lg:w-1/2 bento-card hover:!transform-none rounded-3xl flex flex-col justify-between relative overflow-hidden min-h-0 lg:min-h-[460px] 2xl:min-h-[540px]"
+          <div
+            className="w-full h-full bento-card hover:!transform-none rounded-3xl flex flex-col justify-between relative overflow-hidden min-h-0 lg:min-h-[460px] 2xl:min-h-[540px]"
           >
             {/* Background Ambient Radial Glow */}
             <div
@@ -1334,19 +1378,15 @@ export default function About() {
                 )}
               </AnimatePresence>
             </div>
-          </motion.div>
+          </div>
         </div>
 
-        {/* 3. COMBINED BENTO GRID ROW: LEETCODE STATS (6 COLS) + GITHUB ACTIVITY (6 COLS) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 md:gap-6 items-stretch">
+        {/* 3. COMBINED BENTO GRID ROW: LEETCODE STATS + GITHUB ACTIVITY */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 md:gap-6 items-stretch">
 
-          {/* LEETCODE MASTERY CARD (6 COLS - EQUAL HEIGHT) */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            className="col-span-12 lg:col-span-6 bento-card rounded-3xl p-5 sm:p-6 md:p-7 flex flex-col justify-between h-full"
+          {/* LEETCODE MASTERY CARD (EQUAL HEIGHT) */}
+          <div
+            className="w-full bento-card rounded-3xl p-5 sm:p-6 md:p-7 flex flex-col justify-between h-full"
           >
             <div>
               {/* Header */}
@@ -1397,64 +1437,74 @@ export default function About() {
                     </span>
                   </div>
 
-                  {/* Main Solved Stats: 3-Segment Donut + Difficulty Bars */}
-                  <div className="flex flex-col sm:flex-row items-center gap-5 sm:gap-6 mb-5">
+                  {/* Main Solved Stats: Balanced Side-by-Side Donut + Difficulty Breakdown (Unboxed) */}
+                  <div className="flex flex-row items-center gap-3.5 sm:gap-5 py-1 mb-5">
                     <LeetCodeDonut
                       dark={dark}
+                      totalSolved={activeLeetcode.totalSolvedNum}
+                      totalQuestions={activeLeetcode.totalQuestionsNum}
                       totalLabel={activeLeetcode.totalLabel}
                       easy={activeLeetcode.easy}
                       medium={activeLeetcode.medium}
                       hard={activeLeetcode.hard}
                     />
 
-                    <div className="w-full space-y-3">
-                      <div>
-                        <div className="flex justify-between text-xs font-mono mb-1">
-                          <span className={`font-bold ${dark ? 'text-emerald-400' : 'text-emerald-600'}`}>Easy ({activeLeetcode.easy})</span>
-                          <span className={subtext}>{activeLeetcode.easyMeta}</span>
+                    <div
+                      className={`flex-1 min-w-0 pl-3.5 sm:pl-5 border-l flex flex-col justify-center gap-2.5 sm:gap-3 ${dark ? 'border-white/10' : 'border-slate-200/90'
+                        }`}
+                    >
+                      {[
+                        {
+                          label: 'Easy',
+                          count: activeLeetcode.easy,
+                          meta: activeLeetcode.easyMeta,
+                          pct: activeLeetcode.easyPct,
+                          dot: 'bg-emerald-500',
+                          text: dark ? 'text-emerald-400' : 'text-emerald-600',
+                          bar: 'bg-emerald-500',
+                          delay: 0.15,
+                        },
+                        {
+                          label: 'Medium',
+                          count: activeLeetcode.medium,
+                          meta: activeLeetcode.mediumMeta,
+                          pct: activeLeetcode.mediumPct,
+                          dot: 'bg-amber-500',
+                          text: dark ? 'text-amber-400' : 'text-amber-600',
+                          bar: 'bg-amber-500',
+                          delay: 0.25,
+                        },
+                        {
+                          label: 'Hard',
+                          count: activeLeetcode.hard,
+                          meta: activeLeetcode.hardMeta,
+                          pct: activeLeetcode.hardPct,
+                          dot: 'bg-rose-500',
+                          text: dark ? 'text-rose-400' : 'text-rose-600',
+                          bar: 'bg-rose-500',
+                          delay: 0.35,
+                        },
+                      ].map((row) => (
+                        <div key={row.label} className="space-y-1">
+                          <div className="flex items-center justify-between gap-2 text-[10.5px] sm:text-xs font-mono leading-none">
+                            <span className={`inline-flex items-center gap-1.5 font-bold whitespace-nowrap ${row.text}`}>
+                              <span className={`h-1.5 w-1.5 rounded-full shrink-0 ${row.dot}`} aria-hidden="true" />
+                              {row.label}
+                              <span className={`tabular-nums ${heading}`}>{row.count}</span>
+                            </span>
+                            <span className={`tabular-nums truncate ${subtext}`}>{row.meta}</span>
+                          </div>
+                          <div className={`w-full rounded-full h-2 overflow-hidden ${dark ? 'bg-slate-800/90' : 'bg-slate-200/90'}`}>
+                            <motion.div
+                              initial={{ width: 0 }}
+                              whileInView={{ width: `${row.pct}%` }}
+                              viewport={{ once: true }}
+                              transition={{ duration: 0.9, delay: row.delay, ease: [0.22, 1, 0.36, 1] }}
+                              className={`${row.bar} h-full rounded-full`}
+                            />
+                          </div>
                         </div>
-                        <div className={`w-full rounded-full h-2 overflow-hidden ${dark ? 'bg-slate-800/80' : 'bg-slate-200/80'}`}>
-                          <motion.div
-                            initial={{ width: 0 }}
-                            whileInView={{ width: `${activeLeetcode.easyPct}%` }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.9, delay: 0.15 }}
-                            className="bg-emerald-500 h-full rounded-full"
-                          />
-                        </div>
-                      </div>
-
-                      <div>
-                        <div className="flex justify-between text-xs font-mono mb-1">
-                          <span className={`font-bold ${dark ? 'text-amber-400' : 'text-amber-600'}`}>Medium ({activeLeetcode.medium})</span>
-                          <span className={subtext}>{activeLeetcode.mediumMeta}</span>
-                        </div>
-                        <div className={`w-full rounded-full h-2 overflow-hidden ${dark ? 'bg-slate-800/80' : 'bg-slate-200/80'}`}>
-                          <motion.div
-                            initial={{ width: 0 }}
-                            whileInView={{ width: `${activeLeetcode.mediumPct}%` }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.9, delay: 0.25 }}
-                            className="bg-amber-500 h-full rounded-full"
-                          />
-                        </div>
-                      </div>
-
-                      <div>
-                        <div className="flex justify-between text-xs font-mono mb-1">
-                          <span className={`font-bold ${dark ? 'text-rose-400' : 'text-rose-600'}`}>Hard ({activeLeetcode.hard})</span>
-                          <span className={subtext}>{activeLeetcode.hardMeta}</span>
-                        </div>
-                        <div className={`w-full rounded-full h-2 overflow-hidden ${dark ? 'bg-slate-800/80' : 'bg-slate-200/80'}`}>
-                          <motion.div
-                            initial={{ width: 0 }}
-                            whileInView={{ width: `${activeLeetcode.hardPct}%` }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.9, delay: 0.35 }}
-                            className="bg-rose-500 h-full rounded-full"
-                          />
-                        </div>
-                      </div>
+                      ))}
                     </div>
                   </div>
 
@@ -1592,15 +1642,11 @@ export default function About() {
                 </span>
               </div>
             </div>
-          </motion.div>
+          </div>
 
           {/* GITHUB ACTIVITY CARD */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-            className="col-span-12 lg:col-span-6 bento-card rounded-3xl p-5 sm:p-6 md:p-7 flex flex-col justify-between h-full"
+          <div
+            className="w-full bento-card rounded-3xl p-5 sm:p-6 md:p-7 flex flex-col justify-between h-full"
           >
             <div>
               <div className="mb-4 flex flex-nowrap items-center justify-between gap-2">
@@ -1761,16 +1807,14 @@ export default function About() {
                 );
               })}
             </div>
-          </motion.div>
+          </div>
+        </div>
+        </div>
 
           {/* 4. CORE COMPETENCIES & TECHNICAL SKILLS FILTER (HIDDEN ON MOBILE SCREEN DEVICES) */}
-          <motion.div
+          <div
             ref={skillsSectionRef}
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className={`hidden sm:block col-span-12 rounded-2xl p-5 md:p-6 border transition-colors duration-300 ${
+            className={`hidden sm:block w-full rounded-2xl p-5 md:p-6 border transition-colors duration-300 ${
               dark
                 ? 'bg-gradient-to-br from-[#0F172A]/95 via-[#111C35]/95 to-[#0B1120] border-white/[0.12] shadow-[0_14px_40px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.06)]'
                 : 'bg-white border-slate-200/90 shadow-sm'
@@ -1893,8 +1937,7 @@ export default function About() {
                 })}
               </motion.div>
             </AnimatePresence>
-          </motion.div>
-        </div>
+          </div>
       </div>
     </section>
   );

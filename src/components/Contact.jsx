@@ -61,20 +61,18 @@ export default function Contact() {
 
   return (
     <section id="contact" className={`py-24 relative overflow-hidden transition-colors duration-300 ${dark ? 'bg-[#0A0D14]' : 'bg-[#F4F6FB]'}`}>
-      {/* Background Ambient Glows */}
-      <div className={`absolute top-0 right-0 w-96 h-96 rounded-full blur-[130px] pointer-events-none ${dark ? 'bg-[#00D4FF]/[0.08]' : 'bg-[#0284C7]/10'
-        }`} />
-      <div className={`absolute bottom-0 left-0 w-96 h-96 rounded-full blur-[130px] pointer-events-none ${dark ? 'bg-[#9B59FF]/[0.08]' : 'bg-[#7C3AED]/10'
-        }`} />
+      {/* Background Ambient Glows (pure radial gradients) */}
+      <div className="absolute -top-12 -right-12 w-[520px] h-[520px] rounded-full pointer-events-none" style={{ background: dark ? 'radial-gradient(circle, rgba(0,212,255,0.08) 0%, transparent 68%)' : 'radial-gradient(circle, rgba(2,132,199,0.09) 0%, transparent 68%)' }} />
+      <div className="absolute -bottom-12 -left-12 w-[520px] h-[520px] rounded-full pointer-events-none" style={{ background: dark ? 'radial-gradient(circle, rgba(155,89,255,0.08) 0%, transparent 68%)' : 'radial-gradient(circle, rgba(124,58,237,0.09) 0%, transparent 68%)' }} />
 
       <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="text-center mb-14">
+        <div className="text-center mb-14">
           <h2 className="text-3xl sm:text-4xl lg:text-[42px] 2xl:text-5xl font-bold mt-2 font-inter tracking-tight leading-[1.15]">
             <span className={heading}>Let's </span>
             <span className="gradient-text-cyan-purple">Connect</span>
           </h2>
           <p className={`mt-3 max-w-2xl mx-auto text-sm sm:text-base 2xl:text-lg font-inter font-medium leading-relaxed ${subtext}`}>Have a project in mind, an open role, or want to collaborate? Send a message and let's talk.</p>
-        </motion.div>
+        </div>
 
         <div className="grid lg:grid-cols-2 gap-10 2xl:gap-16">
           {/* Info Side */}
@@ -105,11 +103,7 @@ export default function Contact() {
 
             <div className={`rounded-2xl p-6 border card-glow ${cardBg}`}>
               <p className={`font-bold text-sm mb-4 ${heading}`}>Connect on Social Media</p>
-              <motion.div
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.15 }}
+              <div
                 className="flex w-full flex-nowrap items-center justify-between gap-1.5 sm:justify-start sm:gap-3.5 2xl:gap-5 perspective-[1000px]"
               >
                 {SOCIALS.map((s, i) => (
@@ -120,16 +114,8 @@ export default function Contact() {
                     rel="noreferrer"
                     aria-label={s.label}
                     title={s.label}
-                    initial={{ opacity: 0, y: 16, scale: 0.75 }}
-                    whileInView={{ opacity: 1, y: [0, -4, 0], scale: 1 }}
-                    viewport={{ once: true }}
-                    transition={{
-                      opacity: { delay: 0.12 + i * 0.07, duration: 0.45 },
-                      scale: { delay: 0.12 + i * 0.07, duration: 0.45 },
-                      y: { duration: 3.2 + i * 0.35, repeat: Infinity, ease: 'easeInOut', delay: i * 0.15 },
-                    }}
-                    whileHover={{ y: -10, scale: 1.28, rotateX: 20, rotateY: -18, rotateZ: 5 }}
-                    whileTap={{ scale: 0.88 }}
+                    whileHover={{ y: -8, scale: 1.2 }}
+                    whileTap={{ scale: 0.9 }}
                     className="group relative flex h-9 w-9 shrink-0 sm:h-11 sm:w-11 xl:h-12 xl:w-12 2xl:h-15 2xl:w-15 items-center justify-center rounded-xl sm:rounded-2xl text-[16px] sm:text-[20px] xl:text-[22px] 2xl:text-[26px] text-white border transition-all duration-300 transform-gpu shadow-lg"
                     style={{ background: s.bg, borderColor: s.border, boxShadow: `0 6px 18px ${s.glow}` }}
                     onMouseEnter={(e) => {
@@ -150,7 +136,7 @@ export default function Contact() {
                     </span>
                   </motion.a>
                 ))}
-              </motion.div>
+              </div>
             </div>
           </div>
 
