@@ -60,14 +60,14 @@ export default function Contact() {
     : 'bg-slate-100/90 border-slate-300 text-slate-900 placeholder-slate-500 focus:border-[#0284C7] focus:ring-1 focus:ring-[#0284C7]';
 
   return (
-    <section id="contact" className={`py-24 px-4 relative overflow-hidden transition-colors duration-300 ${dark ? 'bg-[#0A0D14]' : 'bg-[#F4F6FB]'}`}>
+    <section id="contact" className={`py-24 relative overflow-hidden transition-colors duration-300 ${dark ? 'bg-[#0A0D14]' : 'bg-[#F4F6FB]'}`}>
       {/* Background Ambient Glows */}
       <div className={`absolute top-0 right-0 w-96 h-96 rounded-full blur-[130px] pointer-events-none ${dark ? 'bg-[#00D4FF]/[0.08]' : 'bg-[#0284C7]/10'
         }`} />
       <div className={`absolute bottom-0 left-0 w-96 h-96 rounded-full blur-[130px] pointer-events-none ${dark ? 'bg-[#9B59FF]/[0.08]' : 'bg-[#7C3AED]/10'
         }`} />
 
-      <div className="max-w-container mx-auto px-4 md:px-6 2xl:px-12 relative z-10">
+      <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="text-center mb-14">
           <h2 className="text-3xl sm:text-4xl lg:text-[42px] 2xl:text-5xl font-bold mt-2 font-inter tracking-tight leading-[1.15]">
             <span className={heading}>Let's </span>

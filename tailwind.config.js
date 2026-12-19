@@ -44,7 +44,7 @@ export default {
         card: '16px',
       },
       maxWidth: {
-        container: '1200px',
+        container: '1340px',
       },
     },
   },

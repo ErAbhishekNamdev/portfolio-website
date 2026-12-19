@@ -1,5 +1,5 @@
 import { AnimatePresence, LayoutGroup, motion, useInView } from 'framer-motion';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import {
   FaAws,
   FaBrain,
@@ -418,27 +418,53 @@ function MetricCard({ metric, dark, compact = false, index = 0 }) {
   );
 }
 
+function LeetCodeBrandIcon({ dark = false, className = 'h-4 w-4' }) {
+  const clipId = `lc-slash-${useId().replace(/:/g, '')}`;
+  const mainBracket =
+    'M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0z';
+  const centerBar =
+    'M10.617 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z';
+
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+      <defs>
+        <clipPath id={clipId}>
+          <polygon points="0,0 16.5,0 16.5,2.2 12.2,6.4 8.95,8.05 7.12,6.23 5.5,7.9 0,7.9" />
+        </clipPath>
+      </defs>
+      {/* Official LeetCode amber C-bracket */}
+      <path d={mainBracket} fill="#FFA116" />
+      {/* Official LeetCode top diagonal cap (dark in light mode, white in dark mode) */}
+      <path d={mainBracket} fill={dark ? '#FFFFFF' : '#070706'} clipPath={`url(#${clipId})`} />
+      {/* Official LeetCode horizontal bar */}
+      <path d={centerBar} fill={dark ? '#9CA3AF' : '#B3B1B0'} />
+    </svg>
+  );
+}
+
 function LeetCodeDonut({
   dark,
-  totalLabel = '1,000+',
-  easy = 420,
-  medium = 460,
-  hard = 120,
+  totalLabel = '0',
+  easy = 0,
+  medium = 0,
+  hard = 0,
 }) {
   const size = 112;
   const stroke = 9;
   const radius = (size - stroke) / 2;
   const circumference = 2 * Math.PI * radius;
 
-  const sum = Math.max(1, easy + medium + hard);
+  const rawSum = easy + medium + hard;
+  const sum = Math.max(1, rawSum);
   const easyRatio = easy / sum;
   const medRatio = medium / sum;
   const hardRatio = hard / sum;
+  const activeSegments = [easy, medium, hard].filter((v) => v > 0).length;
+  const gap = activeSegments > 1 ? 5 : 0;
 
-  const gap = 5;
-  const easyLen = Math.max(0, circumference * easyRatio - gap);
-  const medLen = Math.max(0, circumference * medRatio - gap);
-  const hardLen = Math.max(0, circumference * hardRatio - gap);
+  const easyLen = easy > 0 ? Math.max(0, circumference * easyRatio - gap) : 0;
+  const medLen = medium > 0 ? Math.max(0, circumference * medRatio - gap) : 0;
+  const hardLen = hard > 0 ? Math.max(0, circumference * hardRatio - gap) : 0;
 
   const trackBg = dark ? 'rgba(255,255,255,0.07)' : 'rgba(15,23,42,0.07)';
 
@@ -447,41 +473,47 @@ function LeetCodeDonut({
       <svg width={size} height={size} className="-rotate-90">
         <circle cx={size / 2} cy={size / 2} r={radius} stroke={trackBg} strokeWidth={stroke} fill="none" />
         {/* Easy Segment */}
-        <circle
-          cx={size / 2}
-          cy={size / 2}
-          r={radius}
-          stroke={dark ? '#34D399' : '#10B981'}
-          strokeWidth={stroke}
-          fill="none"
-          strokeLinecap="round"
-          strokeDasharray={`${easyLen} ${circumference}`}
-          strokeDashoffset={0}
-        />
+        {easy > 0 && (
+          <circle
+            cx={size / 2}
+            cy={size / 2}
+            r={radius}
+            stroke={dark ? '#34D399' : '#10B981'}
+            strokeWidth={stroke}
+            fill="none"
+            strokeLinecap={activeSegments > 1 ? 'round' : 'butt'}
+            strokeDasharray={`${easyLen} ${circumference}`}
+            strokeDashoffset={0}
+          />
+        )}
         {/* Medium Segment */}
-        <circle
-          cx={size / 2}
-          cy={size / 2}
-          r={radius}
-          stroke={dark ? '#FBBF24' : '#F59E0B'}
-          strokeWidth={stroke}
-          fill="none"
-          strokeLinecap="round"
-          strokeDasharray={`${medLen} ${circumference}`}
-          strokeDashoffset={-(circumference * easyRatio)}
-        />
+        {medium > 0 && (
+          <circle
+            cx={size / 2}
+            cy={size / 2}
+            r={radius}
+            stroke={dark ? '#FBBF24' : '#F59E0B'}
+            strokeWidth={stroke}
+            fill="none"
+            strokeLinecap={activeSegments > 1 ? 'round' : 'butt'}
+            strokeDasharray={`${medLen} ${circumference}`}
+            strokeDashoffset={-(circumference * easyRatio)}
+          />
+        )}
         {/* Hard Segment */}
-        <circle
-          cx={size / 2}
-          cy={size / 2}
-          r={radius}
-          stroke={dark ? '#FB7185' : '#F43F5E'}
-          strokeWidth={stroke}
-          fill="none"
-          strokeLinecap="round"
-          strokeDasharray={`${hardLen} ${circumference}`}
-          strokeDashoffset={-(circumference * (easyRatio + medRatio))}
-        />
+        {hard > 0 && (
+          <circle
+            cx={size / 2}
+            cy={size / 2}
+            r={radius}
+            stroke={dark ? '#FB7185' : '#F43F5E'}
+            strokeWidth={stroke}
+            fill="none"
+            strokeLinecap={activeSegments > 1 ? 'round' : 'butt'}
+            strokeDasharray={`${hardLen} ${circumference}`}
+            strokeDashoffset={-(circumference * (easyRatio + medRatio))}
+          />
+        )}
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
         <span className={`text-xl font-extrabold font-mono leading-none ${dark ? 'text-white' : 'text-slate-900'}`}>
@@ -524,23 +556,6 @@ const GITHUB_USERNAME = 'ErAbhishekNamdev';
 const LEETCODE_USERNAME = 'code_until_die';
 const LEETCODE_PROFILE_URL = `https://leetcode.com/u/${LEETCODE_USERNAME}/`;
 
-const LEETCODE_FALLBACK = {
-  totalLabel: '1,000+',
-  easy: 420,
-  medium: 460,
-  hard: 120,
-  easyPct: 84,
-  mediumPct: 92,
-  hardPct: 78,
-  easyMeta: 'Beats 84%',
-  mediumMeta: 'Beats 92%',
-  hardMeta: 'Beats 78%',
-  badgeText: 'Top 8% Global',
-  streak: '45 Days',
-  rating: '1,850+',
-  contestBadge: 'Knight 🏅',
-};
-
 const LANGUAGE_COLOR_MAP = {
   JavaScript: 'bg-amber-400',
   TypeScript: 'bg-blue-500',
@@ -560,12 +575,15 @@ export default function About() {
   const skillsSectionRef = useRef(null);
   const skillsInView = useInView(skillsSectionRef, { once: true, amount: 0.12 });
   const [activeGithub, setActiveGithub] = useState(GITHUB_PROFILE);
-  const [activeLeetcode, setActiveLeetcode] = useState(LEETCODE_FALLBACK);
+  const [activeLeetcode, setActiveLeetcode] = useState(null);
+  const [leetcodeStatus, setLeetcodeStatus] = useState('loading');
+  const [leetcodeRetry, setLeetcodeRetry] = useState(0);
 
   useEffect(() => {
     const controller = new AbortController();
 
     async function loadLeetcodeData() {
+      setLeetcodeStatus('loading');
       const endpoints = [
         `https://leetcode-api-faisalshohag.vercel.app/${LEETCODE_USERNAME}`,
         `https://leetcode-stats-api.herokuapp.com/${LEETCODE_USERNAME}`,
@@ -580,17 +598,39 @@ export default function About() {
             const easy = data.easySolved ?? 0;
             const medium = data.mediumSolved ?? 0;
             const hard = data.hardSolved ?? 0;
-            const totalEasy = Math.max(1, data.totalEasy || 980);
-            const totalMedium = Math.max(1, data.totalMedium || 2162);
-            const totalHard = Math.max(1, data.totalHard || 1000);
+            const totalEasy = Math.max(1, data.totalEasy || 0);
+            const totalMedium = Math.max(1, data.totalMedium || 0);
+            const totalHard = Math.max(1, data.totalHard || 0);
+            const totalQuestions = data.totalQuestions || totalEasy + totalMedium + totalHard;
 
-            const easyPct = easy > 0 ? Math.min(100, Math.max(6, Math.round((easy / totalEasy) * 100))) : 0;
-            const mediumPct = medium > 0 ? Math.min(100, Math.max(6, Math.round((medium / totalMedium) * 100))) : 0;
-            const hardPct = hard > 0 ? Math.min(100, Math.max(6, Math.round((hard / totalHard) * 100))) : 0;
+            const easyPct = easy > 0 ? Math.min(100, Math.max(4, Math.round((easy / totalEasy) * 100))) : 0;
+            const mediumPct = medium > 0 ? Math.min(100, Math.max(4, Math.round((medium / totalMedium) * 100))) : 0;
+            const hardPct = hard > 0 ? Math.min(100, Math.max(4, Math.round((hard / totalHard) * 100))) : 0;
 
-            setActiveLeetcode((prev) => ({
-              ...prev,
+            const acAll = data.matchedUserStats?.acSubmissionNum?.find((item) => item.difficulty === 'All')?.submissions;
+            const totalAll = data.matchedUserStats?.totalSubmissionNum?.find((item) => item.difficulty === 'All')?.submissions;
+            const acceptanceRate =
+              typeof data.acceptanceRate === 'number'
+                ? `${data.acceptanceRate.toFixed(1).replace(/\.0$/, '')}%`
+                : typeof acAll === 'number' && typeof totalAll === 'number' && totalAll > 0
+                  ? `${Math.round((acAll / totalAll) * 100)}%`
+                  : '—';
+
+            const hasRank = typeof data.ranking === 'number' && data.ranking > 0;
+            const formattedRank = hasRank ? `#${data.ranking.toLocaleString()}` : 'Unranked';
+            const activeDays = data.submissionCalendar ? Object.keys(data.submissionCalendar).length : 0;
+            const recentSubmissions = Array.isArray(data.recentSubmissions)
+              ? data.recentSubmissions.slice(0, 4).map((sub) => ({
+                  title: sub.title,
+                  titleSlug: sub.titleSlug,
+                  statusDisplay: sub.statusDisplay || 'Submitted',
+                  lang: sub.lang || '',
+                }))
+              : [];
+
+            setActiveLeetcode({
               totalLabel: data.totalSolved.toLocaleString(),
+              totalQuestions: totalQuestions.toLocaleString(),
               easy,
               medium,
               hard,
@@ -600,32 +640,27 @@ export default function About() {
               easyMeta: `${easy}/${totalEasy} solved`,
               mediumMeta: `${medium}/${totalMedium} solved`,
               hardMeta: `${hard}/${totalHard} solved`,
-              badgeText:
-                typeof data.ranking === 'number' && data.ranking > 0
-                  ? `Rank #${data.ranking.toLocaleString()}`
-                  : 'Active',
-              streak: `${data.contributionPoint ?? 0} Pts`,
-              rating:
-                typeof data.ranking === 'number' && data.ranking > 0
-                  ? `#${data.ranking.toLocaleString()}`
-                  : 'N/A',
-              badge: `${data.reputation ?? 0} Rep`,
-              topics: (prev.topics || []).map((t) => ({
-                ...t,
-                count: data.totalSolved === 0 ? '0' : t.count,
-              })),
-            }));
+              badgeText: hasRank ? `Rank ${formattedRank}` : 'Unranked',
+              rank: formattedRank,
+              contributionPoints: `${data.contributionPoint ?? 0} Pts`,
+              reputation: `${data.reputation ?? 0} Rep`,
+              acceptanceRate,
+              activeDays,
+              recentSubmissions,
+            });
+            setLeetcodeStatus('loaded');
             return;
           }
         } catch (err) {
           if (err?.name === 'AbortError') return;
         }
       }
+      setLeetcodeStatus('error');
     }
 
     loadLeetcodeData();
     return () => controller.abort();
-  }, []);
+  }, [leetcodeRetry]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -764,13 +799,13 @@ export default function About() {
     : skillsMatrix.filter(s => s.category === selectedSkillCategory);
 
   return (
-    <section id="about" className={`py-16 md:py-24 px-4 section-spotlight transition-colors duration-300 relative overflow-x-hidden ${dark ? 'bg-[#05070E]' : 'bg-[#F4F6FB]'}`}>
+    <section id="about" className={`py-16 md:py-24 section-spotlight transition-colors duration-300 relative overflow-x-hidden ${dark ? 'bg-[#05070E]' : 'bg-[#F4F6FB]'}`}>
       {/* Enhanced Background Ambient Glowing Spotlights */}
       <div className="absolute top-10 -left-20 w-[500px] h-[500px] bg-cyan-500/20 blur-[160px] rounded-full pointer-events-none" />
       <div className="absolute bottom-10 -right-20 w-[500px] h-[500px] bg-purple-600/20 blur-[160px] rounded-full pointer-events-none" />
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-blue-600/10 blur-[180px] rounded-full pointer-events-none" />
 
-      <div className="max-w-container mx-auto px-4 md:px-6 2xl:px-12 relative z-10 space-y-10 md:space-y-14 2xl:space-y-20">
+      <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-10 md:space-y-14">
         {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 24, filter: "blur(6px)" }}
@@ -1315,140 +1350,246 @@ export default function About() {
           >
             <div>
               {/* Header */}
-              <div className="flex justify-between items-center gap-2 mb-5 flex-nowrap">
+              <div className="mb-3.5 flex flex-nowrap items-center justify-between gap-2">
+                <h3 className={`flex items-center gap-2 font-inter tracking-tight text-sm sm:text-base md:text-lg font-bold min-w-0 truncate ${heading}`}>
+                  <span
+                    className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border shadow-2xs ${dark
+                      ? 'border-white/15 bg-[#1A1A1A]'
+                      : 'border-slate-200 bg-white'
+                      }`}
+                  >
+                    <LeetCodeBrandIcon dark={dark} className="h-4 w-4" />
+                  </span>
+                  <span className="sm:hidden truncate">LeetCode</span>
+                  <span className="hidden sm:inline truncate">Algorithmic Mastery (LeetCode)</span>
+                </h3>
                 <a
                   href={LEETCODE_PROFILE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`font-bold text-sm sm:text-base md:text-lg font-inter tracking-tight flex items-center gap-2 min-w-0 truncate hover:underline ${dark ? 'text-cyan-400' : 'text-sky-600'}`}
+                  aria-label="Open LeetCode Profile"
+                  className={`shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold px-2.5 py-1 rounded-full border transition-colors ${dark
+                    ? 'bg-[#282828] text-white border-[#FFA116]/40 hover:bg-[#333333]'
+                    : 'bg-white text-[#1A1A1A] border-[#FFA116]/50 shadow-2xs hover:bg-amber-50/70'
+                    }`}
                 >
-                  <FaCode className="text-lg shrink-0" />
-                  <span className="sm:hidden">LeetCode Mastery</span>
-                  <span className="hidden sm:inline">Algorithmic Mastery (LeetCode)</span>
+                  <LeetCodeBrandIcon dark={dark} className="h-3.5 w-3.5 shrink-0" />
+                  <span className="sm:hidden">Profile</span>
+                  <span className="hidden sm:inline">@{LEETCODE_USERNAME}</span>
+                  <FaExternalLinkAlt className="text-[10px] shrink-0 text-[#FFA116]" aria-hidden="true" />
                 </a>
-                <span className={`text-[11px] sm:text-xs font-bold px-2.5 sm:px-3 py-1 rounded-full border flex items-center gap-1.5 shrink-0 whitespace-nowrap ${dark
-                  ? 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30'
-                  : 'bg-sky-50 text-sky-700 border-sky-200'
-                  }`}>
-                  <FaTrophy className="text-amber-500 text-xs" /> {activeLeetcode.badgeText}
-                </span>
               </div>
 
-              {/* Main Solved Stats: 3-Segment Donut + Difficulty Bars */}
-              <div className="flex flex-col sm:flex-row items-center gap-5 sm:gap-6 mb-5">
-                <LeetCodeDonut
-                  dark={dark}
-                  totalLabel={activeLeetcode.totalLabel}
-                  easy={activeLeetcode.easy}
-                  medium={activeLeetcode.medium}
-                  hard={activeLeetcode.hard}
-                />
+              {/* Sub-header summary & Global Rank badge (live API only) */}
+              {leetcodeStatus === 'loaded' && activeLeetcode && (
+                <>
+                  <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span className={`font-semibold ${heading}`}>
+                      {activeLeetcode.totalLabel} / {activeLeetcode.totalQuestions}{' '}
+                      <span className={`font-normal ${subtext}`}>problems solved</span>
+                    </span>
+                    <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full border inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap ${dark
+                      ? 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30'
+                      : 'bg-sky-50 text-sky-700 border-sky-200'
+                      }`}>
+                      <FaTrophy className="text-amber-500 text-[10px]" aria-hidden="true" />
+                      <span>{activeLeetcode.badgeText}</span>
+                    </span>
+                  </div>
 
-                <div className="w-full space-y-3">
-                  <div>
-                    <div className="flex justify-between text-xs font-mono mb-1">
-                      <span className={`font-bold ${dark ? 'text-emerald-400' : 'text-emerald-600'}`}>Easy ({activeLeetcode.easy})</span>
-                      <span className={subtext}>{activeLeetcode.easyMeta}</span>
-                    </div>
-                    <div className={`w-full rounded-full h-2 overflow-hidden ${dark ? 'bg-slate-800/80' : 'bg-slate-200/80'}`}>
-                      <motion.div
-                        initial={{ width: 0 }}
-                        whileInView={{ width: `${activeLeetcode.easyPct}%` }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 1, delay: 0.2 }}
-                        className="bg-emerald-500 h-full rounded-full"
-                      />
+                  {/* Main Solved Stats: 3-Segment Donut + Difficulty Bars */}
+                  <div className="flex flex-col sm:flex-row items-center gap-5 sm:gap-6 mb-5">
+                    <LeetCodeDonut
+                      dark={dark}
+                      totalLabel={activeLeetcode.totalLabel}
+                      easy={activeLeetcode.easy}
+                      medium={activeLeetcode.medium}
+                      hard={activeLeetcode.hard}
+                    />
+
+                    <div className="w-full space-y-3">
+                      <div>
+                        <div className="flex justify-between text-xs font-mono mb-1">
+                          <span className={`font-bold ${dark ? 'text-emerald-400' : 'text-emerald-600'}`}>Easy ({activeLeetcode.easy})</span>
+                          <span className={subtext}>{activeLeetcode.easyMeta}</span>
+                        </div>
+                        <div className={`w-full rounded-full h-2 overflow-hidden ${dark ? 'bg-slate-800/80' : 'bg-slate-200/80'}`}>
+                          <motion.div
+                            initial={{ width: 0 }}
+                            whileInView={{ width: `${activeLeetcode.easyPct}%` }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.9, delay: 0.15 }}
+                            className="bg-emerald-500 h-full rounded-full"
+                          />
+                        </div>
+                      </div>
+
+                      <div>
+                        <div className="flex justify-between text-xs font-mono mb-1">
+                          <span className={`font-bold ${dark ? 'text-amber-400' : 'text-amber-600'}`}>Medium ({activeLeetcode.medium})</span>
+                          <span className={subtext}>{activeLeetcode.mediumMeta}</span>
+                        </div>
+                        <div className={`w-full rounded-full h-2 overflow-hidden ${dark ? 'bg-slate-800/80' : 'bg-slate-200/80'}`}>
+                          <motion.div
+                            initial={{ width: 0 }}
+                            whileInView={{ width: `${activeLeetcode.mediumPct}%` }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.9, delay: 0.25 }}
+                            className="bg-amber-500 h-full rounded-full"
+                          />
+                        </div>
+                      </div>
+
+                      <div>
+                        <div className="flex justify-between text-xs font-mono mb-1">
+                          <span className={`font-bold ${dark ? 'text-rose-400' : 'text-rose-600'}`}>Hard ({activeLeetcode.hard})</span>
+                          <span className={subtext}>{activeLeetcode.hardMeta}</span>
+                        </div>
+                        <div className={`w-full rounded-full h-2 overflow-hidden ${dark ? 'bg-slate-800/80' : 'bg-slate-200/80'}`}>
+                          <motion.div
+                            initial={{ width: 0 }}
+                            whileInView={{ width: `${activeLeetcode.hardPct}%` }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.9, delay: 0.35 }}
+                            className="bg-rose-500 h-full rounded-full"
+                          />
+                        </div>
+                      </div>
                     </div>
                   </div>
 
-                  <div>
-                    <div className="flex justify-between text-xs font-mono mb-1">
-                      <span className={`font-bold ${dark ? 'text-amber-400' : 'text-amber-600'}`}>Medium ({activeLeetcode.medium})</span>
-                      <span className={subtext}>{activeLeetcode.mediumMeta}</span>
-                    </div>
-                    <div className={`w-full rounded-full h-2 overflow-hidden ${dark ? 'bg-slate-800/80' : 'bg-slate-200/80'}`}>
-                      <motion.div
-                        initial={{ width: 0 }}
-                        whileInView={{ width: `${activeLeetcode.mediumPct}%` }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 1, delay: 0.4 }}
-                        className="bg-amber-500 h-full rounded-full"
-                      />
-                    </div>
-                  </div>
-
-                  <div>
-                    <div className="flex justify-between text-xs font-mono mb-1">
-                      <span className={`font-bold ${dark ? 'text-rose-400' : 'text-rose-600'}`}>Hard ({activeLeetcode.hard})</span>
-                      <span className={subtext}>{activeLeetcode.hardMeta}</span>
-                    </div>
-                    <div className={`w-full rounded-full h-2 overflow-hidden ${dark ? 'bg-slate-800/80' : 'bg-slate-200/80'}`}>
-                      <motion.div
-                        initial={{ width: 0 }}
-                        whileInView={{ width: `${activeLeetcode.hardPct}%` }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 1, delay: 0.6 }}
-                        className="bg-rose-500 h-full rounded-full"
-                      />
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Core DSA Focus Areas Sub-Panel (fills dead space cleanly & balances GitHub card) */}
-              <div
-                className={`p-3.5 rounded-2xl border mb-4 ${dark
-                  ? 'bg-[#0D1117]/90 border-white/10'
-                  : 'bg-slate-50/90 border-slate-200/90'
-                  }`}
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                  <span className={`text-[11px] font-bold uppercase tracking-wider ${heading}`}>
-                    Core DSA Patterns
-                  </span>
-                  <span className={`text-[11px] font-mono font-semibold ${dark ? 'text-cyan-400' : 'text-sky-600'}`}>
-                    O(n) / Optimal Focus
-                  </span>
-                </div>
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                  {[
-                    { name: 'Arrays & Hashing', count: '220+' },
-                    { name: 'Trees & Graphs', count: '185+' },
-                    { name: 'Dynamic Prog.', count: '160+' },
-                    { name: 'Sliding Window', count: '135+' },
-                    { name: 'Binary Search', count: '120+' },
-                    { name: 'Backtracking', count: '95+' },
-                  ].map((topic) => (
-                    <div
-                      key={topic.name}
-                      className={`flex items-center justify-between gap-1.5 px-2.5 py-1.5 rounded-lg border text-[11px] ${dark
-                        ? 'bg-white/[0.03] border-white/10 text-slate-200'
-                        : 'bg-white border-slate-200/90 text-slate-700'
-                        }`}
-                    >
-                      <span className="truncate font-medium">{topic.name}</span>
-                      <span className={`font-mono font-bold shrink-0 ${dark ? 'text-emerald-400' : 'text-emerald-600'}`}>
-                        {topic.count}
+                  {/* Live Recent Submissions Sub-Panel */}
+                  <div
+                    className={`p-3.5 rounded-2xl border mb-4 ${dark
+                      ? 'bg-[#0D1117]/90 border-white/10'
+                      : 'bg-slate-50/90 border-slate-200/90'
+                      }`}
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                      <span className={`text-[11px] font-bold uppercase tracking-wider ${heading}`}>
+                        Recent Submissions
+                      </span>
+                      <span className={`text-[11px] font-mono font-semibold ${dark ? 'text-cyan-400' : 'text-sky-600'}`}>
+                        {activeLeetcode.activeDays} {activeLeetcode.activeDays === 1 ? 'active day' : 'active days'}
                       </span>
                     </div>
-                  ))}
+
+                    {activeLeetcode.recentSubmissions.length > 0 ? (
+                      <div className="space-y-1.5">
+                        {activeLeetcode.recentSubmissions.map((sub, idx) => (
+                          <a
+                            key={`${sub.titleSlug}-${idx}`}
+                            href={`https://leetcode.com/problems/${sub.titleSlug}/`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={`flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg border text-xs transition-colors ${dark
+                              ? 'bg-white/[0.03] border-white/10 text-slate-200 hover:border-amber-400/40'
+                              : 'bg-white border-slate-200/90 text-slate-700 hover:border-amber-300'
+                              }`}
+                          >
+                            <span className="font-medium truncate min-w-0">{sub.title}</span>
+                            <span className="flex items-center gap-1.5 shrink-0">
+                              {sub.lang && (
+                                <span className={`hidden sm:inline font-mono text-[10px] px-1.5 py-0.5 rounded ${dark ? 'bg-white/10 text-slate-300' : 'bg-slate-100 text-slate-600'}`}>
+                                  {sub.lang}
+                                </span>
+                              )}
+                              <span
+                                className={`font-mono text-[10px] font-bold px-1.5 py-0.5 rounded ${sub.statusDisplay === 'Accepted'
+                                  ? dark ? 'bg-emerald-500/15 text-emerald-300' : 'bg-emerald-50 text-emerald-700'
+                                  : dark ? 'bg-amber-500/15 text-amber-300' : 'bg-amber-50 text-amber-700'
+                                  }`}
+                              >
+                                {sub.statusDisplay}
+                              </span>
+                            </span>
+                          </a>
+                        ))}
+                      </div>
+                    ) : (
+                      <p className={`text-xs ${subtext}`}>No recent submissions reported by LeetCode yet.</p>
+                    )}
+                  </div>
+                </>
+              )}
+
+              {leetcodeStatus === 'loading' && (
+                <div className="space-y-4 mb-5 animate-pulse" aria-label="Loading live LeetCode stats">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className={`h-4 w-36 rounded ${dark ? 'bg-white/10' : 'bg-slate-200'}`} />
+                    <div className={`h-5 w-24 rounded-full ${dark ? 'bg-white/10' : 'bg-slate-200'}`} />
+                  </div>
+                  <div className="flex flex-col sm:flex-row items-center gap-5">
+                    <div className={`h-[112px] w-[112px] rounded-full shrink-0 ${dark ? 'bg-white/10' : 'bg-slate-200'}`} />
+                    <div className="w-full space-y-3">
+                      <div className={`h-3 w-full rounded-full ${dark ? 'bg-white/10' : 'bg-slate-200'}`} />
+                      <div className={`h-3 w-full rounded-full ${dark ? 'bg-white/10' : 'bg-slate-200'}`} />
+                      <div className={`h-3 w-full rounded-full ${dark ? 'bg-white/10' : 'bg-slate-200'}`} />
+                    </div>
+                  </div>
+                  <div className={`h-24 w-full rounded-2xl ${dark ? 'bg-white/5' : 'bg-slate-100'}`} />
                 </div>
-              </div>
+              )}
+
+              {leetcodeStatus === 'error' && (
+                <div
+                  className={`mb-5 rounded-2xl border p-5 text-center ${dark
+                    ? 'border-white/10 bg-[#0D1117]/90 text-slate-300'
+                    : 'border-slate-200 bg-slate-50 text-slate-600'
+                    }`}
+                >
+                  <p className="text-sm font-semibold">Live LeetCode stats are currently unavailable.</p>
+                  <p className={`mt-1 text-xs ${subtext}`}>
+                    Unable to reach the LeetCode API right now. View live stats directly on your profile.
+                  </p>
+                  <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setLeetcodeRetry((n) => n + 1)}
+                      className={`px-3.5 py-1.5 rounded-full text-xs font-bold border transition-colors cursor-pointer ${dark
+                        ? 'border-cyan-500/40 bg-cyan-500/15 text-cyan-300 hover:bg-cyan-500/25'
+                        : 'border-sky-300 bg-sky-50 text-sky-700 hover:bg-sky-100'
+                        }`}
+                    >
+                      Retry
+                    </button>
+                    <a
+                      href={LEETCODE_PROFILE_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold border transition-colors ${dark
+                        ? 'border-[#FFA116]/40 bg-[#282828] text-white hover:bg-[#333333]'
+                        : 'border-[#FFA116]/50 bg-white text-[#1A1A1A] hover:bg-amber-50/70'
+                        }`}
+                    >
+                      <LeetCodeBrandIcon dark={dark} className="h-3.5 w-3.5 shrink-0" />
+                      <span>Open LeetCode</span>
+                      <FaExternalLinkAlt className="text-[10px] text-[#FFA116]" aria-hidden="true" />
+                    </a>
+                  </div>
+                </div>
+              )}
             </div>
 
-            {/* Quick Stat Badges - Matched with GitHub Card */}
-            <div className={`pt-4 border-t grid grid-cols-3 gap-2.5 sm:gap-3 text-center text-xs mt-auto ${dark ? 'border-slate-500/20' : 'border-slate-200'}`}>
-              <div className={`p-2 sm:p-2.5 rounded-xl border ${dark ? 'bg-slate-500/10 border-slate-500/20' : 'bg-slate-100/80 border-slate-200/90'}`}>
-                <span className={`block text-[10px] ${subtext}`}>Max Streak</span>
-                <span className={`font-mono font-bold ${dark ? 'text-emerald-400' : 'text-emerald-600'}`}>{activeLeetcode.streak}</span>
+            {/* Quick Stat Badges - Live API values only */}
+            <div className={`pt-4 border-t grid grid-cols-3 gap-2 sm:gap-3 text-center text-xs mt-auto ${dark ? 'border-slate-500/20' : 'border-slate-200'}`}>
+              <div className={`p-2 sm:p-2.5 rounded-xl border min-w-0 ${dark ? 'bg-slate-500/10 border-slate-500/20' : 'bg-slate-100/80 border-slate-200/90'}`}>
+                <span className={`block text-[10px] truncate ${subtext}`}>Global Rank</span>
+                <span className={`block font-mono font-bold text-[11px] sm:text-xs truncate ${dark ? 'text-cyan-400' : 'text-sky-600'}`}>
+                  {leetcodeStatus === 'loaded' && activeLeetcode ? activeLeetcode.rank : '—'}
+                </span>
               </div>
-              <div className={`p-2 sm:p-2.5 rounded-xl border ${dark ? 'bg-slate-500/10 border-slate-500/20' : 'bg-slate-100/80 border-slate-200/90'}`}>
-                <span className={`block text-[10px] ${subtext}`}>Global Rating</span>
-                <span className={`font-mono font-bold ${dark ? 'text-cyan-400' : 'text-sky-600'}`}>{activeLeetcode.rating}</span>
+              <div className={`p-2 sm:p-2.5 rounded-xl border min-w-0 ${dark ? 'bg-slate-500/10 border-slate-500/20' : 'bg-slate-100/80 border-slate-200/90'}`}>
+                <span className={`block text-[10px] truncate ${subtext}`}>Contribution</span>
+                <span className={`block font-mono font-bold text-[11px] sm:text-xs truncate ${dark ? 'text-emerald-400' : 'text-emerald-600'}`}>
+                  {leetcodeStatus === 'loaded' && activeLeetcode ? activeLeetcode.contributionPoints : '—'}
+                </span>
               </div>
-              <div className={`p-2 sm:p-2.5 rounded-xl border ${dark ? 'bg-slate-500/10 border-slate-500/20' : 'bg-slate-100/80 border-slate-200/90'}`}>
-                <span className={`block text-[10px] ${subtext}`}>Contest Badge</span>
-                <span className={`font-mono font-bold ${dark ? 'text-amber-400' : 'text-amber-600'}`}>{activeLeetcode.contestBadge}</span>
+              <div className={`p-2 sm:p-2.5 rounded-xl border min-w-0 ${dark ? 'bg-slate-500/10 border-slate-500/20' : 'bg-slate-100/80 border-slate-200/90'}`}>
+                <span className={`block text-[10px] truncate ${subtext}`}>Acceptance</span>
+                <span className={`block font-mono font-bold text-[11px] sm:text-xs truncate ${dark ? 'text-amber-400' : 'text-amber-600'}`}>
+                  {leetcodeStatus === 'loaded' && activeLeetcode ? activeLeetcode.acceptanceRate : '—'}
+                </span>
               </div>
             </div>
           </motion.div>
@@ -1463,8 +1604,15 @@ export default function About() {
           >
             <div>
               <div className="mb-4 flex flex-nowrap items-center justify-between gap-2">
-                <h3 className={`flex items-center gap-2 font-inter tracking-tight text-sm sm:text-base font-bold md:text-lg min-w-0 truncate ${dark ? 'text-cyan-400' : 'text-sky-600'}`}>
-                  <FaGithub className="shrink-0 text-lg" />
+                <h3 className={`flex items-center gap-2 font-inter tracking-tight text-sm sm:text-base font-bold md:text-lg min-w-0 truncate ${heading}`}>
+                  <span
+                    className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border shadow-2xs ${dark
+                      ? 'border-white/20 bg-white text-[#181717]'
+                      : 'border-[#24292F] bg-[#24292F] text-white'
+                      }`}
+                  >
+                    <FaGithub className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  </span>
                   <span className="truncate">GitHub Activity</span>
                 </h3>
                 <a
@@ -1472,16 +1620,16 @@ export default function About() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Open GitHub Profile"
-                  className={`shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-full border transition-colors ${
+                  className={`shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold px-2.5 py-1 rounded-full border transition-colors ${
                     dark
-                      ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30 hover:bg-emerald-500/25'
-                      : 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100'
+                      ? 'bg-[#24292F] text-white border-white/20 hover:bg-[#32383F]'
+                      : 'bg-white text-[#24292F] border-[#D0D7DE] shadow-2xs hover:bg-[#F6F8FA]'
                   }`}
                 >
-                  <FaGithub className="text-xs shrink-0" />
+                  <FaGithub className={`text-sm shrink-0 ${dark ? 'text-white' : 'text-[#181717]'}`} aria-hidden="true" />
                   <span className="sm:hidden">GitHub</span>
                   <span className="hidden sm:inline">@{activeGithub.username || 'ErAbhishekNamdev'}</span>
-                  <FaExternalLinkAlt className="text-[10px] shrink-0" aria-hidden="true" />
+                  <FaExternalLinkAlt className={`text-[10px] shrink-0 ${dark ? 'text-slate-300' : 'text-[#57606A]'}`} aria-hidden="true" />
                 </a>
               </div>
 

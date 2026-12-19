@@ -8,7 +8,7 @@ export default function Services({ isFullPage = false }) {
   return (
     <section
       id="services"
-      className={`relative overflow-hidden px-4 transition-colors duration-300 sm:px-6 lg:px-8 ${
+      className={`relative overflow-hidden transition-colors duration-300 ${
         isFullPage ? 'py-12 md:py-16' : 'py-14 md:py-20'
       } ${dark ? 'bg-[#080B11]' : 'bg-[#EEF2F7]'}`}
     >
@@ -33,7 +33,7 @@ export default function Services({ isFullPage = false }) {
         />
       </div>
 
-      <div className="relative mx-auto max-w-[1120px] 2xl:max-w-[1680px] 2xl:px-12">
+      <div className="relative mx-auto max-w-container px-4 sm:px-6 lg:px-8">
         <ServiceOfferings dark={dark} />
         <ServicePackages dark={dark} />
       </div>

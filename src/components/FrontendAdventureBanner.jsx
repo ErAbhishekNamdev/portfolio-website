@@ -902,7 +902,7 @@ export default function FrontendAdventureBanner() {
         </div>
 
         {/* CENTERED SENIOR FRONTEND DEVELOPER HIRING CTA & STACK PILLS */}
-        <div className="max-w-container mx-auto px-4 md:px-6 2xl:px-12 relative z-20 text-center">
+        <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8 relative z-20 text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -946,30 +946,6 @@ export default function FrontendAdventureBanner() {
           aria-hidden="true"
         />
 
-        {/* Green Coding Journey Peak & S-Curve Pipeline (inspired by green milestone trail) */}
-        <div className="pointer-events-none absolute left-[64%] sm:left-[64.5%] -translate-x-1/2 top-[12px] sm:top-[6px] z-[4] scale-[0.65] sm:scale-90 md:scale-100 origin-top">
-          <GreenCodeJourney dark={dark} />
-        </div>
-
-        {/* Right-side Pixel Trees */}
-        <div className="pointer-events-none absolute right-2 sm:right-10 -top-5 sm:-top-8 flex items-end gap-1 sm:gap-2 z-[5] opacity-95 scale-90 sm:scale-100 origin-bottom-right">
-          <PixelTree dark={dark} />
-          <PixelTree dark={dark} tall />
-          <span className="hidden sm:inline-flex"><PixelTree dark={dark} /></span>
-          <span className="hidden sm:inline-flex"><PixelTree dark={dark} tall /></span>
-        </div>
-
-        {/* 3 Clickable Wooden Pixel Signposts: DESIGN, DEVELOPED, DEPLOY */}
-        {STAGES.map((stage) => (
-          <PixelSignpost
-            key={stage.id}
-            stage={stage}
-            isActive={activeStage.id === stage.id}
-            dark={dark}
-            onSelect={jumpToPct}
-          />
-        ))}
-
         {/* Continuous Horizontal Pixel Stone Road */}
         <div
           className={`absolute inset-x-0 top-[128px] sm:top-[142px] h-12 sm:h-14 border-y-2 z-10 overflow-hidden ${dark ? 'bg-[#63666D] border-[#26282E]' : 'bg-[#B2B7BE] border-[#888E96]'
@@ -983,53 +959,80 @@ export default function FrontendAdventureBanner() {
           aria-hidden="true"
         />
 
-        {/* Far-Right Live Treasure Chest */}
-        <div className="pointer-events-none absolute right-1.5 sm:right-8 top-[96px] sm:top-[94px] z-20 scale-[0.78] sm:scale-100 origin-bottom-right">
-          <PixelChest dark={dark} active={activeStage.id === 'deploy'} />
-        </div>
+        {/* Centered Stage Elements Wrapper */}
+        <div className="relative mx-auto h-full w-full max-w-container">
+          {/* Green Coding Journey Peak & S-Curve Pipeline (inspired by green milestone trail) */}
+          <div className="pointer-events-none absolute left-[64%] sm:left-[64.5%] -translate-x-1/2 top-[12px] sm:top-[6px] z-[4] scale-[0.65] sm:scale-90 md:scale-100 origin-top">
+            <GreenCodeJourney dark={dark} />
+          </div>
 
-        {/* CUTE WALKING PIXEL CODER CAT MOVING FROM START TO END ACROSS ALL 3 STAGES */}
-        <div
-          style={{ left: `${boyLeftPercent}%` }}
-          className="absolute top-[84px] sm:top-[78px] z-30 flex items-end will-change-[left] scale-[0.84] sm:scale-100 origin-bottom-left"
-        >
-          <motion.div
-            animate={{ y: paused ? 0 : [0, -3.5, 0] }}
-            transition={{ duration: 0.4, repeat: Infinity, ease: 'easeInOut' }}
-            className="relative flex items-end"
+          {/* Right-side Pixel Trees */}
+          <div className="pointer-events-none absolute right-2 sm:right-10 -top-5 sm:-top-8 flex items-end gap-1 sm:gap-2 z-[5] opacity-95 scale-90 sm:scale-100 origin-bottom-right">
+            <PixelTree dark={dark} />
+            <PixelTree dark={dark} tall />
+            <span className="hidden sm:inline-flex"><PixelTree dark={dark} /></span>
+            <span className="hidden sm:inline-flex"><PixelTree dark={dark} tall /></span>
+          </div>
+
+          {/* 3 Clickable Wooden Pixel Signposts: DESIGN, DEVELOPED, DEPLOY */}
+          {STAGES.map((stage) => (
+            <PixelSignpost
+              key={stage.id}
+              stage={stage}
+              isActive={activeStage.id === stage.id}
+              dark={dark}
+              onSelect={jumpToPct}
+            />
+          ))}
+
+          {/* Far-Right Live Treasure Chest */}
+          <div className="pointer-events-none absolute right-1.5 sm:right-8 top-[96px] sm:top-[94px] z-20 scale-[0.78] sm:scale-100 origin-bottom-right">
+            <PixelChest dark={dark} active={activeStage.id === 'deploy'} />
+          </div>
+
+          {/* CUTE WALKING PIXEL CODER CAT MOVING FROM START TO END ACROSS ALL 3 STAGES */}
+          <div
+            style={{ left: `${boyLeftPercent}%` }}
+            className="absolute top-[84px] sm:top-[78px] z-30 flex items-end will-change-[left] scale-[0.84] sm:scale-100 origin-bottom-left"
           >
-            <PixelCoderCat stepFrame={stepFrame} />
-
-            {/* Big 2-Line Retro RPG Speech Bubble */}
-            <div
-              className={`absolute bottom-[46px] sm:bottom-11 px-2 sm:px-5 md:px-6 py-1 sm:py-3 border-2 sm:border-[3px] font-mono text-[8.5px] sm:text-xs md:text-sm font-bold leading-snug text-center whitespace-nowrap ${walkPct > 55 ? 'right-full mr-2 sm:mr-3' : 'left-full ml-2 sm:ml-3'
-                } ${dark
-                  ? 'bg-white border-[#1F1814] text-[#1E140F] shadow-[3px_3px_0px_rgba(0,0,0,0.42)] sm:shadow-[6px_6px_0px_rgba(0,0,0,0.42)]'
-                  : 'bg-white border-[#291C16] text-[#291C16] shadow-[3px_3px_0px_rgba(41,28,22,0.22)] sm:shadow-[6px_6px_0px_rgba(41,28,22,0.22)]'
-                }`}
+            <motion.div
+              animate={{ y: paused ? 0 : [0, -3.5, 0] }}
+              transition={{ duration: 0.4, repeat: Infinity, ease: 'easeInOut' }}
+              className="relative flex items-end"
             >
-              <span
-                className={`absolute bottom-3 sm:bottom-4 w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 rotate-45 ${walkPct > 55
-                  ? '-right-[7px] sm:-right-[9px] border-r-2 sm:border-r-[3px] border-t-2 sm:border-t-[3px]'
-                  : '-left-[7px] sm:-left-[9px] border-l-2 sm:border-l-[3px] border-b-2 sm:border-b-[3px]'
-                  } ${dark ? 'bg-white border-[#1F1814]' : 'bg-white border-[#291C16]'}`}
-                aria-hidden="true"
-              />
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={activeStage.id}
-                  initial={{ opacity: 0, y: 4 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -4 }}
-                  transition={{ duration: 0.18 }}
-                  className="relative z-10"
-                >
-                  <span className="block">{activeStage.bubbleLine1}</span>
-                  <span className="block">{activeStage.bubbleLine2}</span>
-                </motion.div>
-              </AnimatePresence>
-            </div>
-          </motion.div>
+              <PixelCoderCat stepFrame={stepFrame} />
+
+              {/* Big 2-Line Retro RPG Speech Bubble */}
+              <div
+                className={`absolute bottom-[46px] sm:bottom-11 px-2 sm:px-5 md:px-6 py-1 sm:py-3 border-2 sm:border-[3px] font-mono text-[8.5px] sm:text-xs md:text-sm font-bold leading-snug text-center whitespace-nowrap ${walkPct > 55 ? 'right-full mr-2 sm:mr-3' : 'left-full ml-2 sm:ml-3'
+                  } ${dark
+                    ? 'bg-white border-[#1F1814] text-[#1E140F] shadow-[3px_3px_0px_rgba(0,0,0,0.42)] sm:shadow-[6px_6px_0px_rgba(0,0,0,0.42)]'
+                    : 'bg-white border-[#291C16] text-[#291C16] shadow-[3px_3px_0px_rgba(41,28,22,0.22)] sm:shadow-[6px_6px_0px_rgba(41,28,22,0.22)]'
+                  }`}
+              >
+                <span
+                  className={`absolute bottom-3 sm:bottom-4 w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 rotate-45 ${walkPct > 55
+                    ? '-right-[7px] sm:-right-[9px] border-r-2 sm:border-r-[3px] border-t-2 sm:border-t-[3px]'
+                    : '-left-[7px] sm:-left-[9px] border-l-2 sm:border-l-[3px] border-b-2 sm:border-b-[3px]'
+                    } ${dark ? 'bg-white border-[#1F1814]' : 'bg-white border-[#291C16]'}`}
+                  aria-hidden="true"
+                />
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={activeStage.id}
+                    initial={{ opacity: 0, y: 4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -4 }}
+                    transition={{ duration: 0.18 }}
+                    className="relative z-10"
+                  >
+                    <span className="block">{activeStage.bubbleLine1}</span>
+                    <span className="block">{activeStage.bubbleLine2}</span>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+            </motion.div>
+          </div>
         </div>
       </div>
     </section>

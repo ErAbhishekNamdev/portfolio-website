@@ -252,7 +252,7 @@ export default function Skills() {
   const { dark } = useTheme();
 
   return (
-    <section id="skills" className={`relative overflow-hidden py-20 md:py-24 px-4 section-spotlight transition-colors duration-300 ${dark ? 'bg-[#0E131F]' : 'bg-[#F4F6FB]'}`}>
+    <section id="skills" className={`relative overflow-hidden py-20 md:py-24 section-spotlight transition-colors duration-300 ${dark ? 'bg-[#0E131F]' : 'bg-[#F4F6FB]'}`}>
       {/* Ambient background decorative glow */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         <div
@@ -265,7 +265,7 @@ export default function Skills() {
         />
       </div>
 
-      <div className="relative z-10 max-w-container mx-auto px-4 md:px-6 2xl:px-12">
+      <div className="relative z-10 max-w-container mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={false}
           animate={{ opacity: 1, y: 0 }}
@@ -334,7 +334,7 @@ export default function Skills() {
           ))}
 
           <div
-            className="relative z-10 flex flex-wrap justify-center items-center gap-2 sm:gap-2.5 md:gap-3 max-w-6xl 2xl:max-w-5xl mx-auto"
+            className="relative z-10 flex flex-wrap justify-center items-center gap-2 sm:gap-2.5 md:gap-3 max-w-6xl mx-auto"
           >
             {skills.map((skill, i) => (
               <SkillTile key={skill.name} skill={skill} index={i} dark={dark} />

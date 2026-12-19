@@ -114,6 +114,8 @@ export default function PromoShowcaseBanner() {
         </>
       )}
 
+      {/* Desktop Composition Container (centered on wide monitors while outer gradient fills viewport) */}
+      <div className="pointer-events-none absolute inset-0 mx-auto hidden max-w-[1440px] lg:block">
       {/* Right-Side Natural Developer at Laptop Photo (uncropped full laptop + desk, z-[2]) */}
       <div className="pointer-events-none absolute inset-y-0 right-0 z-[2] hidden w-[56%] overflow-hidden lg:flex lg:items-end lg:justify-end">
         <img
@@ -123,11 +125,11 @@ export default function PromoShowcaseBanner() {
             }`}
           style={{
             WebkitMaskImage: dark
-              ? 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.75) 12%, black 24%, black 100%)'
-              : 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.85) 6%, black 12%, black 100%)',
+              ? 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.75) 12%, black 24%, black 90%, transparent 100%)'
+              : 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.85) 8%, black 16%, black 90%, transparent 100%)',
             maskImage: dark
-              ? 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.75) 12%, black 24%, black 100%)'
-              : 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.85) 6%, black 12%, black 100%)',
+              ? 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.75) 12%, black 24%, black 90%, transparent 100%)'
+              : 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.85) 8%, black 16%, black 90%, transparent 100%)',
           }}
         />
         {dark && (
@@ -251,9 +253,10 @@ export default function PromoShowcaseBanner() {
           />
         </svg>
       </div>
+      </div>
 
       {/* Left + Mobile/Tablet Responsive Content Container */}
-      <div className="relative z-10 mx-auto flex max-w-7xl flex-col gap-7 px-5 py-8 sm:px-8 sm:py-10 md:flex-row md:items-center md:justify-between md:gap-8 lg:h-full lg:justify-start lg:px-14 lg:py-0">
+      <div className="relative z-10 mx-auto flex max-w-container flex-col gap-7 px-4 py-8 sm:px-6 sm:py-10 md:flex-row md:items-center md:justify-between md:gap-8 lg:h-full lg:justify-start lg:px-8 lg:py-0">
         <div className="relative flex w-full flex-col items-start md:w-[56%] lg:w-full lg:max-w-[540px]">
           {/* Main Headline */}
           <h2
