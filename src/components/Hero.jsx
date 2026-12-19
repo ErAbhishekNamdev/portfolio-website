@@ -327,9 +327,9 @@ export default function Hero() {
       {!introPopupOpen && <StatusBadge dark={dark} badgeText={badgeText} />}
 
       {/* ── Main content ── */}
-      <div className="relative z-10 w-full flex flex-col justify-start pt-4 max-md:pt-[94px] max-md:pb-6 md:pt-[118px] lg:pt-[114px] xl:pt-[118px] 2xl:pt-[122px] pb-8 md:pb-10 2xl:pb-12">
-        <div className="w-full max-w-container mx-auto px-4 md:px-6 2xl:px-12">
-          <div className="w-full grid grid-cols-1 lg:grid-cols-[50%_50%] 2xl:grid-cols-[51%_49%] gap-6 lg:gap-8 2xl:gap-12 items-center">
+      <div className="relative z-10 w-full flex flex-col justify-start pt-4 max-md:pt-[94px] max-md:pb-6 md:pt-[118px] lg:pt-[114px] xl:pt-[118px] pb-8 md:pb-10">
+        <div className="w-full max-w-container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="w-full grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 xl:gap-12 items-center">
 
             {/* LEFT column */}
             <motion.div
@@ -339,14 +339,14 @@ export default function Hero() {
               style={tiltStyle}
               onMouseMove={handleMouseMove}
               onMouseLeave={handleMouseLeave}
-              className="flex flex-col items-start md:items-center lg:items-start text-left md:text-center lg:text-left w-full gap-3 md:gap-3.5 2xl:gap-4.5 relative group perspective-[1000px] transform-gpu md:max-w-2xl lg:max-w-none md:mx-auto lg:mx-0"
+              className="min-w-0 flex flex-col items-start md:items-center lg:items-start text-left md:text-center lg:text-left w-full gap-3 md:gap-3.5 relative group perspective-[1000px] transform-gpu md:max-w-2xl lg:max-w-none md:mx-auto lg:mx-0"
             >
               <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.15 }} className="max-md:mt-2 w-full">
-                <h1 className="text-[24px] sm:text-[30px] md:text-[32px] lg:text-[32px] xl:text-[36px] 2xl:text-[46px] font-bold font-inter leading-[1.2] tracking-tight min-h-[1.2em] whitespace-normal 2xl:whitespace-nowrap">
+                <h1 className="text-[24px] sm:text-[30px] md:text-[32px] lg:text-[34px] xl:text-[38px] font-bold font-inter leading-[1.2] tracking-tight min-h-[1.2em] whitespace-normal">
                   <WelcomeLine1 count={line1Count} dark={dark} showCaret={welcomeTyping && line1Count < WELCOME_LINE1.length} />
                 </h1>
                 {(line1Count >= WELCOME_LINE1.length || line2Count > 0) && (
-                  <p className={`mt-1.5 2xl:mt-3 text-[13px] md:text-[15px] xl:text-[17px] 2xl:text-[21px] font-semibold font-inter leading-[1.5] min-h-[1.5em] ${dark ? "text-white" : "text-slate-700"}`}>
+                  <p className={`mt-1.5 text-[13px] md:text-[15px] xl:text-[17px] font-semibold font-inter leading-[1.5] min-h-[1.5em] ${dark ? "text-white" : "text-slate-700"}`}>
                     {WELCOME_LINE2.slice(0, line2Count)}
                     {welcomeTyping && line1Count >= WELCOME_LINE1.length && line2Count < WELCOME_LINE2.length && (
                       <span className={`caret-blink ml-0.5 inline-block h-[1em] w-[2px] shrink-0 rounded-sm align-[-0.05em] ${dark ? "bg-white" : "bg-slate-700"}`} aria-hidden="true" />
@@ -437,7 +437,7 @@ export default function Hero() {
                 initial={{ opacity: 0, y: 18, filter: "blur(6px)" }}
                 animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 transition={{ duration: 0.72, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                className={`hidden md:block w-full md:text-center lg:text-left text-[15px] xl:text-[17px] 2xl:text-[22px] leading-[1.75] tracking-normal text-pretty 2xl:max-w-[850px] ${dark ? "text-slate-300" : "text-slate-600"}`}
+                className={`hidden md:block w-full md:text-center lg:text-left text-[15px] xl:text-[16.5px] leading-[1.75] tracking-normal text-pretty ${dark ? "text-slate-300" : "text-slate-600"}`}
               >
                 I transform ideas into{" "}
                 <motion.span
@@ -495,12 +495,12 @@ export default function Hero() {
               </motion.p>
 
               {/* Buttons */}
-              <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.62 }} className="flex flex-wrap items-center md:justify-center lg:justify-start gap-3.5 2xl:gap-5 mt-2 2xl:mt-4 max-md:w-full max-md:flex-row max-md:flex-nowrap max-md:gap-2 relative z-20 perspective-[1000px]">
-                <motion.a href="#contact" whileHover={{ y: -5, scale: 1.05, rotateX: -5, rotateY: 5 }} whileTap={{ y: 1, scale: 0.96 }} transition={{ type: "spring", stiffness: 350, damping: 15 }} className={`group relative inline-flex items-center gap-2.5 px-6 py-3 md:px-6 md:py-3 2xl:px-9 2xl:py-4.5 rounded-full font-bold text-sm xl:text-base 2xl:text-[18px] text-white transition-all duration-300 max-md:flex-1 max-md:justify-center max-md:gap-1.5 max-md:px-3.5 max-md:py-2.5 max-md:text-xs overflow-hidden border ${dark ? "border-white/20 shadow-[0_8px_28px_rgba(0,212,255,0.45)] hover:shadow-[0_15px_42px_rgba(124,58,237,0.7)]" : "border-transparent shadow-[0_8px_25px_rgba(2,132,199,0.35)] hover:shadow-[0_12px_35px_rgba(37,99,235,0.5)]"}`} style={{ background: dark ? "linear-gradient(135deg,#00D4FF 0%,#7C3AED 50%,#F472B6 100%)" : "linear-gradient(135deg,#0284C7 0%,#2563EB 50%,#7C3AED 100%)" }}>
+              <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.62 }} className="flex flex-wrap items-center md:justify-center lg:justify-start gap-3.5 mt-2 max-md:w-full max-md:flex-row max-md:flex-nowrap max-md:gap-2 relative z-20 perspective-[1000px]">
+                <motion.a href="#contact" whileHover={{ y: -5, scale: 1.05, rotateX: -5, rotateY: 5 }} whileTap={{ y: 1, scale: 0.96 }} transition={{ type: "spring", stiffness: 350, damping: 15 }} className={`group relative inline-flex items-center gap-2.5 px-6 py-3 rounded-full font-bold text-sm xl:text-base text-white transition-all duration-300 max-md:flex-1 max-md:justify-center max-md:gap-1.5 max-md:px-3.5 max-md:py-2.5 max-md:text-xs overflow-hidden border ${dark ? "border-white/20 shadow-[0_8px_28px_rgba(0,212,255,0.45)] hover:shadow-[0_15px_42px_rgba(124,58,237,0.7)]" : "border-transparent shadow-[0_8px_25px_rgba(2,132,199,0.35)] hover:shadow-[0_12px_35px_rgba(37,99,235,0.5)]"}`} style={{ background: dark ? "linear-gradient(135deg,#00D4FF 0%,#7C3AED 50%,#F472B6 100%)" : "linear-gradient(135deg,#0284C7 0%,#2563EB 50%,#7C3AED 100%)" }}>
                   <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent translate-x-[-120%] group-hover:translate-x-[120%] transition-transform duration-1000 ease-out pointer-events-none" />
                   <span className="relative z-10 flex items-center gap-2">Get In Touch <FaArrowRight className="text-xs transition-transform duration-300 group-hover:translate-x-1.5 group-hover:scale-110" /></span>
                 </motion.a>
-                <motion.a href="#" whileHover={{ y: -5, scale: 1.05, rotateX: -5, rotateY: -5 }} whileTap={{ y: 1, scale: 0.96 }} transition={{ type: "spring", stiffness: 350, damping: 15 }} className={`group relative inline-flex items-center gap-2.5 px-6 py-3 md:px-6 md:py-3 2xl:px-9 2xl:py-4.5 rounded-full font-bold text-sm xl:text-base 2xl:text-[18px] transition-all duration-300 border max-md:flex-1 max-md:justify-center max-md:gap-1.5 max-md:px-3.5 max-md:py-2.5 max-md:text-xs max-md:whitespace-nowrap overflow-hidden ${dark ? "border-cyan-400/40 text-cyan-300 bg-[#141B2D]/90 hover:border-cyan-400 hover:bg-cyan-500/20 shadow-[0_8px_25px_rgba(0,0,0,0.5)] hover:shadow-[0_12px_32px_rgba(0,212,255,0.35)]" : "border-slate-300 text-slate-800 bg-white hover:border-blue-600 hover:bg-blue-50/90 shadow-md hover:shadow-xl font-bold"}`}>
+                <motion.a href="#" whileHover={{ y: -5, scale: 1.05, rotateX: -5, rotateY: -5 }} whileTap={{ y: 1, scale: 0.96 }} transition={{ type: "spring", stiffness: 350, damping: 15 }} className={`group relative inline-flex items-center gap-2.5 px-6 py-3 rounded-full font-bold text-sm xl:text-base transition-all duration-300 border max-md:flex-1 max-md:justify-center max-md:gap-1.5 max-md:px-3.5 max-md:py-2.5 max-md:text-xs max-md:whitespace-nowrap overflow-hidden ${dark ? "border-cyan-400/40 text-cyan-300 bg-[#141B2D]/90 hover:border-cyan-400 hover:bg-cyan-500/20 shadow-[0_8px_25px_rgba(0,0,0,0.5)] hover:shadow-[0_12px_32px_rgba(0,212,255,0.35)]" : "border-slate-300 text-slate-800 bg-white hover:border-blue-600 hover:bg-blue-50/90 shadow-md hover:shadow-xl font-bold"}`}>
                   <span className="absolute inset-0 bg-gradient-to-r from-transparent via-cyan-400/20 to-transparent translate-x-[-120%] group-hover:translate-x-[120%] transition-transform duration-1000 ease-out pointer-events-none" />
                   <span className="relative z-10 flex items-center gap-2"><FaDownload className="text-xs transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110" /> Download Resume</span>
                 </motion.a>
@@ -512,10 +512,10 @@ export default function Hero() {
               initial={{ opacity: 0, x: 50 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.85, delay: 0.3 }}
-              className="flex flex-col w-full items-center justify-center max-md:mt-6 max-md:pt-2 max-md:-mx-3 max-md:w-[calc(100%+1.5rem)] md:mt-6 lg:mt-0"
+              className="min-w-0 flex flex-col w-full items-center justify-center max-md:mt-6 max-md:pt-2 md:mt-6 lg:mt-0"
             >
               {/* Laptop mockup */}
-              <div className="relative w-full max-md:max-w-[calc(100vw-1rem)] md:max-w-[640px] lg:max-w-[680px] xl:max-w-[730px] 2xl:max-w-[800px] 3xl:max-w-[850px] mx-auto">
+              <div className="relative w-full max-w-[600px] lg:max-w-full mx-auto">
                 {/* Glow */}
                 <div className="absolute pointer-events-none" style={{ inset: dark ? "-28px" : "-20px", background: dark ? "radial-gradient(ellipse at 50% 55%,rgba(99,102,241,0.55) 0%,rgba(124,58,237,0.28) 42%,transparent 72%)" : "radial-gradient(ellipse at 50% 55%,rgba(99,102,241,0.38) 0%,rgba(124,58,237,0.18) 40%,transparent 70%)", filter: "blur(45px)" }} />
                 <div className="absolute pointer-events-none" style={{ bottom: -30, left: "10%", right: "10%", height: 60, background: dark ? "rgba(124,58,237,0.45)" : "rgba(192,38,211,0.35)", filter: "blur(30px)", borderRadius: "50%" }} />
