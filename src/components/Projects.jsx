@@ -151,7 +151,7 @@ export default function Projects() {
   };
 
   return (
-    <section id="projects" className={`relative overflow-hidden py-24 px-4 section-spotlight transition-colors duration-300 ${dark ? 'bg-[#0E131F]' : 'bg-[#F4F6FB]'}`}>
+    <section id="projects" className={`relative overflow-hidden py-24 section-spotlight transition-colors duration-300 ${dark ? 'bg-[#0E131F]' : 'bg-[#F4F6FB]'}`}>
       {dark && (
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
           <div className="absolute -top-24 left-1/4 h-80 w-80 rounded-full bg-[#00D4FF]/10 blur-[120px]" />
@@ -159,7 +159,7 @@ export default function Projects() {
         </div>
       )}
 
-      <div className="relative z-10 max-w-[1260px] 2xl:max-w-[1440px] mx-auto px-2 sm:px-4 md:px-6 2xl:px-12">
+      <div className="relative z-10 max-w-container mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 28 }}
           whileInView={{ opacity: 1, y: 0 }}

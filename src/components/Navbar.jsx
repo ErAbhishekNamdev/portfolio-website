@@ -175,7 +175,7 @@ export default function Navbar() {
             : 'bg-transparent border-b border-transparent'
           }`}
       >
-        <div className="max-w-container mx-auto px-4 sm:px-6 2xl:px-12 py-2 flex items-center justify-between min-h-[64px] 2xl:min-h-[76px]">
+        <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-between min-h-[64px]">
           {/* Brand Logo Container with World-Class 3D Animation */}
           <a href="#" className="flex items-center gap-3 group py-1 min-w-0 shrink-0 perspective-[1000px]">
             {/* 3D Floating & Rotating Logo Badge */}

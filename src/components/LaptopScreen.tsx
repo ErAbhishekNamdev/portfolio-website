@@ -1386,8 +1386,8 @@ export default function LaptopScreen({ speechFinished = false }: LaptopScreenPro
   // Intro video player
   if (isPlayingVideos && INTRO_VIDEOS.length > 0) {
     return (
-      <div className="relative w-full h-full min-h-0 flex flex-col items-center justify-center bg-[#0F172A] overflow-hidden select-none">
-        <div className="absolute top-0 inset-x-0 z-20 flex items-center justify-between px-2.5 md:px-3 py-1.5 bg-gradient-to-b from-black/90 via-black/45 to-transparent">
+      <div className="relative w-full h-full min-h-0 flex flex-col bg-[#090E1A] overflow-hidden select-none">
+        <div className="shrink-0 z-20 flex items-center justify-between px-2.5 md:px-3 py-1.5 bg-[#0D1426] border-b border-white/[0.08]">
           <div className="flex items-center gap-1.5">
             <span className="flex h-2 w-2 relative">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75" />
@@ -1402,7 +1402,7 @@ export default function LaptopScreen({ speechFinished = false }: LaptopScreenPro
             <button
               type="button"
               onClick={() => setIsMuted(!isMuted)}
-              className="flex items-center gap-1 px-1.5 py-0.5 md:px-2 md:py-1 rounded bg-white/10 hover:bg-white/20 text-white text-[8px] md:text-[10px] font-medium backdrop-blur-md transition-colors"
+              className="flex items-center gap-1 px-1.5 py-0.5 md:px-2 md:py-1 rounded bg-white/10 hover:bg-white/20 text-white text-[8px] md:text-[10px] font-medium transition-colors cursor-pointer"
               title={isMuted ? "Unmute sound" : "Mute sound"}
             >
               {isMuted ? (
@@ -1415,7 +1415,7 @@ export default function LaptopScreen({ speechFinished = false }: LaptopScreenPro
             <button
               type="button"
               onClick={skipVideos}
-              className="flex items-center gap-1 px-2 py-0.5 md:px-2.5 md:py-1 rounded bg-sky-500 hover:bg-sky-400 text-slate-950 text-[8px] md:text-[10px] font-bold transition-colors"
+              className="flex items-center gap-1 px-2 py-0.5 md:px-2.5 md:py-1 rounded bg-sky-500 hover:bg-sky-400 text-slate-950 text-[8px] md:text-[10px] font-bold transition-colors cursor-pointer"
             >
               <span>Skip</span>
               <FaForward className="text-[7px] md:text-[8px]" />
@@ -1423,7 +1423,7 @@ export default function LaptopScreen({ speechFinished = false }: LaptopScreenPro
           </div>
         </div>
 
-        <div className="relative w-full h-full flex items-center justify-center bg-black overflow-hidden">
+        <div className="relative flex-1 min-h-0 w-full flex items-center justify-center bg-[#090E1A] overflow-hidden">
           {INTRO_VIDEOS.map((src, idx) => (
             <video
               key={src}
@@ -1440,20 +1440,20 @@ export default function LaptopScreen({ speechFinished = false }: LaptopScreenPro
               onError={() => {
                 if (idx === videoIndex) handleNextVideo();
               }}
-              className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-100 ${idx === videoIndex ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"
+              className={`absolute inset-0 w-full h-full object-contain object-center transition-opacity duration-100 ${idx === videoIndex ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"
                 }`}
             />
           ))}
         </div>
 
-        <div className="absolute bottom-1.5 inset-x-3 z-20 flex items-center justify-center gap-1.5">
+        <div className="shrink-0 z-20 flex items-center justify-center gap-1.5 py-1 bg-[#0D1426] border-t border-white/[0.08]">
           {INTRO_VIDEOS.map((_, idx) => (
             <button
               key={idx}
               type="button"
               onClick={() => setVideoIndex(idx)}
               aria-label={`Play intro video ${idx + 1}`}
-              className="focus:outline-none py-1"
+              className="focus:outline-none py-1 cursor-pointer"
             >
               <div
                 className={`h-1 rounded-full transition-all duration-300 ${idx === videoIndex
