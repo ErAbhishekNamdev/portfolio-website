@@ -1424,20 +1424,20 @@ export default function Experience() {
         </section>
 
         {/* Features I Shipped in This Role */}
-        <div className="pt-6 flex flex-col gap-7">
-          <div className="text-center max-w-2xl mx-auto flex flex-col items-center gap-3">
-            <h3 className={`text-3xl sm:text-4xl font-bold tracking-tight ${heading}`}>
-              Features I <span className="text-[#1D4ED8] dark:text-[#B7C4FF]">Shipped</span>{' '}
+        <div className="pt-8 flex flex-col gap-7">
+          <div className="text-center max-w-2xl mx-auto flex flex-col items-center gap-2.5">
+            <h3 className={`text-3xl sm:text-4xl font-bold tracking-[-0.025em] ${heading}`}>
+              Features I <span className="text-[#1D4ED8] dark:text-[#B7C4FF]">Shipped</span>
             </h3>
 
-            <p className={`text-xs sm:text-sm leading-relaxed ${subtext}`}>
+            <p className={`text-xs sm:text-[14.5px] leading-relaxed ${subtext}`}>
               Production modules engineered across BroadChat Admin, Channel, Widget, and AI Agent4 — spanning MCP tools, developer portals, billing, streaming chat, voice, and IAM.
             </p>
           </div>
 
-          {/* Filter Tabs */}
+          {/* Filter Tabs — Clean Borderless Pill Bar */}
           <div
-            className="flex overflow-x-auto md:flex-wrap md:overflow-visible md:justify-center items-center gap-2.5 pt-2 pb-1 px-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="flex overflow-x-auto md:flex-wrap md:overflow-visible md:justify-center items-center gap-2 py-1 px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             role="group"
             aria-label="Filter features by domain"
           >
@@ -1453,21 +1453,24 @@ export default function Experience() {
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveDomain(tab.id)}
-                  className={`relative shrink-0 whitespace-nowrap inline-flex items-center justify-center rounded-full px-4 py-2 text-xs font-semibold transition-all cursor-pointer focus:outline-none ${isActive
-                    ? 'bg-gradient-to-r from-[#0037B0] to-[#1D4ED8] text-white shadow-sm'
+                  className={`shrink-0 whitespace-nowrap inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] ${isActive
+                    ? 'bg-[#1D4ED8] text-white shadow-[0_6px_18px_-6px_rgba(29,78,216,0.45)] dark:bg-[#B7C4FF] dark:text-[#001E6C]'
                     : dark
-                      ? 'border border-[#434655] bg-[#000F21] text-[#C4C5D7] hover:bg-[#0B1C30]'
-                      : 'border border-[#C4C5D7] bg-white text-[#434655] shadow-2xs hover:bg-[#EFF4FF]'
+                      ? 'bg-white/[0.06] text-[#C4C5D7] hover:bg-white/[0.11] hover:text-white'
+                      : 'bg-white text-[#434655] shadow-[0_1px_3px_rgba(11,28,48,0.06)] hover:bg-[#EFF4FF] hover:text-[#0B1C30]'
                     }`}
                 >
-                  <span>{tab.label} ({count})</span>
-                  {isActive && (
-                    <span
-                      className={`absolute -top-0.5 right-0.5 h-2.5 w-2.5 rounded-full bg-[#38BDF8] ring-2 ${dark ? 'ring-[#031427]' : 'ring-[#F8F9FF]'
-                        }`}
-                      aria-hidden="true"
-                    />
-                  )}
+                  <span>{tab.label}</span>
+                  <span
+                    className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold tabular-nums leading-none ${isActive
+                      ? 'bg-white/20 text-white dark:bg-[#001E6C]/15 dark:text-[#001E6C]'
+                      : dark
+                        ? 'bg-white/[0.08] text-[#94A3B8]'
+                        : 'bg-slate-100 text-slate-500'
+                      }`}
+                  >
+                    {count}
+                  </span>
                 </button>
               );
             })}
@@ -1476,7 +1479,7 @@ export default function Experience() {
           {/* Bento Showcase Cards Grid (4 Columns on Desktop, Peek Carousel on Mobile) */}
           <div
             ref={featureCarouselRef}
-            className="flex overflow-x-auto gap-4 px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 md:gap-4 md:overflow-visible md:px-0 items-stretch"
+            className="flex overflow-x-auto gap-4 px-1 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 md:gap-4 md:overflow-visible md:px-0 md:pb-0 items-stretch"
           >
             {filteredFeatures.map((feat) => {
               const Icon = feat.icon;
@@ -1486,60 +1489,62 @@ export default function Experience() {
                 <article
                   key={feat.id}
                   onClick={() => setSelectedFeature(feat)}
-                  className={`group shrink-0 w-[84%] sm:w-[62%] md:w-auto rounded-2xl border p-4 flex flex-col justify-between gap-3.5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md cursor-pointer ${dark
-                    ? 'border-[#1E314D] bg-[#000F21] hover:border-[#B7C4FF]/60'
-                    : 'border-[#DCE4F2] bg-white hover:border-[#1D4ED8]/60'
+                  className={`group shrink-0 w-[84%] sm:w-[62%] md:w-auto rounded-2xl p-4 sm:p-[18px] flex flex-col justify-between gap-4 transition-all duration-200 hover:-translate-y-1 cursor-pointer ${dark
+                    ? 'bg-[#05182F]/95 ring-1 ring-white/[0.07] hover:ring-[#B7C4FF]/35 hover:shadow-[0_18px_36px_-18px_rgba(0,0,0,0.75)]'
+                    : 'bg-white shadow-[0_8px_28px_-16px_rgba(11,28,48,0.12),0_1px_2px_rgba(11,28,48,0.04)] hover:shadow-[0_20px_40px_-18px_rgba(29,78,216,0.2),0_2px_6px_rgba(11,28,48,0.04)]'
                     }`}
                 >
-                  {/* Top Meta Strip */}
+                  {/* Top Category Meta Row (Single Clean Label, No Duplicate Pill) */}
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2 min-w-0">
-                      <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-md ${theme.icon}`}>
+                      <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-lg ${theme.icon}`}>
                         <Icon className="h-3.5 w-3.5" aria-hidden="true" />
                       </span>
-                      <span className={`truncate text-[10.5px] font-bold uppercase tracking-wider ${theme.kicker}`}>
+                      <span className={`truncate text-[10.5px] font-bold uppercase tracking-[0.08em] ${theme.kicker}`}>
                         {feat.tag}
                       </span>
                     </div>
 
                     <span
-                      className={`shrink-0 rounded-full border px-2 py-0.5 text-[9.5px] font-bold uppercase tracking-wider ${theme.pill}`}
-                    >
-                      {feat.tag}
-                    </span>
+                      aria-hidden="true"
+                      className={`h-1.5 w-1.5 rounded-full transition-transform duration-200 group-hover:scale-150 ${dark ? 'bg-white/20 group-hover:bg-[#B7C4FF]' : 'bg-slate-200 group-hover:bg-[#1D4ED8]'
+                        }`}
+                    />
                   </div>
 
                   {/* Middle Split: Title + Copy Left | Bespoke Mini-UI Visual Right */}
-                  <div className="grid grid-cols-[1.15fr_1fr] gap-2.5 items-center flex-1">
+                  <div className="grid grid-cols-[1.08fr_1fr] gap-3 items-center flex-1">
                     <div className="flex flex-col gap-1.5 min-w-0">
-                      <h4 className={`text-[14.5px] font-bold leading-snug tracking-tight ${heading}`}>
+                      <h4 className={`text-[15px] font-bold leading-[1.3] tracking-[-0.015em] ${heading}`}>
                         {feat.title}
                       </h4>
-                      <p className={`text-[11px] leading-[1.45] line-clamp-4 ${subtext}`}>
+                      <p className={`text-[11.5px] leading-[1.5] line-clamp-4 ${subtext}`}>
                         {feat.desc}
                       </p>
                     </div>
 
-                    <ShippedFeatureVisual
-                      id={feat.id}
-                      title={feat.title}
-                      dark={dark}
-                      className="w-full aspect-[140/106] shrink-0 transition-transform duration-200 group-hover:scale-[1.02]"
-                    />
+                    <div className="overflow-hidden rounded-xl shrink-0">
+                      <ShippedFeatureVisual
+                        id={feat.id}
+                        title={feat.title}
+                        dark={dark}
+                        className="w-full aspect-[140/106] shrink-0 transition-transform duration-300 group-hover:scale-[1.04]"
+                      />
+                    </div>
                   </div>
 
-                  {/* Bottom Footer: Tech Chips Left + Learn more CTA Right */}
+                  {/* Bottom Footer: Borderless Soft Chips Left + Learn more CTA Right */}
                   <div
-                    className={`pt-2.5 border-t flex items-center justify-between gap-2 ${dark ? 'border-[#1E314D]' : 'border-[#E2E8F0]'
+                    className={`pt-3 border-t flex items-center justify-between gap-2 ${dark ? 'border-white/[0.07]' : 'border-slate-100'
                       }`}
                   >
                     <div className="flex flex-wrap items-center gap-1.5 min-w-0">
                       {feat.chips.map((chip) => (
                         <span
                           key={chip}
-                          className={`rounded-md border px-2 py-0.5 text-[10px] font-medium whitespace-nowrap ${dark
-                            ? 'border-[#243B5E] bg-[#0B1C30] text-[#C4C5D7]'
-                            : 'border-[#DCE4F2] bg-[#F8FAFF] text-[#434655]'
+                          className={`rounded-md px-2 py-0.5 text-[10px] font-medium whitespace-nowrap ${dark
+                            ? 'bg-white/[0.06] text-[#C4C5D7]'
+                            : 'bg-slate-100/90 text-[#475569]'
                             }`}
                         >
                           {chip}
@@ -1553,10 +1558,10 @@ export default function Experience() {
                         e.stopPropagation();
                         setSelectedFeature(feat);
                       }}
-                      className="inline-flex shrink-0 items-center gap-1 text-[11px] font-bold text-[#1D4ED8] dark:text-[#B7C4FF] hover:underline whitespace-nowrap cursor-pointer"
+                      className="inline-flex shrink-0 items-center gap-1 text-[11px] font-bold text-[#1D4ED8] dark:text-[#B7C4FF] hover:opacity-80 whitespace-nowrap cursor-pointer"
                     >
                       <span>Learn more</span>
-                      <FaArrowRight className="h-2.5 w-2.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                      <FaArrowRight className="h-2.5 w-2.5 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
                     </button>
                   </div>
                 </article>
