@@ -15,14 +15,12 @@ export default function Services({ isFullPage = false }) {
       {/* Atmosphere — soft sky wash, not flat */}
       <div className="pointer-events-none absolute inset-0" aria-hidden>
         <div
-          className={`absolute -left-24 top-0 h-72 w-72 rounded-full blur-3xl ${
-            dark ? 'bg-sky-500/10' : 'bg-sky-400/20'
-          }`}
+          className="absolute -left-28 -top-12 h-96 w-96 rounded-full"
+          style={{ background: dark ? 'radial-gradient(circle, rgba(14,165,233,0.10) 0%, transparent 68%)' : 'radial-gradient(circle, rgba(56,189,248,0.18) 0%, transparent 68%)' }}
         />
         <div
-          className={`absolute -right-16 top-40 h-64 w-64 rounded-full blur-3xl ${
-            dark ? 'bg-cyan-400/5' : 'bg-slate-300/40'
-          }`}
+          className="absolute -right-24 top-32 h-80 w-80 rounded-full"
+          style={{ background: dark ? 'radial-gradient(circle, rgba(34,211,238,0.06) 0%, transparent 68%)' : 'radial-gradient(circle, rgba(148,163,184,0.28) 0%, transparent 68%)' }}
         />
         <div
           className={`absolute inset-x-0 top-0 h-px ${

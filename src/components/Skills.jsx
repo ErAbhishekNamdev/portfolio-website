@@ -256,12 +256,12 @@ export default function Skills() {
       {/* Ambient background decorative glow */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         <div
-          className={`absolute top-20 left-1/2 -translate-x-1/2 w-[550px] h-[280px] rounded-full blur-[130px] ${dark ? 'bg-cyan-500/10' : 'bg-sky-400/15'
-            }`}
+          className="absolute top-0 left-1/2 -translate-x-1/2 w-[720px] h-[420px] rounded-full"
+          style={{ background: dark ? 'radial-gradient(ellipse, rgba(6,182,212,0.10) 0%, transparent 70%)' : 'radial-gradient(ellipse, rgba(56,189,248,0.14) 0%, transparent 70%)' }}
         />
         <div
-          className={`absolute bottom-12 right-10 w-[420px] h-[260px] rounded-full blur-[130px] ${dark ? 'bg-purple-600/10' : 'bg-purple-300/20'
-            }`}
+          className="absolute bottom-0 right-0 w-[560px] h-[380px] rounded-full"
+          style={{ background: dark ? 'radial-gradient(ellipse, rgba(147,51,234,0.10) 0%, transparent 70%)' : 'radial-gradient(ellipse, rgba(192,132,252,0.18) 0%, transparent 70%)' }}
         />
       </div>
 
@@ -287,7 +287,7 @@ export default function Skills() {
           <div className="flex items-center justify-center gap-2 sm:gap-4 mt-5 sm:mt-6 flex-nowrap sm:flex-wrap">
             <div
               className={`inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 sm:px-5 sm:py-2.5 rounded-full text-[11px] sm:text-[13px] font-semibold whitespace-nowrap transition-all duration-300 ${dark
-                ? 'bg-[#13192B]/90 border border-white/15 text-slate-100 shadow-[0_4px_20px_rgba(0,0,0,0.45)] backdrop-blur-md hover:border-cyan-400/40'
+                ? 'bg-[#13192B]/95 border border-white/15 text-slate-100 shadow-[0_4px_20px_rgba(0,0,0,0.45)] hover:border-cyan-400/40'
                 : 'bg-white border border-slate-200/60 text-slate-700 shadow-md shadow-slate-200/50'
                 }`}
             >
@@ -297,7 +297,7 @@ export default function Skills() {
 
             <div
               className={`inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 sm:px-5 sm:py-2.5 rounded-full text-[11px] sm:text-[13px] font-semibold whitespace-nowrap transition-all duration-300 ${dark
-                ? 'bg-[#13192B]/90 border border-white/15 text-slate-100 shadow-[0_4px_20px_rgba(0,0,0,0.45)] backdrop-blur-md hover:border-purple-400/40'
+                ? 'bg-[#13192B]/95 border border-white/15 text-slate-100 shadow-[0_4px_20px_rgba(0,0,0,0.45)] hover:border-purple-400/40'
                 : 'bg-white border border-slate-200/60 text-slate-700 shadow-md shadow-slate-200/50'
                 }`}
             >
