@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import {
   FaArrowRight,
   FaDownload,
@@ -317,6 +317,16 @@ function Hero3DCanvas({ dark }) {
 export default function Hero() {
   const { dark, introPopupOpen } = useTheme();
   const [welcomeBoom, setWelcomeBoom] = useState(false);
+  const heroRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  const lidRotateX = useTransform(scrollYProgress, [0, 0.7], [0, -86]);
+  const lidDimOpacity = useTransform(scrollYProgress, [0.08, 0.65], [0, 0.85]);
+  const lidScale = useTransform(scrollYProgress, [0, 0.7], [1, 0.97]);
+  const shadowScaleX = useTransform(scrollYProgress, [0, 0.7], [1, 0.9]);
+
   const wasIntroOpenRef = useRef(introPopupOpen);
   const hasPlayedWelcomeBoomRef = useRef(false);
 
@@ -369,6 +379,7 @@ export default function Hero() {
   return (
     <section
       id="hero"
+      ref={heroRef}
       className={`relative min-h-0 flex flex-col justify-start overflow-hidden transition-colors duration-300 ${dark ? "bg-[#0A0D14]" : "bg-[#F8FAFC]"}`}
     >
       <Hero3DCanvas dark={dark} />
@@ -563,29 +574,115 @@ export default function Hero() {
                 <div className="absolute pointer-events-none" style={{ inset: dark ? "-36px" : "-28px", background: dark ? "radial-gradient(ellipse at 50% 55%,rgba(99,102,241,0.45) 0%,rgba(124,58,237,0.22) 42%,transparent 72%)" : "radial-gradient(ellipse at 50% 55%,rgba(99,102,241,0.32) 0%,rgba(124,58,237,0.14) 40%,transparent 70%)" }} />
                 <div className="absolute pointer-events-none" style={{ bottom: -26, left: "8%", right: "8%", height: 56, background: dark ? "radial-gradient(ellipse at 50% 50%,rgba(124,58,237,0.42) 0%,transparent 72%)" : "radial-gradient(ellipse at 50% 50%,rgba(192,38,211,0.28) 0%,transparent 72%)" }} />
 
-                {/* Floating laptop */}
-                <motion.div animate={{ y: [0, -14, 0] }} transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }} whileHover={{ rotateY: 5, rotateX: -2, scale: 1.02 }} style={{ transformStyle: "preserve-3d", perspective: 1200 }}>
-                  {/* Lid */}
-                  <div className={`relative w-full rounded-[18px] overflow-hidden max-md:rounded-[12px] p-[6px] pb-0 max-md:p-[3px] max-md:pb-0 ${dark ? "border border-white/[0.16] shadow-[0_0_0_1px_rgba(255,255,255,0.06),0_0_40px_rgba(99,102,241,0.22),0_24px_64px_rgba(0,0,0,0.55)]" : ""}`} style={{ background: dark ? "linear-gradient(to bottom,#4a5168 0%,#3a4058 40%,#2f354a 75%,#262b3d 100%)" : "linear-gradient(to bottom,#cdd0e0,#b0b5c8)", boxShadow: dark ? undefined : "0 32px 80px rgba(0,0,0,0.22),0 0 0 1px rgba(255,255,255,0.6)" }}>
-                    {/* Traffic lights */}
-                    <div className={`flex items-center justify-between px-3 py-1.5 ${dark ? "bg-[#2a2f42]/80" : ""}`}>
-                      <div className="flex gap-1.5">
-                        <div className="h-2 w-2 rounded-full bg-[#ff5f57]" />
-                        <div className="h-2 w-2 rounded-full bg-[#febc2e]" />
-                        <div className="h-2 w-2 rounded-full bg-[#28c840]" />
+                {/* Floating 3D Laptop Mockup — Closes smoothly on scroll down */}
+                <motion.div
+                  animate={{ y: [0, -10, 0] }}
+                  transition={{ duration: 4.8, repeat: Infinity, ease: "easeInOut" }}
+                  style={{ perspective: 1400, transformStyle: "preserve-3d" }}
+                  className="w-full"
+                >
+                  {/* Display Lid — Folds forward/down around bottom hinge when scrolling down */}
+                  <motion.div
+                    style={{
+                      rotateX: lidRotateX,
+                      scale: lidScale,
+                      transformOrigin: "bottom center",
+                      transformStyle: "preserve-3d",
+                      backfaceVisibility: "hidden",
+                    }}
+                    className={`relative mx-auto w-[96%] sm:w-[94%] rounded-t-[14px] sm:rounded-t-[18px] p-[3px] sm:p-[4px] pb-[2px] will-change-transform ${dark
+                      ? "bg-gradient-to-b from-[#5B6476] via-[#374151] to-[#1F2937] shadow-[0_24px_60px_rgba(0,0,0,0.6),0_0_45px_rgba(99,102,241,0.18)]"
+                      : "bg-gradient-to-b from-[#B6C2D2] via-[#8F9DB2] to-[#64748B] shadow-[0_24px_56px_rgba(15,23,42,0.18)]"
+                      }`}
+                  >
+                    {/* Screen Viewport (Clean edge-to-edge 16:10 display — zero thick top/side stripe) */}
+                    <div
+                      className={`relative w-full aspect-[16/10] rounded-[11px] sm:rounded-[14px] overflow-hidden ${dark ? "bg-[#0B0F19]" : "bg-white"
+                        }`}
+                    >
+                      <div className="absolute inset-0 w-full h-full">
+                        <LaptopScreen speechFinished={speechFinished} />
                       </div>
-                      <div className={`h-1.5 w-1.5 rounded-full ${dark ? "bg-slate-600" : "bg-slate-400"}`} />
-                      <div className="w-10" />
+
+                      {/* Minimal floating camera dot pill (subtle, edge-free) */}
+                      <div
+                        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 z-20 flex items-center justify-center gap-1 rounded-b-lg px-2.5 py-[3px] bg-slate-900/20 backdrop-blur-[2px]"
+                        aria-hidden="true"
+                      >
+                        <span className="h-[4px] w-[4px] rounded-full bg-slate-800/80 ring-1 ring-white/25" />
+                        <span className="h-[2.5px] w-[2.5px] rounded-full bg-emerald-400/90" />
+                      </div>
+
+                      {/* Ultra-subtle glass reflection diagonal sheen */}
+                      <div
+                        className="absolute inset-0 z-10 pointer-events-none"
+                        style={{
+                          background:
+                            "linear-gradient(125deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.01) 34%, transparent 55%)",
+                        }}
+                      />
+
+                      {/* Screen-sleep dim overlay as laptop lid folds closed */}
+                      <motion.div
+                        style={{ opacity: lidDimOpacity }}
+                        className="pointer-events-none absolute inset-0 z-30 bg-[#0B0F19]"
+                        aria-hidden="true"
+                      />
                     </div>
-                    {/* Screen */}
-                    <div className={`w-full rounded-t-xl overflow-hidden max-md:rounded-lg relative aspect-[16/10] ${dark ? "ring-1 ring-inset ring-white/[0.12] shadow-inner" : ""}`} style={dark ? { boxShadow: "inset 0 1px 0 rgba(255,255,255,0.08)" } : undefined}>
-                      <div className="absolute inset-0 w-full h-full"><LaptopScreen speechFinished={speechFinished} /></div>
-                      <div className="absolute top-0 left-0 right-0 h-1/3 z-10 pointer-events-none" style={{ background: "linear-gradient(180deg,rgba(255,255,255,0.06) 0%,transparent 100%)" }} />
+                  </motion.div>
+
+                  {/* MacBook Hinge Seam */}
+                  <div
+                    className={`relative mx-auto w-[96%] sm:w-[94%] h-[3px] sm:h-[4px] ${dark
+                      ? "bg-gradient-to-b from-[#090B0F] via-[#1C212C] to-[#2B313F]"
+                      : "bg-gradient-to-b from-[#334155] via-[#64748B] to-[#94A3B8]"
+                      }`}
+                    aria-hidden="true"
+                  />
+
+                  {/* Aluminum Lower Deck / Base Chassis with Signature Thumb Notch */}
+                  <div className="relative mx-auto w-full">
+                    <div
+                      className={`relative h-[10px] sm:h-[13px] w-full rounded-b-[14px] sm:rounded-b-[18px] rounded-t-[2px] overflow-hidden border-t ${dark
+                        ? "border-white/25 bg-gradient-to-b from-[#4B5563] via-[#2F3642] to-[#111827] shadow-[0_14px_30px_rgba(0,0,0,0.65)]"
+                        : "border-white/60 bg-gradient-to-b from-[#CBD5E1] via-[#94A3B8] to-[#64748B] shadow-[0_18px_36px_rgba(15,23,42,0.20)]"
+                        }`}
+                    >
+                      {/* Center Thumb-Lift Notch Cutout */}
+                      <div
+                        className={`mx-auto h-[4px] sm:h-[5px] w-[14%] min-w-[44px] max-w-[82px] rounded-b-full border-x border-b ${dark
+                          ? "bg-[#181C24] border-white/10 shadow-inner"
+                          : "bg-[#64748B]/75 border-slate-600/30 shadow-inner"
+                          }`}
+                        aria-hidden="true"
+                      />
+                      {/* Horizontal brushed aluminum specular sheen */}
+                      <div
+                        className="pointer-events-none absolute inset-x-4 top-[1px] h-[1px]"
+                        style={{
+                          background: dark
+                            ? "linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent)"
+                            : "linear-gradient(90deg, transparent, rgba(255,255,255,0.85), transparent)",
+                        }}
+                      />
                     </div>
+
+                    {/* Subtle Grounding Contact Shadow */}
+                    <motion.div
+                      style={{ scaleX: shadowScaleX }}
+                      className="mx-auto mt-[1px] h-[8px] sm:h-[10px] w-[88%] rounded-full pointer-events-none origin-center"
+                      aria-hidden="true"
+                    >
+                      <div
+                        className="w-full h-full rounded-full"
+                        style={{
+                          background: dark
+                            ? "radial-gradient(ellipse at 50% 0%, rgba(0,0,0,0.65) 0%, transparent 75%)"
+                            : "radial-gradient(ellipse at 50% 0%, rgba(15,23,42,0.28) 0%, transparent 75%)",
+                        }}
+                      />
+                    </motion.div>
                   </div>
-                  {/* Base */}
-                  <div className="mx-auto h-[10px]" style={{ width: "96%", background: dark ? "linear-gradient(to bottom,#3a4058,#2f354a)" : "linear-gradient(to bottom,#b8bcc8,#9a9eb2)" }} />
-                  <div className="mx-auto h-[7px] rounded-b-2xl" style={{ width: "82%", background: dark ? "linear-gradient(to bottom,#2f354a,#252a3a)" : "linear-gradient(to bottom,#9a9eb2,#7e8295)" }} />
                 </motion.div>
               </div>
             </motion.div>

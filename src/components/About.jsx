@@ -685,11 +685,11 @@ export default function About() {
             const activeDays = data.submissionCalendar ? Object.keys(data.submissionCalendar).length : 0;
             const recentSubmissions = Array.isArray(data.recentSubmissions)
               ? data.recentSubmissions.slice(0, 4).map((sub) => ({
-                  title: sub.title,
-                  titleSlug: sub.titleSlug,
-                  statusDisplay: sub.statusDisplay || 'Submitted',
-                  lang: sub.lang || '',
-                }))
+                title: sub.title,
+                titleSlug: sub.titleSlug,
+                statusDisplay: sub.statusDisplay || 'Submitted',
+                lang: sub.lang || '',
+              }))
               : [];
 
             setActiveLeetcode({
@@ -799,22 +799,22 @@ export default function About() {
             const segments =
               totalLangRepos > 0
                 ? sortedLangs.map(([label, count], idx) => {
-                    const pct =
-                      idx === sortedLangs.length - 1
-                        ? Math.max(
-                            1,
-                            100 -
-                              sortedLangs
-                                .slice(0, -1)
-                                .reduce((sum, [, c]) => sum + Math.round((c / totalLangRepos) * 100), 0),
-                          )
-                        : Math.round((count / totalLangRepos) * 100);
-                    return {
-                      label,
-                      pct,
-                      color: LANGUAGE_COLOR_MAP[label] || FALLBACK_SEGMENT_COLORS[idx] || 'bg-cyan-500',
-                    };
-                  })
+                  const pct =
+                    idx === sortedLangs.length - 1
+                      ? Math.max(
+                        1,
+                        100 -
+                        sortedLangs
+                          .slice(0, -1)
+                          .reduce((sum, [, c]) => sum + Math.round((c / totalLangRepos) * 100), 0),
+                      )
+                      : Math.round((count / totalLangRepos) * 100);
+                  return {
+                    label,
+                    pct,
+                    color: LANGUAGE_COLOR_MAP[label] || FALLBACK_SEGMENT_COLORS[idx] || 'bg-cyan-500',
+                  };
+                })
                 : GITHUB_PROFILE.segments;
 
             nextPatch = {
@@ -943,1001 +943,993 @@ export default function About() {
 
         {/* UNIFIED 2×2 BENTO GRID: TOP (ORBIT + CONFIG) & BOTTOM (LEETCODE + GITHUB) */}
         <div className="space-y-5 md:space-y-6">
-        {/* 2. MAIN SPLIT SECTION: ORBIT ON LEFT, DEVELOPER_CONFIG.TS ON RIGHT */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 md:gap-6 items-stretch">
+          {/* 2. MAIN SPLIT SECTION: ORBIT ON LEFT, DEVELOPER_CONFIG.TS ON RIGHT */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 md:gap-6 items-stretch">
 
-          {/* LEFT SIDE: INTERACTIVE TECH ORBIT CARD */}
-          <div
-            className="w-full h-full bento-card rounded-3xl p-5 sm:p-6 md:p-7 flex flex-col items-center justify-between relative overflow-hidden min-h-0 lg:min-h-[460px] 2xl:min-h-[540px]"
-          >
-            {/* Background Ambient Radial Glow */}
+            {/* LEFT SIDE: INTERACTIVE TECH ORBIT CARD */}
             <div
-              className={`absolute inset-0 pointer-events-none ${dark
-                ? 'bg-[radial-gradient(circle_at_50%_50%,rgba(0,212,255,0.12)_0%,transparent_70%)]'
-                : 'bg-[radial-gradient(circle_at_50%_50%,rgba(14,165,233,0.14)_0%,transparent_70%)]'
-                }`}
-              aria-hidden
-            />
-            {/* Orbit Card Top Title Bar - Centered on Mobile */}
-            <div className="w-full flex items-center justify-center sm:justify-start mb-2 z-10 border-b pb-3 border-slate-500/20">
-              <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse" />
-                <h3 className={`font-bold font-inter tracking-tight text-base md:text-lg text-center sm:text-left ${heading}`}>
-                  Interactive Tech Orbit
-                </h3>
-              </div>
-            </div>
-
-            {/* Orbit Ring Container - Centered */}
-            <div className="tech-orbit-ring relative z-10 mx-auto flex items-center justify-center w-[290px] h-[290px] sm:w-[340px] sm:h-[340px] md:w-[380px] md:h-[380px] lg:w-[410px] lg:h-[410px] 2xl:w-[460px] 2xl:h-[460px] my-auto">
-
-              {/* Soft Radial Center Glow */}
+              className="w-full h-full bento-card rounded-3xl p-5 sm:p-6 md:p-7 flex flex-col items-center justify-between relative overflow-hidden min-h-0 lg:min-h-[460px] 2xl:min-h-[540px]"
+            >
+              {/* Background Ambient Radial Glow */}
               <div
-                className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[140px] h-[140px] sm:w-[160px] sm:h-[160px] rounded-full blur-2xl pointer-events-none ${dark ? 'bg-cyan-500/15' : 'bg-sky-400/25'}`}
+                className={`absolute inset-0 pointer-events-none ${dark
+                  ? 'bg-[radial-gradient(circle_at_50%_50%,rgba(0,212,255,0.12)_0%,transparent_70%)]'
+                  : 'bg-[radial-gradient(circle_at_50%_50%,rgba(14,165,233,0.14)_0%,transparent_70%)]'
+                  }`}
                 aria-hidden
               />
-
-              {/* Orbiting Track SVG (420x420 viewBox with r=180) */}
-              <svg className="absolute inset-0 w-full h-full pointer-events-none z-[1]" viewBox="0 0 420 420" aria-hidden>
-                <defs>
-                  <linearGradient id="aboutOrbitGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor={dark ? '#00D4FF' : '#0284C7'} stopOpacity={dark ? '0.9' : '0.85'} />
-                    <stop offset="50%" stopColor={dark ? '#9B59FF' : '#7C3AED'} stopOpacity={dark ? '0.8' : '0.75'} />
-                    <stop offset="100%" stopColor={dark ? '#FF6EC7' : '#DB2777'} stopOpacity={dark ? '0.7' : '0.65'} />
-                  </linearGradient>
-                </defs>
-
-                {/* Inner Decorative Dashed Pulse Line */}
-                <circle
-                  cx="210"
-                  cy="210"
-                  r="135"
-                  fill="none"
-                  stroke={dark ? 'rgba(0,212,255,0.18)' : 'rgba(14,165,233,0.3)'}
-                  strokeWidth="1.5"
-                  strokeDasharray="5 5"
-                />
-
-                {/* Main Orbit Path */}
-                <circle
-                  cx="210"
-                  cy="210"
-                  r="180"
-                  fill="none"
-                  stroke="url(#aboutOrbitGrad)"
-                  strokeWidth={dark ? '2.5' : '3'}
-                />
-              </svg>
-
-              {/* Center Hub Avatar / Tech Nexus Core */}
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 group">
-                {/* Outer Breathing Pulse Halo */}
-                <div
-                  className={`absolute -inset-3 rounded-full blur-xl opacity-60 animate-pulse transition-opacity duration-300 group-hover:opacity-90 ${dark ? 'bg-gradient-to-r from-cyan-500/35 via-indigo-500/25 to-pink-500/35' : 'bg-gradient-to-r from-sky-400/30 to-indigo-400/30'
-                    }`}
-                  aria-hidden
-                />
-
-                {/* Rotating Tech Ring just around the hub */}
-                <div
-                  className="absolute -inset-1.5 rounded-full border border-dashed pointer-events-none animate-spin-slow opacity-40 group-hover:opacity-80 transition-opacity"
-                  style={{
-                    borderColor: dark ? 'rgba(0, 212, 255, 0.45)' : 'rgba(14, 165, 233, 0.5)',
-                    animationDuration: '24s'
-                  }}
-                  aria-hidden
-                />
-
-                <div
-                  className={`relative w-[145px] h-[145px] sm:w-[155px] sm:h-[155px] md:w-[165px] md:h-[165px] 2xl:w-[175px] 2xl:h-[175px] rounded-full flex flex-col items-center justify-center text-center px-2 py-2.5 sm:px-3 sm:py-3 overflow-hidden transition-all duration-300 group-hover:scale-105 ${dark
-                    ? 'bg-gradient-to-b from-[#141f38]/95 via-[#0e1629]/95 to-[#080d19]/98 border-2 border-cyan-400/40 shadow-[0_0_40px_rgba(0,212,255,0.3),inset_0_1px_2px_rgba(255,255,255,0.25)]'
-                    : 'bg-gradient-to-b from-white/95 via-sky-50/95 to-indigo-50/90 border-2 border-sky-300 shadow-[0_12px_40px_rgba(14,165,233,0.25),inset_0_1px_2px_rgba(255,255,255,0.9)]'
-                    }`}
-                >
-                  {/* Top glass reflection highlight */}
-                  <div
-                    className={`absolute inset-0 pointer-events-none ${dark
-                      ? 'bg-[radial-gradient(circle_at_50%_12%,rgba(0,212,255,0.25),transparent_60%)]'
-                      : 'bg-[radial-gradient(circle_at_50%_12%,rgba(14,165,233,0.18),transparent_60%)]'
-                      }`}
-                  />
-
-                  {/* Central Branded Avatar / Logo Badge */}
-                  <div className="relative mb-1">
-                    <div
-                      className="relative w-12 h-12 sm:w-13 sm:h-13 md:w-14 md:h-14 rounded-full p-[2px] shadow-lg transition-transform duration-300 group-hover:scale-105"
-                      style={{
-                        background: 'linear-gradient(135deg, #00D4FF 0%, #7C3AED 50%, #F472B6 100%)',
-                        boxShadow: dark ? '0 0 20px rgba(0, 212, 255, 0.45)' : '0 4px 16px rgba(14, 165, 233, 0.35)'
-                      }}
-                    >
-                      <div className="relative w-full h-full rounded-full overflow-hidden bg-[#0A0D14] flex items-center justify-center">
-                        <img
-                          src={logoicons}
-                          alt="Abhishek Namdev"
-                          className="w-full h-full object-cover rounded-full transition-transform duration-500 group-hover:scale-110"
-                        />
-                        {/* Shimmer sweep */}
-                        <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent translate-x-[-120%] group-hover:translate-x-[120%] transition-transform duration-700 ease-out pointer-events-none" />
-                      </div>
-
-                      {/* Live Online Pulse Dot badge */}
-                      <span className="absolute bottom-0 right-0 flex h-3.5 w-3.5">
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                        <span className={`relative inline-flex rounded-full h-3.5 w-3.5 bg-emerald-500 border-2 ${dark ? 'border-[#0e1629]' : 'border-white'}`} />
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Full Name clearly visible in both dark & light mode */}
-                  <span
-                    className={`relative text-[11.5px] sm:text-[13px] md:text-[14px] font-bold font-inter tracking-tight leading-tight block w-full whitespace-nowrap text-center ${dark
-                      ? 'text-white drop-shadow-[0_2px_8px_rgba(0,212,255,0.4)]'
-                      : 'text-slate-900'
-                      }`}
-                  >
-                    Abhishek Namdev
-                  </span>
-
-                  {/* Role Subtitle Badge */}
-                  <div className="relative mt-1 flex items-center justify-center gap-1">
-                    <span
-                      className={`text-[8px] sm:text-[9px] font-mono font-semibold tracking-wider uppercase px-2 py-0.5 rounded-full border ${dark
-                        ? 'bg-cyan-500/10 border-cyan-400/30 text-cyan-300 shadow-[0_0_10px_rgba(0,212,255,0.2)]'
-                        : 'bg-sky-50 border-sky-200 text-sky-700'
-                        }`}
-                    >
-                      Frontend Specialist
-                    </span>
-                  </div>
+              {/* Orbit Card Top Title Bar - Centered on Mobile */}
+              <div className="w-full flex items-center justify-center sm:justify-start mb-2 z-10 border-b pb-3 border-slate-500/20">
+                <div className="flex items-center gap-2">
+                  <span className="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse" />
+                  <h3 className={`font-bold font-inter tracking-tight text-base md:text-lg text-center sm:text-left ${heading}`}>
+                    Interactive Tech Orbit
+                  </h3>
                 </div>
               </div>
 
-              {/* Orbiting Technology Icons */}
-              {orbitIcons.map((item, i) => (
+              {/* Orbit Ring Container - Centered */}
+              <div className="tech-orbit-ring relative z-10 mx-auto flex items-center justify-center w-[290px] h-[290px] sm:w-[340px] sm:h-[340px] md:w-[380px] md:h-[380px] lg:w-[410px] lg:h-[410px] 2xl:w-[460px] 2xl:h-[460px] my-auto">
+
+                {/* Soft Radial Center Glow */}
                 <div
-                  key={item.id}
-                  className="absolute top-1/2 left-1/2 z-30 animate-orbit tech-orbit-icon"
-                  style={{ animationDelay: `${-(i / orbitIcons.length) * 36}s` }}
-                >
+                  className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[140px] h-[140px] sm:w-[160px] sm:h-[160px] rounded-full blur-2xl pointer-events-none ${dark ? 'bg-cyan-500/15' : 'bg-sky-400/25'}`}
+                  aria-hidden
+                />
+
+                {/* Orbiting Track SVG (420x420 viewBox with r=180) */}
+                <svg className="absolute inset-0 w-full h-full pointer-events-none z-[1]" viewBox="0 0 420 420" aria-hidden>
+                  <defs>
+                    <linearGradient id="aboutOrbitGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stopColor={dark ? '#00D4FF' : '#0284C7'} stopOpacity={dark ? '0.9' : '0.85'} />
+                      <stop offset="50%" stopColor={dark ? '#9B59FF' : '#7C3AED'} stopOpacity={dark ? '0.8' : '0.75'} />
+                      <stop offset="100%" stopColor={dark ? '#FF6EC7' : '#DB2777'} stopOpacity={dark ? '0.7' : '0.65'} />
+                    </linearGradient>
+                  </defs>
+
+                  {/* Inner Decorative Dashed Pulse Line */}
+                  <circle
+                    cx="210"
+                    cy="210"
+                    r="135"
+                    fill="none"
+                    stroke={dark ? 'rgba(0,212,255,0.18)' : 'rgba(14,165,233,0.3)'}
+                    strokeWidth="1.5"
+                    strokeDasharray="5 5"
+                  />
+
+                  {/* Main Orbit Path */}
+                  <circle
+                    cx="210"
+                    cy="210"
+                    r="180"
+                    fill="none"
+                    stroke="url(#aboutOrbitGrad)"
+                    strokeWidth={dark ? '2.5' : '3'}
+                  />
+                </svg>
+
+                {/* Center Hub Avatar / Tech Nexus Core */}
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 group">
+                  {/* Outer Breathing Pulse Halo */}
                   <div
-                    className="w-full h-full animate-orbit-reverse flex items-center justify-center"
+                    className={`absolute -inset-3 rounded-full blur-xl opacity-60 animate-pulse transition-opacity duration-300 group-hover:opacity-90 ${dark ? 'bg-gradient-to-r from-cyan-500/35 via-indigo-500/25 to-pink-500/35' : 'bg-gradient-to-r from-sky-400/30 to-indigo-400/30'
+                      }`}
+                    aria-hidden
+                  />
+
+                  {/* Rotating Tech Ring just around the hub */}
+                  <div
+                    className="absolute -inset-1.5 rounded-full border border-dashed pointer-events-none animate-spin-slow opacity-40 group-hover:opacity-80 transition-opacity"
+                    style={{
+                      borderColor: dark ? 'rgba(0, 212, 255, 0.45)' : 'rgba(14, 165, 233, 0.5)',
+                      animationDuration: '24s'
+                    }}
+                    aria-hidden
+                  />
+
+                  <div
+                    className={`relative w-[145px] h-[145px] sm:w-[155px] sm:h-[155px] md:w-[165px] md:h-[165px] 2xl:w-[175px] 2xl:h-[175px] rounded-full flex flex-col items-center justify-center text-center px-2 py-2.5 sm:px-3 sm:py-3 overflow-hidden transition-all duration-300 group-hover:scale-105 ${dark
+                      ? 'bg-gradient-to-b from-[#141f38]/95 via-[#0e1629]/95 to-[#080d19]/98 border-2 border-cyan-400/40 shadow-[0_0_40px_rgba(0,212,255,0.3),inset_0_1px_2px_rgba(255,255,255,0.25)]'
+                      : 'bg-gradient-to-b from-white/95 via-sky-50/95 to-indigo-50/90 border-2 border-sky-300 shadow-[0_12px_40px_rgba(14,165,233,0.25),inset_0_1px_2px_rgba(255,255,255,0.9)]'
+                      }`}
+                  >
+                    {/* Top glass reflection highlight */}
+                    <div
+                      className={`absolute inset-0 pointer-events-none ${dark
+                        ? 'bg-[radial-gradient(circle_at_50%_12%,rgba(0,212,255,0.25),transparent_60%)]'
+                        : 'bg-[radial-gradient(circle_at_50%_12%,rgba(14,165,233,0.18),transparent_60%)]'
+                        }`}
+                    />
+
+                    {/* Central Branded Avatar / Logo Badge */}
+                    <div className="relative mb-1">
+                      <div
+                        className="relative w-12 h-12 sm:w-13 sm:h-13 md:w-14 md:h-14 rounded-full p-[2px] shadow-lg transition-transform duration-300 group-hover:scale-105"
+                        style={{
+                          background: 'linear-gradient(135deg, #00D4FF 0%, #7C3AED 50%, #F472B6 100%)',
+                          boxShadow: dark ? '0 0 20px rgba(0, 212, 255, 0.45)' : '0 4px 16px rgba(14, 165, 233, 0.35)'
+                        }}
+                      >
+                        <div className="relative w-full h-full rounded-full overflow-hidden bg-[#0A0D14] flex items-center justify-center">
+                          <img
+                            src={logoicons}
+                            alt="Abhishek Namdev"
+                            className="w-full h-full object-cover rounded-full transition-transform duration-500 group-hover:scale-110"
+                          />
+                          {/* Shimmer sweep */}
+                          <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent translate-x-[-120%] group-hover:translate-x-[120%] transition-transform duration-700 ease-out pointer-events-none" />
+                        </div>
+
+                        {/* Live Online Pulse Dot badge */}
+                        <span className="absolute bottom-0 right-0 flex h-3.5 w-3.5">
+                          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                          <span className={`relative inline-flex rounded-full h-3.5 w-3.5 bg-emerald-500 border-2 ${dark ? 'border-[#0e1629]' : 'border-white'}`} />
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Full Name clearly visible in both dark & light mode */}
+                    <span
+                      className={`relative text-[11.5px] sm:text-[13px] md:text-[14px] font-bold font-inter tracking-tight leading-tight block w-full whitespace-nowrap text-center ${dark
+                        ? 'text-white drop-shadow-[0_2px_8px_rgba(0,212,255,0.4)]'
+                        : 'text-slate-900'
+                        }`}
+                    >
+                      Abhishek Namdev
+                    </span>
+
+                    {/* Role Subtitle Badge */}
+                    <div className="relative mt-1 flex items-center justify-center gap-1">
+                      <span
+                        className={`text-[8px] sm:text-[9px] font-mono font-semibold tracking-wider uppercase px-2 py-0.5 rounded-full border ${dark
+                          ? 'bg-cyan-500/10 border-cyan-400/30 text-cyan-300 shadow-[0_0_10px_rgba(0,212,255,0.2)]'
+                          : 'bg-sky-50 border-sky-200 text-sky-700'
+                          }`}
+                      >
+                        Frontend Specialist
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Orbiting Technology Icons */}
+                {orbitIcons.map((item, i) => (
+                  <div
+                    key={item.id}
+                    className="absolute top-1/2 left-1/2 z-30 animate-orbit tech-orbit-icon"
                     style={{ animationDelay: `${-(i / orbitIcons.length) * 36}s` }}
                   >
                     <div
-                      className={`tech-orbit-icon-inner w-full h-full rounded-full border flex items-center justify-center text-base sm:text-lg md:text-xl cursor-pointer ${dark
-                        ? 'bg-[#141c2e] border-white/20 shadow-[0_4px_12px_rgba(0,0,0,0.4)]'
-                        : 'bg-white border-sky-300 text-slate-800 shadow-md shadow-sky-500/15 ring-1 ring-sky-100 hover:border-sky-500'
-                        }`}
-                      title={item.name}
+                      className="w-full h-full animate-orbit-reverse flex items-center justify-center"
+                      style={{ animationDelay: `${-(i / orbitIcons.length) * 36}s` }}
                     >
-                      {item.icon}
+                      <div
+                        className={`tech-orbit-icon-inner w-full h-full rounded-full border flex items-center justify-center text-base sm:text-lg md:text-xl cursor-pointer ${dark
+                          ? 'bg-[#141c2e] border-white/20 shadow-[0_4px_12px_rgba(0,0,0,0.4)]'
+                          : 'bg-white border-sky-300 text-slate-800 shadow-md shadow-sky-500/15 ring-1 ring-sky-100 hover:border-sky-500'
+                          }`}
+                        title={item.name}
+                      >
+                        {item.icon}
+                      </div>
                     </div>
                   </div>
+                ))}
+              </div>
+            </div>
+
+            {/* RIGHT SIDE: DEVELOPER_CONFIG.TS TERMINAL CARD */}
+            <div
+              className="w-full h-full bento-card hover:!transform-none rounded-3xl flex flex-col justify-between relative overflow-hidden min-h-0 lg:min-h-[460px] 2xl:min-h-[540px]"
+            >
+              {/* Background Ambient Radial Glow */}
+              <div
+                className={`absolute inset-0 pointer-events-none ${dark
+                  ? 'bg-[radial-gradient(circle_at_50%_50%,rgba(0,212,255,0.08)_0%,transparent_70%)]'
+                  : 'bg-[radial-gradient(circle_at_50%_50%,rgba(14,165,233,0.1)_0%,transparent_70%)]'
+                  }`}
+                aria-hidden
+              />
+
+              {/* Header: macOS dots + filename on left, Tabs on right */}
+              <div className={`flex items-center justify-between gap-1.5 sm:gap-3 px-3.5 sm:px-5 py-3 sm:py-3.5 border-b z-10 ${dark ? 'border-slate-500/20 bg-white/[0.02]' : 'border-slate-200/80 bg-slate-100/60'}`}>
+                <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                  <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#FF5F56] shadow-sm" />
+                  <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#FEBC2E] shadow-sm" />
+                  <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#27C840] shadow-sm" />
+                  <span className={`ml-1.5 sm:ml-2.5 text-[11px] sm:text-xs font-mono font-medium ${dark ? 'text-slate-400' : 'text-slate-500'}`}>
+                    <span className="sm:hidden">config.ts</span>
+                    <span className="hidden sm:inline">developer_config.ts</span>
+                  </span>
                 </div>
-              ))}
+
+                {/* Tab switcher on the right side */}
+                <LayoutGroup id="about-terminal-tabs">
+                  <div className={`flex items-center gap-0.5 sm:gap-1 p-0.5 sm:p-1 rounded-lg sm:rounded-xl shrink-0 ${dark ? 'bg-black/30 border border-white/10' : 'bg-slate-200/70 border border-slate-300'}`}>
+                    {[
+                      { id: 'profile', label: 'Profile', fullLabel: 'Profile.json' },
+                      { id: 'architecture', label: 'Stack', fullLabel: 'Stack' },
+                      { id: 'philosophy', label: 'Focus', fullLabel: 'Focus' },
+                    ].map(t => {
+                      const isActive = terminalTab === t.id;
+                      return (
+                        <button
+                          key={t.id}
+                          type="button"
+                          onClick={() => setTerminalTab(t.id)}
+                          className={`relative px-1.5 sm:px-3 py-0.5 sm:py-1 rounded-md sm:rounded-lg text-[10px] sm:text-xs font-mono whitespace-nowrap transition-colors duration-200 ${isActive
+                            ? dark
+                              ? 'text-white font-bold'
+                              : 'text-sky-700 font-bold'
+                            : dark
+                              ? 'text-[#8B949E] hover:text-white font-medium'
+                              : 'text-slate-500 hover:text-slate-800 font-medium'
+                            }`}
+                        >
+                          {isActive && (
+                            <motion.span
+                              layoutId="aboutTerminalTabPill"
+                              transition={{ type: 'spring', stiffness: 450, damping: 34 }}
+                              className={`absolute inset-0 rounded-md sm:rounded-lg ${dark
+                                ? 'bg-gradient-to-r from-cyan-500 to-blue-600 shadow-[0_0_10px_rgba(6,182,212,0.4)]'
+                                : 'bg-white shadow-sm border border-sky-200'
+                                }`}
+                            />
+                          )}
+                          <span className="relative z-10 sm:hidden">{t.label}</span>
+                          <span className="relative z-10 hidden sm:inline">{t.fullLabel}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </LayoutGroup>
+              </div>
+
+              {/* Row 3: Tab content via AnimatePresence */}
+              <div className="flex-1 flex flex-col justify-center overflow-hidden z-10">
+                <AnimatePresence mode="wait">
+                  {terminalTab === 'profile' && (
+                    <motion.div
+                      key="prof"
+                      initial="hidden"
+                      animate="visible"
+                      exit={{ opacity: 0, y: -8, transition: { duration: 0.2 } }}
+                      variants={{ visible: { transition: { staggerChildren: 0.07 } } }}
+                      className="flex-1 flex flex-col justify-center"
+                    >
+                      {/* Code body */}
+                      <div className="flex flex-1 overflow-hidden">
+                        {/* Line numbers */}
+                        <div className={`select-none font-mono text-[9px] sm:text-[11px] text-right pt-3 sm:pt-4 pb-3 sm:pb-4 px-2 sm:px-3 border-r leading-[1.5rem] sm:leading-[1.75rem] shrink-0 ${dark ? 'text-slate-500 border-slate-500/20' : 'text-slate-400 border-slate-200'}`}>
+                          {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14].map(n => <div key={n}>{n}</div>)}
+                        </div>
+
+                        {/* Animated code lines */}
+                        <div className={`font-mono text-[9px] sm:text-[13px] leading-[1.5rem] sm:leading-[1.75rem] pt-2.5 sm:pt-4 pb-2.5 sm:pb-4 pl-2.5 sm:pl-5 pr-2.5 sm:pr-4 w-full break-words whitespace-normal sm:whitespace-pre ${dark ? 'text-[#C9D1D9]' : 'text-slate-700'}`}>
+                          <motion.div variants={{ hidden: { opacity: 0, x: -10 }, visible: { opacity: 1, x: 0, transition: { duration: 0.3 } } }}>
+                            <span className={dark ? 'text-[#FF7B72]' : 'text-pink-600'}>export const </span>
+                            <span className={dark ? 'text-[#79C0FF]' : 'text-blue-600'}>developer</span>
+                            <span className={dark ? 'text-[#C9D1D9]' : 'text-slate-700'}> = {'{'}</span>
+                          </motion.div>
+                          <motion.div variants={{ hidden: { opacity: 0, x: -10 }, visible: { opacity: 1, x: 0, transition: { duration: 0.3 } } }} className="pl-3 sm:pl-6">
+                            <span className={dark ? 'text-[#7EE787]' : 'text-teal-600'}>name</span>
+                            <span className={dark ? 'text-[#C9D1D9]' : 'text-slate-600'}>: </span>
+                            <span className={dark ? 'text-[#A5D6FF]' : 'text-sky-700'}>"Abhishek Namdev"</span>
+                            <span className={dark ? 'text-[#484F58]' : 'text-slate-400'}>,</span>
+                          </motion.div>
+                          <motion.div variants={{ hidden: { opacity: 0, x: -10 }, visible: { opacity: 1, x: 0, transition: { duration: 0.3 } } }} className="pl-3 sm:pl-6">
+                            <span className={dark ? 'text-[#7EE787]' : 'text-teal-600'}>role</span>
+                            <span className={dark ? 'text-[#C9D1D9]' : 'text-slate-600'}>: </span>
+                            <span className={dark ? 'text-[#A5D6FF]' : 'text-sky-700'}>"Specialist Frontend Developer"</span>
+                            <span className={dark ? 'text-[#484F58]' : 'text-slate-400'}>,</span>
+                          </motion.div>
+                          <motion.div variants={{ hidden: { opacity: 0, x: -10 }, visible: { opacity: 1, x: 0, transition: { duration: 0.3 } } }} className="pl-3 sm:pl-6">
+                            <span className={dark ? 'text-[#7EE787]' : 'text-teal-600'}>location</span>
+                            <span className={dark ? 'text-[#C9D1D9]' : 'text-slate-600'}>: </span>
+                            <span className={dark ? 'text-[#A5D6FF]' : 'text-sky-700'}>"India 🇮🇳 · Open to Global Remote Work"</span>
+                            <span className={dark ? 'text-[#484F58]' : 'text-slate-400'}>,</span>
+                          </motion.div>
+                          <motion.div variants={{ hidden: { opacity: 0, x: -10 }, visible: { opacity: 1, x: 0, transition: { duration: 0.3 } } }} className="pl-3 sm:pl-6">
+                            <span className={dark ? 'text-[#7EE787]' : 'text-teal-600'}>education</span>
+                            <span className={dark ? 'text-[#C9D1D9]' : 'text-slate-600'}>: </span>
+                            <span className={dark ? 'text-[#A5D6FF]' : 'text-sky-700'}>"B.Tech IT · IGEC Sagar '24"</span>
+                            <span className={dark ? 'text-[#484F58]' : 'text-slate-400'}>,</span>
+                          </motion.div>
+                          <motion.div variants={{ hidden: { opacity: 0, x: -10 }, visible: { opacity: 1, x: 0, transition: { duration: 0.3 } } }} className="pl-3 sm:pl-6">
+                            <span className={dark ? 'text-[#7EE787]' : 'text-teal-600'}>experience</span>
+                            <span className={dark ? 'text-[#C9D1D9]' : 'text-slate-600'}>: </span>
+                            <span className={dark ? 'text-[#FFA657] font-semibold' : 'text-amber-600 font-semibold'}>"1.5+ Years · 20+ Projects Shipped"</span>
+                            <span className={dark ? 'text-[#484F58]' : 'text-slate-400'}>,</span>
+                          </motion.div>
+
+                          <motion.div variants={{ hidden: { opacity: 0, x: -10 }, visible: { opacity: 1, x: 0, transition: { duration: 0.3 } } }} className="pl-3 sm:pl-6">
+                            <span className={dark ? 'text-[#7EE787]' : 'text-teal-600'}>specialties</span>
+                            <span className={dark ? 'text-[#C9D1D9]' : 'text-slate-600'}>: </span>
+                            <span className={dark ? 'text-[#A5D6FF]' : 'text-sky-700'}>["Interactive Web Apps","Website Designing"]</span>
+                            <span className={dark ? 'text-[#484F58]' : 'text-slate-400'}>,</span>
+                          </motion.div>
+                          <motion.div variants={{ hidden: { opacity: 0, x: -10 }, visible: { opacity: 1, x: 0, transition: { duration: 0.3 } } }} className="pl-3 sm:pl-6">
+                            <span className={dark ? 'text-[#7EE787]' : 'text-teal-600'}>leetcode</span>
+                            <span className={dark ? 'text-[#C9D1D9]' : 'text-slate-600'}>: </span>
+                            <span className={dark ? 'text-[#FFA657] font-bold' : 'text-amber-600 font-bold'}>1000+</span>
+                            <span className={`ml-1.5 italic text-[9px] sm:text-[11px] ${dark ? 'text-slate-400' : 'text-slate-400'}`}>{'//'} Top 8% Worldwide Ranking</span>
+                            <span className={dark ? 'text-[#484F58]' : 'text-slate-400'}>,</span>
+                          </motion.div>
+                          <motion.div variants={{ hidden: { opacity: 0, x: -10 }, visible: { opacity: 1, x: 0, transition: { duration: 0.3 } } }} className="pl-3 sm:pl-6">
+                            <span className={dark ? 'text-[#7EE787]' : 'text-teal-600'}>coreFocus</span>
+                            <span className={dark ? 'text-[#C9D1D9]' : 'text-slate-600'}>: </span>
+                            <span className={dark ? 'text-[#A5D6FF]' : 'text-sky-700'}>"High-Performance Web Apps & Pixel-Perfect UI/UX"</span>
+                            <span className={dark ? 'text-[#484F58]' : 'text-slate-400'}>,</span>
+                          </motion.div>
+                          <motion.div variants={{ hidden: { opacity: 0, x: -10 }, visible: { opacity: 1, x: 0, transition: { duration: 0.3 } } }} className="pl-3 sm:pl-6">
+                            <span className={dark ? 'text-[#7EE787]' : 'text-teal-600'}>architecture</span>
+                            <span className={dark ? 'text-[#C9D1D9]' : 'text-slate-600'}>: </span>
+                            <span className={dark ? 'text-[#A5D6FF]' : 'text-sky-700'}>"Modular Component Design & State Management"</span>
+                            <span className={dark ? 'text-[#484F58]' : 'text-slate-400'}>,</span>
+                          </motion.div>
+                          <motion.div variants={{ hidden: { opacity: 0, x: -10 }, visible: { opacity: 1, x: 0, transition: { duration: 0.3 } } }} className="pl-3 sm:pl-6">
+                            <span className={dark ? 'text-[#7EE787]' : 'text-teal-600'}>commitment</span>
+                            <span className={dark ? 'text-[#C9D1D9]' : 'text-slate-600'}>: </span>
+                            <span className={dark ? 'text-[#A5D6FF]' : 'text-sky-700'}>"Delivering Production-Ready Applications On Time"</span>
+                            <span className={dark ? 'text-[#484F58]' : 'text-slate-400'}>,</span>
+                          </motion.div>
+                          <motion.div variants={{ hidden: { opacity: 0, x: -10 }, visible: { opacity: 1, x: 0, transition: { duration: 0.3 } } }} className="pl-3 sm:pl-6 flex items-center gap-1.5 flex-wrap">
+                            <span className={dark ? 'text-[#7EE787]' : 'text-teal-600'}>status</span>
+                            <span className={dark ? 'text-[#C9D1D9]' : 'text-slate-600'}>:</span>
+                            <span className={`inline-flex items-center gap-1.5 text-[9px] sm:text-[11px] font-semibold px-2 py-0.5 rounded-md border ${dark
+                              ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30'
+                              : 'bg-emerald-50 text-emerald-700 border-emerald-300'
+                              }`}>
+                              <span className="relative flex h-1.5 w-1.5">
+                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                                <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500" />
+                              </span>
+                              Open to New Opportunities
+                            </span>
+                          </motion.div>
+                          <motion.div variants={{ hidden: { opacity: 0, x: -10 }, visible: { opacity: 1, x: 0, transition: { duration: 0.3 } } }}>
+                            <span className={dark ? 'text-[#C9D1D9]' : 'text-slate-700'}>{'};'}</span>
+                          </motion.div>
+                        </div>
+                      </div>
+                    </motion.div>
+                  )}
+
+                  {terminalTab === 'architecture' && (
+                    <motion.div
+                      key="arch"
+                      initial={{ opacity: 0, y: 10, filter: "blur(4px)" }}
+                      animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                      exit={{ opacity: 0, y: -8, filter: "blur(4px)" }}
+                      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                      className="space-y-3 text-xs sm:text-sm p-4 sm:p-6 flex-1 flex flex-col justify-start"
+                    >
+                      <div className="flex items-start  justify-between gap-2">
+                        <h4 className={`font-bold font-inter tracking-tight text-sm sm:text-base ${heading}`}>Core Tech Stack</h4>
+                      </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
+                        {stackItems.map((item, idx) => {
+                          const StackIcon = item.icon;
+                          return (
+                            <motion.div
+                              key={idx}
+                              initial={{ opacity: 0, y: 12, scale: 0.96 }}
+                              animate={{ opacity: 1, y: 0, scale: 1 }}
+                              transition={{
+                                type: "spring",
+                                stiffness: 260,
+                                damping: 22,
+                                delay: idx * 0.055,
+                              }}
+                              whileHover={{ y: -3, scale: 1.015 }}
+                              className={`group/stack relative overflow-hidden p-3 sm:p-3.5 rounded-2xl border transition-colors duration-200 hover:border-cyan-400/40 ${innerBg}`}
+                            >
+                              <div className="pointer-events-none absolute inset-0 -translate-x-full group-hover/stack:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-cyan-400/10 to-transparent" />
+                              <span className={`font-bold inline-flex items-center gap-2 mb-1 text-xs sm:text-sm ${item.color}`}>
+                                <StackIcon className="shrink-0 transition-transform duration-300 group-hover/stack:scale-110" /> {item.title}
+                              </span>
+                              <span className={`block text-[11px] sm:text-xs leading-relaxed ${subtext}`}>{item.tech}</span>
+                            </motion.div>
+                          );
+                        })}
+                      </div>
+                    </motion.div>
+                  )}
+
+                  {terminalTab === 'philosophy' && (
+                    <motion.div
+                      key="phil"
+                      initial={{ opacity: 0, y: 10, filter: "blur(4px)" }}
+                      animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                      exit={{ opacity: 0, y: -8, filter: "blur(4px)" }}
+                      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                      className="space-y-3 text-xs sm:text-sm p-4 sm:p-6 flex-1 flex flex-col justify-center"
+                    >
+                      <h4 className={`font-bold font-inter tracking-tight text-sm sm:text-base ${heading}`}>Engineering Focus</h4>
+                      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
+                        {engineeringFocusItems.map((item, idx) => {
+                          const FocusIcon = item.icon;
+                          return (
+                            <motion.li
+                              key={idx}
+                              initial={{ opacity: 0, y: 12, scale: 0.96 }}
+                              animate={{ opacity: 1, y: 0, scale: 1 }}
+                              transition={{
+                                type: "spring",
+                                stiffness: 260,
+                                damping: 22,
+                                delay: idx * 0.055,
+                              }}
+                              whileHover={{ y: -3, scale: 1.015 }}
+                              className={`group/focus relative overflow-hidden flex items-start gap-2.5 p-2.5 sm:p-3 rounded-xl border transition-colors duration-200 hover:border-purple-400/40 ${innerBg}`}
+                            >
+                              <div className="pointer-events-none absolute inset-0 -translate-x-full group-hover/focus:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-purple-400/10 to-transparent" />
+                              <FocusIcon className={`${item.iconColor} shrink-0 mt-0.5 text-sm transition-transform duration-300 group-hover/focus:scale-110`} />
+                              <span className={subtext}>
+                                <strong className={`block mb-0.5 ${heading}`}>{item.title}</strong>
+                                {item.desc}
+                              </span>
+                            </motion.li>
+                          );
+                        })}
+                      </ul>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
             </div>
           </div>
 
-          {/* RIGHT SIDE: DEVELOPER_CONFIG.TS TERMINAL CARD */}
-          <div
-            className="w-full h-full bento-card hover:!transform-none rounded-3xl flex flex-col justify-between relative overflow-hidden min-h-0 lg:min-h-[460px] 2xl:min-h-[540px]"
-          >
-            {/* Background Ambient Radial Glow */}
+          {/* 3. COMBINED BENTO GRID ROW: LEETCODE STATS + GITHUB ACTIVITY */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 md:gap-6 items-stretch">
+
+            {/* LEETCODE MASTERY CARD (EQUAL HEIGHT) */}
             <div
-              className={`absolute inset-0 pointer-events-none ${dark
-                ? 'bg-[radial-gradient(circle_at_50%_50%,rgba(0,212,255,0.08)_0%,transparent_70%)]'
-                : 'bg-[radial-gradient(circle_at_50%_50%,rgba(14,165,233,0.1)_0%,transparent_70%)]'
-                }`}
-              aria-hidden
-            />
+              className="w-full bento-card rounded-3xl p-5 sm:p-6 md:p-7 flex flex-col justify-between h-full"
+            >
+              <div>
+                {/* Header */}
+                <div className="mb-3.5 flex flex-nowrap items-center justify-between gap-2">
+                  <h3 className={`flex items-center gap-2 font-inter tracking-tight text-sm sm:text-base md:text-lg font-bold min-w-0 truncate ${heading}`}>
+                    <span
+                      className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border shadow-2xs ${dark
+                        ? 'border-white/15 bg-[#1A1A1A]'
+                        : 'border-slate-200 bg-white'
+                        }`}
+                    >
+                      <LeetCodeBrandIcon dark={dark} className="h-4 w-4" />
+                    </span>
+                    <span className="sm:hidden truncate">LeetCode</span>
+                    <span className="hidden sm:inline truncate">Algorithmic Mastery (LeetCode)</span>
+                  </h3>
+                  <a
+                    href={LEETCODE_PROFILE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Open LeetCode Profile"
+                    className={`shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold px-2.5 py-1 rounded-full border transition-colors ${dark
+                      ? 'bg-[#282828] text-white border-[#FFA116]/40 hover:bg-[#333333]'
+                      : 'bg-white text-[#1A1A1A] border-[#FFA116]/50 shadow-2xs hover:bg-amber-50/70'
+                      }`}
+                  >
+                    <LeetCodeBrandIcon dark={dark} className="h-3.5 w-3.5 shrink-0" />
+                    <span className="sm:hidden">Profile</span>
+                    <span className="hidden sm:inline">@{LEETCODE_USERNAME}</span>
+                    <FaExternalLinkAlt className="text-[10px] shrink-0 text-[#FFA116]" aria-hidden="true" />
+                  </a>
+                </div>
 
-            {/* Header: macOS dots + filename on left, Tabs on right */}
-            <div className={`flex items-center justify-between gap-1.5 sm:gap-3 px-3.5 sm:px-5 py-3 sm:py-3.5 border-b z-10 ${dark ? 'border-slate-500/20 bg-white/[0.02]' : 'border-slate-200/80 bg-slate-100/60'}`}>
-              <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#FF5F56] shadow-sm" />
-                <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#FEBC2E] shadow-sm" />
-                <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#27C840] shadow-sm" />
-                <span className={`ml-1.5 sm:ml-2.5 text-[11px] sm:text-xs font-mono font-medium ${dark ? 'text-slate-400' : 'text-slate-500'}`}>
-                  <span className="sm:hidden">config.ts</span>
-                  <span className="hidden sm:inline">developer_config.ts</span>
-                </span>
-              </div>
+                {/* Sub-header summary & Global Rank badge (live API only) */}
+                {leetcodeStatus === 'loaded' && activeLeetcode && (
+                  <>
+                    <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <span className={`font-semibold ${heading}`}>
+                        {activeLeetcode.totalLabel} / {activeLeetcode.totalQuestions}{' '}
+                        <span className={`font-normal ${subtext}`}>problems solved</span>
+                      </span>
+                      <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full border inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap ${dark
+                        ? 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30'
+                        : 'bg-sky-50 text-sky-700 border-sky-200'
+                        }`}>
+                        <FaTrophy className="text-amber-500 text-[10px]" aria-hidden="true" />
+                        <span>{activeLeetcode.badgeText}</span>
+                      </span>
+                    </div>
 
-              {/* Tab switcher on the right side */}
-              <LayoutGroup id="about-terminal-tabs">
-                <div className={`flex items-center gap-0.5 sm:gap-1 p-0.5 sm:p-1 rounded-lg sm:rounded-xl shrink-0 ${dark ? 'bg-black/30 border border-white/10' : 'bg-slate-200/70 border border-slate-300'}`}>
-                  {[
-                    { id: 'profile', label: 'Profile', fullLabel: 'Profile.json' },
-                    { id: 'architecture', label: 'Stack', fullLabel: 'Stack' },
-                    { id: 'philosophy', label: 'Focus', fullLabel: 'Focus' },
-                  ].map(t => {
-                    const isActive = terminalTab === t.id;
-                    return (
-                      <button
-                        key={t.id}
-                        type="button"
-                        onClick={() => setTerminalTab(t.id)}
-                        className={`relative px-1.5 sm:px-3 py-0.5 sm:py-1 rounded-md sm:rounded-lg text-[10px] sm:text-xs font-mono whitespace-nowrap transition-colors duration-200 ${isActive
-                          ? dark
-                            ? 'text-white font-bold'
-                            : 'text-sky-700 font-bold'
-                          : dark
-                            ? 'text-[#8B949E] hover:text-white font-medium'
-                            : 'text-slate-500 hover:text-slate-800 font-medium'
+                    {/* Main Solved Stats: Balanced Side-by-Side Donut + Difficulty Breakdown (Unboxed) */}
+                    <div className="flex flex-row items-center gap-3.5 sm:gap-5 py-1 mb-5">
+                      <LeetCodeDonut
+                        dark={dark}
+                        totalSolved={activeLeetcode.totalSolvedNum}
+                        totalQuestions={activeLeetcode.totalQuestionsNum}
+                        totalLabel={activeLeetcode.totalLabel}
+                        easy={activeLeetcode.easy}
+                        medium={activeLeetcode.medium}
+                        hard={activeLeetcode.hard}
+                      />
+
+                      <div
+                        className={`flex-1 min-w-0 pl-3.5 sm:pl-5 border-l flex flex-col justify-center gap-2.5 sm:gap-3 ${dark ? 'border-white/10' : 'border-slate-200/90'
                           }`}
                       >
-                        {isActive && (
-                          <motion.span
-                            layoutId="aboutTerminalTabPill"
-                            transition={{ type: 'spring', stiffness: 450, damping: 34 }}
-                            className={`absolute inset-0 rounded-md sm:rounded-lg ${dark
-                              ? 'bg-gradient-to-r from-cyan-500 to-blue-600 shadow-[0_0_10px_rgba(6,182,212,0.4)]'
-                              : 'bg-white shadow-sm border border-sky-200'
-                              }`}
-                          />
-                        )}
-                        <span className="relative z-10 sm:hidden">{t.label}</span>
-                        <span className="relative z-10 hidden sm:inline">{t.fullLabel}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </LayoutGroup>
-            </div>
-
-            {/* Row 3: Tab content via AnimatePresence */}
-            <div className="flex-1 flex flex-col justify-center overflow-hidden z-10">
-              <AnimatePresence mode="wait">
-                {terminalTab === 'profile' && (
-                  <motion.div
-                    key="prof"
-                    initial="hidden"
-                    animate="visible"
-                    exit={{ opacity: 0, y: -8, transition: { duration: 0.2 } }}
-                    variants={{ visible: { transition: { staggerChildren: 0.07 } } }}
-                    className="flex-1 flex flex-col justify-center"
-                  >
-                    {/* Code body */}
-                    <div className="flex flex-1 overflow-hidden">
-                      {/* Line numbers */}
-                      <div className={`select-none font-mono text-[9px] sm:text-[11px] text-right pt-3 sm:pt-4 pb-3 sm:pb-4 px-2 sm:px-3 border-r leading-[1.5rem] sm:leading-[1.75rem] shrink-0 ${dark ? 'text-slate-500 border-slate-500/20' : 'text-slate-400 border-slate-200'}`}>
-                        {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14].map(n => <div key={n}>{n}</div>)}
-                      </div>
-
-                      {/* Animated code lines */}
-                      <div className={`font-mono text-[9px] sm:text-[13px] leading-[1.5rem] sm:leading-[1.75rem] pt-2.5 sm:pt-4 pb-2.5 sm:pb-4 pl-2.5 sm:pl-5 pr-2.5 sm:pr-4 w-full break-words whitespace-normal sm:whitespace-pre ${dark ? 'text-[#C9D1D9]' : 'text-slate-700'}`}>
-                        <motion.div variants={{ hidden: { opacity: 0, x: -10 }, visible: { opacity: 1, x: 0, transition: { duration: 0.3 } } }}>
-                          <span className={dark ? 'text-[#FF7B72]' : 'text-pink-600'}>export const </span>
-                          <span className={dark ? 'text-[#79C0FF]' : 'text-blue-600'}>developer</span>
-                          <span className={dark ? 'text-[#C9D1D9]' : 'text-slate-700'}> = {'{'}</span>
-                        </motion.div>
-                        <motion.div variants={{ hidden: { opacity: 0, x: -10 }, visible: { opacity: 1, x: 0, transition: { duration: 0.3 } } }} className="pl-3 sm:pl-6">
-                          <span className={dark ? 'text-[#7EE787]' : 'text-teal-600'}>name</span>
-                          <span className={dark ? 'text-[#C9D1D9]' : 'text-slate-600'}>: </span>
-                          <span className={dark ? 'text-[#A5D6FF]' : 'text-sky-700'}>"Abhishek Namdev"</span>
-                          <span className={dark ? 'text-[#484F58]' : 'text-slate-400'}>,</span>
-                        </motion.div>
-                        <motion.div variants={{ hidden: { opacity: 0, x: -10 }, visible: { opacity: 1, x: 0, transition: { duration: 0.3 } } }} className="pl-3 sm:pl-6">
-                          <span className={dark ? 'text-[#7EE787]' : 'text-teal-600'}>role</span>
-                          <span className={dark ? 'text-[#C9D1D9]' : 'text-slate-600'}>: </span>
-                          <span className={dark ? 'text-[#A5D6FF]' : 'text-sky-700'}>"Specialist Frontend Developer"</span>
-                          <span className={dark ? 'text-[#484F58]' : 'text-slate-400'}>,</span>
-                        </motion.div>
-                        <motion.div variants={{ hidden: { opacity: 0, x: -10 }, visible: { opacity: 1, x: 0, transition: { duration: 0.3 } } }} className="pl-3 sm:pl-6">
-                          <span className={dark ? 'text-[#7EE787]' : 'text-teal-600'}>location</span>
-                          <span className={dark ? 'text-[#C9D1D9]' : 'text-slate-600'}>: </span>
-                          <span className={dark ? 'text-[#A5D6FF]' : 'text-sky-700'}>"India 🇮🇳 · Open to Global Remote Work"</span>
-                          <span className={dark ? 'text-[#484F58]' : 'text-slate-400'}>,</span>
-                        </motion.div>
-                        <motion.div variants={{ hidden: { opacity: 0, x: -10 }, visible: { opacity: 1, x: 0, transition: { duration: 0.3 } } }} className="pl-3 sm:pl-6">
-                          <span className={dark ? 'text-[#7EE787]' : 'text-teal-600'}>education</span>
-                          <span className={dark ? 'text-[#C9D1D9]' : 'text-slate-600'}>: </span>
-                          <span className={dark ? 'text-[#A5D6FF]' : 'text-sky-700'}>"B.Tech IT · IGEC Sagar '24"</span>
-                          <span className={dark ? 'text-[#484F58]' : 'text-slate-400'}>,</span>
-                        </motion.div>
-                        <motion.div variants={{ hidden: { opacity: 0, x: -10 }, visible: { opacity: 1, x: 0, transition: { duration: 0.3 } } }} className="pl-3 sm:pl-6">
-                          <span className={dark ? 'text-[#7EE787]' : 'text-teal-600'}>experience</span>
-                          <span className={dark ? 'text-[#C9D1D9]' : 'text-slate-600'}>: </span>
-                          <span className={dark ? 'text-[#FFA657] font-semibold' : 'text-amber-600 font-semibold'}>"1.5+ Years · 20+ Projects Shipped"</span>
-                          <span className={dark ? 'text-[#484F58]' : 'text-slate-400'}>,</span>
-                        </motion.div>
-
-                        <motion.div variants={{ hidden: { opacity: 0, x: -10 }, visible: { opacity: 1, x: 0, transition: { duration: 0.3 } } }} className="pl-3 sm:pl-6">
-                          <span className={dark ? 'text-[#7EE787]' : 'text-teal-600'}>specialties</span>
-                          <span className={dark ? 'text-[#C9D1D9]' : 'text-slate-600'}>: </span>
-                          <span className={dark ? 'text-[#A5D6FF]' : 'text-sky-700'}>["Interactive Web Apps","Website Designing"]</span>
-                          <span className={dark ? 'text-[#484F58]' : 'text-slate-400'}>,</span>
-                        </motion.div>
-                        <motion.div variants={{ hidden: { opacity: 0, x: -10 }, visible: { opacity: 1, x: 0, transition: { duration: 0.3 } } }} className="pl-3 sm:pl-6">
-                          <span className={dark ? 'text-[#7EE787]' : 'text-teal-600'}>leetcode</span>
-                          <span className={dark ? 'text-[#C9D1D9]' : 'text-slate-600'}>: </span>
-                          <span className={dark ? 'text-[#FFA657] font-bold' : 'text-amber-600 font-bold'}>1000+</span>
-                          <span className={`ml-1.5 italic text-[9px] sm:text-[11px] ${dark ? 'text-slate-400' : 'text-slate-400'}`}>{'//'} Top 8% Worldwide Ranking</span>
-                          <span className={dark ? 'text-[#484F58]' : 'text-slate-400'}>,</span>
-                        </motion.div>
-                        <motion.div variants={{ hidden: { opacity: 0, x: -10 }, visible: { opacity: 1, x: 0, transition: { duration: 0.3 } } }} className="pl-3 sm:pl-6">
-                          <span className={dark ? 'text-[#7EE787]' : 'text-teal-600'}>coreFocus</span>
-                          <span className={dark ? 'text-[#C9D1D9]' : 'text-slate-600'}>: </span>
-                          <span className={dark ? 'text-[#A5D6FF]' : 'text-sky-700'}>"High-Performance Web Apps & Pixel-Perfect UI/UX"</span>
-                          <span className={dark ? 'text-[#484F58]' : 'text-slate-400'}>,</span>
-                        </motion.div>
-                        <motion.div variants={{ hidden: { opacity: 0, x: -10 }, visible: { opacity: 1, x: 0, transition: { duration: 0.3 } } }} className="pl-3 sm:pl-6">
-                          <span className={dark ? 'text-[#7EE787]' : 'text-teal-600'}>architecture</span>
-                          <span className={dark ? 'text-[#C9D1D9]' : 'text-slate-600'}>: </span>
-                          <span className={dark ? 'text-[#A5D6FF]' : 'text-sky-700'}>"Modular Component Design & State Management"</span>
-                          <span className={dark ? 'text-[#484F58]' : 'text-slate-400'}>,</span>
-                        </motion.div>
-                        <motion.div variants={{ hidden: { opacity: 0, x: -10 }, visible: { opacity: 1, x: 0, transition: { duration: 0.3 } } }} className="pl-3 sm:pl-6">
-                          <span className={dark ? 'text-[#7EE787]' : 'text-teal-600'}>commitment</span>
-                          <span className={dark ? 'text-[#C9D1D9]' : 'text-slate-600'}>: </span>
-                          <span className={dark ? 'text-[#A5D6FF]' : 'text-sky-700'}>"Delivering Production-Ready Applications On Time"</span>
-                          <span className={dark ? 'text-[#484F58]' : 'text-slate-400'}>,</span>
-                        </motion.div>
-                        <motion.div variants={{ hidden: { opacity: 0, x: -10 }, visible: { opacity: 1, x: 0, transition: { duration: 0.3 } } }} className="pl-3 sm:pl-6 flex items-center gap-1.5 flex-wrap">
-                          <span className={dark ? 'text-[#7EE787]' : 'text-teal-600'}>status</span>
-                          <span className={dark ? 'text-[#C9D1D9]' : 'text-slate-600'}>:</span>
-                          <span className={`inline-flex items-center gap-1.5 text-[9px] sm:text-[11px] font-semibold px-2 py-0.5 rounded-md border ${dark
-                            ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30'
-                            : 'bg-emerald-50 text-emerald-700 border-emerald-300'
-                            }`}>
-                            <span className="relative flex h-1.5 w-1.5">
-                              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                              <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500" />
-                            </span>
-                            Open to New Opportunities
-                          </span>
-                        </motion.div>
-                        <motion.div variants={{ hidden: { opacity: 0, x: -10 }, visible: { opacity: 1, x: 0, transition: { duration: 0.3 } } }}>
-                          <span className={dark ? 'text-[#C9D1D9]' : 'text-slate-700'}>{'};'}</span>
-                        </motion.div>
-                      </div>
-                    </div>
-                  </motion.div>
-                )}
-
-                {terminalTab === 'architecture' && (
-                  <motion.div
-                    key="arch"
-                    initial={{ opacity: 0, y: 10, filter: "blur(4px)" }}
-                    animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                    exit={{ opacity: 0, y: -8, filter: "blur(4px)" }}
-                    transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                    className="space-y-3 text-xs sm:text-sm p-4 sm:p-6 flex-1 flex flex-col justify-center"
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <h4 className={`font-bold font-inter tracking-tight text-sm sm:text-base ${heading}`}>Core Tech Stack</h4>
-                    </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
-                      {stackItems.map((item, idx) => {
-                        const StackIcon = item.icon;
-                        return (
-                          <motion.div
-                            key={idx}
-                            initial={{ opacity: 0, y: 12, scale: 0.96 }}
-                            animate={{ opacity: 1, y: 0, scale: 1 }}
-                            transition={{
-                              type: "spring",
-                              stiffness: 260,
-                              damping: 22,
-                              delay: idx * 0.055,
-                            }}
-                            whileHover={{ y: -3, scale: 1.015 }}
-                            className={`group/stack relative overflow-hidden p-3 sm:p-3.5 rounded-2xl border transition-colors duration-200 hover:border-cyan-400/40 ${innerBg}`}
-                          >
-                            <div className="pointer-events-none absolute inset-0 -translate-x-full group-hover/stack:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-cyan-400/10 to-transparent" />
-                            <span className={`font-bold inline-flex items-center gap-2 mb-1 text-xs sm:text-sm ${item.color}`}>
-                              <StackIcon className="shrink-0 transition-transform duration-300 group-hover/stack:scale-110" /> {item.title}
-                            </span>
-                            <span className={`block text-[11px] sm:text-xs leading-relaxed ${subtext}`}>{item.tech}</span>
-                          </motion.div>
-                        );
-                      })}
-                    </div>
-                  </motion.div>
-                )}
-
-                {terminalTab === 'philosophy' && (
-                  <motion.div
-                    key="phil"
-                    initial={{ opacity: 0, y: 10, filter: "blur(4px)" }}
-                    animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                    exit={{ opacity: 0, y: -8, filter: "blur(4px)" }}
-                    transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                    className="space-y-3 text-xs sm:text-sm p-4 sm:p-6 flex-1 flex flex-col justify-center"
-                  >
-                    <h4 className={`font-bold font-inter tracking-tight text-sm sm:text-base ${heading}`}>Engineering Focus</h4>
-                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
-                      {engineeringFocusItems.map((item, idx) => {
-                        const FocusIcon = item.icon;
-                        return (
-                          <motion.li
-                            key={idx}
-                            initial={{ opacity: 0, y: 12, scale: 0.96 }}
-                            animate={{ opacity: 1, y: 0, scale: 1 }}
-                            transition={{
-                              type: "spring",
-                              stiffness: 260,
-                              damping: 22,
-                              delay: idx * 0.055,
-                            }}
-                            whileHover={{ y: -3, scale: 1.015 }}
-                            className={`group/focus relative overflow-hidden flex items-start gap-2.5 p-2.5 sm:p-3 rounded-xl border transition-colors duration-200 hover:border-purple-400/40 ${innerBg}`}
-                          >
-                            <div className="pointer-events-none absolute inset-0 -translate-x-full group-hover/focus:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-purple-400/10 to-transparent" />
-                            <FocusIcon className={`${item.iconColor} shrink-0 mt-0.5 text-sm transition-transform duration-300 group-hover/focus:scale-110`} />
-                            <span className={subtext}>
-                              <strong className={`block mb-0.5 ${heading}`}>{item.title}</strong>
-                              {item.desc}
-                            </span>
-                          </motion.li>
-                        );
-                      })}
-                    </ul>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-          </div>
-        </div>
-
-        {/* 3. COMBINED BENTO GRID ROW: LEETCODE STATS + GITHUB ACTIVITY */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 md:gap-6 items-stretch">
-
-          {/* LEETCODE MASTERY CARD (EQUAL HEIGHT) */}
-          <div
-            className="w-full bento-card rounded-3xl p-5 sm:p-6 md:p-7 flex flex-col justify-between h-full"
-          >
-            <div>
-              {/* Header */}
-              <div className="mb-3.5 flex flex-nowrap items-center justify-between gap-2">
-                <h3 className={`flex items-center gap-2 font-inter tracking-tight text-sm sm:text-base md:text-lg font-bold min-w-0 truncate ${heading}`}>
-                  <span
-                    className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border shadow-2xs ${dark
-                      ? 'border-white/15 bg-[#1A1A1A]'
-                      : 'border-slate-200 bg-white'
-                      }`}
-                  >
-                    <LeetCodeBrandIcon dark={dark} className="h-4 w-4" />
-                  </span>
-                  <span className="sm:hidden truncate">LeetCode</span>
-                  <span className="hidden sm:inline truncate">Algorithmic Mastery (LeetCode)</span>
-                </h3>
-                <a
-                  href={LEETCODE_PROFILE_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Open LeetCode Profile"
-                  className={`shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold px-2.5 py-1 rounded-full border transition-colors ${dark
-                    ? 'bg-[#282828] text-white border-[#FFA116]/40 hover:bg-[#333333]'
-                    : 'bg-white text-[#1A1A1A] border-[#FFA116]/50 shadow-2xs hover:bg-amber-50/70'
-                    }`}
-                >
-                  <LeetCodeBrandIcon dark={dark} className="h-3.5 w-3.5 shrink-0" />
-                  <span className="sm:hidden">Profile</span>
-                  <span className="hidden sm:inline">@{LEETCODE_USERNAME}</span>
-                  <FaExternalLinkAlt className="text-[10px] shrink-0 text-[#FFA116]" aria-hidden="true" />
-                </a>
-              </div>
-
-              {/* Sub-header summary & Global Rank badge (live API only) */}
-              {leetcodeStatus === 'loaded' && activeLeetcode && (
-                <>
-                  <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <span className={`font-semibold ${heading}`}>
-                      {activeLeetcode.totalLabel} / {activeLeetcode.totalQuestions}{' '}
-                      <span className={`font-normal ${subtext}`}>problems solved</span>
-                    </span>
-                    <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full border inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap ${dark
-                      ? 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30'
-                      : 'bg-sky-50 text-sky-700 border-sky-200'
-                      }`}>
-                      <FaTrophy className="text-amber-500 text-[10px]" aria-hidden="true" />
-                      <span>{activeLeetcode.badgeText}</span>
-                    </span>
-                  </div>
-
-                  {/* Main Solved Stats: Balanced Side-by-Side Donut + Difficulty Breakdown (Unboxed) */}
-                  <div className="flex flex-row items-center gap-3.5 sm:gap-5 py-1 mb-5">
-                    <LeetCodeDonut
-                      dark={dark}
-                      totalSolved={activeLeetcode.totalSolvedNum}
-                      totalQuestions={activeLeetcode.totalQuestionsNum}
-                      totalLabel={activeLeetcode.totalLabel}
-                      easy={activeLeetcode.easy}
-                      medium={activeLeetcode.medium}
-                      hard={activeLeetcode.hard}
-                    />
-
-                    <div
-                      className={`flex-1 min-w-0 pl-3.5 sm:pl-5 border-l flex flex-col justify-center gap-2.5 sm:gap-3 ${dark ? 'border-white/10' : 'border-slate-200/90'
-                        }`}
-                    >
-                      {[
-                        {
-                          label: 'Easy',
-                          count: activeLeetcode.easy,
-                          meta: activeLeetcode.easyMeta,
-                          pct: activeLeetcode.easyPct,
-                          dot: 'bg-emerald-500',
-                          text: dark ? 'text-emerald-400' : 'text-emerald-600',
-                          bar: 'bg-emerald-500',
-                          delay: 0.15,
-                        },
-                        {
-                          label: 'Medium',
-                          count: activeLeetcode.medium,
-                          meta: activeLeetcode.mediumMeta,
-                          pct: activeLeetcode.mediumPct,
-                          dot: 'bg-amber-500',
-                          text: dark ? 'text-amber-400' : 'text-amber-600',
-                          bar: 'bg-amber-500',
-                          delay: 0.25,
-                        },
-                        {
-                          label: 'Hard',
-                          count: activeLeetcode.hard,
-                          meta: activeLeetcode.hardMeta,
-                          pct: activeLeetcode.hardPct,
-                          dot: 'bg-rose-500',
-                          text: dark ? 'text-rose-400' : 'text-rose-600',
-                          bar: 'bg-rose-500',
-                          delay: 0.35,
-                        },
-                      ].map((row) => (
-                        <div key={row.label} className="space-y-1">
-                          <div className="flex items-center justify-between gap-2 text-[10.5px] sm:text-xs font-mono leading-none">
-                            <span className={`inline-flex items-center gap-1.5 font-bold whitespace-nowrap ${row.text}`}>
-                              <span className={`h-1.5 w-1.5 rounded-full shrink-0 ${row.dot}`} aria-hidden="true" />
-                              {row.label}
-                              <span className={`tabular-nums ${heading}`}>{row.count}</span>
-                            </span>
-                            <span className={`tabular-nums truncate ${subtext}`}>{row.meta}</span>
-                          </div>
-                          <div className={`w-full rounded-full h-2 overflow-hidden ${dark ? 'bg-slate-800/90' : 'bg-slate-200/90'}`}>
-                            <motion.div
-                              initial={{ width: 0 }}
-                              whileInView={{ width: `${row.pct}%` }}
-                              viewport={{ once: true }}
-                              transition={{ duration: 0.9, delay: row.delay, ease: [0.22, 1, 0.36, 1] }}
-                              className={`${row.bar} h-full rounded-full`}
-                            />
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Live Recent Submissions Sub-Panel */}
-                  <div
-                    className={`p-3.5 rounded-2xl border mb-4 ${dark
-                      ? 'bg-[#0D1117]/90 border-white/10'
-                      : 'bg-slate-50/90 border-slate-200/90'
-                      }`}
-                  >
-                    <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                      <span className={`text-[11px] font-bold uppercase tracking-wider ${heading}`}>
-                        Recent Submissions
-                      </span>
-                      <span className={`text-[11px] font-mono font-semibold ${dark ? 'text-cyan-400' : 'text-sky-600'}`}>
-                        {activeLeetcode.activeDays} {activeLeetcode.activeDays === 1 ? 'active day' : 'active days'}
-                      </span>
-                    </div>
-
-                    {activeLeetcode.recentSubmissions.length > 0 ? (
-                      <div className="space-y-1.5">
-                        {activeLeetcode.recentSubmissions.map((sub, idx) => (
-                          <a
-                            key={`${sub.titleSlug}-${idx}`}
-                            href={`https://leetcode.com/problems/${sub.titleSlug}/`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className={`flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg border text-xs transition-colors ${dark
-                              ? 'bg-white/[0.03] border-white/10 text-slate-200 hover:border-amber-400/40'
-                              : 'bg-white border-slate-200/90 text-slate-700 hover:border-amber-300'
-                              }`}
-                          >
-                            <span className="font-medium truncate min-w-0">{sub.title}</span>
-                            <span className="flex items-center gap-1.5 shrink-0">
-                              {sub.lang && (
-                                <span className={`hidden sm:inline font-mono text-[10px] px-1.5 py-0.5 rounded ${dark ? 'bg-white/10 text-slate-300' : 'bg-slate-100 text-slate-600'}`}>
-                                  {sub.lang}
-                                </span>
-                              )}
-                              <span
-                                className={`font-mono text-[10px] font-bold px-1.5 py-0.5 rounded ${sub.statusDisplay === 'Accepted'
-                                  ? dark ? 'bg-emerald-500/15 text-emerald-300' : 'bg-emerald-50 text-emerald-700'
-                                  : dark ? 'bg-amber-500/15 text-amber-300' : 'bg-amber-50 text-amber-700'
-                                  }`}
-                              >
-                                {sub.statusDisplay}
+                        {[
+                          {
+                            label: 'Easy',
+                            count: activeLeetcode.easy,
+                            meta: activeLeetcode.easyMeta,
+                            pct: activeLeetcode.easyPct,
+                            dot: 'bg-emerald-500',
+                            text: dark ? 'text-emerald-400' : 'text-emerald-600',
+                            bar: 'bg-emerald-500',
+                            delay: 0.15,
+                          },
+                          {
+                            label: 'Medium',
+                            count: activeLeetcode.medium,
+                            meta: activeLeetcode.mediumMeta,
+                            pct: activeLeetcode.mediumPct,
+                            dot: 'bg-amber-500',
+                            text: dark ? 'text-amber-400' : 'text-amber-600',
+                            bar: 'bg-amber-500',
+                            delay: 0.25,
+                          },
+                          {
+                            label: 'Hard',
+                            count: activeLeetcode.hard,
+                            meta: activeLeetcode.hardMeta,
+                            pct: activeLeetcode.hardPct,
+                            dot: 'bg-rose-500',
+                            text: dark ? 'text-rose-400' : 'text-rose-600',
+                            bar: 'bg-rose-500',
+                            delay: 0.35,
+                          },
+                        ].map((row) => (
+                          <div key={row.label} className="space-y-1">
+                            <div className="flex items-center justify-between gap-2 text-[10.5px] sm:text-xs font-mono leading-none">
+                              <span className={`inline-flex items-center gap-1.5 font-bold whitespace-nowrap ${row.text}`}>
+                                <span className={`h-1.5 w-1.5 rounded-full shrink-0 ${row.dot}`} aria-hidden="true" />
+                                {row.label}
+                                <span className={`tabular-nums ${heading}`}>{row.count}</span>
                               </span>
-                            </span>
-                          </a>
+                              <span className={`tabular-nums truncate ${subtext}`}>{row.meta}</span>
+                            </div>
+                            <div className={`w-full rounded-full h-2 overflow-hidden ${dark ? 'bg-slate-800/90' : 'bg-slate-200/90'}`}>
+                              <motion.div
+                                initial={{ width: 0 }}
+                                whileInView={{ width: `${row.pct}%` }}
+                                viewport={{ once: true }}
+                                transition={{ duration: 0.9, delay: row.delay, ease: [0.22, 1, 0.36, 1] }}
+                                className={`${row.bar} h-full rounded-full`}
+                              />
+                            </div>
+                          </div>
                         ))}
                       </div>
-                    ) : (
-                      <p className={`text-xs ${subtext}`}>No recent submissions reported by LeetCode yet.</p>
-                    )}
-                  </div>
-                </>
-              )}
-
-              {leetcodeStatus === 'loading' && (
-                <div className="space-y-4 mb-5 animate-pulse" aria-label="Loading live LeetCode stats">
-                  <div className="flex items-center justify-between gap-2">
-                    <div className={`h-4 w-36 rounded ${dark ? 'bg-white/10' : 'bg-slate-200'}`} />
-                    <div className={`h-5 w-24 rounded-full ${dark ? 'bg-white/10' : 'bg-slate-200'}`} />
-                  </div>
-                  <div className="flex flex-col sm:flex-row items-center gap-5">
-                    <div className={`h-[112px] w-[112px] rounded-full shrink-0 ${dark ? 'bg-white/10' : 'bg-slate-200'}`} />
-                    <div className="w-full space-y-3">
-                      <div className={`h-3 w-full rounded-full ${dark ? 'bg-white/10' : 'bg-slate-200'}`} />
-                      <div className={`h-3 w-full rounded-full ${dark ? 'bg-white/10' : 'bg-slate-200'}`} />
-                      <div className={`h-3 w-full rounded-full ${dark ? 'bg-white/10' : 'bg-slate-200'}`} />
-                    </div>
-                  </div>
-                  <div className={`h-24 w-full rounded-2xl ${dark ? 'bg-white/5' : 'bg-slate-100'}`} />
-                </div>
-              )}
-
-              {leetcodeStatus === 'error' && (
-                <div
-                  className={`mb-5 rounded-2xl border p-5 text-center ${dark
-                    ? 'border-white/10 bg-[#0D1117]/90 text-slate-300'
-                    : 'border-slate-200 bg-slate-50 text-slate-600'
-                    }`}
-                >
-                  <p className="text-sm font-semibold">Live LeetCode stats are currently unavailable.</p>
-                  <p className={`mt-1 text-xs ${subtext}`}>
-                    Unable to reach the LeetCode API right now. View live stats directly on your profile.
-                  </p>
-                  <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setLeetcodeRetry((n) => n + 1)}
-                      className={`px-3.5 py-1.5 rounded-full text-xs font-bold border transition-colors cursor-pointer ${dark
-                        ? 'border-cyan-500/40 bg-cyan-500/15 text-cyan-300 hover:bg-cyan-500/25'
-                        : 'border-sky-300 bg-sky-50 text-sky-700 hover:bg-sky-100'
-                        }`}
-                    >
-                      Retry
-                    </button>
-                    <a
-                      href={LEETCODE_PROFILE_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold border transition-colors ${dark
-                        ? 'border-[#FFA116]/40 bg-[#282828] text-white hover:bg-[#333333]'
-                        : 'border-[#FFA116]/50 bg-white text-[#1A1A1A] hover:bg-amber-50/70'
-                        }`}
-                    >
-                      <LeetCodeBrandIcon dark={dark} className="h-3.5 w-3.5 shrink-0" />
-                      <span>Open LeetCode</span>
-                      <FaExternalLinkAlt className="text-[10px] text-[#FFA116]" aria-hidden="true" />
-                    </a>
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {/* Quick Stat Badges - Live API values only */}
-            <div className={`pt-4 border-t grid grid-cols-3 gap-2 sm:gap-3 text-center text-xs mt-auto ${dark ? 'border-slate-500/20' : 'border-slate-200'}`}>
-              <div className={`p-2 sm:p-2.5 rounded-xl border min-w-0 ${dark ? 'bg-slate-500/10 border-slate-500/20' : 'bg-slate-100/80 border-slate-200/90'}`}>
-                <span className={`block text-[10px] truncate ${subtext}`}>Global Rank</span>
-                <span className={`block font-mono font-bold text-[11px] sm:text-xs truncate ${dark ? 'text-cyan-400' : 'text-sky-600'}`}>
-                  {leetcodeStatus === 'loaded' && activeLeetcode ? activeLeetcode.rank : '—'}
-                </span>
-              </div>
-              <div className={`p-2 sm:p-2.5 rounded-xl border min-w-0 ${dark ? 'bg-slate-500/10 border-slate-500/20' : 'bg-slate-100/80 border-slate-200/90'}`}>
-                <span className={`block text-[10px] truncate ${subtext}`}>Contribution</span>
-                <span className={`block font-mono font-bold text-[11px] sm:text-xs truncate ${dark ? 'text-emerald-400' : 'text-emerald-600'}`}>
-                  {leetcodeStatus === 'loaded' && activeLeetcode ? activeLeetcode.contributionPoints : '—'}
-                </span>
-              </div>
-              <div className={`p-2 sm:p-2.5 rounded-xl border min-w-0 ${dark ? 'bg-slate-500/10 border-slate-500/20' : 'bg-slate-100/80 border-slate-200/90'}`}>
-                <span className={`block text-[10px] truncate ${subtext}`}>Acceptance</span>
-                <span className={`block font-mono font-bold text-[11px] sm:text-xs truncate ${dark ? 'text-amber-400' : 'text-amber-600'}`}>
-                  {leetcodeStatus === 'loaded' && activeLeetcode ? activeLeetcode.acceptanceRate : '—'}
-                </span>
-              </div>
-            </div>
-          </div>
-
-          {/* GITHUB ACTIVITY CARD */}
-          <div
-            className="w-full bento-card rounded-3xl p-5 sm:p-6 md:p-7 flex flex-col justify-between h-full"
-          >
-            <div>
-              <div className="mb-4 flex flex-nowrap items-center justify-between gap-2">
-                <h3 className={`flex items-center gap-2 font-inter tracking-tight text-sm sm:text-base font-bold md:text-lg min-w-0 truncate ${heading}`}>
-                  <span
-                    className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border shadow-2xs ${dark
-                      ? 'border-white/20 bg-white text-[#181717]'
-                      : 'border-[#24292F] bg-[#24292F] text-white'
-                      }`}
-                  >
-                    <FaGithub className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  </span>
-                  <span className="truncate">GitHub Activity</span>
-                </h3>
-                <a
-                  href={activeGithub.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Open GitHub Profile"
-                  className={`shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold px-2.5 py-1 rounded-full border transition-colors ${
-                    dark
-                      ? 'bg-[#24292F] text-white border-white/20 hover:bg-[#32383F]'
-                      : 'bg-white text-[#24292F] border-[#D0D7DE] shadow-2xs hover:bg-[#F6F8FA]'
-                  }`}
-                >
-                  <FaGithub className={`text-sm shrink-0 ${dark ? 'text-white' : 'text-[#181717]'}`} aria-hidden="true" />
-                  <span className="sm:hidden">GitHub</span>
-                  <span className="hidden sm:inline">@{activeGithub.username || 'ErAbhishekNamdev'}</span>
-                  <FaExternalLinkAlt className={`text-[10px] shrink-0 ${dark ? 'text-slate-300' : 'text-[#57606A]'}`} aria-hidden="true" />
-                </a>
-              </div>
-
-              <div className="mb-5 space-y-2.5">
-                <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                  <span className={`font-semibold ${heading}`}>
-                    {activeGithub.totalCount}{' '}
-                    <span className={`font-normal ${subtext}`}>{activeGithub.subtitle}</span>
-                  </span>
-                </div>
-
-                <div
-                  className={`overflow-x-auto rounded-2xl border p-3 ${dark ? 'border-white/10 bg-[#0D1117]/90' : 'border-slate-200/90 bg-slate-50/90'
-                    }`}
-                >
-                  <div className="min-w-[390px] sm:min-w-0">
-                    <div className={`mb-1.5 grid grid-cols-12 font-mono text-[9px] sm:text-[10px] ${subtext}`}>
-                      {(activeGithub.months || ['Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov']).map((m, idx) => (
-                        <span key={`${m}-${idx}`}>{m}</span>
-                      ))}
                     </div>
 
+                    {/* Live Recent Submissions Sub-Panel */}
                     <div
-                      className="grid grid-flow-col grid-rows-7 gap-[2px] sm:gap-[2.5px]"
-                      style={{ gridTemplateColumns: 'repeat(44, minmax(0, 1fr))' }}
-                    >
-                      {Array.from({ length: 308 }).map((_, idx) => {
-                        const liveDay = activeGithub.days?.[idx];
-                        const col = Math.floor(idx / 7);
-                        const row = idx % 7;
-                        const intensity = activeGithub.weekIntensity[col] ?? 0;
-                        const seed = (col * 17 + row * 31 + 9) % 10;
-                        let level = 0;
-
-                        if (liveDay) {
-                          level = Math.min(4, Math.max(0, liveDay.level ?? 0));
-                        } else if (intensity === 4) {
-                          level = seed === 0 ? 1 : seed < 3 ? 2 : seed < 7 ? 3 : 4;
-                        } else if (intensity === 3) {
-                          level = seed < 2 ? 1 : seed < 5 ? 2 : seed < 8 ? 3 : 4;
-                        } else if (intensity === 2) {
-                          level = seed < 3 ? 0 : seed < 6 ? 1 : seed < 9 ? 2 : 3;
-                        } else if (intensity === 1) {
-                          level = seed < 6 ? 0 : seed < 9 ? 1 : 2;
-                        }
-
-                        const cellColors = dark
-                          ? ['bg-[#161B22]', 'bg-[#0E4429]', 'bg-[#006D32]', 'bg-[#26A641]', 'bg-[#39D353]']
-                          : ['bg-[#EBEDF0]', 'bg-[#9BE9A8]', 'bg-[#40C463]', 'bg-[#30A14E]', 'bg-[#216E39]'];
-
-                        const tooltip = liveDay
-                          ? `${liveDay.date}: ${liveDay.count} ${liveDay.count === 1 ? 'contribution' : 'contributions'}`
-                          : level === 0
-                            ? 'No contributions'
-                            : `${level * 3 + (seed % 4)} contributions`;
-
-                        return (
-                          <div
-                            key={idx}
-                            className={`aspect-square w-full cursor-pointer rounded-[2px] transition-transform duration-150 hover:scale-125 ${cellColors[level]}`}
-                            title={tooltip}
-                          />
-                        );
-                      })}
-                    </div>
-
-                    <div className="mt-2 flex items-center justify-between text-[10px]">
-                      <span className={`font-medium ${subtext}`}>{activeGithub.badgeLabel}</span>
-                      <div className={`flex items-center gap-1 font-medium ${subtext}`}>
-                        <span>Less</span>
-                        {[0, 1, 2, 3, 4].map((lvl) => {
-                          const legendColors = dark
-                            ? ['bg-[#161B22]', 'bg-[#0E4429]', 'bg-[#006D32]', 'bg-[#26A641]', 'bg-[#39D353]']
-                            : ['bg-[#EBEDF0]', 'bg-[#9BE9A8]', 'bg-[#40C463]', 'bg-[#30A14E]', 'bg-[#216E39]'];
-                          return <span key={lvl} className={`h-2.5 w-2.5 rounded-[2px] ${legendColors[lvl]}`} />;
-                        })}
-                        <span>More</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="mb-4 space-y-2 text-xs">
-                <div className="flex flex-wrap items-center justify-between gap-1 font-mono text-[11px]">
-                  <span className={subtext}>{activeGithub.stackLabel}</span>
-                  <span className={`max-w-full truncate font-semibold ${dark ? 'text-cyan-400' : 'text-sky-600'}`}>
-                    {activeGithub.stackSummary}
-                  </span>
-                </div>
-                <div className={`flex h-2 gap-0.5 overflow-hidden rounded-full ${dark ? 'bg-slate-800/80' : 'bg-slate-200/80'}`}>
-                  {activeGithub.segments.map((seg, idx) => (
-                    <div
-                      key={seg.label}
-                      style={{ width: `${seg.pct}%` }}
-                      className={`${seg.color} h-full transition-all duration-500 ${idx === 0 ? 'rounded-l-full' : ''} ${idx === activeGithub.segments.length - 1 ? 'rounded-r-full' : ''}`}
-                      title={`${seg.label} (${seg.pct}%)`}
-                    />
-                  ))}
-                </div>
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[10px]">
-                  {activeGithub.segments.map((seg) => (
-                    <span key={seg.label} className={`inline-flex items-center gap-1.5 ${subtext}`}>
-                      <span className={`h-2 w-2 rounded-full ${seg.color}`} />
-                      {seg.label} {seg.pct}%
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* Quick Stat Badges - Aligned & Matched with LeetCode Card */}
-            <div className={`pt-4 border-t grid grid-cols-3 gap-2.5 sm:gap-3 text-center text-xs mt-auto ${dark ? 'border-slate-500/20' : 'border-slate-200'}`}>
-              {activeGithub.stats.map((st) => {
-                const valueColor =
-                  st.tone === 'emerald'
-                    ? dark ? 'text-emerald-400' : 'text-emerald-600'
-                    : st.tone === 'purple'
-                      ? dark ? 'text-purple-400' : 'text-violet-600'
-                      : dark ? 'text-cyan-400' : 'text-sky-600';
-                return (
-                  <div
-                    key={st.label}
-                    className={`p-2 sm:p-2.5 rounded-xl border ${dark ? 'bg-slate-500/10 border-slate-500/20' : 'bg-slate-100/80 border-slate-200/90'}`}
-                  >
-                    <span className={`block text-[10px] ${subtext}`}>{st.label}</span>
-                    <span className={`font-mono font-bold ${valueColor}`}>{st.value}</span>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-        </div>
-
-          {/* 4. CORE COMPETENCIES & TECHNICAL SKILLS FILTER (HIDDEN ON MOBILE SCREEN DEVICES) */}
-          <div
-            ref={skillsSectionRef}
-            className={`hidden sm:block w-full rounded-2xl p-5 md:p-6 border transition-colors duration-300 ${
-              dark
-                ? 'bg-gradient-to-br from-[#0F172A]/95 via-[#111C35]/95 to-[#0B1120] border-white/[0.12] shadow-[0_14px_40px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.06)]'
-                : 'bg-white border-slate-200/90 shadow-sm'
-            }`}
-          >
-            <div className={`flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b ${dark ? 'border-white/[0.08]' : 'border-slate-200/80'}`}>
-              <div>
-                <h3 className={`text-base md:text-lg font-bold font-inter tracking-tight ${heading}`}>
-                  Core Competencies &amp; Technical Skills
-                </h3>
-                <p className={`text-xs mt-0.5 ${subtext}`}>
-                  Technical toolkit filtered by specialization
-                </p>
-              </div>
-
-              {/* Clean Segmented Filter Pills */}
-              <LayoutGroup id="about-skills-filter-group">
-                <div
-                  className={`flex flex-wrap items-center gap-1 p-1 rounded-xl shrink-0 max-w-full border ${
-                    dark
-                      ? 'bg-[#090E1B]/90 border-white/10'
-                      : 'bg-slate-100 border-slate-200/80'
-                  }`}
-                >
-                  {skillCategories.map(cat => {
-                    const isActive = selectedSkillCategory === cat;
-                    return (
-                      <button
-                        key={cat}
-                        type="button"
-                        onClick={() => setSelectedSkillCategory(cat)}
-                        className={`relative px-2.5 sm:px-3 py-1.5 rounded-lg text-[10px] sm:text-xs font-medium whitespace-nowrap transition-colors duration-200 ${
-                          isActive
-                            ? dark
-                              ? 'text-slate-950 font-bold'
-                              : 'text-white font-semibold'
-                            : dark
-                              ? 'text-slate-400 hover:text-white'
-                              : 'text-slate-600 hover:text-slate-900'
+                      className={`p-3.5 rounded-2xl border mb-4 ${dark
+                        ? 'bg-[#0D1117]/90 border-white/10'
+                        : 'bg-slate-50/90 border-slate-200/90'
                         }`}
-                      >
-                        {isActive && (
-                          <motion.span
-                            layoutId="aboutSkillFilterPill"
-                            transition={{ type: 'spring', stiffness: 450, damping: 34 }}
-                            className={`absolute inset-0 rounded-lg ${
-                              dark
-                                ? 'bg-gradient-to-r from-[#00D4FF] to-[#3B82F6] shadow-[0_0_14px_rgba(0,212,255,0.35)]'
-                                : 'bg-gradient-to-r from-sky-600 to-indigo-600 shadow-sm'
-                            }`}
-                          />
-                        )}
-                        <span className="relative z-10">{cat}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </LayoutGroup>
-            </div>
-
-            {/* Clean Minimal Skill Grid */}
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={selectedSkillCategory}
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -4 }}
-                transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
-                className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3"
-              >
-                {filteredSkills.map((s, idx) => {
-                  const catStyle = SKILL_CATEGORY_STYLES[s.category] || SKILL_CATEGORY_STYLES['Frontend & UI'];
-                  return (
-                    <motion.div
-                      key={s.name}
-                      initial={{ opacity: 0, y: 8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.25, delay: idx * 0.025 }}
-                      className={`group p-3.5 rounded-xl border flex flex-col justify-between gap-3 transition-all duration-200 ${
-                        dark
-                          ? 'bg-[#141E36]/85 border-white/[0.1] hover:bg-[#182440] hover:border-cyan-400/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]'
-                          : 'bg-slate-50/75 border-slate-200/85 hover:bg-white hover:border-sky-300 hover:shadow-sm'
-                      }`}
                     >
-                      <div className="flex items-center justify-between gap-2.5">
-                        <div className="flex items-center gap-2.5 min-w-0">
-                          <div
-                            className={`text-base sm:text-lg w-8 h-8 rounded-lg border flex items-center justify-center shrink-0 ${
-                              dark
-                                ? 'bg-[#0C1324] border-white/10'
-                                : 'bg-white border-slate-200/90 shadow-sm'
-                            }`}
-                          >
-                            {s.icon}
-                          </div>
-                          <h4 className={`text-xs xl:text-[13px] font-semibold leading-snug truncate ${heading}`}>
-                            {s.name}
-                          </h4>
-                        </div>
-                        <span
-                          className={`text-[11px] font-mono font-bold shrink-0 tabular-nums ${
-                            dark ? 'text-cyan-300' : 'text-sky-700'
-                          }`}
-                        >
-                          {s.level}
+                      <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                        <span className={`text-[11px] font-bold uppercase tracking-wider ${heading}`}>
+                          Recent Submissions
+                        </span>
+                        <span className={`text-[11px] font-mono font-semibold ${dark ? 'text-cyan-400' : 'text-sky-600'}`}>
+                          {activeLeetcode.activeDays} {activeLeetcode.activeDays === 1 ? 'active day' : 'active days'}
                         </span>
                       </div>
 
-                      {/* Vibrant Gradient Progress Bar */}
-                      <div className={`w-full h-1.5 rounded-full overflow-hidden ${dark ? 'bg-slate-800/90' : 'bg-slate-200/80'}`}>
-                        <motion.div
-                          initial={{ width: 0 }}
-                          animate={{ width: skillsInView ? s.level : 0 }}
-                          transition={{ duration: 0.7, delay: 0.05 + idx * 0.03, ease: [0.22, 1, 0.36, 1] }}
-                          className={`h-full rounded-full bg-gradient-to-r ${dark ? `${catStyle.barDark} shadow-[0_0_8px_rgba(56,189,248,0.4)]` : catStyle.barLight}`}
-                        />
+                      {activeLeetcode.recentSubmissions.length > 0 ? (
+                        <div className="space-y-1.5">
+                          {activeLeetcode.recentSubmissions.map((sub, idx) => (
+                            <a
+                              key={`${sub.titleSlug}-${idx}`}
+                              href={`https://leetcode.com/problems/${sub.titleSlug}/`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className={`flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg border text-xs transition-colors ${dark
+                                ? 'bg-white/[0.03] border-white/10 text-slate-200 hover:border-amber-400/40'
+                                : 'bg-white border-slate-200/90 text-slate-700 hover:border-amber-300'
+                                }`}
+                            >
+                              <span className="font-medium truncate min-w-0">{sub.title}</span>
+                              <span className="flex items-center gap-1.5 shrink-0">
+                                {sub.lang && (
+                                  <span className={`hidden sm:inline font-mono text-[10px] px-1.5 py-0.5 rounded ${dark ? 'bg-white/10 text-slate-300' : 'bg-slate-100 text-slate-600'}`}>
+                                    {sub.lang}
+                                  </span>
+                                )}
+                                <span
+                                  className={`font-mono text-[10px] font-bold px-1.5 py-0.5 rounded ${sub.statusDisplay === 'Accepted'
+                                    ? dark ? 'bg-emerald-500/15 text-emerald-300' : 'bg-emerald-50 text-emerald-700'
+                                    : dark ? 'bg-amber-500/15 text-amber-300' : 'bg-amber-50 text-amber-700'
+                                    }`}
+                                >
+                                  {sub.statusDisplay}
+                                </span>
+                              </span>
+                            </a>
+                          ))}
+                        </div>
+                      ) : (
+                        <p className={`text-xs ${subtext}`}>No recent submissions reported by LeetCode yet.</p>
+                      )}
+                    </div>
+                  </>
+                )}
+
+                {leetcodeStatus === 'loading' && (
+                  <div className="space-y-4 mb-5 animate-pulse" aria-label="Loading live LeetCode stats">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className={`h-4 w-36 rounded ${dark ? 'bg-white/10' : 'bg-slate-200'}`} />
+                      <div className={`h-5 w-24 rounded-full ${dark ? 'bg-white/10' : 'bg-slate-200'}`} />
+                    </div>
+                    <div className="flex flex-col sm:flex-row items-center gap-5">
+                      <div className={`h-[112px] w-[112px] rounded-full shrink-0 ${dark ? 'bg-white/10' : 'bg-slate-200'}`} />
+                      <div className="w-full space-y-3">
+                        <div className={`h-3 w-full rounded-full ${dark ? 'bg-white/10' : 'bg-slate-200'}`} />
+                        <div className={`h-3 w-full rounded-full ${dark ? 'bg-white/10' : 'bg-slate-200'}`} />
+                        <div className={`h-3 w-full rounded-full ${dark ? 'bg-white/10' : 'bg-slate-200'}`} />
                       </div>
-                    </motion.div>
+                    </div>
+                    <div className={`h-24 w-full rounded-2xl ${dark ? 'bg-white/5' : 'bg-slate-100'}`} />
+                  </div>
+                )}
+
+                {leetcodeStatus === 'error' && (
+                  <div
+                    className={`mb-5 rounded-2xl border p-5 text-center ${dark
+                      ? 'border-white/10 bg-[#0D1117]/90 text-slate-300'
+                      : 'border-slate-200 bg-slate-50 text-slate-600'
+                      }`}
+                  >
+                    <p className="text-sm font-semibold">Live LeetCode stats are currently unavailable.</p>
+                    <p className={`mt-1 text-xs ${subtext}`}>
+                      Unable to reach the LeetCode API right now. View live stats directly on your profile.
+                    </p>
+                    <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setLeetcodeRetry((n) => n + 1)}
+                        className={`px-3.5 py-1.5 rounded-full text-xs font-bold border transition-colors cursor-pointer ${dark
+                          ? 'border-cyan-500/40 bg-cyan-500/15 text-cyan-300 hover:bg-cyan-500/25'
+                          : 'border-sky-300 bg-sky-50 text-sky-700 hover:bg-sky-100'
+                          }`}
+                      >
+                        Retry
+                      </button>
+                      <a
+                        href={LEETCODE_PROFILE_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold border transition-colors ${dark
+                          ? 'border-[#FFA116]/40 bg-[#282828] text-white hover:bg-[#333333]'
+                          : 'border-[#FFA116]/50 bg-white text-[#1A1A1A] hover:bg-amber-50/70'
+                          }`}
+                      >
+                        <LeetCodeBrandIcon dark={dark} className="h-3.5 w-3.5 shrink-0" />
+                        <span>Open LeetCode</span>
+                        <FaExternalLinkAlt className="text-[10px] text-[#FFA116]" aria-hidden="true" />
+                      </a>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Quick Stat Badges - Live API values only */}
+              <div className={`pt-4 border-t grid grid-cols-3 gap-2 sm:gap-3 text-center text-xs mt-auto ${dark ? 'border-slate-500/20' : 'border-slate-200'}`}>
+                <div className={`p-2 sm:p-2.5 rounded-xl border min-w-0 ${dark ? 'bg-slate-500/10 border-slate-500/20' : 'bg-slate-100/80 border-slate-200/90'}`}>
+                  <span className={`block text-[10px] truncate ${subtext}`}>Global Rank</span>
+                  <span className={`block font-mono font-bold text-[11px] sm:text-xs truncate ${dark ? 'text-cyan-400' : 'text-sky-600'}`}>
+                    {leetcodeStatus === 'loaded' && activeLeetcode ? activeLeetcode.rank : '—'}
+                  </span>
+                </div>
+                <div className={`p-2 sm:p-2.5 rounded-xl border min-w-0 ${dark ? 'bg-slate-500/10 border-slate-500/20' : 'bg-slate-100/80 border-slate-200/90'}`}>
+                  <span className={`block text-[10px] truncate ${subtext}`}>Contribution</span>
+                  <span className={`block font-mono font-bold text-[11px] sm:text-xs truncate ${dark ? 'text-emerald-400' : 'text-emerald-600'}`}>
+                    {leetcodeStatus === 'loaded' && activeLeetcode ? activeLeetcode.contributionPoints : '—'}
+                  </span>
+                </div>
+                <div className={`p-2 sm:p-2.5 rounded-xl border min-w-0 ${dark ? 'bg-slate-500/10 border-slate-500/20' : 'bg-slate-100/80 border-slate-200/90'}`}>
+                  <span className={`block text-[10px] truncate ${subtext}`}>Acceptance</span>
+                  <span className={`block font-mono font-bold text-[11px] sm:text-xs truncate ${dark ? 'text-amber-400' : 'text-amber-600'}`}>
+                    {leetcodeStatus === 'loaded' && activeLeetcode ? activeLeetcode.acceptanceRate : '—'}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* GITHUB ACTIVITY CARD */}
+            <div
+              className="w-full bento-card rounded-3xl p-5 sm:p-6 md:p-7 flex flex-col justify-between h-full"
+            >
+              <div>
+                <div className="mb-4 flex flex-nowrap items-center justify-between gap-2">
+                  <h3 className={`flex items-center gap-2 font-inter tracking-tight text-sm sm:text-base font-bold md:text-lg min-w-0 truncate ${heading}`}>
+                    <span
+                      className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border shadow-2xs ${dark
+                        ? 'border-white/20 bg-white text-[#181717]'
+                        : 'border-[#24292F] bg-[#24292F] text-white'
+                        }`}
+                    >
+                      <FaGithub className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    </span>
+                    <span className="truncate">GitHub Activity</span>
+                  </h3>
+                  <a
+                    href={activeGithub.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Open GitHub Profile"
+                    className={`shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold px-2.5 py-1 rounded-full border transition-colors ${dark
+                      ? 'bg-[#24292F] text-white border-white/20 hover:bg-[#32383F]'
+                      : 'bg-white text-[#24292F] border-[#D0D7DE] shadow-2xs hover:bg-[#F6F8FA]'
+                      }`}
+                  >
+                    <FaGithub className={`text-sm shrink-0 ${dark ? 'text-white' : 'text-[#181717]'}`} aria-hidden="true" />
+                    <span className="sm:hidden">GitHub</span>
+                    <span className="hidden sm:inline">@{activeGithub.username || 'ErAbhishekNamdev'}</span>
+                    <FaExternalLinkAlt className={`text-[10px] shrink-0 ${dark ? 'text-slate-300' : 'text-[#57606A]'}`} aria-hidden="true" />
+                  </a>
+                </div>
+
+                <div className="mb-5 space-y-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span className={`font-semibold ${heading}`}>
+                      {activeGithub.totalCount}{' '}
+                      <span className={`font-normal ${subtext}`}>{activeGithub.subtitle}</span>
+                    </span>
+                  </div>
+
+                  <div
+                    className={`overflow-x-auto rounded-2xl border p-3 ${dark ? 'border-white/10 bg-[#0D1117]/90' : 'border-slate-200/90 bg-slate-50/90'
+                      }`}
+                  >
+                    <div className="min-w-[390px] sm:min-w-0">
+                      <div className={`mb-1.5 grid grid-cols-12 font-mono text-[9px] sm:text-[10px] ${subtext}`}>
+                        {(activeGithub.months || ['Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov']).map((m, idx) => (
+                          <span key={`${m}-${idx}`}>{m}</span>
+                        ))}
+                      </div>
+
+                      <div
+                        className="grid grid-flow-col grid-rows-7 gap-[2px] sm:gap-[2.5px]"
+                        style={{ gridTemplateColumns: 'repeat(44, minmax(0, 1fr))' }}
+                      >
+                        {Array.from({ length: 308 }).map((_, idx) => {
+                          const liveDay = activeGithub.days?.[idx];
+                          const col = Math.floor(idx / 7);
+                          const row = idx % 7;
+                          const intensity = activeGithub.weekIntensity[col] ?? 0;
+                          const seed = (col * 17 + row * 31 + 9) % 10;
+                          let level = 0;
+
+                          if (liveDay) {
+                            level = Math.min(4, Math.max(0, liveDay.level ?? 0));
+                          } else if (intensity === 4) {
+                            level = seed === 0 ? 1 : seed < 3 ? 2 : seed < 7 ? 3 : 4;
+                          } else if (intensity === 3) {
+                            level = seed < 2 ? 1 : seed < 5 ? 2 : seed < 8 ? 3 : 4;
+                          } else if (intensity === 2) {
+                            level = seed < 3 ? 0 : seed < 6 ? 1 : seed < 9 ? 2 : 3;
+                          } else if (intensity === 1) {
+                            level = seed < 6 ? 0 : seed < 9 ? 1 : 2;
+                          }
+
+                          const cellColors = dark
+                            ? ['bg-[#161B22]', 'bg-[#0E4429]', 'bg-[#006D32]', 'bg-[#26A641]', 'bg-[#39D353]']
+                            : ['bg-[#EBEDF0]', 'bg-[#9BE9A8]', 'bg-[#40C463]', 'bg-[#30A14E]', 'bg-[#216E39]'];
+
+                          const tooltip = liveDay
+                            ? `${liveDay.date}: ${liveDay.count} ${liveDay.count === 1 ? 'contribution' : 'contributions'}`
+                            : level === 0
+                              ? 'No contributions'
+                              : `${level * 3 + (seed % 4)} contributions`;
+
+                          return (
+                            <div
+                              key={idx}
+                              className={`aspect-square w-full cursor-pointer rounded-[2px] transition-transform duration-150 hover:scale-125 ${cellColors[level]}`}
+                              title={tooltip}
+                            />
+                          );
+                        })}
+                      </div>
+
+                      <div className="mt-2 flex items-center justify-between text-[10px]">
+                        <span className={`font-medium ${subtext}`}>{activeGithub.badgeLabel}</span>
+                        <div className={`flex items-center gap-1 font-medium ${subtext}`}>
+                          <span>Less</span>
+                          {[0, 1, 2, 3, 4].map((lvl) => {
+                            const legendColors = dark
+                              ? ['bg-[#161B22]', 'bg-[#0E4429]', 'bg-[#006D32]', 'bg-[#26A641]', 'bg-[#39D353]']
+                              : ['bg-[#EBEDF0]', 'bg-[#9BE9A8]', 'bg-[#40C463]', 'bg-[#30A14E]', 'bg-[#216E39]'];
+                            return <span key={lvl} className={`h-2.5 w-2.5 rounded-[2px] ${legendColors[lvl]}`} />;
+                          })}
+                          <span>More</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="mb-4 space-y-2 text-xs">
+                  <div className="flex flex-wrap items-center justify-between gap-1 font-mono text-[11px]">
+                    <span className={subtext}>{activeGithub.stackLabel}</span>
+                    <span className={`max-w-full truncate font-semibold ${dark ? 'text-cyan-400' : 'text-sky-600'}`}>
+                      {activeGithub.stackSummary}
+                    </span>
+                  </div>
+                  <div className={`flex h-2 gap-0.5 overflow-hidden rounded-full ${dark ? 'bg-slate-800/80' : 'bg-slate-200/80'}`}>
+                    {activeGithub.segments.map((seg, idx) => (
+                      <div
+                        key={seg.label}
+                        style={{ width: `${seg.pct}%` }}
+                        className={`${seg.color} h-full transition-all duration-500 ${idx === 0 ? 'rounded-l-full' : ''} ${idx === activeGithub.segments.length - 1 ? 'rounded-r-full' : ''}`}
+                        title={`${seg.label} (${seg.pct}%)`}
+                      />
+                    ))}
+                  </div>
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[10px]">
+                    {activeGithub.segments.map((seg) => (
+                      <span key={seg.label} className={`inline-flex items-center gap-1.5 ${subtext}`}>
+                        <span className={`h-2 w-2 rounded-full ${seg.color}`} />
+                        {seg.label} {seg.pct}%
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Quick Stat Badges - Aligned & Matched with LeetCode Card */}
+              <div className={`pt-4 border-t grid grid-cols-3 gap-2.5 sm:gap-3 text-center text-xs mt-auto ${dark ? 'border-slate-500/20' : 'border-slate-200'}`}>
+                {activeGithub.stats.map((st) => {
+                  const valueColor =
+                    st.tone === 'emerald'
+                      ? dark ? 'text-emerald-400' : 'text-emerald-600'
+                      : st.tone === 'purple'
+                        ? dark ? 'text-purple-400' : 'text-violet-600'
+                        : dark ? 'text-cyan-400' : 'text-sky-600';
+                  return (
+                    <div
+                      key={st.label}
+                      className={`p-2 sm:p-2.5 rounded-xl border ${dark ? 'bg-slate-500/10 border-slate-500/20' : 'bg-slate-100/80 border-slate-200/90'}`}
+                    >
+                      <span className={`block text-[10px] ${subtext}`}>{st.label}</span>
+                      <span className={`font-mono font-bold ${valueColor}`}>{st.value}</span>
+                    </div>
                   );
                 })}
-              </motion.div>
-            </AnimatePresence>
+              </div>
+            </div>
           </div>
+        </div>
+
+        {/* 4. CORE COMPETENCIES & TECHNICAL SKILLS FILTER (HIDDEN ON MOBILE SCREEN DEVICES) */}
+        <div
+          ref={skillsSectionRef}
+          className={`hidden sm:block w-full rounded-2xl p-5 md:p-6 border transition-colors duration-300 ${dark
+            ? 'bg-gradient-to-br from-[#0F172A]/95 via-[#111C35]/95 to-[#0B1120] border-white/[0.12] shadow-[0_14px_40px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.06)]'
+            : 'bg-white border-slate-200/90 shadow-sm'
+            }`}
+        >
+          <div className={`flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b ${dark ? 'border-white/[0.08]' : 'border-slate-200/80'}`}>
+            <div>
+              <h3 className={`text-base md:text-lg font-bold font-inter tracking-tight ${heading}`}>
+                Core Competencies &amp; Technical Skills
+              </h3>
+              <p className={`text-xs mt-0.5 ${subtext}`}>
+                Technical toolkit filtered by specialization
+              </p>
+            </div>
+
+            {/* Clean Segmented Filter Pills */}
+            <LayoutGroup id="about-skills-filter-group">
+              <div
+                className={`flex flex-wrap items-center gap-1 p-1 rounded-xl shrink-0 max-w-full border ${dark
+                  ? 'bg-[#090E1B]/90 border-white/10'
+                  : 'bg-slate-100 border-slate-200/80'
+                  }`}
+              >
+                {skillCategories.map(cat => {
+                  const isActive = selectedSkillCategory === cat;
+                  return (
+                    <button
+                      key={cat}
+                      type="button"
+                      onClick={() => setSelectedSkillCategory(cat)}
+                      className={`relative px-2.5 sm:px-3 py-1.5 rounded-lg text-[10px] sm:text-xs font-medium whitespace-nowrap transition-colors duration-200 ${isActive
+                        ? dark
+                          ? 'text-slate-950 font-bold'
+                          : 'text-white font-semibold'
+                        : dark
+                          ? 'text-slate-400 hover:text-white'
+                          : 'text-slate-600 hover:text-slate-900'
+                        }`}
+                    >
+                      {isActive && (
+                        <motion.span
+                          layoutId="aboutSkillFilterPill"
+                          transition={{ type: 'spring', stiffness: 450, damping: 34 }}
+                          className={`absolute inset-0 rounded-lg ${dark
+                            ? 'bg-gradient-to-r from-[#00D4FF] to-[#3B82F6] shadow-[0_0_14px_rgba(0,212,255,0.35)]'
+                            : 'bg-gradient-to-r from-sky-600 to-indigo-600 shadow-sm'
+                            }`}
+                        />
+                      )}
+                      <span className="relative z-10">{cat}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </LayoutGroup>
+          </div>
+
+          {/* Clean Minimal Skill Grid */}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={selectedSkillCategory}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+              className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3"
+            >
+              {filteredSkills.map((s, idx) => {
+                const catStyle = SKILL_CATEGORY_STYLES[s.category] || SKILL_CATEGORY_STYLES['Frontend & UI'];
+                return (
+                  <motion.div
+                    key={s.name}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.25, delay: idx * 0.025 }}
+                    className={`group p-3.5 rounded-xl border flex flex-col justify-between gap-3 transition-all duration-200 ${dark
+                      ? 'bg-[#141E36]/85 border-white/[0.1] hover:bg-[#182440] hover:border-cyan-400/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]'
+                      : 'bg-slate-50/75 border-slate-200/85 hover:bg-white hover:border-sky-300 hover:shadow-sm'
+                      }`}
+                  >
+                    <div className="flex items-center justify-between gap-2.5">
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <div
+                          className={`text-base sm:text-lg w-8 h-8 rounded-lg border flex items-center justify-center shrink-0 ${dark
+                            ? 'bg-[#0C1324] border-white/10'
+                            : 'bg-white border-slate-200/90 shadow-sm'
+                            }`}
+                        >
+                          {s.icon}
+                        </div>
+                        <h4 className={`text-xs xl:text-[13px] font-semibold leading-snug truncate ${heading}`}>
+                          {s.name}
+                        </h4>
+                      </div>
+                      <span
+                        className={`text-[11px] font-mono font-bold shrink-0 tabular-nums ${dark ? 'text-cyan-300' : 'text-sky-700'
+                          }`}
+                      >
+                        {s.level}
+                      </span>
+                    </div>
+
+                    {/* Vibrant Gradient Progress Bar */}
+                    <div className={`w-full h-1.5 rounded-full overflow-hidden ${dark ? 'bg-slate-800/90' : 'bg-slate-200/80'}`}>
+                      <motion.div
+                        initial={{ width: 0 }}
+                        animate={{ width: skillsInView ? s.level : 0 }}
+                        transition={{ duration: 0.7, delay: 0.05 + idx * 0.03, ease: [0.22, 1, 0.36, 1] }}
+                        className={`h-full rounded-full bg-gradient-to-r ${dark ? `${catStyle.barDark} shadow-[0_0_8px_rgba(56,189,248,0.4)]` : catStyle.barLight}`}
+                      />
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </motion.div>
+          </AnimatePresence>
+        </div>
       </div>
     </section>
   );

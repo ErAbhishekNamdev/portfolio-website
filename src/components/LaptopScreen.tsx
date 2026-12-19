@@ -618,7 +618,7 @@ function CodeScene({ isMobile, active, dark }: { isMobile: boolean; active: bool
         <div className="flex-1 min-h-0 flex flex-row">
           <div
             ref={bodyRef}
-            className={`min-h-0 flex-1 overflow-hidden border-r font-mono leading-[1.5] md:leading-[1.68] px-2.5 md:px-3.5 py-2 text-[6.5px] md:text-[10.5px] max-md:overflow-y-auto max-md:[scrollbar-width:none] max-md:[&::-webkit-scrollbar]:hidden ${dark ? "border-white/[0.08] bg-[#090E1B]/85" : "border-slate-200 bg-white/85"
+            className={`min-h-0 flex-1 overflow-hidden border-r font-mono leading-[1.35] md:leading-[1.68] px-2 md:px-3.5 py-1.5 md:py-2 text-[5.8px] md:text-[10.5px] ${dark ? "border-white/[0.08] bg-[#090E1B]/85" : "border-slate-200 bg-white/85"
               }`}
           >
             <div className={`mb-0.5 md:mb-1 text-[5.5px] md:text-inherit ${dark ? "text-violet-400" : "text-purple-600"}`}>
@@ -1058,24 +1058,24 @@ function HireStepCard({
       >
         <div className="relative flex items-center justify-center">
           <div
-            className={`flex h-6 w-6 md:h-9 md:w-9 items-center justify-center rounded-full border ${dark
+            className={`flex h-5 w-5 md:h-7 md:w-7 items-center justify-center rounded-full border ${dark
               ? "border-sky-400/40 bg-sky-500/15 text-sky-300"
               : "border-sky-200 bg-sky-50 text-sky-600"
               }`}
           >
-            <StepIcon className="w-3 h-3 md:w-4 md:h-4" />
+            <StepIcon className="w-2.5 h-2.5 md:w-3.5 md:h-3.5" />
           </div>
           <span
-            className={`absolute -top-1 -right-1 flex h-3.5 w-3.5 md:h-4 md:w-4 items-center justify-center rounded-full text-[5.5px] md:text-[7.5px] font-bold ${dark ? "bg-sky-400 text-slate-950" : "bg-sky-600 text-white"
+            className={`absolute -top-1 -right-1 flex h-3 w-3 md:h-3.5 md:w-3.5 items-center justify-center rounded-full text-[5px] md:text-[6.5px] font-bold ${dark ? "bg-sky-400 text-slate-950" : "bg-sky-600 text-white"
               }`}
           >
             {step.step}
           </span>
         </div>
-        <span className={`text-[6px] md:text-[9.5px] font-bold leading-tight text-center ${dark ? "text-white" : "text-slate-900"}`}>
+        <span className={`text-[5.8px] md:text-[8.5px] font-bold leading-tight text-center ${dark ? "text-white" : "text-slate-900"}`}>
           {step.title}
         </span>
-        <span className={`hidden md:block text-[7px] text-center leading-tight ${dark ? "text-slate-300" : "text-slate-600"}`}>
+        <span className={`hidden xl:block text-[6.5px] text-center leading-tight truncate max-w-full ${dark ? "text-slate-300" : "text-slate-600"}`}>
           {step.desc}
         </span>
       </motion.div>
@@ -1116,26 +1116,26 @@ function HirePathCard({
         style={{ background: `linear-gradient(90deg, transparent, ${accent}, transparent)` }}
       />
       <div
-        className="w-6 h-6 md:w-8 md:h-8 rounded-lg flex items-center justify-center mb-1 border"
+        className="w-5 h-5 md:w-6 md:h-6 rounded-lg flex items-center justify-center mb-0.5 border"
         style={{
           color: accent,
           background: `${accent}18`,
           borderColor: `${accent}45`,
-          boxShadow: dark ? `0 0 12px ${accent}25` : undefined,
+          boxShadow: dark ? `0 0 10px ${accent}22` : undefined,
         }}
       >
-        <PathIcon className="w-3 h-3 md:w-4 md:h-4" />
+        <PathIcon className="w-2.5 h-2.5 md:w-3 md:h-3" />
       </div>
-      <span className={`text-[7.5px] md:text-[11px] font-bold leading-tight ${dark ? "text-white" : "text-slate-900"}`}>
+      <span className={`text-[7px] md:text-[9.5px] font-bold leading-tight ${dark ? "text-white" : "text-slate-900"}`}>
         {path.label}
       </span>
-      <span className="text-[5.5px] md:text-[8px] font-semibold mt-0.5" style={{ color: accent }}>
+      <span className="text-[5px] md:text-[7px] font-semibold mt-0.5 leading-tight" style={{ color: accent }}>
         {path.tagline}
       </span>
-      <div className="hidden md:flex flex-col gap-0.5 mt-1">
+      <div className="hidden md:flex flex-col gap-0 mt-0.5">
         {path.perks.map((perk) => (
-          <span key={perk} className={`text-[7px] flex items-center gap-1 justify-center ${dark ? "text-slate-300" : "text-slate-600"}`}>
-            <CheckCircle2 className="w-2.5 h-2.5 shrink-0" style={{ color: accent }} />
+          <span key={perk} className={`text-[6px] lg:text-[6.5px] flex items-center gap-0.5 justify-center leading-snug ${dark ? "text-slate-300" : "text-slate-600"}`}>
+            <CheckCircle2 className="w-2 h-2 shrink-0" style={{ color: accent }} />
             {perk}
           </span>
         ))}
@@ -1143,7 +1143,7 @@ function HirePathCard({
     </>
   );
 
-  const cls = `group relative flex flex-col items-center justify-center text-center rounded-xl border p-1.5 md:p-2.5 overflow-hidden cursor-pointer transition-all duration-200 ${dark
+  const cls = `group relative flex flex-col items-center justify-center text-center rounded-xl border p-1 md:p-1.5 overflow-hidden cursor-pointer transition-all duration-200 ${dark
     ? "border-white/[0.12] bg-gradient-to-b from-[#16213B]/95 to-[#0D1426]/95 shadow-[inset_0_1px_0_rgba(255,255,255,0.09)] hover:border-sky-400/50 hover:from-[#1B2949] hover:to-[#10192F]"
     : "border-slate-200/90 bg-white/95 shadow-sm hover:border-sky-300 hover:bg-sky-50/40"
     }`;
@@ -1174,7 +1174,7 @@ function CtaScene({ isMobile, active, dark }: { isMobile: boolean; active: boole
   return (
     <SceneShell dark={dark}>
       <div
-        className={`relative h-full w-full flex flex-col gap-1 md:gap-1.5 px-3 md:px-5 py-1.5 md:py-2.5 min-h-0 overflow-y-auto overflow-x-hidden justify-between ${
+        className={`relative h-full w-full flex flex-col gap-1 md:gap-1.5 px-2.5 md:px-4 py-1.5 md:py-2 min-h-0 overflow-hidden justify-between ${
           dark ? "bg-[radial-gradient(ellipse_at_top,rgba(56,189,248,0.08),transparent_60%)]" : ""
         }`}
       >
@@ -1183,20 +1183,20 @@ function CtaScene({ isMobile, active, dark }: { isMobile: boolean; active: boole
           initial={isMobile ? false : { opacity: 0, y: -6 }}
           animate={{ opacity: active ? 1 : 0, y: active ? 0 : -6 }}
           transition={{ duration: 0.35 }}
-          className="shrink-0 flex flex-col items-center gap-1"
+          className="shrink-0 flex flex-col items-center gap-0.5"
         >
           <div
-            className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border ${dark
+            className={`inline-flex items-center gap-1 px-2 py-[2px] rounded-full border ${dark
               ? "bg-emerald-500/15 border-emerald-400/35"
               : "bg-emerald-50 border-emerald-200"
               }`}
           >
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-            <span className={`text-[6px] md:text-[8.5px] font-bold uppercase tracking-wider ${dark ? "text-emerald-300" : "text-emerald-700"}`}>
+            <span className={`text-[5.5px] md:text-[7.5px] font-bold uppercase tracking-wider ${dark ? "text-emerald-300" : "text-emerald-700"}`}>
               Open for Projects
             </span>
           </div>
-          <h2 className={`font-bold text-[10px] md:text-[15px] leading-tight text-center tracking-tight ${dark ? "text-white" : "text-slate-900"}`}>
+          <h2 className={`font-bold text-[9.5px] md:text-[13px] leading-tight text-center tracking-tight ${dark ? "text-white" : "text-slate-900"}`}>
             Ready to{" "}
             <span className="bg-gradient-to-r from-sky-500 via-indigo-500 to-emerald-500 bg-clip-text text-transparent">
               Work Together?
@@ -1212,68 +1212,66 @@ function CtaScene({ isMobile, active, dark }: { isMobile: boolean; active: boole
         </div>
 
         {/* 3 Collaboration Paths */}
-        <div className="grid grid-cols-3 gap-1.5 md:gap-2.5 w-full shrink-0">
+        <div className="grid grid-cols-3 gap-1.5 md:gap-2 w-full shrink-0">
           {HIRE_PATHS.map((p, i) => (
             <HirePathCard key={p.label} path={p} index={i} active={active} isMobile={isMobile} dark={dark} />
           ))}
         </div>
 
         {/* Trust pills */}
-        <div className="flex flex-wrap items-center justify-center gap-1.5 md:gap-3 shrink-0">
+        <div className="flex flex-wrap items-center justify-center gap-1 md:gap-2 shrink-0">
           {HIRE_TRUST.map((t) => {
             const TrustIcon = t.icon;
             return (
               <span
                 key={t.label}
-                className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full border text-[5px] md:text-[7.5px] font-semibold ${dark
+                className={`inline-flex items-center gap-1 px-1.5 py-[2px] rounded-full border text-[5px] md:text-[7px] font-semibold ${dark
                   ? "bg-white/5 border-white/15 text-slate-300"
                   : "bg-white border-slate-200 text-slate-600 shadow-sm"
                   }`}
               >
-                <TrustIcon className={`w-2.5 h-2.5 ${dark ? "text-sky-400" : "text-sky-600"}`} />
+                <TrustIcon className={`w-2 h-2 md:w-2.5 md:h-2.5 ${dark ? "text-sky-400" : "text-sky-600"}`} />
                 <span>{t.label}</span>
               </span>
             );
           })}
         </div>
 
-        {/* CTA Buttons */}
-        <div className="shrink-0 flex flex-col gap-1 pt-0.5">
+        {/* Single-Row CTA Buttons (Fits cleanly with zero scroll) */}
+        <div className="shrink-0 grid grid-cols-[1.45fr_1fr_1fr] gap-1.5 pt-0.5">
           <button
             type="button"
             onClick={scrollToContact}
-            className={`w-full inline-flex items-center justify-center gap-1.5 rounded-lg md:rounded-xl py-1 md:py-1.5 font-bold text-[7.5px] md:text-[10.5px] uppercase tracking-wide transition-all cursor-pointer ${dark
-              ? "text-slate-950 bg-gradient-to-r from-[#00D4FF] via-[#38BDF8] to-[#818CF8] hover:brightness-110 shadow-[0_4px_18px_rgba(56,189,248,0.32)]"
+            className={`inline-flex items-center justify-center gap-1 rounded-lg py-1 md:py-1.5 font-bold text-[6.5px] md:text-[9px] uppercase tracking-wide whitespace-nowrap transition-all cursor-pointer ${dark
+              ? "text-slate-950 bg-gradient-to-r from-[#00D4FF] via-[#38BDF8] to-[#818CF8] hover:brightness-110 shadow-[0_4px_14px_rgba(56,189,248,0.28)]"
               : "text-white bg-gradient-to-r from-sky-600 to-indigo-600 hover:brightness-110 shadow-sm"
               }`}
           >
-            <span>Start Your Project</span>
-            <ArrowUpRight className="w-3 h-3 md:w-3.5 md:h-3.5" />
+            <span>Start Project</span>
+            <ArrowUpRight className="w-2.5 h-2.5 md:w-3 md:h-3 shrink-0" />
           </button>
-          <div className="grid grid-cols-2 gap-1.5">
-            <button
-              type="button"
-              onClick={scrollToContact}
-              className={`inline-flex items-center justify-center gap-1 text-[6px] md:text-[8px] font-bold py-0.5 md:py-1 rounded-lg border transition-colors cursor-pointer ${dark
-                ? "text-slate-200 bg-white/[0.06] border-white/15 hover:bg-white/10"
-                : "text-slate-700 bg-white border-slate-200 hover:bg-slate-50 shadow-sm"
-                }`}
-            >
-              <Mail className="w-2.5 h-2.5" />
-              Contact Me
-            </button>
-            <button
-              type="button"
-              onClick={scrollToContact}
-              className={`inline-flex items-center justify-center gap-1 text-[6px] md:text-[8px] font-bold py-0.5 md:py-1 rounded-lg border transition-colors cursor-pointer ${dark
-                ? "text-emerald-300 bg-emerald-500/15 border-emerald-400/35 hover:bg-emerald-500/25"
-                : "text-emerald-700 bg-emerald-50 border-emerald-200 hover:bg-emerald-100"
-                }`}
-            >
-              <Zap className="w-2.5 h-2.5" />
-              Hire Now
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={scrollToContact}
+            className={`inline-flex items-center justify-center gap-1 text-[6px] md:text-[8px] font-bold py-1 md:py-1.5 rounded-lg border whitespace-nowrap transition-colors cursor-pointer ${dark
+              ? "text-slate-200 bg-white/[0.06] border-white/15 hover:bg-white/10"
+              : "text-slate-700 bg-white border-slate-200 hover:bg-slate-50 shadow-sm"
+              }`}
+          >
+            <Mail className="w-2 h-2 md:w-2.5 md:h-2.5 shrink-0" />
+            <span>Contact</span>
+          </button>
+          <button
+            type="button"
+            onClick={scrollToContact}
+            className={`inline-flex items-center justify-center gap-1 text-[6px] md:text-[8px] font-bold py-1 md:py-1.5 rounded-lg border whitespace-nowrap transition-colors cursor-pointer ${dark
+              ? "text-emerald-300 bg-emerald-500/15 border-emerald-400/35 hover:bg-emerald-500/25"
+              : "text-emerald-700 bg-emerald-50 border-emerald-200 hover:bg-emerald-100"
+              }`}
+          >
+            <Zap className="w-2 h-2 md:w-2.5 md:h-2.5 shrink-0" />
+            <span>Hire Now</span>
+          </button>
         </div>
       </div>
     </SceneShell>
@@ -1383,26 +1381,49 @@ export default function LaptopScreen({ speechFinished = false }: LaptopScreenPro
     }
   };
 
-  // Intro video player
+  // Intro video player — full-bleed edge-to-edge with floating overlay controls
   if (isPlayingVideos && INTRO_VIDEOS.length > 0) {
     return (
-      <div className="relative w-full h-full min-h-0 flex flex-col bg-[#090E1A] overflow-hidden select-none">
-        <div className="shrink-0 z-20 flex items-center justify-between px-2.5 md:px-3 py-1.5 bg-[#0D1426] border-b border-white/[0.08]">
-          <div className="flex items-center gap-1.5">
-            <span className="flex h-2 w-2 relative">
+      <div className="relative w-full h-full min-h-0 bg-black overflow-hidden select-none">
+        {/* Full-bleed Video Layer (no top/bottom/side bars or padding) */}
+        {INTRO_VIDEOS.map((src, idx) => (
+          <video
+            key={src}
+            ref={(el) => {
+              videoRefs.current[idx] = el;
+            }}
+            src={src}
+            preload="auto"
+            muted={isMuted}
+            playsInline
+            onEnded={() => {
+              if (idx === videoIndex) handleNextVideo();
+            }}
+            onError={() => {
+              if (idx === videoIndex) handleNextVideo();
+            }}
+            className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-150 ${idx === videoIndex ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"
+              }`}
+          />
+        ))}
+
+        {/* Floating Top Controls Overlay (directly over the video) */}
+        <div className="absolute inset-x-0 top-0 z-20 flex items-center justify-between px-2 pt-2 pb-4 md:px-3.5 md:pt-2.5 md:pb-6 bg-gradient-to-b from-black/65 via-black/25 to-transparent pointer-events-none">
+          <div className="flex items-center gap-1.5 rounded-full bg-black/50 backdrop-blur-sm border border-white/15 px-2 py-0.5 md:px-2.5 md:py-1 pointer-events-auto">
+            <span className="flex h-1.5 w-1.5 md:h-2 md:w-2 relative">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-sky-500" />
+              <span className="relative inline-flex rounded-full h-1.5 w-1.5 md:h-2 md:w-2 bg-sky-500" />
             </span>
-            <span className="text-[9px] md:text-[11px] font-semibold text-white/90 font-mono tracking-wide">
+            <span className="text-[8.5px] sm:text-[9.5px] md:text-[11px] font-semibold text-white font-mono tracking-wide whitespace-nowrap">
               Intro {videoIndex + 1}/{INTRO_VIDEOS.length}
             </span>
           </div>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1 sm:gap-1.5 pointer-events-auto">
             <button
               type="button"
               onClick={() => setIsMuted(!isMuted)}
-              className="flex items-center gap-1 px-1.5 py-0.5 md:px-2 md:py-1 rounded bg-white/10 hover:bg-white/20 text-white text-[8px] md:text-[10px] font-medium transition-colors cursor-pointer"
+              className="flex items-center gap-1 px-2 py-0.5 md:px-2.5 md:py-1 rounded-full bg-black/50 hover:bg-black/75 backdrop-blur-sm border border-white/15 text-white text-[8.5px] sm:text-[9px] md:text-[10px] font-medium whitespace-nowrap transition-colors cursor-pointer"
               title={isMuted ? "Unmute sound" : "Mute sound"}
             >
               {isMuted ? (
@@ -1415,7 +1436,7 @@ export default function LaptopScreen({ speechFinished = false }: LaptopScreenPro
             <button
               type="button"
               onClick={skipVideos}
-              className="flex items-center gap-1 px-2 py-0.5 md:px-2.5 md:py-1 rounded bg-sky-500 hover:bg-sky-400 text-slate-950 text-[8px] md:text-[10px] font-bold transition-colors cursor-pointer"
+              className="flex items-center gap-1 px-2 py-0.5 md:px-3 md:py-1 rounded-full bg-sky-500 hover:bg-sky-400 text-slate-950 text-[8.5px] sm:text-[9px] md:text-[10px] font-bold shadow-md whitespace-nowrap transition-colors cursor-pointer"
             >
               <span>Skip</span>
               <FaForward className="text-[7px] md:text-[8px]" />
@@ -1423,44 +1444,22 @@ export default function LaptopScreen({ speechFinished = false }: LaptopScreenPro
           </div>
         </div>
 
-        <div className="relative flex-1 min-h-0 w-full flex items-center justify-center bg-[#090E1A] overflow-hidden">
-          {INTRO_VIDEOS.map((src, idx) => (
-            <video
-              key={src}
-              ref={(el) => {
-                videoRefs.current[idx] = el;
-              }}
-              src={src}
-              preload="auto"
-              muted={isMuted}
-              playsInline
-              onEnded={() => {
-                if (idx === videoIndex) handleNextVideo();
-              }}
-              onError={() => {
-                if (idx === videoIndex) handleNextVideo();
-              }}
-              className={`absolute inset-0 w-full h-full object-contain object-center transition-opacity duration-100 ${idx === videoIndex ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"
-                }`}
-            />
-          ))}
-        </div>
-
-        <div className="shrink-0 z-20 flex items-center justify-center gap-1.5 py-1 bg-[#0D1426] border-t border-white/[0.08]">
+        {/* Floating Bottom Video Progress Dots (directly over the video) */}
+        <div className="absolute inset-x-0 bottom-0 z-20 flex items-center justify-center gap-1.5 pb-1.5 pt-3.5 md:pb-2 md:pt-5 bg-gradient-to-t from-black/60 via-black/20 to-transparent pointer-events-none">
           {INTRO_VIDEOS.map((_, idx) => (
             <button
               key={idx}
               type="button"
               onClick={() => setVideoIndex(idx)}
               aria-label={`Play intro video ${idx + 1}`}
-              className="focus:outline-none py-1 cursor-pointer"
+              className="focus:outline-none py-1 cursor-pointer pointer-events-auto"
             >
               <div
                 className={`h-1 rounded-full transition-all duration-300 ${idx === videoIndex
-                  ? "w-6 md:w-8 bg-sky-400 shadow-[0_0_8px_rgba(56,189,248,0.8)]"
+                  ? "w-6 md:w-8 bg-sky-400 shadow-[0_0_8px_rgba(56,189,248,0.85)]"
                   : idx < videoIndex
-                    ? "w-2.5 md:w-3 bg-white/60"
-                    : "w-2.5 md:w-3 bg-white/20 hover:bg-white/40"
+                    ? "w-2.5 md:w-3 bg-white/75"
+                    : "w-2.5 md:w-3 bg-white/35 hover:bg-white/60"
                   }`}
               />
             </button>
