@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
 import {
   FaArrowLeft,
@@ -47,7 +48,7 @@ import {
 } from 'react-icons/lu';
 import { useTheme } from '../ThemeContext';
 import BroadChatPreview from './BroadChatPreview';
-import ShippedFeatureVisual from './ShippedFeatureVisual';
+import ShippedFeatureVisual, { FEATURE_HOVER_IMAGE_PATHS, FEATURE_HOVER_SVG_IDS } from './ShippedFeatureVisual';
 
 const EXPERIENCE_DATA = {
   hightech: {
@@ -606,9 +607,14 @@ export default function Experience() {
   const [activeProjectId, setActiveProjectId] = useState('brn-admin');
   const [activeDomain, setActiveDomain] = useState('all');
   const [selectedFeature, setSelectedFeature] = useState(null);
+  const [modalAltView, setModalAltView] = useState(false);
   const [previewProjectId, setPreviewProjectId] = useState(null);
   const featureCarouselRef = useRef(null);
   const { dark } = useTheme();
+
+  useEffect(() => {
+    setModalAltView(false);
+  }, [selectedFeature]);
 
   useEffect(() => {
     if (!selectedFeature && !previewProjectId) return undefined;
@@ -636,31 +642,63 @@ export default function Experience() {
   useEffect(() => {
     const el = featureCarouselRef.current;
     if (!el || selectedFeature) return undefined;
-    let rafId;
-    let paused = false;
-    let lastTime = performance.now();
+    const mq = window.matchMedia('(max-width: 767px)');
+    if (!mq.matches) return undefined;
 
-    const onTouchStart = () => { paused = true; };
-    const onTouchEnd = () => { paused = false; lastTime = performance.now(); };
-    el.addEventListener('touchstart', onTouchStart, { passive: true });
-    el.addEventListener('touchend', onTouchEnd, { passive: true });
+    let rafId = null;
+    let paused = false;
+    let inView = false;
+    let lastTime = performance.now();
 
     const step = (now) => {
       const dt = Math.min(now - lastTime, 50);
       lastTime = now;
-      if (!paused && window.innerWidth < 768) {
+      if (!paused && inView && mq.matches) {
         const maxScroll = el.scrollWidth - el.clientWidth;
         if (maxScroll > 0) {
           const next = el.scrollLeft + (dt / 16.67) * 1.1;
           el.scrollLeft = next >= maxScroll - 1 ? 0 : next;
         }
       }
-      rafId = requestAnimationFrame(step);
+      if (inView && mq.matches) {
+        rafId = requestAnimationFrame(step);
+      } else {
+        rafId = null;
+      }
     };
-    rafId = requestAnimationFrame(step);
+
+    const startIfNeeded = () => {
+      if (inView && mq.matches && rafId === null) {
+        lastTime = performance.now();
+        rafId = requestAnimationFrame(step);
+      }
+    };
+
+    const stop = () => {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        inView = entry.isIntersecting;
+        if (inView) startIfNeeded();
+        else stop();
+      },
+      { threshold: 0.05 },
+    );
+    observer.observe(el);
+
+    const onTouchStart = () => { paused = true; };
+    const onTouchEnd = () => { paused = false; lastTime = performance.now(); };
+    el.addEventListener('touchstart', onTouchStart, { passive: true });
+    el.addEventListener('touchend', onTouchEnd, { passive: true });
 
     return () => {
-      cancelAnimationFrame(rafId);
+      stop();
+      observer.disconnect();
       el.removeEventListener('touchstart', onTouchStart);
       el.removeEventListener('touchend', onTouchEnd);
     };
@@ -748,10 +786,10 @@ export default function Experience() {
           </header>
 
           {/* Timeline Container */}
-          <div className="relative flex flex-col gap-7 py-2">
-            {/* Gradient Vertical Spine (Desktop) */}
+          <div className="relative flex flex-col gap-6 md:gap-7 py-2">
+            {/* Gradient Vertical Spine (Left side on mobile, center on desktop) */}
             <div
-              className="hidden md:block absolute left-1/2 top-2 bottom-2 w-0.5 -translate-x-1/2 rounded-full"
+              className="absolute left-[18px] md:left-1/2 top-4 bottom-4 md:top-2 md:bottom-2 w-0.5 -translate-x-1/2 rounded-full"
               style={{
                 background: dark
                   ? 'linear-gradient(to bottom, #60A5FA, #6366F1, #34D399)'
@@ -760,7 +798,7 @@ export default function Experience() {
               aria-hidden="true"
             />
 
-            {/* Row 1: HighTech Info System (Right side on desktop) */}
+            {/* Row 1: HighTech Info System (Right side on both mobile & desktop) */}
             <div className="relative grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8 items-center">
               <div className="hidden md:flex justify-end pr-8">
                 <div
@@ -773,22 +811,22 @@ export default function Experience() {
                 </div>
               </div>
 
-              {/* Center Timeline Marker */}
+              {/* Timeline Marker (Left spine on mobile, center spine on desktop) */}
               <div
-                className={`hidden md:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-11 h-11 rounded-full border-2 items-center justify-center z-10 shadow-md transition-colors ${activeCompanyId === 'hightech'
+                className={`flex absolute left-[18px] top-6 md:left-1/2 md:top-1/2 -translate-x-1/2 md:-translate-y-1/2 w-9 h-9 md:w-11 md:h-11 rounded-full border-2 items-center justify-center z-10 shadow-md transition-colors ${activeCompanyId === 'hightech'
                   ? 'border-[#1D4ED8] bg-[#1D4ED8] text-white dark:border-[#B7C4FF] dark:bg-[#B7C4FF] dark:text-[#002682]'
                   : `${surfaceLowest} border-[#1D4ED8] text-[#1D4ED8] dark:border-[#B7C4FF] dark:text-[#B7C4FF]`
                   }`}
               >
-                <FaBuilding className="text-base" aria-hidden="true" />
+                <FaBuilding className="text-sm md:text-base" aria-hidden="true" />
               </div>
 
-              <div className="md:pl-8">
+              <div className="pl-12 md:pl-8">
                 <button
                   type="button"
                   onClick={() => handleSelectCompany('hightech')}
                   aria-pressed={activeCompanyId === 'hightech'}
-                  className={`group w-full text-left rounded-2xl p-6 transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0037B0] flex flex-col gap-3.5 cursor-pointer ${activeCompanyId === 'hightech'
+                  className={`group w-full text-left rounded-2xl p-4 sm:p-6 transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0037B0] flex flex-col gap-3 sm:gap-3.5 cursor-pointer ${activeCompanyId === 'hightech'
                     ? dark
                       ? 'bg-[#000F21] border-2 border-[#B7C4FF] shadow-[0_14px_34px_rgba(96,165,250,0.14)]'
                       : 'bg-white border-2 border-[#1D4ED8] shadow-[0_14px_34px_rgba(29,78,216,0.10)]'
@@ -851,14 +889,14 @@ export default function Experience() {
               </div>
             </div>
 
-            {/* Row 2: Patilkaki Software Company (Left side on desktop) */}
+            {/* Row 2: Patilkaki Software Company (Right side on mobile, left side on desktop) */}
             <div className="relative grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8 items-center">
-              <div className="md:pr-8 order-2 md:order-1">
+              <div className="pl-12 md:pl-0 md:pr-8 order-2 md:order-1">
                 <button
                   type="button"
                   onClick={() => handleSelectCompany('patilkaki')}
                   aria-pressed={activeCompanyId === 'patilkaki'}
-                  className={`group w-full text-left rounded-2xl p-6 transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006C4A] flex flex-col gap-3.5 cursor-pointer ${activeCompanyId === 'patilkaki'
+                  className={`group w-full text-left rounded-2xl p-4 sm:p-6 transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006C4A] flex flex-col gap-3 sm:gap-3.5 cursor-pointer ${activeCompanyId === 'patilkaki'
                     ? dark
                       ? 'bg-[#000F21] border-2 border-[#68DBA9] shadow-[0_14px_34px_rgba(104,219,169,0.14)]'
                       : 'bg-white border-2 border-[#006C4A] shadow-[0_14px_34px_rgba(0,108,74,0.10)]'
@@ -919,14 +957,14 @@ export default function Experience() {
                 </button>
               </div>
 
-              {/* Center Timeline Marker */}
+              {/* Timeline Marker (Left spine on mobile, center spine on desktop) */}
               <div
-                className={`hidden md:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-11 h-11 rounded-full border-2 items-center justify-center z-10 shadow-md transition-colors ${activeCompanyId === 'patilkaki'
+                className={`flex absolute left-[18px] top-6 md:left-1/2 md:top-1/2 -translate-x-1/2 md:-translate-y-1/2 w-9 h-9 md:w-11 md:h-11 rounded-full border-2 items-center justify-center z-10 shadow-md transition-colors ${activeCompanyId === 'patilkaki'
                   ? 'border-[#006C4A] bg-[#006C4A] text-white dark:border-[#68DBA9] dark:bg-[#68DBA9] dark:text-[#002114]'
                   : `${surfaceLowest} border-[#006C4A] text-[#006C4A] dark:border-[#68DBA9] dark:text-[#68DBA9]`
                   }`}
               >
-                <FaCode className="text-base" aria-hidden="true" />
+                <FaCode className="text-sm md:text-base" aria-hidden="true" />
               </div>
 
               <div className="hidden md:flex justify-start pl-8 order-1 md:order-2">
@@ -944,23 +982,27 @@ export default function Experience() {
         </div>
 
         {/* 2. BOTTOM WORKSPACE: CLEAN PROJECT & ARCHITECTURE INSPECTOR */}
-        <section
+        <motion.section
           id="project-explorer"
           aria-label="Company projects and detailed breakdown"
-          className={`relative w-full overflow-hidden rounded-3xl border transition-colors duration-300 ${dark
+          initial={{ opacity: 0.92, y: 22 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '180px 0px' }}
+          transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+          className={`relative w-full rounded-2xl sm:rounded-3xl border transition-colors duration-300 ${dark
             ? 'bg-[#05182F]/95 border-white/10 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.65)]'
             : 'bg-white border-slate-200/80 shadow-[0_20px_50px_-24px_rgba(11,28,48,0.10),0_1px_3px_rgba(11,28,48,0.04)]'
             }`}
         >
-          <div className="p-6 sm:p-8 flex flex-col gap-7">
+          <div className="p-4 sm:p-6 lg:p-8 flex flex-col gap-5 sm:gap-7">
             {/* TOP BAR: CLEAN HEADER + ELEVATED ICON PROJECT TABS */}
             <header
-              className={`flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b ${dark ? 'border-white/[0.08]' : 'border-slate-200/75'
+              className={`flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 sm:pb-5 border-b ${dark ? 'border-white/[0.08]' : 'border-slate-200/75'
                 }`}
             >
               <div className="flex flex-col gap-1 min-w-0">
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <h3 className={`text-xl sm:text-[23px] font-bold tracking-[-0.02em] ${heading}`}>
+                <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
+                  <h3 className={`text-lg sm:text-xl lg:text-[23px] font-bold tracking-[-0.02em] ${heading}`}>
                     {company.panelTitle}
                   </h3>
                   <span
@@ -980,11 +1022,11 @@ export default function Experience() {
                 <p className={`text-xs sm:text-[13.5px] leading-relaxed ${subtext}`}>{company.panelSubtitle}</p>
               </div>
 
-              {/* Project Tabs (Elevated Icon Segmented Control) */}
+              {/* Project Tabs (Stacks cleanly on mobile, inline pill bar on sm+) */}
               <div
                 role="tablist"
                 aria-label="Company projects"
-                className={`inline-flex items-center gap-1.5 p-1.5 rounded-2xl border max-w-full overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden self-start lg:self-auto ${dark
+                className={`grid grid-cols-1 sm:inline-flex items-stretch sm:items-center gap-1.5 p-1.5 rounded-2xl border w-full sm:w-fit lg:self-auto ${dark
                   ? 'bg-[#031427] border-white/10'
                   : 'bg-[#F1F5F9]/85 border-slate-200/90'
                   }`}
@@ -1004,7 +1046,7 @@ export default function Experience() {
                           setActiveProjectId(tab.projectIds[0]);
                         }
                       }}
-                      className={`group shrink-0 inline-flex items-center gap-2.5 pl-2 pr-3.5 py-2 rounded-xl border text-xs sm:text-[13px] font-semibold whitespace-nowrap transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 ${isSecondaryTab
+                      className={`group w-full sm:w-auto inline-flex items-center justify-between sm:justify-start gap-2.5 pl-2 pr-3 sm:pr-3.5 py-2 rounded-xl border text-xs sm:text-[13px] font-semibold whitespace-nowrap transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 ${isSecondaryTab
                         ? 'focus-visible:ring-[#006C4A] dark:focus-visible:ring-[#68DBA9]'
                         : 'focus-visible:ring-[#1D4ED8] dark:focus-visible:ring-[#B7C4FF]'
                         } ${isTabActive
@@ -1020,25 +1062,26 @@ export default function Experience() {
                             : 'bg-transparent border-transparent text-[#475569] hover:text-[#0B1C30] hover:bg-white/70'
                         }`}
                     >
-                      <span
-                        className={`w-7 h-7 rounded-lg inline-flex items-center justify-center shrink-0 transition-colors duration-150 ${isTabActive
-                          ? isSecondaryTab
-                            ? 'bg-[#006C4A] text-white shadow-sm shadow-emerald-700/20 dark:bg-[#68DBA9] dark:text-[#002114]'
-                            : 'bg-[#1D4ED8] text-white shadow-sm shadow-blue-700/20 dark:bg-[#B7C4FF] dark:text-[#001E6C]'
-                          : dark
-                            ? 'bg-white/[0.07] text-[#94A3B8] group-hover:text-[#D3E4FE]'
-                            : 'bg-white border border-slate-200/80 text-slate-500 group-hover:text-[#0B1C30]'
-                          }`}
-                        aria-hidden="true"
-                      >
-                        <TabIcon className="text-[14px]" />
+                      <span className="inline-flex items-center gap-2.5 min-w-0">
+                        <span
+                          className={`w-7 h-7 rounded-lg inline-flex items-center justify-center shrink-0 transition-colors duration-150 ${isTabActive
+                            ? isSecondaryTab
+                              ? 'bg-[#006C4A] text-white shadow-sm shadow-emerald-700/20 dark:bg-[#68DBA9] dark:text-[#002114]'
+                              : 'bg-[#1D4ED8] text-white shadow-sm shadow-blue-700/20 dark:bg-[#B7C4FF] dark:text-[#001E6C]'
+                            : dark
+                              ? 'bg-white/[0.07] text-[#94A3B8] group-hover:text-[#D3E4FE]'
+                              : 'bg-white border border-slate-200/80 text-slate-500 group-hover:text-[#0B1C30]'
+                            }`}
+                          aria-hidden="true"
+                        >
+                          <TabIcon className="text-[14px]" />
+                        </span>
+                        <span className="truncate">{tab.label}</span>
                       </span>
-
-                      <span>{tab.label}</span>
 
                       {tab.badge && (
                         <span
-                          className={`text-[10.5px] font-semibold px-2 py-0.5 rounded-full border transition-colors ${isTabActive
+                          className={`text-[10px] sm:text-[10.5px] font-semibold px-2 py-0.5 rounded-full border shrink-0 transition-colors ${isTabActive
                             ? isSecondaryTab
                               ? dark
                                 ? 'bg-[#0A2E20] border-[#68DBA9]/25 text-[#85F8C4]'
@@ -1063,30 +1106,30 @@ export default function Experience() {
             {/* CONNECTED PARTS SUB-BAR (Visible when active tab has multiple connected parts) */}
             {activeTab.projectIds.length > 1 && activeTab.group && (
               <div
-                className={`rounded-2xl border p-4 sm:p-5 flex flex-col gap-3.5 ${dark
+                className={`rounded-2xl border p-3 sm:p-4 lg:p-5 flex flex-col gap-3 sm:gap-3.5 ${dark
                   ? 'bg-[#031427]/80 border-white/10'
                   : 'bg-[#F8FAFC] border-slate-200/90'
                   }`}
               >
-                <div className="flex flex-wrap items-center justify-between gap-2 px-0.5">
-                  <div className="flex flex-wrap items-center gap-2.5">
-                    <span className={`text-[11px] font-bold uppercase tracking-[0.09em] ${subtext}`}>
+                <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2 px-0.5">
+                  <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 min-w-0">
+                    <span className={`text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.08em] ${subtext}`}>
                       {activeTab.group.label}
                     </span>
                     {activeTab.group.connectorLabel && (
                       <span
-                        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-mono ${dark
+                        className={`inline-flex items-center gap-1.5 max-w-full px-2.5 py-0.5 sm:py-1 rounded-full border text-[10px] sm:text-[11px] font-mono ${dark
                           ? 'bg-[#071B34] border-white/10 text-[#C4C5D7]'
                           : 'bg-white border-slate-200/90 text-[#434655] shadow-[0_1px_2px_rgba(11,28,48,0.04)]'
                           }`}
                       >
-                        <FaExchangeAlt className="text-[10px] text-[#1D4ED8] dark:text-[#B7C4FF] shrink-0" aria-hidden="true" />
-                        <span>{activeTab.group.connectorLabel}</span>
+                        <FaExchangeAlt className="text-[9.5px] sm:text-[10px] text-[#1D4ED8] dark:text-[#B7C4FF] shrink-0" aria-hidden="true" />
+                        <span className="truncate">{activeTab.group.connectorLabel}</span>
                       </span>
                     )}
                   </div>
                   <span
-                    className={`inline-flex items-center gap-1.5 text-xs font-semibold ${dark ? 'text-[#B7C4FF]' : 'text-[#1D4ED8]'
+                    className={`inline-flex items-center gap-1.5 text-[11.5px] sm:text-xs font-semibold shrink-0 ${dark ? 'text-[#B7C4FF]' : 'text-[#1D4ED8]'
                       }`}
                   >
                     <span className="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true" />
@@ -1094,12 +1137,13 @@ export default function Experience() {
                   </span>
                 </div>
 
-                <div role="tablist" aria-label="Project parts" className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                <div role="tablist" aria-label="Project parts" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3">
                   {activeTab.projectIds.map((pid, idx) => {
                     const proj = company.projects[pid];
                     const ProjIcon = proj.icon;
                     const isActive = proj.id === activeProject.id;
                     const isSec = proj.statusTone === 'secondary';
+                    const tabletSpanClass = activeTab.projectIds.length === 3 && idx === 2 ? 'sm:col-span-2 lg:col-span-1' : '';
 
                     const iconBg = isActive
                       ? isSec
@@ -1120,7 +1164,7 @@ export default function Experience() {
                         role="tab"
                         aria-selected={isActive}
                         onClick={() => setActiveProjectId(proj.id)}
-                        className={`group w-full text-left rounded-xl px-4 py-3.5 border transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 flex items-center justify-between gap-3 cursor-pointer ${isSec
+                        className={`group w-full text-left rounded-xl px-3.5 sm:px-4 py-3 sm:py-3.5 border transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 flex items-center justify-between gap-2.5 sm:gap-3 cursor-pointer ${tabletSpanClass} ${isSec
                           ? 'focus-visible:ring-[#006C4A] dark:focus-visible:ring-[#68DBA9]'
                           : 'focus-visible:ring-[#1D4ED8] dark:focus-visible:ring-[#B7C4FF]'
                           } ${isActive
@@ -1137,20 +1181,20 @@ export default function Experience() {
                           }`}
                       >
                         <div className="flex items-center gap-3 min-w-0">
-                          <span className={`w-10 h-10 rounded-xl ${iconBg} inline-flex items-center justify-center shrink-0 transition-all duration-150`}>
-                            <ProjIcon className="text-[18px]" aria-hidden="true" />
+                          <span className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl ${iconBg} inline-flex items-center justify-center shrink-0 transition-all duration-150`}>
+                            <ProjIcon className="text-[16px] sm:text-[18px]" aria-hidden="true" />
                           </span>
                           <div className="flex flex-col gap-0.5 min-w-0">
-                            <div className="flex items-center gap-1.5">
+                            <div className="flex items-center gap-1.5 min-w-0">
                               <span
-                                className={`font-mono text-[10.5px] font-bold ${isSec ? 'text-[#006C4A] dark:text-[#68DBA9]' : 'text-[#1D4ED8] dark:text-[#B7C4FF]'
+                                className={`font-mono text-[10.5px] font-bold shrink-0 ${isSec ? 'text-[#006C4A] dark:text-[#68DBA9]' : 'text-[#1D4ED8] dark:text-[#B7C4FF]'
                                   }`}
                               >
                                 0{idx + 1}
                               </span>
-                              <span className={`text-sm font-bold truncate ${heading}`}>{proj.title}</span>
+                              <span className={`text-[13px] sm:text-sm font-bold truncate ${heading}`}>{proj.title}</span>
                             </div>
-                            <span className={`text-xs truncate ${subtext}`}>{proj.shortSubtitle}</span>
+                            <span className={`text-[11.5px] sm:text-xs truncate ${subtext}`}>{proj.shortSubtitle}</span>
                           </div>
                         </div>
 
@@ -1179,28 +1223,28 @@ export default function Experience() {
             )}
 
             {/* SELECTED PROJECT FULL DETAILS */}
-            <article className="flex flex-col gap-7">
+            <article className="flex flex-col gap-6 sm:gap-7">
               {/* Balanced Two-Column Project Overview */}
-              <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] xl:grid-cols-[minmax(0,1fr)_360px] gap-6 lg:gap-10 items-start">
+              <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] xl:grid-cols-[minmax(0,1fr)_360px] gap-5 sm:gap-6 lg:gap-10 items-start">
                 {/* Left: Identity + Description */}
-                <div className="flex flex-col gap-4 min-w-0">
-                  <div className="flex items-start gap-4">
+                <div className="flex flex-col gap-3.5 sm:gap-4 min-w-0">
+                  <div className="flex items-start gap-3 sm:gap-4">
                     <div
-                      className={`w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center shrink-0 text-white shadow-lg ${isSecondaryProject
+                      className={`w-11 h-11 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl flex items-center justify-center shrink-0 text-white shadow-lg ${isSecondaryProject
                         ? 'bg-gradient-to-br from-[#006C4A] to-[#10B981] shadow-emerald-700/20'
                         : 'bg-gradient-to-br from-[#0037B0] to-[#3B82F6] shadow-blue-700/20'
                         }`}
                     >
-                      <ActiveIcon className="text-2xl sm:text-[26px]" aria-hidden="true" />
+                      <ActiveIcon className="text-[22px] sm:text-[26px]" aria-hidden="true" />
                     </div>
                     <div className="flex flex-col gap-1 min-w-0">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className={`font-mono text-[11px] sm:text-xs font-medium truncate ${subtext}`}>
+                      <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                        <span className={`font-mono text-[10.5px] sm:text-xs font-medium break-words max-w-full ${subtext}`}>
                           {activeProject.code}
                         </span>
                         <span
                           role="status"
-                          className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold shrink-0 ${isSecondaryProject
+                          className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10.5px] sm:text-[11px] font-semibold shrink-0 ${isSecondaryProject
                             ? dark
                               ? 'bg-[#0A2E20] text-[#85F8C4]'
                               : 'bg-[#ECFDF5] text-[#047857]'
@@ -1216,13 +1260,13 @@ export default function Experience() {
                           {activeProject.status}
                         </span>
                       </div>
-                      <h4 className={`text-2xl sm:text-[28px] leading-tight font-bold tracking-[-0.02em] ${heading}`}>
+                      <h4 className={`text-xl sm:text-2xl lg:text-[28px] leading-tight font-bold tracking-[-0.02em] ${heading}`}>
                         {activeProject.title}
                       </h4>
                     </div>
                   </div>
 
-                  <p className={`text-sm sm:text-[15px] leading-relaxed max-w-3xl ${subtext}`}>
+                  <p className={`text-[13.5px] sm:text-[15px] leading-relaxed max-w-3xl ${subtext}`}>
                     {activeProject.description}
                   </p>
 
@@ -1230,23 +1274,23 @@ export default function Experience() {
                     <button
                       type="button"
                       onClick={() => setPreviewProjectId(activeProject.id)}
-                      className={`group mt-1 w-full sm:w-fit inline-flex items-center justify-between sm:justify-start gap-5 rounded-2xl border p-2.5 pr-3 text-left transition-all duration-200 hover:-translate-y-0.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] ${dark
+                      className={`group mt-0.5 w-full sm:w-fit inline-flex items-center justify-between sm:justify-start gap-3 sm:gap-5 rounded-2xl border p-2.5 sm:pr-3 text-left transition-all duration-200 hover:-translate-y-0.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] ${dark
                         ? 'bg-[#081F3A] border-[#B7C4FF]/25 hover:border-[#B7C4FF]/55 hover:shadow-[0_14px_30px_-14px_rgba(96,165,250,0.28)]'
                         : 'bg-white border-blue-200/85 hover:border-[#1D4ED8]/50 shadow-[0_8px_22px_-12px_rgba(29,78,216,0.22)] hover:shadow-[0_14px_30px_-12px_rgba(29,78,216,0.3)]'
                         }`}
                     >
-                      <div className="flex items-center gap-3 min-w-0">
-                        <span className="h-10 w-10 rounded-xl bg-gradient-to-br from-[#1D4ED8] via-[#2563EB] to-[#0EA5E9] text-white inline-flex items-center justify-center shrink-0 shadow-md shadow-blue-600/25 transition-transform duration-200 group-hover:scale-105">
-                          <LuMonitorPlay className="h-[19px] w-[19px]" aria-hidden="true" />
+                      <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                        <span className="h-9 w-9 sm:h-10 sm:w-10 rounded-xl bg-gradient-to-br from-[#1D4ED8] via-[#2563EB] to-[#0EA5E9] text-white inline-flex items-center justify-center shrink-0 shadow-md shadow-blue-600/25 transition-transform duration-200 group-hover:scale-105">
+                          <LuMonitorPlay className="h-[17px] w-[17px] sm:h-[19px] sm:w-[19px]" aria-hidden="true" />
                         </span>
                         <div className="flex flex-col gap-0.5 leading-tight min-w-0">
-                          <div className="flex items-center gap-2">
-                            <span className={`text-[13px] font-bold tracking-[-0.01em] ${heading}`}>
+                          <div className="flex items-center gap-1.5 sm:gap-2">
+                            <span className={`text-[12.5px] sm:text-[13px] font-bold tracking-[-0.01em] truncate ${heading}`}>
                               Interactive UI Preview
                             </span>
                             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 shrink-0" aria-hidden="true" />
                           </div>
-                          <span className={`text-[11px] truncate ${subtext}`}>
+                          <span className={`text-[10.5px] sm:text-[11px] truncate ${subtext}`}>
                             {activeProject.id === 'brn-admin'
                               ? 'Inspect rebranded NexusOps control plane'
                               : activeProject.id === 'chatbot-channel'
@@ -1255,7 +1299,7 @@ export default function Experience() {
                           </span>
                         </div>
                       </div>
-                      <span className="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl bg-[#1D4ED8] group-hover:bg-[#0037B0] text-white text-[11.5px] font-semibold shrink-0 shadow-sm shadow-blue-700/20 transition-colors">
+                      <span className="inline-flex items-center gap-1 px-3 sm:px-3.5 py-2 rounded-xl bg-[#1D4ED8] group-hover:bg-[#0037B0] text-white text-[11px] sm:text-[11.5px] font-semibold shrink-0 shadow-sm shadow-blue-700/20 transition-colors">
                         <span>Open</span>
                         <LuArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
                       </span>
@@ -1263,10 +1307,10 @@ export default function Experience() {
                   )}
                 </div>
 
-                {/* Right: Clean Unboxed Specs Rail (Architecture + Tech Stack) */}
+                {/* Right: Clean Unboxed Specs Rail (2-col on tablet, stacked rail on desktop) */}
                 <aside
                   aria-label="Project architecture and stack"
-                  className={`flex flex-col gap-4 pt-5 lg:pt-0 lg:pl-8 border-t lg:border-t-0 lg:border-l ${dark ? 'border-white/[0.08]' : 'border-slate-200/70'
+                  className={`grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-col gap-4 pt-4 sm:pt-5 lg:pt-0 lg:pl-8 border-t lg:border-t-0 lg:border-l ${dark ? 'border-white/[0.08]' : 'border-slate-200/70'
                     }`}
                 >
                   <div className="flex flex-col gap-1">
@@ -1277,7 +1321,7 @@ export default function Experience() {
                       />
                       Architecture Pattern
                     </span>
-                    <span className={`text-sm font-semibold leading-snug ${heading}`}>
+                    <span className={`text-[13px] sm:text-sm font-semibold leading-snug ${heading}`}>
                       {activeProject.architectureNote}
                     </span>
                   </div>
@@ -1290,7 +1334,7 @@ export default function Experience() {
                       {activeProject.stack.map((tech) => (
                         <span
                           key={tech}
-                          className={`text-xs font-medium px-2.5 py-1 rounded-lg ${dark
+                          className={`text-[11px] sm:text-xs font-medium px-2.5 py-1 rounded-lg ${dark
                             ? 'bg-white/[0.06] text-[#D3E4FE]'
                             : 'bg-slate-100/90 text-[#1E293B]'
                             }`}
@@ -1304,7 +1348,7 @@ export default function Experience() {
               </div>
 
               {/* Key Capabilities Shipped — Clean Borderless Tonal Cards */}
-              <div className="flex flex-col gap-3.5">
+              <div className="flex flex-col gap-3 sm:gap-3.5">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <span
@@ -1312,20 +1356,20 @@ export default function Experience() {
                       className={`h-1.5 w-1.5 rounded-full ${isSecondaryProject ? 'bg-[#006C4A] dark:bg-[#68DBA9]' : 'bg-[#1D4ED8] dark:bg-[#B7C4FF]'
                         }`}
                     />
-                    <span className={`text-[11px] font-bold uppercase tracking-[0.12em] ${subtext}`}>
+                    <span className={`text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.12em] ${subtext}`}>
                       Key Capabilities Shipped
                     </span>
                   </div>
-                  <span className={`text-[11px] font-mono tabular-nums ${subtext}`}>
+                  <span className={`text-[10.5px] sm:text-[11px] font-mono tabular-nums shrink-0 ${subtext}`}>
                     {String(activeProject.capabilities.length).padStart(2, '0')} Core Modules
                   </span>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 items-stretch">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-3.5 items-stretch">
                   {activeProject.capabilities.map((cap, idx) => (
                     <div
                       key={cap.title}
-                      className={`group rounded-2xl p-5 flex flex-col gap-2.5 h-full transition-all duration-200 hover:-translate-y-0.5 ${dark
+                      className={`group rounded-2xl p-4 sm:p-5 flex flex-col gap-2 sm:gap-2.5 h-full transition-all duration-200 hover:-translate-y-0.5 ${dark
                         ? 'bg-[#0B203A]/65 hover:bg-[#0D2543] hover:shadow-[0_14px_30px_-16px_rgba(0,0,0,0.65)]'
                         : 'bg-[#F6F8FC] hover:bg-white hover:shadow-[0_14px_30px_-14px_rgba(11,28,48,0.14),0_1px_2px_rgba(11,28,48,0.04)]'
                         }`}
@@ -1343,21 +1387,21 @@ export default function Experience() {
                         0{idx + 1}
                       </span>
 
-                      <h5 className={`text-[15px] font-bold leading-snug tracking-[-0.01em] ${heading}`}>
+                      <h5 className={`text-[14.5px] sm:text-[15px] font-bold leading-snug tracking-[-0.01em] ${heading}`}>
                         {cap.title}
                       </h5>
-                      <p className={`text-[13px] leading-relaxed ${subtext}`}>{cap.desc}</p>
+                      <p className={`text-[12.5px] sm:text-[13px] leading-relaxed ${subtext}`}>{cap.desc}</p>
                     </div>
                   ))}
                 </div>
               </div>
 
-              {/* Footer: Clean Unified Pagination Bar */}
+              {/* Footer: Clean Unified Pagination Bar (Mobile-friendly full-width buttons) */}
               <footer
-                className={`pt-5 border-t flex flex-wrap items-center justify-between gap-4 ${dark ? 'border-white/[0.08]' : 'border-slate-200/70'
+                className={`pt-4 sm:pt-5 border-t flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 sm:gap-4 ${dark ? 'border-white/[0.08]' : 'border-slate-200/70'
                   }`}
               >
-                <div className="flex items-center gap-3 min-w-0">
+                <div className="flex items-center justify-center sm:justify-start gap-3 min-w-0">
                   <div className="flex items-center gap-1.5" role="group" aria-label="Jump to project">
                     {orderedIds.map((pid, idx) => {
                       const dotActive = idx === currentIndex;
@@ -1377,7 +1421,7 @@ export default function Experience() {
                       );
                     })}
                   </div>
-                  <span className={`font-mono text-xs tabular-nums ${subtext}`}>
+                  <span className={`font-mono text-xs tabular-nums shrink-0 ${subtext}`}>
                     {currentIndex + 1} / {orderedIds.length}
                   </span>
                   {currentIndex < orderedIds.length - 1 && (
@@ -1387,12 +1431,12 @@ export default function Experience() {
                   )}
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="grid grid-cols-2 sm:flex sm:items-center gap-2 w-full sm:w-auto">
                   <button
                     type="button"
                     disabled={currentIndex <= 0}
                     onClick={handlePrev}
-                    className={`inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 ${isSecondaryProject
+                    className={`inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 ${isSecondaryProject
                       ? 'focus-visible:ring-[#006C4A] dark:focus-visible:ring-[#68DBA9]'
                       : 'focus-visible:ring-[#1D4ED8] dark:focus-visible:ring-[#B7C4FF]'
                       } ${dark ? 'bg-white/[0.06] text-[#D3E4FE]' : 'bg-slate-100 text-[#0B1C30]'
@@ -1409,7 +1453,7 @@ export default function Experience() {
                     type="button"
                     disabled={currentIndex >= orderedIds.length - 1}
                     onClick={handleNext}
-                    className={`inline-flex items-center justify-center gap-1.5 px-5 py-2 rounded-xl text-white text-xs sm:text-sm font-semibold shadow-sm transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 ${isSecondaryProject
+                    className={`inline-flex items-center justify-center gap-1.5 px-5 py-2.5 sm:py-2 rounded-xl text-white text-xs sm:text-sm font-semibold shadow-sm transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 ${isSecondaryProject
                       ? 'bg-[#006C4A] hover:bg-[#005137] focus-visible:ring-[#006C4A] dark:bg-[#68DBA9] dark:text-[#002114] dark:hover:bg-[#85F8C4] dark:focus-visible:ring-[#68DBA9]'
                       : 'bg-[#1D4ED8] hover:bg-[#0037B0] focus-visible:ring-[#1D4ED8] dark:bg-[#B7C4FF] dark:text-[#001E6C] dark:hover:bg-[#DCE1FF] dark:focus-visible:ring-[#B7C4FF]'
                       } ${currentIndex >= orderedIds.length - 1 ? 'opacity-40 cursor-not-allowed' : 'cursor-pointer hover:-translate-y-0.5'}`}
@@ -1421,12 +1465,12 @@ export default function Experience() {
               </footer>
             </article>
           </div>
-        </section>
+        </motion.section>
 
         {/* Features I Shipped in This Role */}
-        <div className="pt-8 flex flex-col gap-7">
+        <div className="pt-8 flex flex-col gap-6 sm:gap-7">
           <div className="text-center max-w-2xl mx-auto flex flex-col items-center gap-2.5">
-            <h3 className={`text-3xl sm:text-4xl font-bold tracking-[-0.025em] ${heading}`}>
+            <h3 className={`text-2xl sm:text-4xl font-bold tracking-[-0.025em] ${heading}`}>
               Features I <span className="text-[#1D4ED8] dark:text-[#B7C4FF]">Shipped</span>
             </h3>
 
@@ -1435,116 +1479,129 @@ export default function Experience() {
             </p>
           </div>
 
-          {/* Filter Tabs — Clean Borderless Pill Bar */}
-          <div
-            className="flex overflow-x-auto md:flex-wrap md:overflow-visible md:justify-center items-center gap-2 py-1 px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-            role="group"
-            aria-label="Filter features by domain"
-          >
-            {DOMAIN_TABS.map((tab) => {
-              const isActive = activeDomain === tab.id;
-              const count =
-                tab.id === 'all'
-                  ? FEATURES.length
-                  : FEATURES.filter((f) => f.domains.includes(tab.id)).length;
+          {/* Filter Tabs — Cohesive Segmented Pill Bar */}
+          <div className="flex justify-center">
+            <div
+              className={`flex max-w-full overflow-x-auto md:flex-wrap md:overflow-visible md:justify-center items-center gap-1.5 p-1.5 rounded-2xl sm:rounded-full border [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${dark
+                ? 'bg-[#031427]/85 border-white/10'
+                : 'bg-[#F1F5F9]/90 border-slate-200/85'
+                }`}
+              role="group"
+              aria-label="Filter features by domain"
+            >
+              {DOMAIN_TABS.map((tab) => {
+                const isActive = activeDomain === tab.id;
+                const count =
+                  tab.id === 'all'
+                    ? FEATURES.length
+                    : FEATURES.filter((f) => f.domains.includes(tab.id)).length;
 
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setActiveDomain(tab.id)}
-                  className={`shrink-0 whitespace-nowrap inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] ${isActive
-                    ? 'bg-[#1D4ED8] text-white shadow-[0_6px_18px_-6px_rgba(29,78,216,0.45)] dark:bg-[#B7C4FF] dark:text-[#001E6C]'
-                    : dark
-                      ? 'bg-white/[0.06] text-[#C4C5D7] hover:bg-white/[0.11] hover:text-white'
-                      : 'bg-white text-[#434655] shadow-[0_1px_3px_rgba(11,28,48,0.06)] hover:bg-[#EFF4FF] hover:text-[#0B1C30]'
-                    }`}
-                >
-                  <span>{tab.label}</span>
-                  <span
-                    className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold tabular-nums leading-none ${isActive
-                      ? 'bg-white/20 text-white dark:bg-[#001E6C]/15 dark:text-[#001E6C]'
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setActiveDomain(tab.id)}
+                    className={`shrink-0 whitespace-nowrap inline-flex items-center gap-2 rounded-xl sm:rounded-full px-3.5 sm:px-4 py-2 text-xs font-semibold transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] ${isActive
+                      ? 'bg-[#1D4ED8] text-white shadow-[0_6px_16px_-6px_rgba(29,78,216,0.45)] dark:bg-[#B7C4FF] dark:text-[#001E6C]'
                       : dark
-                        ? 'bg-white/[0.08] text-[#94A3B8]'
-                        : 'bg-slate-100 text-slate-500'
+                        ? 'text-[#C4C5D7] hover:bg-white/[0.08] hover:text-white'
+                        : 'text-[#434655] hover:bg-white/80 hover:text-[#0B1C30]'
                       }`}
                   >
-                    {count}
-                  </span>
-                </button>
-              );
-            })}
+                    <span>{tab.label}</span>
+                    <span
+                      className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold tabular-nums leading-none ${isActive
+                        ? 'bg-white/20 text-white dark:bg-[#001E6C]/15 dark:text-[#001E6C]'
+                        : dark
+                          ? 'bg-white/[0.08] text-[#94A3B8]'
+                          : 'bg-slate-200/80 text-slate-600'
+                        }`}
+                    >
+                      {count}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
-          {/* Bento Showcase Cards Grid (4 Columns on Desktop, Peek Carousel on Mobile) */}
+          {/* Showcase Cards Grid (Stacked Wide-Visual Layout — 4 Columns on xl, Peek Carousel on Mobile) */}
           <div
             ref={featureCarouselRef}
-            className="flex overflow-x-auto gap-4 px-1 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 md:gap-4 md:overflow-visible md:px-0 md:pb-0 items-stretch"
+            className="flex overflow-x-auto gap-4 px-1 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 md:gap-4 lg:gap-5 md:overflow-visible md:px-0 md:pb-0 items-stretch"
           >
-            {filteredFeatures.map((feat) => {
+            {filteredFeatures.map((feat, featIdx) => {
               const Icon = feat.icon;
               const theme = TAG_THEMES[feat.tone] || TAG_THEMES.indigo;
 
               return (
-                <article
+                <motion.article
                   key={feat.id}
+                  initial={{ opacity: 0.92, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '160px 0px' }}
+                  transition={{ duration: 0.38, delay: Math.min(featIdx % 4, 3) * 0.04, ease: [0.22, 1, 0.36, 1] }}
                   onClick={() => setSelectedFeature(feat)}
-                  className={`group shrink-0 w-[84%] sm:w-[62%] md:w-auto rounded-2xl p-4 sm:p-[18px] flex flex-col justify-between gap-4 transition-all duration-200 hover:-translate-y-1 cursor-pointer ${dark
-                    ? 'bg-[#05182F]/95 ring-1 ring-white/[0.07] hover:ring-[#B7C4FF]/35 hover:shadow-[0_18px_36px_-18px_rgba(0,0,0,0.75)]'
-                    : 'bg-white shadow-[0_8px_28px_-16px_rgba(11,28,48,0.12),0_1px_2px_rgba(11,28,48,0.04)] hover:shadow-[0_20px_40px_-18px_rgba(29,78,216,0.2),0_2px_6px_rgba(11,28,48,0.04)]'
+                  className={`group shrink-0 w-[82%] sm:w-[48%] md:w-auto rounded-2xl border p-3.5 sm:p-4 flex flex-col gap-3.5 transition-all duration-200 hover:-translate-y-1 cursor-pointer ${dark
+                    ? 'bg-[#05182F]/95 border-white/[0.08] hover:border-[#B7C4FF]/40 hover:shadow-[0_18px_36px_-18px_rgba(0,0,0,0.75)]'
+                    : 'bg-white border-slate-200/80 shadow-[0_8px_24px_-16px_rgba(11,28,48,0.10)] hover:border-[#1D4ED8]/35 hover:shadow-[0_20px_40px_-18px_rgba(29,78,216,0.2)]'
                     }`}
                 >
-                  {/* Top Category Meta Row (Single Clean Label, No Duplicate Pill) */}
+                  {/* Full-Width Visual Showcase Frame with Bottom-to-Top Second Image Hover Swap */}
+                  <div className="relative overflow-hidden rounded-xl">
+                    <ShippedFeatureVisual
+                      id={feat.id}
+                      title={feat.title}
+                      dark={dark}
+                      hoverSwap
+                      className="w-full aspect-[140/94]"
+                    />
+                  </div>
+
+                  {/* Category Meta Strip + Expand Indicator */}
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2 min-w-0">
-                      <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-lg ${theme.icon}`}>
-                        <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-md ${theme.icon}`}>
+                        <Icon className="h-3 w-3" aria-hidden="true" />
                       </span>
-                      <span className={`truncate text-[10.5px] font-bold uppercase tracking-[0.08em] ${theme.kicker}`}>
+                      <span className={`truncate text-[10px] font-bold uppercase tracking-[0.09em] ${theme.kicker}`}>
                         {feat.tag}
                       </span>
                     </div>
 
                     <span
-                      aria-hidden="true"
-                      className={`h-1.5 w-1.5 rounded-full transition-transform duration-200 group-hover:scale-150 ${dark ? 'bg-white/20 group-hover:bg-[#B7C4FF]' : 'bg-slate-200 group-hover:bg-[#1D4ED8]'
+                      className={`h-6 w-6 rounded-full inline-flex items-center justify-center shrink-0 transition-all duration-200 ${dark
+                        ? 'bg-white/[0.05] text-[#94A3B8] group-hover:bg-[#B7C4FF]/20 group-hover:text-[#B7C4FF]'
+                        : 'bg-slate-100 text-slate-400 group-hover:bg-[#EFF6FF] group-hover:text-[#1D4ED8]'
                         }`}
-                    />
+                      aria-hidden="true"
+                    >
+                      <LuArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </span>
                   </div>
 
-                  {/* Middle Split: Title + Copy Left | Bespoke Mini-UI Visual Right */}
-                  <div className="grid grid-cols-[1.08fr_1fr] gap-3 items-center flex-1">
-                    <div className="flex flex-col gap-1.5 min-w-0">
-                      <h4 className={`text-[15px] font-bold leading-[1.3] tracking-[-0.015em] ${heading}`}>
-                        {feat.title}
-                      </h4>
-                      <p className={`text-[11.5px] leading-[1.5] line-clamp-4 ${subtext}`}>
-                        {feat.desc}
-                      </p>
-                    </div>
-
-                    <div className="overflow-hidden rounded-xl shrink-0">
-                      <ShippedFeatureVisual
-                        id={feat.id}
-                        title={feat.title}
-                        dark={dark}
-                        className="w-full aspect-[140/106] shrink-0 transition-transform duration-300 group-hover:scale-[1.04]"
-                      />
-                    </div>
+                  {/* Title + Full Uncramped Summary */}
+                  <div className="flex flex-col gap-1.5 flex-1">
+                    <h4 className={`text-[15.5px] font-bold leading-snug tracking-[-0.015em] ${heading}`}>
+                      {feat.title}
+                    </h4>
+                    <p className={`text-[12.5px] leading-relaxed line-clamp-3 ${subtext}`}>
+                      {feat.desc}
+                    </p>
                   </div>
 
-                  {/* Bottom Footer: Borderless Soft Chips Left + Learn more CTA Right */}
+                  {/* Bottom Footer: Soft Chips Left + Learn more CTA Right */}
                   <div
-                    className={`pt-3 border-t flex items-center justify-between gap-2 ${dark ? 'border-white/[0.07]' : 'border-slate-100'
+                    className={`mt-auto pt-3 border-t flex items-center justify-between gap-2 ${dark ? 'border-white/[0.07]' : 'border-slate-100'
                       }`}
                   >
-                    <div className="flex flex-wrap items-center gap-1.5 min-w-0">
-                      {feat.chips.map((chip) => (
+                    <div className="flex items-center gap-1.5 min-w-0 overflow-hidden">
+                      {feat.chips.slice(0, 2).map((chip) => (
                         <span
                           key={chip}
-                          className={`rounded-md px-2 py-0.5 text-[10px] font-medium whitespace-nowrap ${dark
+                          className={`rounded-md px-2 py-0.5 text-[10px] font-medium whitespace-nowrap truncate ${dark
                             ? 'bg-white/[0.06] text-[#C4C5D7]'
-                            : 'bg-slate-100/90 text-[#475569]'
+                            : 'bg-slate-100 text-[#475569]'
                             }`}
                         >
                           {chip}
@@ -1560,11 +1617,11 @@ export default function Experience() {
                       }}
                       className="inline-flex shrink-0 items-center gap-1 text-[11px] font-bold text-[#1D4ED8] dark:text-[#B7C4FF] hover:opacity-80 whitespace-nowrap cursor-pointer"
                     >
-                      <span>Learn more</span>
+                      <span>Details</span>
                       <FaArrowRight className="h-2.5 w-2.5 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
                     </button>
                   </div>
-                </article>
+                </motion.article>
               );
             })}
           </div>
@@ -1573,7 +1630,6 @@ export default function Experience() {
         {/* BroadChat Interactive UI Preview Popup Modal */}
         {previewProjectId && (() => {
           const previewGroup = EXPERIENCE_DATA.hightech.projects;
-          const previewIds = ['brn-admin', 'chatbot-channel', 'chatbot-widget'];
           const modalProj = previewGroup[previewProjectId] || previewGroup['brn-admin'];
           const ModalProjIcon = modalProj.icon;
           const brandAlias =
@@ -1585,7 +1641,7 @@ export default function Experience() {
 
           return (
             <div
-              className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-3 sm:p-6 backdrop-blur-sm"
+              className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 p-2 sm:p-5 backdrop-blur-sm"
               role="dialog"
               aria-modal="true"
               aria-labelledby="broadchat-preview-modal-title"
@@ -1593,28 +1649,28 @@ export default function Experience() {
             >
               <div
                 onClick={(e) => e.stopPropagation()}
-                className={`w-full max-w-5xl max-h-[92vh] overflow-hidden rounded-3xl border shadow-2xl flex flex-col ${dark
+                className={`w-full max-w-5xl max-h-[94dvh] sm:max-h-[92vh] overflow-hidden rounded-2xl sm:rounded-3xl border shadow-2xl flex flex-col ${dark
                   ? 'border-white/10 bg-[#05182F] text-[#D3E4FE]'
                   : 'border-slate-200/90 bg-white text-[#0B1C30]'
                   }`}
               >
                 {/* Pinned Modal Header with Intro & App Switcher */}
-                <div className={`shrink-0 px-5 sm:px-7 pt-5 sm:pt-6 pb-4 border-b flex flex-col gap-4 ${dark ? 'border-white/10' : 'border-slate-200/80'}`}>
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="flex items-start gap-3.5 min-w-0">
-                      <span className="h-11 w-11 rounded-2xl bg-gradient-to-br from-[#0037B0] to-[#3B82F6] text-white inline-flex items-center justify-center shrink-0 shadow-md shadow-blue-700/20">
-                        <ModalProjIcon className="text-lg" aria-hidden="true" />
+                <div className={`shrink-0 px-4 sm:px-6 lg:px-7 pt-4 sm:pt-5 pb-3 sm:pb-4 border-b flex flex-col gap-3 sm:gap-4 ${dark ? 'border-white/10' : 'border-slate-200/80'}`}>
+                  <div className="flex items-start justify-between gap-3 sm:gap-4">
+                    <div className="flex items-start gap-3 sm:gap-3.5 min-w-0">
+                      <span className="h-9 w-9 sm:h-11 sm:w-11 rounded-xl sm:rounded-2xl bg-gradient-to-br from-[#0037B0] to-[#3B82F6] text-white inline-flex items-center justify-center shrink-0 shadow-md shadow-blue-700/20">
+                        <ModalProjIcon className="text-[18px] sm:text-xl" aria-hidden="true" />
                       </span>
                       <div className="flex flex-col gap-1 min-w-0">
-                        <div className="flex flex-wrap items-center gap-2">
+                        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                           <h4
                             id="broadchat-preview-modal-title"
-                            className={`text-lg sm:text-xl font-bold tracking-tight ${heading}`}
+                            className={`text-base sm:text-xl font-bold tracking-tight ${heading}`}
                           >
                             {modalProj.title}
                           </h4>
                           <span
-                            className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${dark
+                            className={`inline-flex items-center px-2 sm:px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-semibold ${dark
                               ? 'bg-[#162447] text-[#B7C4FF]'
                               : 'bg-[#EFF6FF] text-[#1D4ED8]'
                               }`}
@@ -1622,7 +1678,7 @@ export default function Experience() {
                             {brandAlias}
                           </span>
                         </div>
-                        <p className={`text-xs sm:text-[13.5px] leading-relaxed max-w-3xl ${subtext}`}>
+                        <p className={`text-[11.5px] sm:text-[13px] leading-relaxed max-w-3xl line-clamp-2 sm:line-clamp-none ${subtext}`}>
                           {modalProj.description}
                         </p>
                       </div>
@@ -1632,77 +1688,30 @@ export default function Experience() {
                       type="button"
                       aria-label="Close UI preview"
                       onClick={() => setPreviewProjectId(null)}
-                      className={`h-9 w-9 rounded-full inline-flex items-center justify-center shrink-0 border transition-colors cursor-pointer ${dark
+                      className={`h-8 w-8 sm:h-9 sm:w-9 rounded-full inline-flex items-center justify-center shrink-0 border transition-colors cursor-pointer ${dark
                         ? 'border-white/10 bg-white/[0.05] text-[#D3E4FE] hover:bg-white/[0.12]'
                         : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100'
                         }`}
                     >
-                      <FaTimes className="text-sm" aria-hidden="true" />
+                      <FaTimes className="text-xs sm:text-sm" aria-hidden="true" />
                     </button>
-                  </div>
-
-                  {/* Quick App Switcher inside Popup — Fits Content Cleanly (No Full-Width Stretch) */}
-                  <div
-                    role="tablist"
-                    aria-label="Switch UI preview"
-                    className={`inline-flex w-fit max-w-full self-start items-center gap-1.5 p-1.5 rounded-2xl border overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${dark
-                      ? 'bg-[#031427] border-white/10'
-                      : 'bg-[#F1F5F9]/90 border-slate-200/90'
-                      }`}
-                  >
-                    {previewIds.map((pid, idx) => {
-                      const p = previewGroup[pid];
-                      const PIcon = p.icon;
-                      const active = pid === modalProj.id;
-                      return (
-                        <button
-                          key={pid}
-                          type="button"
-                          role="tab"
-                          aria-selected={active}
-                          onClick={() => setPreviewProjectId(pid)}
-                          className={`group shrink-0 inline-flex items-center gap-2.5 pl-2 pr-4 py-1.5 rounded-xl border text-xs font-semibold transition-all duration-150 cursor-pointer ${active
-                            ? dark
-                              ? 'bg-[#0B203A] border-[#B7C4FF]/45 text-white shadow-sm'
-                              : 'bg-white border-[#1D4ED8]/30 text-[#0B1C30] shadow-[0_6px_14px_-6px_rgba(11,28,48,0.14)]'
-                            : dark
-                              ? 'bg-transparent border-transparent text-[#94A3B8] hover:text-white hover:bg-white/[0.05]'
-                              : 'bg-transparent border-transparent text-slate-600 hover:text-[#0B1C30] hover:bg-white/75'
-                            }`}
-                        >
-                          <span
-                            className={`w-7 h-7 rounded-lg inline-flex items-center justify-center shrink-0 transition-colors ${active
-                              ? 'bg-[#1D4ED8] text-white shadow-sm shadow-blue-700/20 dark:bg-[#B7C4FF] dark:text-[#001E6C]'
-                              : dark
-                                ? 'bg-white/[0.07] text-[#94A3B8] group-hover:text-white'
-                                : 'bg-white border border-slate-200/80 text-slate-500 group-hover:text-[#0B1C30]'
-                              }`}
-                            aria-hidden="true"
-                          >
-                            <PIcon className="text-[13px]" />
-                          </span>
-                          <span className="font-mono text-[10.5px] opacity-55">0{idx + 1}</span>
-                          <span>{p.title}</span>
-                        </button>
-                      );
-                    })}
                   </div>
                 </div>
 
                 {/* Scrollable Full-Size Preview Canvas (Prevents Vertical Squishing / Clipping) */}
-                <div className={`flex-1 min-h-0 overflow-y-auto px-4 sm:px-7 py-5 ${dark ? 'bg-[#031224]/60' : 'bg-[#F4F7FC]/75'}`}>
+                <div className={`flex-1 min-h-0 overflow-y-auto p-3 sm:p-5 lg:p-6 ${dark ? 'bg-[#031224]/60' : 'bg-[#F4F7FC]/75'}`}>
                   <div className="w-full shrink-0">
                     <BroadChatPreview projectId={modalProj.id} dark={dark} />
                   </div>
                 </div>
 
                 {/* Pinned Modal Footer */}
-                <div className={`shrink-0 px-5 sm:px-7 py-3.5 border-t flex flex-wrap items-center justify-between gap-3 ${dark ? 'border-white/10 bg-[#05182F]' : 'border-slate-200/80 bg-white'}`}>
+                <div className={`shrink-0 px-4 sm:px-6 lg:px-7 py-3 sm:py-3.5 border-t flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 ${dark ? 'border-white/10 bg-[#05182F]' : 'border-slate-200/80 bg-white'}`}>
                   <div className="flex flex-wrap items-center gap-1.5">
                     {modalProj.stack.map((tech) => (
                       <span
                         key={tech}
-                        className={`rounded-lg px-2.5 py-1 text-[11px] font-medium ${dark
+                        className={`rounded-lg px-2 sm:px-2.5 py-0.5 sm:py-1 text-[10.5px] sm:text-[11px] font-medium ${dark
                           ? 'bg-white/[0.06] text-[#D3E4FE]'
                           : 'bg-slate-100 text-[#1E293B]'
                           }`}
@@ -1711,10 +1720,11 @@ export default function Experience() {
                       </span>
                     ))}
                   </div>
+
                   <button
                     type="button"
                     onClick={() => setPreviewProjectId(null)}
-                    className="rounded-xl bg-[#1D4ED8] hover:bg-[#0037B0] px-5 py-2 text-xs font-bold text-white transition-colors cursor-pointer"
+                    className="w-full sm:w-auto rounded-xl bg-[#1D4ED8] hover:bg-[#0037B0] px-5 py-2 text-xs font-bold text-white transition-colors cursor-pointer"
                   >
                     Close Preview
                   </button>
@@ -1724,40 +1734,49 @@ export default function Experience() {
           );
         })()}
 
-        {/* Interactive Feature Detail Modal */}
+        {/* Interactive Feature Detail Modal — Balanced 2-Column Case-Study Popup */}
         {selectedFeature && (() => {
           const ModalIcon = selectedFeature.icon;
           const modalTheme = TAG_THEMES[selectedFeature.tone] || TAG_THEMES.indigo;
+          const hasAltView = Boolean(
+            FEATURE_HOVER_IMAGE_PATHS[selectedFeature.id] ||
+            FEATURE_HOVER_SVG_IDS.has(selectedFeature.id)
+          );
+
           return (
             <div
-              className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/65 p-4 backdrop-blur-sm"
+              className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 p-2.5 sm:p-5 backdrop-blur-sm"
               role="dialog"
               aria-modal="true"
               aria-labelledby="shipped-feature-modal-title"
               onClick={() => setSelectedFeature(null)}
             >
-              <div
+              <motion.div
+                initial={{ opacity: 0, scale: 0.96, y: 14 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
                 onClick={(e) => e.stopPropagation()}
-                className={`w-full max-w-2xl rounded-2xl border p-5 sm:p-6 shadow-2xl ${dark
-                  ? 'border-[#243B5E] bg-[#000F21] text-[#D3E4FE]'
-                  : 'border-[#DCE4F2] bg-white text-[#0B1C30]'
+                className={`w-full max-w-4xl max-h-[93dvh] sm:max-h-[90vh] overflow-hidden rounded-2xl sm:rounded-3xl border shadow-2xl flex flex-col ${dark
+                  ? 'border-white/10 bg-[#05182F] text-[#D3E4FE]'
+                  : 'border-slate-200/90 bg-white text-[#0B1C30]'
                   }`}
               >
-                <div className="flex items-start justify-between gap-3 pb-4 border-b border-slate-200/80 dark:border-white/10">
-                  <div className="flex items-center gap-3 min-w-0">
-                    <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${modalTheme.icon}`}>
+                {/* Pinned Header */}
+                <div className={`shrink-0 px-4 sm:px-6 lg:px-7 py-4 border-b flex items-start justify-between gap-3 ${dark ? 'border-white/10' : 'border-slate-200/80'}`}>
+                  <div className="flex items-start gap-3 sm:gap-3.5 min-w-0">
+                    <span className={`grid h-10 w-10 sm:h-11 sm:w-11 shrink-0 place-items-center rounded-xl sm:rounded-2xl ${modalTheme.icon}`}>
                       <ModalIcon className="h-5 w-5" aria-hidden="true" />
                     </span>
-                    <div className="min-w-0">
+                    <div className="flex flex-col gap-1 min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
                         <span className={`rounded-full border px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${modalTheme.pill}`}>
                           {selectedFeature.tag}
                         </span>
-                        <span className={`text-[11px] font-mono ${subtext}`}>
+                        <span className={`text-[11px] font-mono truncate ${subtext}`}>
                           {selectedFeature.appScope}
                         </span>
                       </div>
-                      <h4 id="shipped-feature-modal-title" className={`mt-1 text-lg sm:text-xl font-bold ${heading}`}>
+                      <h4 id="shipped-feature-modal-title" className={`text-lg sm:text-xl font-bold tracking-tight ${heading}`}>
                         {selectedFeature.title}
                       </h4>
                     </div>
@@ -1767,61 +1786,135 @@ export default function Experience() {
                     type="button"
                     onClick={() => setSelectedFeature(null)}
                     aria-label="Close module details"
-                    className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg border transition-colors cursor-pointer ${dark
-                      ? 'border-white/15 bg-white/5 text-[#C4C5D7] hover:bg-white/10'
+                    className={`h-8 w-8 sm:h-9 sm:w-9 rounded-full inline-flex shrink-0 items-center justify-center border transition-colors cursor-pointer ${dark
+                      ? 'border-white/10 bg-white/[0.05] text-[#D3E4FE] hover:bg-white/[0.12]'
                       : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100'
                       }`}
                   >
-                    <FaTimes className="h-3.5 w-3.5" />
+                    <FaTimes className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
                 </div>
 
-                <div className="mt-5 grid grid-cols-1 sm:grid-cols-[1.2fr_1fr] gap-5 items-center">
-                  <div className="flex flex-col gap-3">
-                    <p className={`text-sm leading-relaxed ${subtext}`}>
-                      {selectedFeature.desc}
-                    </p>
-                    <ul className="space-y-2">
-                      {selectedFeature.highlights.map((item) => (
-                        <li key={item} className="flex items-start gap-2 text-xs sm:text-[13px] leading-relaxed">
-                          <FaCheckCircle className="mt-1 h-3.5 w-3.5 shrink-0 text-[#10B981]" aria-hidden="true" />
-                          <span className={subtext}>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                {/* Scrollable 2-Column Body (Full Uncropped Image Left | Copy & Highlights Right) */}
+                <div className={`flex-1 min-h-0 overflow-y-auto p-4 sm:p-6 lg:p-7 ${dark ? 'bg-[#031224]/55' : 'bg-[#F8FAFC]'}`}>
+                  <div className="grid grid-cols-1 lg:grid-cols-[1.08fr_1fr] gap-5 lg:gap-7 items-start">
+                    {/* Left: Full Uncropped Visual Frame + Primary/Alt Toggle */}
+                    <div className="flex flex-col gap-3">
+                      <div
+                        className={`rounded-2xl border p-2.5 sm:p-3 ${dark
+                          ? 'border-white/10 bg-[#05182F]'
+                          : 'border-slate-200/85 bg-white shadow-[0_12px_30px_-18px_rgba(11,28,48,0.16)]'
+                          }`}
+                      >
+                        <ShippedFeatureVisual
+                          id={selectedFeature.id}
+                          title={selectedFeature.title}
+                          dark={dark}
+                          fit="contain"
+                          useHoverImage={hasAltView && modalAltView}
+                          className="w-full aspect-[140/106] rounded-xl overflow-hidden"
+                        />
+                      </div>
 
-                  <ShippedFeatureVisual
-                    id={selectedFeature.id}
-                    title={selectedFeature.title}
-                    dark={dark}
-                    className="w-full aspect-[140/106]"
-                  />
+                      {hasAltView && (
+                        <div className="flex items-center justify-between gap-2 px-1">
+                          <span className={`text-[11px] font-medium ${subtext}`}>
+                            {modalAltView ? 'Showing alternate view' : 'Showing primary view'}
+                          </span>
+                          <div
+                            className={`inline-flex items-center gap-1 p-1 rounded-xl border ${dark ? 'bg-[#05182F] border-white/10' : 'bg-white border-slate-200/85'
+                              }`}
+                          >
+                            <button
+                              type="button"
+                              onClick={() => setModalAltView(false)}
+                              className={`px-2.5 py-1 rounded-lg text-[10.5px] font-semibold transition-colors cursor-pointer ${!modalAltView
+                                ? 'bg-[#1D4ED8] text-white'
+                                : dark
+                                  ? 'text-slate-400 hover:text-white'
+                                  : 'text-slate-600 hover:text-[#0B1C30]'
+                                }`}
+                            >
+                              Primary
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setModalAltView(true)}
+                              className={`px-2.5 py-1 rounded-lg text-[10.5px] font-semibold transition-colors cursor-pointer ${modalAltView
+                                ? 'bg-[#1D4ED8] text-white'
+                                : dark
+                                  ? 'text-slate-400 hover:text-white'
+                                  : 'text-slate-600 hover:text-[#0B1C30]'
+                                }`}
+                            >
+                              Alt View
+                            </button>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Right: Summary & Structured Highlights */}
+                    <div className="flex flex-col gap-4">
+                      <div className="flex flex-col gap-1.5">
+                        <span className={`text-[10.5px] font-bold uppercase tracking-[0.12em] ${subtext}`}>
+                          Module Overview
+                        </span>
+                        <p className={`text-[13px] sm:text-[14.5px] leading-relaxed ${heading}`}>
+                          {selectedFeature.desc}
+                        </p>
+                      </div>
+
+                      <div className="flex flex-col gap-2.5">
+                        <span className={`text-[10.5px] font-bold uppercase tracking-[0.12em] ${subtext}`}>
+                          Key Engineering Highlights
+                        </span>
+                        <ul className="grid grid-cols-1 gap-2">
+                          {selectedFeature.highlights.map((item) => (
+                            <li
+                              key={item}
+                              className={`rounded-xl border px-3.5 py-2.5 flex items-start gap-2.5 text-xs sm:text-[13px] leading-relaxed ${dark
+                                ? 'bg-[#05182F]/95 border-white/[0.08]'
+                                : 'bg-white border-slate-200/80 shadow-[0_2px_8px_-6px_rgba(11,28,48,0.08)]'
+                                }`}
+                            >
+                              <span className="mt-0.5 h-5 w-5 rounded-full bg-emerald-500/15 text-emerald-500 inline-flex items-center justify-center shrink-0">
+                                <FaCheckCircle className="h-3 w-3" aria-hidden="true" />
+                              </span>
+                              <span className={subtext}>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
                 </div>
 
-                <div className="mt-5 pt-4 border-t border-slate-200/80 dark:border-white/10 flex flex-wrap items-center justify-between gap-3">
+                {/* Pinned Footer */}
+                <div className={`shrink-0 px-4 sm:px-6 lg:px-7 py-3 sm:py-3.5 border-t flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 ${dark ? 'border-white/10 bg-[#05182F]' : 'border-slate-200/80 bg-white'}`}>
                   <div className="flex flex-wrap items-center gap-1.5">
                     {selectedFeature.chips.map((chip) => (
                       <span
                         key={chip}
-                        className={`rounded-md border px-2.5 py-1 text-[11px] font-medium ${dark
-                          ? 'border-[#243B5E] bg-[#0B1C30] text-[#C4C5D7]'
-                          : 'border-[#DCE4F2] bg-[#F8FAFF] text-[#434655]'
+                        className={`rounded-lg px-2.5 py-1 text-[10.5px] sm:text-[11px] font-medium ${dark
+                          ? 'bg-white/[0.06] text-[#D3E4FE]'
+                          : 'bg-slate-100 text-[#334155]'
                           }`}
                       >
                         {chip}
                       </span>
                     ))}
                   </div>
+
                   <button
                     type="button"
                     onClick={() => setSelectedFeature(null)}
-                    className="rounded-lg bg-[#1D4ED8] hover:bg-[#0037B0] px-4 py-1.5 text-xs font-bold text-white transition-colors cursor-pointer"
+                    className="w-full sm:w-auto rounded-xl bg-[#1D4ED8] hover:bg-[#0037B0] px-6 py-2 text-xs font-bold text-white transition-colors cursor-pointer"
                   >
                     Done
                   </button>
                 </div>
-              </div>
+              </motion.div>
             </div>
           );
         })()}

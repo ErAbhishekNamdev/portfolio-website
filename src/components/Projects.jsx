@@ -154,17 +154,17 @@ export default function Projects() {
     <section id="projects" className={`relative overflow-hidden py-24 section-spotlight transition-colors duration-300 ${dark ? 'bg-[#0E131F]' : 'bg-[#F4F6FB]'}`}>
       {dark && (
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-          <div className="absolute -top-24 left-1/4 h-80 w-80 rounded-full bg-[#00D4FF]/10 blur-[120px]" />
-          <div className="absolute -bottom-24 right-1/4 h-80 w-80 rounded-full bg-[#7C3AED]/12 blur-[120px]" />
+          <div className="absolute -top-32 left-1/4 h-[420px] w-[420px] rounded-full" style={{ background: 'radial-gradient(circle, rgba(0,212,255,0.10) 0%, transparent 68%)' }} />
+          <div className="absolute -bottom-32 right-1/4 h-[420px] w-[420px] rounded-full" style={{ background: 'radial-gradient(circle, rgba(124,58,237,0.12) 0%, transparent 68%)' }} />
         </div>
       )}
 
       <div className="relative z-10 max-w-container mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 28 }}
+          initial={{ opacity: 0.92, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.65 }}
+          viewport={{ once: true, margin: '180px 0px' }}
+          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
           className="text-center mb-12"
         >
           <h2 className="text-3xl sm:text-4xl lg:text-[42px] 2xl:text-5xl font-bold mt-3 font-inter tracking-tight leading-[1.15]">
@@ -176,297 +176,304 @@ export default function Projects() {
           </p>
         </motion.div>
 
-        <Swiper
-          spaceBetween={32}
-          slidesPerView={1}
-          onSwiper={(s) => { swiperRef.current = s; }}
-          onSlideChange={(s) => setActiveIndex(s.activeIndex)}
+        <motion.div
+          initial={{ opacity: 0.94, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '180px 0px' }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
         >
-          {projects.map((p, i) => {
-            const activeAccent = dark ? p.color : p.lightColor;
-            const isLive = Boolean(p.live && p.live !== '#');
-            const slideNum = String(i + 1).padStart(2, '0');
-            const totalNum = String(projects.length).padStart(2, '0');
-            const githubUrl = p.github && p.github !== '#' ? p.github : 'https://github.com/ErAbhishekNamdev';
+          <Swiper
+            spaceBetween={32}
+            slidesPerView={1}
+            onSwiper={(s) => { swiperRef.current = s; }}
+            onSlideChange={(s) => setActiveIndex(s.activeIndex)}
+          >
+            {projects.map((p, i) => {
+              const activeAccent = dark ? p.color : p.lightColor;
+              const isLive = Boolean(p.live && p.live !== '#');
+              const slideNum = String(i + 1).padStart(2, '0');
+              const totalNum = String(projects.length).padStart(2, '0');
+              const githubUrl = p.github && p.github !== '#' ? p.github : 'https://github.com/ErAbhishekNamdev';
 
-            return (
-              <SwiperSlide key={p.title}>
-                <div className="grid lg:grid-cols-[1.32fr_1fr] xl:grid-cols-[1.36fr_1fr] gap-7 lg:gap-10 2xl:gap-12 items-center">
-                  {/* Left Column — Full-Width Crisp Browser Preview Window */}
-                  <div
-                    className={`relative w-full rounded-2xl overflow-hidden border group transition-colors duration-300 ${frameBg} ${dark ? 'hover:border-[#00D4FF]/45' : 'hover:border-sky-400/70'}`}
-                  >
-                    {/* Browser Chrome Header */}
+              return (
+                <SwiperSlide key={p.title}>
+                  <div className="grid lg:grid-cols-[1.32fr_1fr] xl:grid-cols-[1.36fr_1fr] gap-7 lg:gap-10 2xl:gap-12 items-center">
+                    {/* Left Column — Full-Width Crisp Browser Preview Window */}
                     <div
-                      className={`flex items-center justify-between gap-2.5 px-3.5 sm:px-4 py-2.5 sm:py-3 border-b ${dark
-                        ? 'border-white/10 bg-[#182238]'
-                        : 'border-slate-200/80 bg-slate-50/95'
-                        }`}
+                      className={`relative w-full rounded-2xl overflow-hidden border group transition-colors duration-300 ${frameBg} ${dark ? 'hover:border-[#00D4FF]/45' : 'hover:border-sky-400/70'}`}
                     >
-                      {/* Traffic lights */}
-                      <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
-                        <span className="w-2 h-2 sm:w-3 sm:h-3 rounded-full bg-[#FF5F56] inline-block" />
-                        <span className="w-2 h-2 sm:w-3 sm:h-3 rounded-full bg-[#FFBD2E] inline-block" />
-                        <span className="w-2 h-2 sm:w-3 sm:h-3 rounded-full bg-[#27C93F] inline-block" />
-                      </div>
-
-                      {/* Address Bar with Live Pill */}
+                      {/* Browser Chrome Header */}
                       <div
-                        className={`min-w-0 flex-1 max-w-[190px] sm:max-w-[360px] flex items-center justify-between gap-1.5 sm:gap-2 px-2 sm:px-3 py-0.5 sm:py-1 rounded-md sm:rounded-lg border text-[9.5px] sm:text-[11px] font-fira select-none ${dark
-                          ? 'bg-[#0B1120] border-white/15 text-slate-200'
-                          : 'bg-white border-slate-200 text-slate-600'
+                        className={`flex items-center justify-between gap-2.5 px-3.5 sm:px-4 py-2.5 sm:py-3 border-b ${dark
+                          ? 'border-white/10 bg-[#182238]'
+                          : 'border-slate-200/80 bg-slate-50/95'
                           }`}
                       >
-                        <span className="flex items-center gap-1 sm:gap-1.5 min-w-0">
-                          <FaLock className="text-[8px] sm:text-[9px] text-emerald-400 shrink-0" />
-                          <span className="truncate">
-                            {isLive
-                              ? p.live.replace('https://', '').replace(/\/$/, '')
-                              : `${p.title.toLowerCase()}.dev`}
+                        {/* Traffic lights */}
+                        <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
+                          <span className="w-2 h-2 sm:w-3 sm:h-3 rounded-full bg-[#FF5F56] inline-block" />
+                          <span className="w-2 h-2 sm:w-3 sm:h-3 rounded-full bg-[#FFBD2E] inline-block" />
+                          <span className="w-2 h-2 sm:w-3 sm:h-3 rounded-full bg-[#27C93F] inline-block" />
+                        </div>
+
+                        {/* Address Bar with Live Pill */}
+                        <div
+                          className={`min-w-0 flex-1 max-w-[190px] sm:max-w-[360px] flex items-center justify-between gap-1.5 sm:gap-2 px-2 sm:px-3 py-0.5 sm:py-1 rounded-md sm:rounded-lg border text-[9.5px] sm:text-[11px] font-fira select-none ${dark
+                            ? 'bg-[#0B1120] border-white/15 text-slate-200'
+                            : 'bg-white border-slate-200 text-slate-600'
+                            }`}
+                        >
+                          <span className="flex items-center gap-1 sm:gap-1.5 min-w-0">
+                            <FaLock className="text-[8px] sm:text-[9px] text-emerald-400 shrink-0" />
+                            <span className="truncate">
+                              {isLive
+                                ? p.live.replace('https://', '').replace(/\/$/, '')
+                                : `${p.title.toLowerCase()}.dev`}
+                            </span>
                           </span>
-                        </span>
-                        {isLive ? (
-                          <span className={`inline-flex items-center gap-1 shrink-0 rounded px-1 sm:px-1.5 py-0.5 text-[8px] sm:text-[9px] font-bold tracking-wider uppercase ${dark
-                            ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30'
-                            : 'bg-emerald-500/15 text-emerald-600'
-                            }`}>
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                            Live
-                          </span>
-                        ) : (
-                          <span className={`shrink-0 text-[8px] sm:text-[9px] font-bold tracking-wider uppercase opacity-70 ${mutedSubtext}`}>
-                            UI
-                          </span>
-                        )}
+                          {isLive ? (
+                            <span className={`inline-flex items-center gap-1 shrink-0 rounded px-1 sm:px-1.5 py-0.5 text-[8px] sm:text-[9px] font-bold tracking-wider uppercase ${dark
+                              ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30'
+                              : 'bg-emerald-500/15 text-emerald-600'
+                              }`}>
+                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                              Live
+                            </span>
+                          ) : (
+                            <span className={`shrink-0 text-[8px] sm:text-[9px] font-bold tracking-wider uppercase opacity-70 ${mutedSubtext}`}>
+                              UI
+                            </span>
+                          )}
+                        </div>
+
+                        {/* Header Actions: Fullscreen Preview + External Link */}
+                        <div className="flex items-center gap-0.5 sm:gap-1.5 shrink-0">
+                          <button
+                            type="button"
+                            onClick={() => setZoomProject(p)}
+                            title="Expand Screenshot"
+                            aria-label={`Expand ${p.title} preview`}
+                            className={`p-1 sm:p-1.5 rounded-md transition-colors ${dark
+                              ? 'text-slate-300 hover:text-white hover:bg-white/10'
+                              : 'text-slate-500 hover:text-slate-900 hover:bg-slate-200/70'
+                              }`}
+                          >
+                            <FaExpand className="text-[10px] sm:text-[11px]" />
+                          </button>
+                          <a
+                            href={isLive ? p.live : githubUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            title={isLive ? 'Open Live Site' : 'Open GitHub Repository'}
+                            aria-label={isLive ? `Open ${p.title} live site` : `Open ${p.title} repository`}
+                            className={`p-1 sm:p-1.5 rounded-md transition-colors ${dark
+                              ? 'text-slate-300 hover:text-[#00D4FF] hover:bg-white/10'
+                              : 'text-slate-500 hover:text-[#0284C7] hover:bg-slate-200/70'
+                              }`}
+                          >
+                            <FaExternalLinkAlt className="text-[10px] sm:text-[11px]" />
+                          </a>
+                        </div>
                       </div>
 
-                      {/* Header Actions: Fullscreen Preview + External Link */}
-                      <div className="flex items-center gap-0.5 sm:gap-1.5 shrink-0">
-                        <button
-                          type="button"
-                          onClick={() => setZoomProject(p)}
-                          title="Expand Screenshot"
-                          aria-label={`Expand ${p.title} preview`}
-                          className={`p-1 sm:p-1.5 rounded-md transition-colors ${dark
-                            ? 'text-slate-300 hover:text-white hover:bg-white/10'
-                            : 'text-slate-500 hover:text-slate-900 hover:bg-slate-200/70'
-                            }`}
-                        >
-                          <FaExpand className="text-[10px] sm:text-[11px]" />
-                        </button>
-                        <a
-                          href={isLive ? p.live : githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          title={isLive ? 'Open Live Site' : 'Open GitHub Repository'}
-                          aria-label={isLive ? `Open ${p.title} live site` : `Open ${p.title} repository`}
-                          className={`p-1 sm:p-1.5 rounded-md transition-colors ${dark
-                            ? 'text-slate-300 hover:text-[#00D4FF] hover:bg-white/10'
-                            : 'text-slate-500 hover:text-[#0284C7] hover:bg-slate-200/70'
-                            }`}
-                        >
-                          <FaExternalLinkAlt className="text-[10px] sm:text-[11px]" />
-                        </a>
-                      </div>
-                    </div>
-
-                    {/* Edge-to-Edge Screenshot Viewport */}
-                    <a
-                      href={isLive ? p.live : githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`block w-full relative overflow-hidden ${dark ? 'bg-[#090D18]' : 'bg-slate-100'}`}
-                    >
-                      <img
-                        src={p.image}
-                        alt={p.title}
-                        className="w-full h-auto block select-none transition-transform duration-500 ease-out group-hover:scale-[1.015]"
-                        decoding="async"
-                      />
-
-                      {/* Refined Hover Action Overlay */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-4 pointer-events-none">
-                        <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-950/85 text-white text-xs font-semibold border border-white/15 backdrop-blur-md">
-                          <span className="w-2 h-2 rounded-full" style={{ backgroundColor: activeAccent }} />
-                          {p.title}
-                        </span>
-                        <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-950/90 text-cyan-300 text-xs font-bold border border-cyan-400/40 backdrop-blur-md transform translate-y-1 group-hover:translate-y-0 transition-transform duration-300">
-                          <FaEye className="text-xs" />
-                          {isLive ? 'Open Live Preview' : 'View Source Code'}
-                        </span>
-                      </div>
-                    </a>
-                  </div>
-
-                  {/* Right Column — Open Editorial Project Details */}
-                  <div className="w-full">
-                    <div className="flex items-center justify-between gap-3 mb-3">
-                      <span
-                        className="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-xs font-semibold"
-                        style={{
-                          backgroundColor: `${activeAccent}18`,
-                          borderColor: `${activeAccent}45`,
-                          color: activeAccent,
-                        }}
-                      >
-                        <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: activeAccent }} />
-                        <span>{p.category}</span>
-                      </span>
-                      <span className={`text-xs font-fira font-semibold ${mutedSubtext}`}>
-                        {slideNum} / {totalNum}
-                      </span>
-                    </div>
-
-                    <h3 className={`text-2xl sm:text-3xl font-bold font-inter tracking-tight mb-2 ${heading}`}>
-                      {p.title}
-                    </h3>
-                    <div
-                      className="w-14 h-[3px] rounded-full mb-3.5"
-                      style={{ background: `linear-gradient(90deg, ${activeAccent}, #9B59FF, transparent)` }}
-                    />
-
-                    <p className={`text-[13.5px] sm:text-sm leading-relaxed mb-2.5 ${subtext}`}>{p.desc}</p>
-                    <button
-                      type="button"
-                      onClick={() => setDetailProject(p)}
-                      className={`inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-1.5 rounded-full border mb-4 transition-all cursor-pointer ${dark
-                        ? 'bg-cyan-500/10 text-cyan-300 border-cyan-500/30 hover:bg-cyan-500/20'
-                        : 'bg-sky-50 text-sky-700 border-sky-200 hover:bg-sky-100'
-                        }`}
-                    >
-                      <span>Read More</span>
-                      <span aria-hidden="true">→</span>
-                    </button>
-
-                    {/* Key Highlights (Open List) */}
-                    <p className={`text-[11px] font-bold tracking-[2px] uppercase mb-2.5 ${mutedSubtext}`}>
-                      Key Highlights
-                    </p>
-                    <ul className="space-y-2 mb-5">
-                      {p.features.map((f) => (
-                        <li key={f} className={`flex items-start gap-2.5 text-[13.5px] font-medium ${dark ? 'text-slate-100' : 'text-slate-800'}`}>
-                          <FaCheckCircle className="mt-1 text-xs shrink-0" style={{ color: activeAccent }} />
-                          <span className="leading-snug">{f}</span>
-                        </li>
-                      ))}
-                    </ul>
-
-                    {/* Tech Stack Pills */}
-                    <p className={`text-[11px] font-bold tracking-[2px] uppercase mb-2.5 ${mutedSubtext}`}>
-                      Tech Stack
-                    </p>
-                    <div className="flex flex-wrap gap-1.5 mb-6">
-                      {p.stack.map((s) => (
-                        <span
-                          key={s}
-                          className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-[11px] sm:text-xs font-fira font-medium transition-colors ${dark
-                            ? 'bg-[#162038] border-white/15 text-slate-200 hover:border-white/30'
-                            : 'bg-white border-slate-200 text-slate-800 hover:border-slate-300'
-                            }`}
-                        >
-                          <span className="w-1.5 h-1.5 rounded-full opacity-85" style={{ backgroundColor: activeAccent }} />
-                          {s}
-                        </span>
-                      ))}
-                    </div>
-
-                    {/* Action Buttons */}
-                    <div className="flex flex-wrap items-center gap-3">
-                      {isLive ? (
-                        <a
-                          href={p.live}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className={`group/btn relative overflow-hidden inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-semibold text-sm transition-all duration-300 hover:-translate-y-0.5 ${dark
-                            ? 'bg-gradient-to-r from-[#00D4FF] via-[#38BDF8] to-[#818CF8] text-slate-950 font-bold'
-                            : 'bg-gradient-to-r from-[#0284C7] to-[#7C3AED] text-white hover:opacity-95'
-                            }`}
-                        >
-                          <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent -translate-x-[120%] group-hover/btn:translate-x-[120%] transition-transform duration-700 ease-out pointer-events-none" />
-                          <FaEye className="relative z-10 text-xs" />
-                          <span className="relative z-10">Live Demo</span>
-                          <FaArrowRight className="relative z-10 text-[11px] transition-transform duration-300 group-hover/btn:translate-x-0.5" />
-                        </a>
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={() => setZoomProject(p)}
-                          className={`group/btn relative overflow-hidden inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-semibold text-sm transition-all duration-300 hover:-translate-y-0.5 ${dark
-                            ? 'bg-gradient-to-r from-[#00D4FF] via-[#38BDF8] to-[#818CF8] text-slate-950 font-bold'
-                            : 'bg-gradient-to-r from-[#0284C7] to-[#7C3AED] text-white hover:opacity-95'
-                            }`}
-                        >
-                          <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent -translate-x-[120%] group-hover/btn:translate-x-[120%] transition-transform duration-700 ease-out pointer-events-none" />
-                          <FaExpand className="relative z-10 text-xs" />
-                          <span className="relative z-10">Full Preview</span>
-                          <FaArrowRight className="relative z-10 text-[11px] transition-transform duration-300 group-hover/btn:translate-x-0.5" />
-                        </button>
-                      )}
-
+                      {/* Edge-to-Edge Screenshot Viewport */}
                       <a
-                        href={githubUrl}
+                        href={isLive ? p.live : githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full border text-sm font-semibold transition-all duration-300 hover:-translate-y-0.5 ${dark
-                          ? 'border-white/15 bg-[#162038] text-slate-200 hover:border-white/40 hover:bg-white/10'
-                          : 'border-slate-300 text-slate-800 bg-white hover:border-slate-400 hover:bg-slate-50'
-                          }`}
+                        className={`block w-full relative overflow-hidden ${dark ? 'bg-[#090D18]' : 'bg-slate-100'}`}
                       >
-                        <FaGithub /> Source Code
+                        <img
+                          src={p.image}
+                          alt={p.title}
+                          className="w-full h-auto block select-none transition-transform duration-500 ease-out group-hover:scale-[1.015]"
+                          decoding="async"
+                        />
+
+                        {/* Refined Hover Action Overlay */}
+                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-4 pointer-events-none">
+                          <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-950/85 text-white text-xs font-semibold border border-white/15 backdrop-blur-md">
+                            <span className="w-2 h-2 rounded-full" style={{ backgroundColor: activeAccent }} />
+                            {p.title}
+                          </span>
+                          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-950/90 text-cyan-300 text-xs font-bold border border-cyan-400/40 backdrop-blur-md transform translate-y-1 group-hover:translate-y-0 transition-transform duration-300">
+                            <FaEye className="text-xs" />
+                            {isLive ? 'Open Live Preview' : 'View Source Code'}
+                          </span>
+                        </div>
                       </a>
                     </div>
+
+                    {/* Right Column — Open Editorial Project Details */}
+                    <div className="w-full">
+                      <div className="flex items-center justify-between gap-3 mb-3">
+                        <span
+                          className="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-xs font-semibold"
+                          style={{
+                            backgroundColor: `${activeAccent}18`,
+                            borderColor: `${activeAccent}45`,
+                            color: activeAccent,
+                          }}
+                        >
+                          <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: activeAccent }} />
+                          <span>{p.category}</span>
+                        </span>
+                        <span className={`text-xs font-fira font-semibold ${mutedSubtext}`}>
+                          {slideNum} / {totalNum}
+                        </span>
+                      </div>
+
+                      <h3 className={`text-2xl sm:text-3xl font-bold font-inter tracking-tight mb-2 ${heading}`}>
+                        {p.title}
+                      </h3>
+                      <div
+                        className="w-14 h-[3px] rounded-full mb-3.5"
+                        style={{ background: `linear-gradient(90deg, ${activeAccent}, #9B59FF, transparent)` }}
+                      />
+
+                      <p className={`text-[13.5px] sm:text-sm leading-relaxed mb-2.5 ${subtext}`}>{p.desc}</p>
+                      <button
+                        type="button"
+                        onClick={() => setDetailProject(p)}
+                        className={`inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-1.5 rounded-full border mb-4 transition-all cursor-pointer ${dark
+                          ? 'bg-cyan-500/10 text-cyan-300 border-cyan-500/30 hover:bg-cyan-500/20'
+                          : 'bg-sky-50 text-sky-700 border-sky-200 hover:bg-sky-100'
+                          }`}
+                      >
+                        <span>Read More</span>
+                        <span aria-hidden="true">→</span>
+                      </button>
+
+                      {/* Key Highlights (Open List) */}
+                      <p className={`text-[11px] font-bold tracking-[2px] uppercase mb-2.5 ${mutedSubtext}`}>
+                        Key Highlights
+                      </p>
+                      <ul className="space-y-2 mb-5">
+                        {p.features.map((f) => (
+                          <li key={f} className={`flex items-start gap-2.5 text-[13.5px] font-medium ${dark ? 'text-slate-100' : 'text-slate-800'}`}>
+                            <FaCheckCircle className="mt-1 text-xs shrink-0" style={{ color: activeAccent }} />
+                            <span className="leading-snug">{f}</span>
+                          </li>
+                        ))}
+                      </ul>
+
+                      {/* Tech Stack Pills */}
+                      <p className={`text-[11px] font-bold tracking-[2px] uppercase mb-2.5 ${mutedSubtext}`}>
+                        Tech Stack
+                      </p>
+                      <div className="flex flex-wrap gap-1.5 mb-6">
+                        {p.stack.map((s) => (
+                          <span
+                            key={s}
+                            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-[11px] sm:text-xs font-fira font-medium transition-colors ${dark
+                              ? 'bg-[#162038] border-white/15 text-slate-200 hover:border-white/30'
+                              : 'bg-white border-slate-200 text-slate-800 hover:border-slate-300'
+                              }`}
+                          >
+                            <span className="w-1.5 h-1.5 rounded-full opacity-85" style={{ backgroundColor: activeAccent }} />
+                            {s}
+                          </span>
+                        ))}
+                      </div>
+
+                      {/* Action Buttons */}
+                      <div className="flex flex-wrap items-center gap-3">
+                        {isLive ? (
+                          <a
+                            href={p.live}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={`group/btn relative overflow-hidden inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-semibold text-sm transition-all duration-300 hover:-translate-y-0.5 ${dark
+                              ? 'bg-gradient-to-r from-[#00D4FF] via-[#38BDF8] to-[#818CF8] text-slate-950 font-bold'
+                              : 'bg-gradient-to-r from-[#0284C7] to-[#7C3AED] text-white hover:opacity-95'
+                              }`}
+                          >
+                            <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent -translate-x-[120%] group-hover/btn:translate-x-[120%] transition-transform duration-700 ease-out pointer-events-none" />
+                            <FaEye className="relative z-10 text-xs" />
+                            <span className="relative z-10">Live Demo</span>
+                            <FaArrowRight className="relative z-10 text-[11px] transition-transform duration-300 group-hover/btn:translate-x-0.5" />
+                          </a>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => setZoomProject(p)}
+                            className={`group/btn relative overflow-hidden inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-semibold text-sm transition-all duration-300 hover:-translate-y-0.5 ${dark
+                              ? 'bg-gradient-to-r from-[#00D4FF] via-[#38BDF8] to-[#818CF8] text-slate-950 font-bold'
+                              : 'bg-gradient-to-r from-[#0284C7] to-[#7C3AED] text-white hover:opacity-95'
+                              }`}
+                          >
+                            <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent -translate-x-[120%] group-hover/btn:translate-x-[120%] transition-transform duration-700 ease-out pointer-events-none" />
+                            <FaExpand className="relative z-10 text-xs" />
+                            <span className="relative z-10">Full Preview</span>
+                            <FaArrowRight className="relative z-10 text-[11px] transition-transform duration-300 group-hover/btn:translate-x-0.5" />
+                          </button>
+                        )}
+
+                        <a
+                          href={githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full border text-sm font-semibold transition-all duration-300 hover:-translate-y-0.5 ${dark
+                            ? 'border-white/15 bg-[#162038] text-slate-200 hover:border-white/40 hover:bg-white/10'
+                            : 'border-slate-300 text-slate-800 bg-white hover:border-slate-400 hover:bg-slate-50'
+                            }`}
+                        >
+                          <FaGithub /> Source Code
+                        </a>
+                      </div>
+                    </div>
                   </div>
-                </div>
-              </SwiperSlide>
-            );
-          })}
-        </Swiper>
-
-        {/* Centered Bottom Carousel Controls (Arrows at Bottom) */}
-        <div className="mt-8 flex items-center justify-center gap-4">
-          <button
-            type="button"
-            onClick={handlePrev}
-            aria-label="Previous Project"
-            className={`w-10 h-10 rounded-full border flex items-center justify-center transition-all hover:scale-105 active:scale-95 outline-none focus-visible:ring-2 ${dark
-              ? 'bg-[#162038] border-white/15 text-slate-200 hover:border-[#00D4FF] hover:text-[#00D4FF] focus-visible:ring-[#00D4FF]/50'
-              : 'bg-white border-slate-300 text-slate-700 hover:border-[#0284C7] hover:text-[#0284C7] focus-visible:ring-[#0284C7]/50'
-              }`}
-          >
-            <FaChevronLeft size={12} />
-          </button>
-
-          <div className="flex items-center gap-2">
-            {projects.map((proj, idx) => {
-              const isActive = activeIndex === idx;
-              const dotColor = dark ? proj.color : proj.lightColor;
-              return (
-                <button
-                  key={proj.title}
-                  type="button"
-                  onClick={() => swiperRef.current?.slideTo(idx)}
-                  aria-label={`Go to ${proj.title}`}
-                  className={`h-2 rounded-full transition-all duration-300 outline-none ${isActive ? 'w-8' : 'w-2 opacity-40 hover:opacity-75'}`}
-                  style={{
-                    backgroundColor: isActive ? dotColor : dark ? '#94A3B8' : '#64748B',
-                  }}
-                />
+                </SwiperSlide>
               );
             })}
-          </div>
+          </Swiper>
 
-          <button
-            type="button"
-            onClick={handleNext}
-            aria-label="Next Project"
-            className={`w-10 h-10 rounded-full border flex items-center justify-center transition-all hover:scale-105 active:scale-95 outline-none focus-visible:ring-2 ${dark
-              ? 'bg-[#162038] border-white/15 text-slate-200 hover:border-[#00D4FF] hover:text-[#00D4FF] focus-visible:ring-[#00D4FF]/50'
-              : 'bg-white border-slate-300 text-slate-700 hover:border-[#0284C7] hover:text-[#0284C7] focus-visible:ring-[#0284C7]/50'
-              }`}
-          >
-            <FaChevronRight size={12} />
-          </button>
-        </div>
+          {/* Centered Bottom Carousel Controls (Arrows at Bottom) */}
+          <div className="mt-8 flex items-center justify-center gap-4">
+            <button
+              type="button"
+              onClick={handlePrev}
+              aria-label="Previous Project"
+              className={`w-10 h-10 rounded-full border flex items-center justify-center transition-all hover:scale-105 active:scale-95 outline-none focus-visible:ring-2 ${dark
+                ? 'bg-[#162038] border-white/15 text-slate-200 hover:border-[#00D4FF] hover:text-[#00D4FF] focus-visible:ring-[#00D4FF]/50'
+                : 'bg-white border-slate-300 text-slate-700 hover:border-[#0284C7] hover:text-[#0284C7] focus-visible:ring-[#0284C7]/50'
+                }`}
+            >
+              <FaChevronLeft size={12} />
+            </button>
+
+            <div className="flex items-center gap-2">
+              {projects.map((proj, idx) => {
+                const isActive = activeIndex === idx;
+                const dotColor = dark ? proj.color : proj.lightColor;
+                return (
+                  <button
+                    key={proj.title}
+                    type="button"
+                    onClick={() => swiperRef.current?.slideTo(idx)}
+                    aria-label={`Go to ${proj.title}`}
+                    className={`h-2 rounded-full transition-all duration-300 outline-none ${isActive ? 'w-8' : 'w-2 opacity-40 hover:opacity-75'}`}
+                    style={{
+                      backgroundColor: isActive ? dotColor : dark ? '#94A3B8' : '#64748B',
+                    }}
+                  />
+                );
+              })}
+            </div>
+
+            <button
+              type="button"
+              onClick={handleNext}
+              aria-label="Next Project"
+              className={`w-10 h-10 rounded-full border flex items-center justify-center transition-all hover:scale-105 active:scale-95 outline-none focus-visible:ring-2 ${dark
+                ? 'bg-[#162038] border-white/15 text-slate-200 hover:border-[#00D4FF] hover:text-[#00D4FF] focus-visible:ring-[#00D4FF]/50'
+                : 'bg-white border-slate-300 text-slate-700 hover:border-[#0284C7] hover:text-[#0284C7] focus-visible:ring-[#0284C7]/50'
+                }`}
+            >
+              <FaChevronRight size={12} />
+            </button>
+          </div>
+        </motion.div>
       </div>
 
       {/* Fullscreen Screenshot Lightbox Modal */}

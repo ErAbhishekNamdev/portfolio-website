@@ -562,17 +562,24 @@ function ChannelClientPreview({ dark }) {
         <div className={`flex flex-col justify-between ${dark ? 'bg-[#05182F]' : 'bg-white'}`}>
           {/* Top Toolbar */}
           <div
-            className={`flex items-center justify-between gap-2 px-4 sm:px-5 py-2.5 border-b ${dark ? 'border-white/[0.08]' : 'border-slate-200/70'
+            className={`flex items-center justify-between gap-2 px-3.5 sm:px-5 py-2.5 border-b ${dark ? 'border-white/[0.08]' : 'border-slate-200/70'
               }`}
           >
-            <span
-              className={`inline-flex items-center gap-2 px-3 py-1 rounded-xl border text-[11px] font-semibold ${dark ? 'bg-[#071A31] border-white/10 text-[#E2E8F0]' : 'bg-slate-50 border-slate-200 text-[#0B1C30]'
-                }`}
-            >
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-              <span>Support Copilot</span>
-              <FaChevronDown className="text-[8px] opacity-60" aria-hidden="true" />
-            </span>
+            <div className="flex items-center gap-2 min-w-0">
+              <span className="sm:hidden h-6 w-6 rounded-lg bg-gradient-to-br from-[#2563EB] via-[#4F46E5] to-[#06B6D4] text-white inline-flex items-center justify-center shrink-0">
+                <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" aria-hidden="true">
+                  <path d="M4 12h3l2.2-5L13 17l2.5-5H20" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </span>
+              <span
+                className={`inline-flex items-center gap-2 px-2.5 sm:px-3 py-1 rounded-xl border text-[11px] font-semibold truncate ${dark ? 'bg-[#071A31] border-white/10 text-[#E2E8F0]' : 'bg-slate-50 border-slate-200 text-[#0B1C30]'
+                  }`}
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 shrink-0" />
+                <span className="truncate">Support Copilot</span>
+                <FaChevronDown className="text-[8px] opacity-60 shrink-0" aria-hidden="true" />
+              </span>
+            </div>
 
             <div className="flex items-center gap-2">
               <div
@@ -690,7 +697,7 @@ function EmbedWidgetPreview({ dark }) {
 
       {/* Clean Airy Mocked Host Site + Open Floating Widget */}
       <div
-        className={`relative px-5 sm:px-9 py-7 sm:py-8 overflow-hidden flex flex-col lg:flex-row items-center lg:items-start justify-between gap-8 ${dark
+        className={`relative px-4 sm:px-8 py-5 sm:py-8 overflow-hidden flex flex-col lg:flex-row items-center lg:items-start justify-between gap-6 sm:gap-8 ${dark
           ? 'bg-[radial-gradient(ellipse_at_top_left,#0E284B_0%,#05162B_55%,#031021_100%)]'
           : 'bg-[radial-gradient(ellipse_at_top_left,#EEF4FF_0%,#F8FAFC_55%,#F1F5F9_100%)]'
           }`}
