@@ -13,6 +13,7 @@ import {
   FaCreditCard,
   FaCubes,
   FaExchangeAlt,
+  FaEye,
   FaHandPointer,
   FaHeadset,
   FaKey,
@@ -33,7 +34,19 @@ import {
   FaUserTie,
   FaWpforms,
 } from 'react-icons/fa';
+import {
+  LuAppWindow,
+  LuArrowUpRight,
+  LuBoxes,
+  LuLayers,
+  LuLayoutDashboard,
+  LuMessagesSquare,
+  LuMonitorPlay,
+  LuShoppingBag,
+  LuUserCheck,
+} from 'react-icons/lu';
 import { useTheme } from '../ThemeContext';
+import BroadChatPreview from './BroadChatPreview';
 import ShippedFeatureVisual from './ShippedFeatureVisual';
 
 const EXPERIENCE_DATA = {
@@ -76,7 +89,7 @@ const EXPERIENCE_DATA = {
         code: 'BRN_Admin_Panel_UI · Multi-Tenant Control Plane',
         status: 'Core Control Plane',
         statusTone: 'primary',
-        icon: FaServer,
+        icon: LuLayoutDashboard,
         description:
           'Architected the central operations console powering AI agent orchestration, visual workflow building, knowledge-base indexing, MCP marketplace integrations, live operator handoff, developer API tooling, and metered billing.',
         architectureNote: 'Shared Admin ⇄ Channel / Widget Loop',
@@ -107,7 +120,7 @@ const EXPERIENCE_DATA = {
         code: 'BRN_Chatbot_Channel_UI · Conversational Web App',
         status: 'Connected Loop',
         statusTone: 'primary',
-        icon: FaCommentDots,
+        icon: LuMessagesSquare,
         description:
           'Engineered the dedicated full-page conversational web app driven by channelToken authentication — featuring low-latency WebSocket streaming, rich interactive cards, voice mode, adaptive themes, and live human-agent handoffs.',
         architectureNote: 'WebSocket Stream + Channel API',
@@ -138,7 +151,7 @@ const EXPERIENCE_DATA = {
         code: 'BRN_Chatbot_Widget_UI · Isolated Web Widget',
         status: 'Connected Loop',
         statusTone: 'primary',
-        icon: FaCubes,
+        icon: LuAppWindow,
         description:
           'Built a lightweight embeddable chat launcher and isolated widget bundle configured dynamically from BRN Admin — delivering full streaming, voice, rich cards, and custom brand theming across third-party host websites.',
         architectureNote: 'Admin channelToken + Isolated Embed Bundle',
@@ -169,7 +182,7 @@ const EXPERIENCE_DATA = {
         code: 'AI_AGENT4_UI · Independent ATS Platform',
         status: 'Standalone App',
         statusTone: 'secondary',
-        icon: FaUserTie,
+        icon: LuUserCheck,
         description:
           'Delivered the frontend for an independent AI-assisted recruiting and Applicant Tracking System — equipping hiring teams with visual candidate pipelines, automated fit scoring, multi-tenant RBAC, and interview scorecards.',
         architectureNote: 'Independent Multi-Tenant ATS Stack',
@@ -224,7 +237,7 @@ const EXPERIENCE_DATA = {
         code: 'PK_Storefront_UI · Consumer Web Experience',
         status: 'Shipped',
         statusTone: 'secondary',
-        icon: FaShoppingBag,
+        icon: LuShoppingBag,
         description:
           'Built a responsive direct-to-consumer storefront featuring fast category filtering, interactive product detail galleries, a persistent slide-over cart drawer, and a validated checkout journey.',
         architectureNote: 'Responsive React SPA + REST APIs',
@@ -255,7 +268,7 @@ const EXPERIENCE_DATA = {
         code: 'PK_Merchant_Ops · Internal Operations Console',
         status: 'Shipped',
         statusTone: 'secondary',
-        icon: FaBoxes,
+        icon: LuBoxes,
         description:
           'Developed the internal operations portal empowering store teams to monitor live customer orders, update fulfillment pipelines, adjust SKU inventory counts, and track daily KPIs.',
         architectureNote: 'Role-Based Ops Dashboard + REST APIs',
@@ -593,22 +606,26 @@ export default function Experience() {
   const [activeProjectId, setActiveProjectId] = useState('brn-admin');
   const [activeDomain, setActiveDomain] = useState('all');
   const [selectedFeature, setSelectedFeature] = useState(null);
+  const [previewProjectId, setPreviewProjectId] = useState(null);
   const featureCarouselRef = useRef(null);
   const { dark } = useTheme();
 
   useEffect(() => {
-    if (!selectedFeature) return undefined;
+    if (!selectedFeature && !previewProjectId) return undefined;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     const onKeyDown = (e) => {
-      if (e.key === 'Escape') setSelectedFeature(null);
+      if (e.key === 'Escape') {
+        setSelectedFeature(null);
+        setPreviewProjectId(null);
+      }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [selectedFeature]);
+  }, [selectedFeature, previewProjectId]);
 
   useEffect(() => {
     if (featureCarouselRef.current) {
@@ -662,6 +679,7 @@ export default function Experience() {
         key: g.label,
         label: g.tabLabel || company.projects[g.projectIds[0]].title,
         badge: g.tabBadge || null,
+        icon: g.projectIds.length > 1 ? LuLayers : company.projects[g.projectIds[0]].icon,
         projectIds: g.projectIds,
         group: g,
       }))
@@ -669,6 +687,7 @@ export default function Experience() {
         key: pid,
         label: company.projects[pid].title,
         badge: null,
+        icon: company.projects[pid].icon,
         projectIds: [pid],
         group: null,
       }));
@@ -924,53 +943,56 @@ export default function Experience() {
           </div>
         </div>
 
-        {/* 2. BOTTOM WORKSPACE: WORLD-CLASS TABBED ARCHITECTURE & BENTO INSPECTOR */}
+        {/* 2. BOTTOM WORKSPACE: CLEAN PROJECT & ARCHITECTURE INSPECTOR */}
         <section
           id="project-explorer"
           aria-label="Company projects and detailed breakdown"
-          className={`relative w-full overflow-hidden rounded-3xl border shadow-[0_24px_60px_-15px_rgba(11,28,48,0.09)] dark:shadow-none ${dark ? 'border-white/10 bg-[#05182F]/95' : 'border-slate-200/90 bg-white'}`}
+          className={`relative w-full overflow-hidden rounded-3xl border transition-colors duration-300 ${dark
+            ? 'bg-[#05182F]/95 border-white/10 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.65)]'
+            : 'bg-white border-slate-200/80 shadow-[0_20px_50px_-24px_rgba(11,28,48,0.10),0_1px_3px_rgba(11,28,48,0.04)]'
+            }`}
         >
-          {/* Top Signature Accent Strip */}
-          <div
-            className={`h-1 w-full bg-gradient-to-r transition-all duration-300 ${isSecondaryProject
-              ? 'from-[#006C4A] via-[#10B981] to-[#34D399]'
-              : 'from-[#1D4ED8] via-[#6366F1] to-[#38BDF8]'
-              }`}
-            aria-hidden="true"
-          />
-
-          <div className="p-6 sm:p-8 flex flex-col gap-6">
-            {/* TOP BAR: COMPANY TITLE + PROJECT TABS */}
-            <header className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-slate-200/80 dark:border-white/10">
-              <div className="flex flex-col gap-1">
+          <div className="p-6 sm:p-8 flex flex-col gap-7">
+            {/* TOP BAR: CLEAN HEADER + ELEVATED ICON PROJECT TABS */}
+            <header
+              className={`flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b ${dark ? 'border-white/[0.08]' : 'border-slate-200/75'
+                }`}
+            >
+              <div className="flex flex-col gap-1 min-w-0">
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <h3 className={`text-xl font-bold tracking-tight ${heading}`}>{company.panelTitle}</h3>
+                  <h3 className={`text-xl sm:text-[23px] font-bold tracking-[-0.02em] ${heading}`}>
+                    {company.panelTitle}
+                  </h3>
                   <span
                     role="status"
-                    className={`inline-flex items-center px-3 py-0.5 rounded-full text-xs font-bold tabular-nums shrink-0 ${company.accent === 'secondary'
+                    className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold tabular-nums shrink-0 ${company.accent === 'secondary'
                       ? dark
                         ? 'bg-[#0A2E20] text-[#85F8C4]'
-                        : 'bg-[#E6FBF1] text-[#005137]'
+                        : 'bg-[#ECFDF5] text-[#047857]'
                       : dark
                         ? 'bg-[#162447] text-[#DCE1FF]'
-                        : 'bg-[#EFEFFF] text-[#002682]'
+                        : 'bg-[#EFF6FF] text-[#1D4ED8]'
                       }`}
                   >
                     {company.projectCountLabel}
                   </span>
                 </div>
-                <p className={`text-xs sm:text-[13px] ${subtext}`}>{company.panelSubtitle}</p>
+                <p className={`text-xs sm:text-[13.5px] leading-relaxed ${subtext}`}>{company.panelSubtitle}</p>
               </div>
 
-              {/* Project Tabs (Segmented Control) */}
+              {/* Project Tabs (Elevated Icon Segmented Control) */}
               <div
                 role="tablist"
                 aria-label="Company projects"
-                className={`inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-2xl border ${surfaceLow}`}
+                className={`inline-flex items-center gap-1.5 p-1.5 rounded-2xl border max-w-full overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden self-start lg:self-auto ${dark
+                  ? 'bg-[#031427] border-white/10'
+                  : 'bg-[#F1F5F9]/85 border-slate-200/90'
+                  }`}
               >
                 {topTabs.map((tab) => {
                   const isTabActive = tab.key === activeTab.key;
                   const isSecondaryTab = company.accent === 'secondary' || tab.badge === 'Standalone Product';
+                  const TabIcon = tab.icon;
                   return (
                     <button
                       key={tab.key}
@@ -982,31 +1004,51 @@ export default function Experience() {
                           setActiveProjectId(tab.projectIds[0]);
                         }
                       }}
-                      className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 ${isTabActive
-                        ? isSecondaryTab
-                          ? dark
-                            ? 'bg-[#000F21] text-[#68DBA9] border border-[#68DBA9]/30 shadow-sm'
-                            : 'bg-white text-[#006C4A] border border-emerald-600/20 shadow-sm'
+                      className={`group shrink-0 inline-flex items-center gap-2.5 pl-2 pr-3.5 py-2 rounded-xl border text-xs sm:text-[13px] font-semibold whitespace-nowrap transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 ${isSecondaryTab
+                        ? 'focus-visible:ring-[#006C4A] dark:focus-visible:ring-[#68DBA9]'
+                        : 'focus-visible:ring-[#1D4ED8] dark:focus-visible:ring-[#B7C4FF]'
+                        } ${isTabActive
+                          ? isSecondaryTab
+                            ? dark
+                              ? 'bg-[#0B203A] text-white border-[#68DBA9]/45 shadow-[0_6px_18px_-8px_rgba(104,219,169,0.28)]'
+                              : 'bg-white text-[#0B1C30] border-[#006C4A]/30 shadow-[0_6px_16px_-6px_rgba(11,28,48,0.12),0_1px_2px_rgba(11,28,48,0.04)]'
+                            : dark
+                              ? 'bg-[#0B203A] text-white border-[#B7C4FF]/45 shadow-[0_6px_18px_-8px_rgba(183,196,255,0.28)]'
+                              : 'bg-white text-[#0B1C30] border-[#1D4ED8]/30 shadow-[0_6px_16px_-6px_rgba(11,28,48,0.12),0_1px_2px_rgba(11,28,48,0.04)]'
                           : dark
-                            ? 'bg-[#000F21] text-[#B7C4FF] border border-[#B7C4FF]/30 shadow-sm'
-                            : 'bg-white text-[#1D4ED8] border border-blue-600/20 shadow-sm'
-                        : `${subtext} hover:text-[#0B1C30] hover:bg-white/80 dark:hover:text-[#D3E4FE] dark:hover:bg-[#000F21]/70`
+                            ? 'bg-transparent border-transparent text-[#94A3B8] hover:text-[#E2E8F0] hover:bg-white/[0.05]'
+                            : 'bg-transparent border-transparent text-[#475569] hover:text-[#0B1C30] hover:bg-white/70'
                         }`}
                     >
+                      <span
+                        className={`w-7 h-7 rounded-lg inline-flex items-center justify-center shrink-0 transition-colors duration-150 ${isTabActive
+                          ? isSecondaryTab
+                            ? 'bg-[#006C4A] text-white shadow-sm shadow-emerald-700/20 dark:bg-[#68DBA9] dark:text-[#002114]'
+                            : 'bg-[#1D4ED8] text-white shadow-sm shadow-blue-700/20 dark:bg-[#B7C4FF] dark:text-[#001E6C]'
+                          : dark
+                            ? 'bg-white/[0.07] text-[#94A3B8] group-hover:text-[#D3E4FE]'
+                            : 'bg-white border border-slate-200/80 text-slate-500 group-hover:text-[#0B1C30]'
+                          }`}
+                        aria-hidden="true"
+                      >
+                        <TabIcon className="text-[14px]" />
+                      </span>
+
                       <span>{tab.label}</span>
+
                       {tab.badge && (
                         <span
-                          className={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${isTabActive
+                          className={`text-[10.5px] font-semibold px-2 py-0.5 rounded-full border transition-colors ${isTabActive
                             ? isSecondaryTab
                               ? dark
-                                ? 'bg-[#0A2E20] text-[#85F8C4]'
-                                : 'bg-[#E6FBF1] text-[#005137]'
+                                ? 'bg-[#0A2E20] border-[#68DBA9]/25 text-[#85F8C4]'
+                                : 'bg-[#ECFDF5] border-emerald-200/80 text-[#047857]'
                               : dark
-                                ? 'bg-[#162447] text-[#DCE1FF]'
-                                : 'bg-[#EFEFFF] text-[#002682]'
+                                ? 'bg-[#162447] border-[#B7C4FF]/25 text-[#DCE1FF]'
+                                : 'bg-[#EFF6FF] border-blue-200/80 text-[#1D4ED8]'
                             : dark
-                              ? 'bg-[#102034] text-[#C4C5D7]'
-                              : 'bg-[#E5EEFF] text-[#434655]'
+                              ? 'bg-white/[0.04] border-white/[0.08] text-[#94A3B8]'
+                              : 'bg-slate-200/55 border-slate-200/70 text-slate-500'
                             }`}
                         >
                           {tab.badge}
@@ -1020,27 +1062,39 @@ export default function Experience() {
 
             {/* CONNECTED PARTS SUB-BAR (Visible when active tab has multiple connected parts) */}
             {activeTab.projectIds.length > 1 && activeTab.group && (
-              <div className={`border rounded-2xl p-3.5 flex flex-col gap-3 ${surfaceLow}`}>
-                <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+              <div
+                className={`rounded-2xl border p-4 sm:p-5 flex flex-col gap-3.5 ${dark
+                  ? 'bg-[#031427]/80 border-white/10'
+                  : 'bg-[#F8FAFC] border-slate-200/90'
+                  }`}
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2 px-0.5">
                   <div className="flex flex-wrap items-center gap-2.5">
-                    <span className={`text-[11px] font-bold uppercase tracking-[0.08em] ${subtext}`}>
+                    <span className={`text-[11px] font-bold uppercase tracking-[0.09em] ${subtext}`}>
                       {activeTab.group.label}
                     </span>
                     {activeTab.group.connectorLabel && (
                       <span
-                        className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border text-[11px] font-mono ${surfaceLowest} ${subtext}`}
+                        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-mono ${dark
+                          ? 'bg-[#071B34] border-white/10 text-[#C4C5D7]'
+                          : 'bg-white border-slate-200/90 text-[#434655] shadow-[0_1px_2px_rgba(11,28,48,0.04)]'
+                          }`}
                       >
                         <FaExchangeAlt className="text-[10px] text-[#1D4ED8] dark:text-[#B7C4FF] shrink-0" aria-hidden="true" />
                         <span>{activeTab.group.connectorLabel}</span>
                       </span>
                     )}
                   </div>
-                  <span className="text-xs font-bold text-[#1D4ED8] dark:text-[#B7C4FF]">
+                  <span
+                    className={`inline-flex items-center gap-1.5 text-xs font-semibold ${dark ? 'text-[#B7C4FF]' : 'text-[#1D4ED8]'
+                      }`}
+                  >
+                    <span className="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true" />
                     {activeTab.group.badge}
                   </span>
                 </div>
 
-                <div role="tablist" aria-label="Project parts" className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+                <div role="tablist" aria-label="Project parts" className="grid grid-cols-1 md:grid-cols-3 gap-3">
                   {activeTab.projectIds.map((pid, idx) => {
                     const proj = company.projects[pid];
                     const ProjIcon = proj.icon;
@@ -1049,15 +1103,15 @@ export default function Experience() {
 
                     const iconBg = isActive
                       ? isSec
-                        ? 'bg-[#006C4A] text-white'
-                        : 'bg-[#1D4ED8] text-white'
+                        ? 'bg-[#006C4A] text-white shadow-sm shadow-emerald-700/25'
+                        : 'bg-[#1D4ED8] text-white shadow-sm shadow-blue-700/25'
                       : isSec
                         ? dark
                           ? 'bg-[#0A2E20] text-[#85F8C4]'
                           : 'bg-[#E6FBF1] text-[#005137]'
                         : dark
                           ? 'bg-[#162447] text-[#DCE1FF]'
-                          : 'bg-[#EFEFFF] text-[#002682]';
+                          : 'bg-[#EEF2FF] text-[#1D4ED8]';
 
                     return (
                       <button
@@ -1066,24 +1120,32 @@ export default function Experience() {
                         role="tab"
                         aria-selected={isActive}
                         onClick={() => setActiveProjectId(proj.id)}
-                        className={`w-full text-left rounded-xl px-4 py-3 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0037B0] flex items-center justify-between gap-2 cursor-pointer ${isActive
-                          ? isSec
-                            ? dark
-                              ? 'border-2 border-[#68DBA9] bg-[#000F21] shadow-sm'
-                              : 'border-2 border-[#006C4A] bg-white shadow-sm'
+                        className={`group w-full text-left rounded-xl px-4 py-3.5 border transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 flex items-center justify-between gap-3 cursor-pointer ${isSec
+                          ? 'focus-visible:ring-[#006C4A] dark:focus-visible:ring-[#68DBA9]'
+                          : 'focus-visible:ring-[#1D4ED8] dark:focus-visible:ring-[#B7C4FF]'
+                          } ${isActive
+                            ? isSec
+                              ? dark
+                                ? 'bg-[#0B203A] border-[#68DBA9]/70 ring-1 ring-[#68DBA9]/20 shadow-[0_10px_24px_-12px_rgba(104,219,169,0.28)]'
+                                : 'bg-white border-[#006C4A]/70 ring-1 ring-[#006C4A]/15 shadow-[0_10px_24px_-12px_rgba(0,108,74,0.22)]'
+                              : dark
+                                ? 'bg-[#0B203A] border-[#B7C4FF]/70 ring-1 ring-[#B7C4FF]/20 shadow-[0_10px_24px_-12px_rgba(183,196,255,0.25)]'
+                                : 'bg-white border-[#1D4ED8]/70 ring-1 ring-[#1D4ED8]/15 shadow-[0_10px_24px_-12px_rgba(29,78,216,0.24)]'
                             : dark
-                              ? 'border-2 border-[#B7C4FF] bg-[#000F21] shadow-sm'
-                              : 'border-2 border-[#1D4ED8] bg-white shadow-sm'
-                          : `${surfaceLowest} border hover:border-[#1D4ED8]/50 hover:bg-white dark:hover:bg-[#0B1C30]`
+                              ? 'bg-[#05182F]/80 border-white/10 hover:border-[#B7C4FF]/40 hover:bg-[#08203B]'
+                              : 'bg-white/90 border-slate-200/90 hover:border-[#1D4ED8]/45 hover:bg-white hover:shadow-[0_6px_16px_-10px_rgba(11,28,48,0.14)]'
                           }`}
                       >
                         <div className="flex items-center gap-3 min-w-0">
-                          <span className={`w-9 h-9 rounded-lg ${iconBg} inline-flex items-center justify-center shrink-0`}>
-                            <ProjIcon className="text-sm" aria-hidden="true" />
+                          <span className={`w-10 h-10 rounded-xl ${iconBg} inline-flex items-center justify-center shrink-0 transition-all duration-150`}>
+                            <ProjIcon className="text-[18px]" aria-hidden="true" />
                           </span>
-                          <div className="flex flex-col min-w-0">
+                          <div className="flex flex-col gap-0.5 min-w-0">
                             <div className="flex items-center gap-1.5">
-                              <span className="font-mono text-[10px] font-bold text-[#1D4ED8] dark:text-[#B7C4FF]">
+                              <span
+                                className={`font-mono text-[10.5px] font-bold ${isSec ? 'text-[#006C4A] dark:text-[#68DBA9]' : 'text-[#1D4ED8] dark:text-[#B7C4FF]'
+                                  }`}
+                              >
                                 0{idx + 1}
                               </span>
                               <span className={`text-sm font-bold truncate ${heading}`}>{proj.title}</span>
@@ -1091,10 +1153,24 @@ export default function Experience() {
                             <span className={`text-xs truncate ${subtext}`}>{proj.shortSubtitle}</span>
                           </div>
                         </div>
-                        <FaArrowRight
-                          className={`text-xs shrink-0 transition-transform ${isActive ? 'text-[#1D4ED8] dark:text-[#B7C4FF] translate-x-0.5' : subtext}`}
+
+                        <span
+                          className={`w-7 h-7 rounded-full inline-flex items-center justify-center shrink-0 transition-all duration-150 ${isActive
+                            ? isSec
+                              ? dark
+                                ? 'bg-[#68DBA9]/15 text-[#68DBA9]'
+                                : 'bg-[#ECFDF5] text-[#006C4A]'
+                              : dark
+                                ? 'bg-[#B7C4FF]/15 text-[#B7C4FF]'
+                                : 'bg-[#EFF6FF] text-[#1D4ED8]'
+                            : dark
+                              ? 'bg-white/[0.05] text-[#94A3B8] group-hover:bg-[#B7C4FF]/15 group-hover:text-[#B7C4FF]'
+                              : 'bg-slate-100 text-slate-400 group-hover:bg-[#EFF6FF] group-hover:text-[#1D4ED8]'
+                            }`}
                           aria-hidden="true"
-                        />
+                        >
+                          <FaArrowRight className={`text-[10px] transition-transform ${isActive ? 'translate-x-0.5' : 'group-hover:translate-x-0.5'}`} />
+                        </span>
                       </button>
                     );
                   })}
@@ -1103,147 +1179,185 @@ export default function Experience() {
             )}
 
             {/* SELECTED PROJECT FULL DETAILS */}
-            <article className="flex flex-col gap-6">
-              {/* Airy Ambient Hero Header (No heavy enclosing border box) */}
-              <header
-                className={`relative overflow-hidden rounded-2xl p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4 ${isSecondaryProject
-                  ? dark
-                    ? 'bg-gradient-to-br from-[#0A2E20]/55 via-[#0B1C30]/80 to-[#05182F]'
-                    : 'bg-gradient-to-br from-[#E6FBF1]/85 via-[#F4FDF9] to-[#F8FAFC]'
-                  : dark
-                    ? 'bg-gradient-to-br from-[#162447]/65 via-[#0B1C30]/80 to-[#05182F]'
-                    : 'bg-gradient-to-br from-[#EEF2FF]/90 via-[#F5F7FF] to-[#F8FAFC]'
-                  }`}
-              >
-                <div className="flex items-center gap-4">
-                  <div
-                    className={`w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 text-white shadow-lg ${isSecondaryProject
-                      ? 'bg-gradient-to-br from-[#006C4A] to-[#10B981] shadow-emerald-600/25'
-                      : 'bg-gradient-to-br from-[#0037B0] to-[#3B82F6] shadow-blue-600/25'
-                      }`}
-                  >
-                    <ActiveIcon className="text-2xl" aria-hidden="true" />
+            <article className="flex flex-col gap-7">
+              {/* Balanced Two-Column Project Overview */}
+              <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] xl:grid-cols-[minmax(0,1fr)_360px] gap-6 lg:gap-10 items-start">
+                {/* Left: Identity + Description */}
+                <div className="flex flex-col gap-4 min-w-0">
+                  <div className="flex items-start gap-4">
+                    <div
+                      className={`w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center shrink-0 text-white shadow-lg ${isSecondaryProject
+                        ? 'bg-gradient-to-br from-[#006C4A] to-[#10B981] shadow-emerald-700/20'
+                        : 'bg-gradient-to-br from-[#0037B0] to-[#3B82F6] shadow-blue-700/20'
+                        }`}
+                    >
+                      <ActiveIcon className="text-2xl sm:text-[26px]" aria-hidden="true" />
+                    </div>
+                    <div className="flex flex-col gap-1 min-w-0">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className={`font-mono text-[11px] sm:text-xs font-medium truncate ${subtext}`}>
+                          {activeProject.code}
+                        </span>
+                        <span
+                          role="status"
+                          className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold shrink-0 ${isSecondaryProject
+                            ? dark
+                              ? 'bg-[#0A2E20] text-[#85F8C4]'
+                              : 'bg-[#ECFDF5] text-[#047857]'
+                            : dark
+                              ? 'bg-[#162447] text-[#DCE1FF]'
+                              : 'bg-[#EFF6FF] text-[#1D4ED8]'
+                            }`}
+                        >
+                          <span
+                            className={`h-1.5 w-1.5 rounded-full ${isSecondaryProject ? 'bg-emerald-500' : 'bg-[#1D4ED8] dark:bg-[#B7C4FF]'}`}
+                            aria-hidden="true"
+                          />
+                          {activeProject.status}
+                        </span>
+                      </div>
+                      <h4 className={`text-2xl sm:text-[28px] leading-tight font-bold tracking-[-0.02em] ${heading}`}>
+                        {activeProject.title}
+                      </h4>
+                    </div>
                   </div>
-                  <div className="flex flex-col gap-1">
-                    <span className={`font-mono text-xs font-medium ${subtext}`}>{activeProject.code}</span>
-                    <h4 className={`text-2xl sm:text-[26px] leading-tight font-bold tracking-tight ${heading}`}>
-                      {activeProject.title}
-                    </h4>
-                  </div>
+
+                  <p className={`text-sm sm:text-[15px] leading-relaxed max-w-3xl ${subtext}`}>
+                    {activeProject.description}
+                  </p>
+
+                  {['brn-admin', 'chatbot-channel', 'chatbot-widget'].includes(activeProject.id) && (
+                    <button
+                      type="button"
+                      onClick={() => setPreviewProjectId(activeProject.id)}
+                      className={`group mt-1 w-full sm:w-fit inline-flex items-center justify-between sm:justify-start gap-5 rounded-2xl border p-2.5 pr-3 text-left transition-all duration-200 hover:-translate-y-0.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] ${dark
+                        ? 'bg-[#081F3A] border-[#B7C4FF]/25 hover:border-[#B7C4FF]/55 hover:shadow-[0_14px_30px_-14px_rgba(96,165,250,0.28)]'
+                        : 'bg-white border-blue-200/85 hover:border-[#1D4ED8]/50 shadow-[0_8px_22px_-12px_rgba(29,78,216,0.22)] hover:shadow-[0_14px_30px_-12px_rgba(29,78,216,0.3)]'
+                        }`}
+                    >
+                      <div className="flex items-center gap-3 min-w-0">
+                        <span className="h-10 w-10 rounded-xl bg-gradient-to-br from-[#1D4ED8] via-[#2563EB] to-[#0EA5E9] text-white inline-flex items-center justify-center shrink-0 shadow-md shadow-blue-600/25 transition-transform duration-200 group-hover:scale-105">
+                          <LuMonitorPlay className="h-[19px] w-[19px]" aria-hidden="true" />
+                        </span>
+                        <div className="flex flex-col gap-0.5 leading-tight min-w-0">
+                          <div className="flex items-center gap-2">
+                            <span className={`text-[13px] font-bold tracking-[-0.01em] ${heading}`}>
+                              Interactive UI Preview
+                            </span>
+                            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 shrink-0" aria-hidden="true" />
+                          </div>
+                          <span className={`text-[11px] truncate ${subtext}`}>
+                            {activeProject.id === 'brn-admin'
+                              ? 'Inspect rebranded NexusOps control plane'
+                              : activeProject.id === 'chatbot-channel'
+                                ? 'Inspect rebranded PulseDesk AI chat client'
+                                : 'Inspect rebranded Velo AI embed widget'}
+                          </span>
+                        </div>
+                      </div>
+                      <span className="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl bg-[#1D4ED8] group-hover:bg-[#0037B0] text-white text-[11.5px] font-semibold shrink-0 shadow-sm shadow-blue-700/20 transition-colors">
+                        <span>Open</span>
+                        <LuArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+                      </span>
+                    </button>
+                  )}
                 </div>
 
-                <span
-                  role="status"
-                  className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold shrink-0 shadow-xs ${isSecondaryProject
-                    ? dark
-                      ? 'bg-[#0A2E20] text-[#85F8C4] border border-[#68DBA9]/25'
-                      : 'bg-white text-[#005137] border border-emerald-200'
-                    : dark
-                      ? 'bg-[#162447] text-[#DCE1FF] border border-[#B7C4FF]/25'
-                      : 'bg-white text-[#002682] border border-blue-200'
+                {/* Right: Clean Unboxed Specs Rail (Architecture + Tech Stack) */}
+                <aside
+                  aria-label="Project architecture and stack"
+                  className={`flex flex-col gap-4 pt-5 lg:pt-0 lg:pl-8 border-t lg:border-t-0 lg:border-l ${dark ? 'border-white/[0.08]' : 'border-slate-200/70'
                     }`}
                 >
-                  <span
-                    className={`h-2 w-2 rounded-full ${isSecondaryProject ? 'bg-emerald-500' : 'bg-[#1D4ED8] dark:bg-[#B7C4FF]'}`}
-                    aria-hidden="true"
-                  />
-                  {activeProject.status}
-                </span>
-              </header>
+                  <div className="flex flex-col gap-1">
+                    <span className={`inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.12em] ${subtext}`}>
+                      <FaProjectDiagram
+                        className={`text-[11px] ${isSecondaryProject ? 'text-[#006C4A] dark:text-[#68DBA9]' : 'text-[#1D4ED8] dark:text-[#B7C4FF]'}`}
+                        aria-hidden="true"
+                      />
+                      Architecture Pattern
+                    </span>
+                    <span className={`text-sm font-semibold leading-snug ${heading}`}>
+                      {activeProject.architectureNote}
+                    </span>
+                  </div>
 
-              {/* Project Summary */}
-              <p className={`text-[15px] sm:text-base leading-relaxed max-w-4xl ${subtext}`}>
-                {activeProject.description}
-              </p>
+                  <div className="flex flex-col gap-2">
+                    <span className={`text-[10px] font-bold uppercase tracking-[0.12em] ${subtext}`}>
+                      Tech Stack
+                    </span>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      {activeProject.stack.map((tech) => (
+                        <span
+                          key={tech}
+                          className={`text-xs font-medium px-2.5 py-1 rounded-lg ${dark
+                            ? 'bg-white/[0.06] text-[#D3E4FE]'
+                            : 'bg-slate-100/90 text-[#1E293B]'
+                            }`}
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </aside>
+              </div>
 
-              {/* Key Capabilities Shipped — Bento Cards with Watermark Numerals */}
-              <div className="flex flex-col gap-3">
+              {/* Key Capabilities Shipped — Clean Borderless Tonal Cards */}
+              <div className="flex flex-col gap-3.5">
                 <div className="flex items-center justify-between gap-2">
-                  <span className={`text-[11px] font-bold uppercase tracking-[0.1em] ${subtext}`}>
-                    Key Capabilities Shipped
+                  <div className="flex items-center gap-2">
+                    <span
+                      aria-hidden="true"
+                      className={`h-1.5 w-1.5 rounded-full ${isSecondaryProject ? 'bg-[#006C4A] dark:bg-[#68DBA9]' : 'bg-[#1D4ED8] dark:bg-[#B7C4FF]'
+                        }`}
+                    />
+                    <span className={`text-[11px] font-bold uppercase tracking-[0.12em] ${subtext}`}>
+                      Key Capabilities Shipped
+                    </span>
+                  </div>
+                  <span className={`text-[11px] font-mono tabular-nums ${subtext}`}>
+                    {String(activeProject.capabilities.length).padStart(2, '0')} Core Modules
                   </span>
-                  <span className={`text-[11px] font-mono ${subtext}`}>4 Core Modules</span>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 items-stretch">
                   {activeProject.capabilities.map((cap, idx) => (
                     <div
                       key={cap.title}
-                      className={`group relative overflow-hidden rounded-2xl border p-5 flex flex-col gap-2.5 h-full transition-all duration-200 hover:-translate-y-1 ${isSecondaryProject
-                        ? dark
-                          ? 'bg-[#031427]/90 border-white/10 hover:border-[#68DBA9]/50 hover:shadow-[0_14px_30px_-10px_rgba(104,219,169,0.18)]'
-                          : 'bg-[#F8FAFC] border-slate-200/80 hover:bg-white hover:border-[#006C4A]/40 hover:shadow-[0_14px_30px_-10px_rgba(0,108,74,0.14)]'
-                        : dark
-                          ? 'bg-[#031427]/90 border-white/10 hover:border-[#B7C4FF]/50 hover:shadow-[0_14px_30px_-10px_rgba(96,165,250,0.18)]'
-                          : 'bg-[#F8FAFC] border-slate-200/80 hover:bg-white hover:border-[#1D4ED8]/40 hover:shadow-[0_14px_30px_-10px_rgba(29,78,216,0.14)]'
+                      className={`group rounded-2xl p-5 flex flex-col gap-2.5 h-full transition-all duration-200 hover:-translate-y-0.5 ${dark
+                        ? 'bg-[#0B203A]/65 hover:bg-[#0D2543] hover:shadow-[0_14px_30px_-16px_rgba(0,0,0,0.65)]'
+                        : 'bg-[#F6F8FC] hover:bg-white hover:shadow-[0_14px_30px_-14px_rgba(11,28,48,0.14),0_1px_2px_rgba(11,28,48,0.04)]'
                         }`}
                     >
-                      {/* Watermark index */}
                       <span
-                        aria-hidden="true"
-                        className={`pointer-events-none select-none absolute right-3.5 top-2 font-mono text-[32px] font-black leading-none opacity-[0.06] transition-opacity group-hover:opacity-[0.13] ${isSecondaryProject ? 'text-[#006C4A] dark:text-[#68DBA9]' : 'text-[#1D4ED8] dark:text-[#B7C4FF]'
-                          }`}
-                      >
-                        0{idx + 1}
-                      </span>
-
-                      <span
-                        className={`w-fit font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-lg ${isSecondaryProject
+                        className={`w-fit inline-flex items-center justify-center h-6 px-2 rounded-md font-mono text-[11px] font-bold tabular-nums ${isSecondaryProject
                           ? dark
                             ? 'bg-[#0A2E20] text-[#85F8C4]'
-                            : 'bg-[#E6FBF1] text-[#005137]'
+                            : 'bg-[#E6FBF1] text-[#006C4A]'
                           : dark
                             ? 'bg-[#162447] text-[#B7C4FF]'
-                            : 'bg-[#EFEFFF] text-[#1D4ED8]'
+                            : 'bg-[#EBF1FF] text-[#1D4ED8]'
                           }`}
                       >
                         0{idx + 1}
                       </span>
 
-                      <h5 className={`text-[15px] font-bold leading-snug ${heading}`}>{cap.title}</h5>
-                      <p className={`text-xs leading-relaxed ${subtext}`}>{cap.desc}</p>
+                      <h5 className={`text-[15px] font-bold leading-snug tracking-[-0.01em] ${heading}`}>
+                        {cap.title}
+                      </h5>
+                      <p className={`text-[13px] leading-relaxed ${subtext}`}>{cap.desc}</p>
                     </div>
                   ))}
                 </div>
               </div>
 
-              {/* Unified Stack & Architecture Bento Bar */}
-              <div
-                className={`rounded-2xl border px-4 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 ${dark ? 'bg-[#0B1C30]/60 border-white/10' : 'bg-[#F8FAFC] border-slate-200/80'
+              {/* Footer: Clean Unified Pagination Bar */}
+              <footer
+                className={`pt-5 border-t flex flex-wrap items-center justify-between gap-4 ${dark ? 'border-white/[0.08]' : 'border-slate-200/70'
                   }`}
               >
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className={`text-[11px] font-bold uppercase tracking-[0.08em] mr-1 ${subtext}`}>
-                    Stack
-                  </span>
-                  {activeProject.stack.map((tech) => (
-                    <span
-                      key={tech}
-                      className={`text-xs font-semibold px-3 py-1 rounded-full border ${dark
-                        ? 'bg-[#05182F] border-white/10 text-[#D3E4FE]'
-                        : 'bg-white border-slate-200/90 text-[#0B1C30] shadow-2xs'
-                        }`}
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="flex items-center gap-2 shrink-0">
-                  <FaProjectDiagram
-                    className={`text-sm shrink-0 ${isSecondaryProject ? 'text-[#006C4A] dark:text-[#68DBA9]' : 'text-[#1D4ED8] dark:text-[#B7C4FF]'
-                      }`}
-                    aria-hidden="true"
-                  />
-                  <span className={`text-xs ${subtext}`}>
-                    Architecture: <strong className={`font-semibold ${heading}`}>{activeProject.architectureNote}</strong>
-                  </span>
-                </div>
-              </div>
-
-              {/* Footer: Interactive Progress Dots + Accent-Matched Prev / Next */}
-              <footer className="pt-2 flex flex-wrap items-center justify-between gap-4">
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-3 min-w-0">
                   <div className="flex items-center gap-1.5" role="group" aria-label="Jump to project">
                     {orderedIds.map((pid, idx) => {
                       const dotActive = idx === currentIndex;
@@ -1253,11 +1367,11 @@ export default function Experience() {
                           type="button"
                           onClick={() => setActiveProjectId(pid)}
                           aria-label={`Inspect ${company.projects[pid].title}`}
-                          className={`h-2 rounded-full transition-all duration-200 cursor-pointer ${dotActive
+                          className={`h-1.5 rounded-full transition-all duration-200 cursor-pointer ${dotActive
                             ? isSecondaryProject
                               ? 'w-7 bg-[#006C4A] dark:bg-[#68DBA9]'
                               : 'w-7 bg-[#1D4ED8] dark:bg-[#B7C4FF]'
-                            : `w-2 ${dark ? 'bg-white/20 hover:bg-white/40' : 'bg-slate-300 hover:bg-slate-400'}`
+                            : `w-1.5 ${dark ? 'bg-white/20 hover:bg-white/40' : 'bg-slate-300 hover:bg-slate-400'}`
                             }`}
                         />
                       );
@@ -1266,19 +1380,28 @@ export default function Experience() {
                   <span className={`font-mono text-xs tabular-nums ${subtext}`}>
                     {currentIndex + 1} / {orderedIds.length}
                   </span>
+                  {currentIndex < orderedIds.length - 1 && (
+                    <span className={`hidden sm:inline text-xs truncate ${subtext}`}>
+                      · Up next: <strong className={`font-semibold ${heading}`}>{company.projects[orderedIds[currentIndex + 1]].title}</strong>
+                    </span>
+                  )}
                 </div>
 
-                <div className="flex items-center gap-2.5">
+                <div className="flex items-center gap-2">
                   <button
                     type="button"
                     disabled={currentIndex <= 0}
                     onClick={handlePrev}
-                    className={`inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl border text-sm font-semibold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 ${currentIndex <= 0
-                      ? 'opacity-45 cursor-not-allowed'
-                      : 'cursor-pointer hover:bg-slate-50 dark:hover:bg-[#0B1C30]'
-                      } ${surfaceLowest} ${heading}`}
+                    className={`inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 ${isSecondaryProject
+                      ? 'focus-visible:ring-[#006C4A] dark:focus-visible:ring-[#68DBA9]'
+                      : 'focus-visible:ring-[#1D4ED8] dark:focus-visible:ring-[#B7C4FF]'
+                      } ${dark ? 'bg-white/[0.06] text-[#D3E4FE]' : 'bg-slate-100 text-[#0B1C30]'
+                      } ${currentIndex <= 0
+                        ? 'opacity-40 cursor-not-allowed'
+                        : 'cursor-pointer hover:bg-slate-200/80 dark:hover:bg-white/[0.12]'
+                      }`}
                   >
-                    <FaArrowLeft className="text-xs" aria-hidden="true" />
+                    <FaArrowLeft className="text-[11px]" aria-hidden="true" />
                     <span>Prev</span>
                   </button>
 
@@ -1286,13 +1409,13 @@ export default function Experience() {
                     type="button"
                     disabled={currentIndex >= orderedIds.length - 1}
                     onClick={handleNext}
-                    className={`inline-flex items-center justify-center gap-1.5 px-5 py-2 rounded-xl text-white text-sm font-semibold shadow-sm transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 ${isSecondaryProject
-                      ? 'bg-[#006C4A] hover:bg-[#005137] dark:bg-[#68DBA9] dark:text-[#002114] dark:hover:bg-[#85F8C4]'
-                      : 'bg-[#1D4ED8] hover:bg-[#0037B0]'
-                      } ${currentIndex >= orderedIds.length - 1 ? 'opacity-45 cursor-not-allowed' : 'cursor-pointer hover:-translate-y-0.5'}`}
+                    className={`inline-flex items-center justify-center gap-1.5 px-5 py-2 rounded-xl text-white text-xs sm:text-sm font-semibold shadow-sm transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 ${isSecondaryProject
+                      ? 'bg-[#006C4A] hover:bg-[#005137] focus-visible:ring-[#006C4A] dark:bg-[#68DBA9] dark:text-[#002114] dark:hover:bg-[#85F8C4] dark:focus-visible:ring-[#68DBA9]'
+                      : 'bg-[#1D4ED8] hover:bg-[#0037B0] focus-visible:ring-[#1D4ED8] dark:bg-[#B7C4FF] dark:text-[#001E6C] dark:hover:bg-[#DCE1FF] dark:focus-visible:ring-[#B7C4FF]'
+                      } ${currentIndex >= orderedIds.length - 1 ? 'opacity-40 cursor-not-allowed' : 'cursor-pointer hover:-translate-y-0.5'}`}
                   >
                     <span>Next</span>
-                    <FaArrowRight className="text-xs" aria-hidden="true" />
+                    <FaArrowRight className="text-[11px]" aria-hidden="true" />
                   </button>
                 </div>
               </footer>
@@ -1441,6 +1564,160 @@ export default function Experience() {
             })}
           </div>
         </div>
+
+        {/* BroadChat Interactive UI Preview Popup Modal */}
+        {previewProjectId && (() => {
+          const previewGroup = EXPERIENCE_DATA.hightech.projects;
+          const previewIds = ['brn-admin', 'chatbot-channel', 'chatbot-widget'];
+          const modalProj = previewGroup[previewProjectId] || previewGroup['brn-admin'];
+          const ModalProjIcon = modalProj.icon;
+          const brandAlias =
+            modalProj.id === 'brn-admin'
+              ? 'NexusOps Control Plane'
+              : modalProj.id === 'chatbot-channel'
+                ? 'PulseDesk AI Client'
+                : 'Velo AI Widget';
+
+          return (
+            <div
+              className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-3 sm:p-6 backdrop-blur-sm"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="broadchat-preview-modal-title"
+              onClick={() => setPreviewProjectId(null)}
+            >
+              <div
+                onClick={(e) => e.stopPropagation()}
+                className={`w-full max-w-5xl max-h-[92vh] overflow-hidden rounded-3xl border shadow-2xl flex flex-col ${dark
+                  ? 'border-white/10 bg-[#05182F] text-[#D3E4FE]'
+                  : 'border-slate-200/90 bg-white text-[#0B1C30]'
+                  }`}
+              >
+                {/* Pinned Modal Header with Intro & App Switcher */}
+                <div className={`shrink-0 px-5 sm:px-7 pt-5 sm:pt-6 pb-4 border-b flex flex-col gap-4 ${dark ? 'border-white/10' : 'border-slate-200/80'}`}>
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="flex items-start gap-3.5 min-w-0">
+                      <span className="h-11 w-11 rounded-2xl bg-gradient-to-br from-[#0037B0] to-[#3B82F6] text-white inline-flex items-center justify-center shrink-0 shadow-md shadow-blue-700/20">
+                        <ModalProjIcon className="text-lg" aria-hidden="true" />
+                      </span>
+                      <div className="flex flex-col gap-1 min-w-0">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <h4
+                            id="broadchat-preview-modal-title"
+                            className={`text-lg sm:text-xl font-bold tracking-tight ${heading}`}
+                          >
+                            {modalProj.title}
+                          </h4>
+                          <span
+                            className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${dark
+                              ? 'bg-[#162447] text-[#B7C4FF]'
+                              : 'bg-[#EFF6FF] text-[#1D4ED8]'
+                              }`}
+                          >
+                            {brandAlias}
+                          </span>
+                        </div>
+                        <p className={`text-xs sm:text-[13.5px] leading-relaxed max-w-3xl ${subtext}`}>
+                          {modalProj.description}
+                        </p>
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      aria-label="Close UI preview"
+                      onClick={() => setPreviewProjectId(null)}
+                      className={`h-9 w-9 rounded-full inline-flex items-center justify-center shrink-0 border transition-colors cursor-pointer ${dark
+                        ? 'border-white/10 bg-white/[0.05] text-[#D3E4FE] hover:bg-white/[0.12]'
+                        : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100'
+                        }`}
+                    >
+                      <FaTimes className="text-sm" aria-hidden="true" />
+                    </button>
+                  </div>
+
+                  {/* Quick App Switcher inside Popup — Fits Content Cleanly (No Full-Width Stretch) */}
+                  <div
+                    role="tablist"
+                    aria-label="Switch UI preview"
+                    className={`inline-flex w-fit max-w-full self-start items-center gap-1.5 p-1.5 rounded-2xl border overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${dark
+                      ? 'bg-[#031427] border-white/10'
+                      : 'bg-[#F1F5F9]/90 border-slate-200/90'
+                      }`}
+                  >
+                    {previewIds.map((pid, idx) => {
+                      const p = previewGroup[pid];
+                      const PIcon = p.icon;
+                      const active = pid === modalProj.id;
+                      return (
+                        <button
+                          key={pid}
+                          type="button"
+                          role="tab"
+                          aria-selected={active}
+                          onClick={() => setPreviewProjectId(pid)}
+                          className={`group shrink-0 inline-flex items-center gap-2.5 pl-2 pr-4 py-1.5 rounded-xl border text-xs font-semibold transition-all duration-150 cursor-pointer ${active
+                            ? dark
+                              ? 'bg-[#0B203A] border-[#B7C4FF]/45 text-white shadow-sm'
+                              : 'bg-white border-[#1D4ED8]/30 text-[#0B1C30] shadow-[0_6px_14px_-6px_rgba(11,28,48,0.14)]'
+                            : dark
+                              ? 'bg-transparent border-transparent text-[#94A3B8] hover:text-white hover:bg-white/[0.05]'
+                              : 'bg-transparent border-transparent text-slate-600 hover:text-[#0B1C30] hover:bg-white/75'
+                            }`}
+                        >
+                          <span
+                            className={`w-7 h-7 rounded-lg inline-flex items-center justify-center shrink-0 transition-colors ${active
+                              ? 'bg-[#1D4ED8] text-white shadow-sm shadow-blue-700/20 dark:bg-[#B7C4FF] dark:text-[#001E6C]'
+                              : dark
+                                ? 'bg-white/[0.07] text-[#94A3B8] group-hover:text-white'
+                                : 'bg-white border border-slate-200/80 text-slate-500 group-hover:text-[#0B1C30]'
+                              }`}
+                            aria-hidden="true"
+                          >
+                            <PIcon className="text-[13px]" />
+                          </span>
+                          <span className="font-mono text-[10.5px] opacity-55">0{idx + 1}</span>
+                          <span>{p.title}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Scrollable Full-Size Preview Canvas (Prevents Vertical Squishing / Clipping) */}
+                <div className={`flex-1 min-h-0 overflow-y-auto px-4 sm:px-7 py-5 ${dark ? 'bg-[#031224]/60' : 'bg-[#F4F7FC]/75'}`}>
+                  <div className="w-full shrink-0">
+                    <BroadChatPreview projectId={modalProj.id} dark={dark} />
+                  </div>
+                </div>
+
+                {/* Pinned Modal Footer */}
+                <div className={`shrink-0 px-5 sm:px-7 py-3.5 border-t flex flex-wrap items-center justify-between gap-3 ${dark ? 'border-white/10 bg-[#05182F]' : 'border-slate-200/80 bg-white'}`}>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {modalProj.stack.map((tech) => (
+                      <span
+                        key={tech}
+                        className={`rounded-lg px-2.5 py-1 text-[11px] font-medium ${dark
+                          ? 'bg-white/[0.06] text-[#D3E4FE]'
+                          : 'bg-slate-100 text-[#1E293B]'
+                          }`}
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setPreviewProjectId(null)}
+                    className="rounded-xl bg-[#1D4ED8] hover:bg-[#0037B0] px-5 py-2 text-xs font-bold text-white transition-colors cursor-pointer"
+                  >
+                    Close Preview
+                  </button>
+                </div>
+              </div>
+            </div>
+          );
+        })()}
 
         {/* Interactive Feature Detail Modal */}
         {selectedFeature && (() => {
