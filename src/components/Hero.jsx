@@ -189,9 +189,9 @@ function StatusBadge({ dark, badgeText }) {
         initial={{ opacity: 0, y: -12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.55 }}
-        className={`pointer-events-auto inline-flex items-center justify-center gap-2 px-4 py-2 2xl:px-6 2xl:py-3 rounded-full text-[13px] xl:text-[14px] 2xl:text-[16px] font-semibold tracking-wide border backdrop-blur-md transition-all duration-150 max-md:max-w-[calc(100vw-2rem)] max-md:px-3 max-md:py-1.5 max-md:text-[11px] ${dark
-          ? "bg-[#111118]/90 border-emerald-500/35 text-emerald-400 shadow-[0_0_18px_rgba(16,185,129,0.18)]"
-          : "bg-white/95 border-emerald-500/45 text-emerald-700 shadow-sm"
+        className={`pointer-events-auto inline-flex items-center justify-center gap-2 px-4 py-2 2xl:px-6 2xl:py-3 rounded-full text-[13px] xl:text-[14px] 2xl:text-[16px] font-semibold tracking-wide border transition-all duration-150 max-md:max-w-[calc(100vw-2rem)] max-md:px-3 max-md:py-1.5 max-md:text-[11px] ${dark
+          ? "bg-[#111118]/95 border-emerald-500/35 text-emerald-400 shadow-[0_0_18px_rgba(16,185,129,0.18)]"
+          : "bg-white border-emerald-500/45 text-emerald-700 shadow-sm"
           }`}
       >
         <span className="relative flex h-2 w-2 shrink-0">
@@ -211,44 +211,105 @@ function Hero3DCanvas({ dark }) {
   const canvasRef = useRef(null);
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    if (!canvas) return undefined;
     const ctx = canvas.getContext("2d");
-    let animId;
+    let animId = null;
+    let inView = true;
     let width = (canvas.width = canvas.parentElement?.offsetWidth || window.innerWidth);
     let height = (canvas.height = canvas.parentElement?.offsetHeight || window.innerHeight);
+
     const handleResize = () => {
       if (!canvas.parentElement) return;
       width = canvas.width = canvas.parentElement.offsetWidth;
       height = canvas.height = canvas.parentElement.offsetHeight;
     };
-    window.addEventListener("resize", handleResize);
-    const count = width >= 768 ? 65 : 35;
+    window.addEventListener("resize", handleResize, { passive: true });
+
+    const count = width >= 768 ? 50 : 28;
     const particles = [];
     const colors = dark
       ? ["rgba(0,212,255,0.7)", "rgba(124,58,237,0.7)", "rgba(244,114,182,0.7)", "rgba(56,189,248,0.7)"]
-      : ["rgba(2,132,199,0.6)", "rgba(124,58,237,0.6)", "rgba(192,38,211,0.6)", "rgba(14,165,233,0.6)"];
+      : ["rgba(2,132,199,0.55)", "rgba(124,58,237,0.55)", "rgba(192,38,211,0.55)", "rgba(14,165,233,0.55)"];
     for (let i = 0; i < count; i++) {
-      particles.push({ x: Math.random() * width, y: Math.random() * height, radius: Math.random() * 3.5 + 1.5, color: colors[i % colors.length], vx: (Math.random() - 0.5) * 0.4, vy: (Math.random() - 0.5) * 0.4, pulseSpeed: Math.random() * 0.02 + 0.008, pulse: Math.random() * Math.PI });
+      particles.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        radius: Math.random() * 3.5 + 1.5,
+        color: colors[i % colors.length],
+        vx: (Math.random() - 0.5) * 0.4,
+        vy: (Math.random() - 0.5) * 0.4,
+        pulseSpeed: Math.random() * 0.02 + 0.008,
+        pulse: Math.random() * Math.PI,
+      });
     }
-    let mouseX = -9999, mouseY = -9999;
-    const handleMouseMove = (e) => { const r = canvas.getBoundingClientRect(); mouseX = e.clientX - r.left; mouseY = e.clientY - r.top; };
-    window.addEventListener("mousemove", handleMouseMove);
+
+    let mouseX = -9999;
+    let mouseY = -9999;
+    const handleMouseMove = (e) => {
+      if (!inView) return;
+      mouseX = e.clientX;
+      mouseY = e.clientY + window.scrollY;
+    };
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
+
     const render = () => {
+      if (!inView) {
+        animId = null;
+        return;
+      }
       ctx.clearRect(0, 0, width, height);
       for (const p of particles) {
-        p.x += p.vx; p.y += p.vy; p.pulse += p.pulseSpeed;
-        if (p.x < 0) p.x = width; if (p.x > width) p.x = 0;
-        if (p.y < 0) p.y = height; if (p.y > height) p.y = 0;
-        const dx = p.x - mouseX, dy = p.y - mouseY, dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < 120) { const f = (120 - dist) / 120; p.x += (dx / (dist || 1)) * f * 1.5; p.y += (dy / (dist || 1)) * f * 1.5; }
-        const r = p.radius + Math.sin(p.pulse) * 1.2;
-        ctx.beginPath(); ctx.arc(p.x, p.y, Math.max(0.5, r), 0, Math.PI * 2);
-        ctx.fillStyle = p.color; ctx.shadowBlur = dark ? 12 : 6; ctx.shadowColor = p.color; ctx.fill(); ctx.shadowBlur = 0;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.pulse += p.pulseSpeed;
+        if (p.x < 0) p.x = width;
+        if (p.x > width) p.x = 0;
+        if (p.y < 0) p.y = height;
+        if (p.y > height) p.y = 0;
+        const dx = p.x - mouseX;
+        const dy = p.y - mouseY;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 120) {
+          const f = (120 - dist) / 120;
+          p.x += (dx / (dist || 1)) * f * 1.5;
+          p.y += (dy / (dist || 1)) * f * 1.5;
+        }
+        const r = Math.max(0.5, p.radius + Math.sin(p.pulse) * 1.2);
+        // Fast layered halo instead of expensive CPU/GPU shadowBlur
+        ctx.globalAlpha = dark ? 0.22 : 0.14;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, r * 2.1, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
       }
       animId = requestAnimationFrame(render);
     };
-    render();
-    return () => { cancelAnimationFrame(animId); window.removeEventListener("resize", handleResize); window.removeEventListener("mousemove", handleMouseMove); };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        inView = entry.isIntersecting;
+        if (inView && animId === null) {
+          animId = requestAnimationFrame(render);
+        } else if (!inView && animId !== null) {
+          cancelAnimationFrame(animId);
+          animId = null;
+        }
+      },
+      { threshold: 0.01 },
+    );
+    observer.observe(canvas);
+
+    return () => {
+      if (animId !== null) cancelAnimationFrame(animId);
+      observer.disconnect();
+      window.removeEventListener("resize", handleResize);
+      window.removeEventListener("mousemove", handleMouseMove);
+    };
   }, [dark]);
   return <canvas ref={canvasRef} className={`absolute inset-0 w-full h-full pointer-events-none z-0 ${dark ? "opacity-70" : "opacity-45"}`} />;
 }
@@ -320,8 +381,8 @@ export default function Hero() {
 
       {/* Ambient blobs */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <motion.div className="absolute rounded-full" style={{ width: 560, height: 560, top: -160, left: -140, filter: "blur(80px)", background: dark ? "radial-gradient(circle,rgba(99,102,241,0.25) 0%,rgba(124,58,237,0.1) 45%,transparent 70%)" : "radial-gradient(circle,rgba(2,132,199,0.10) 0%,rgba(99,102,241,0.04) 45%,transparent 70%)" }} animate={{ scale: [1, 1.07, 1], x: [0, 18, 0] }} transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }} />
-        <motion.div className="absolute rounded-full" style={{ width: 480, height: 480, bottom: -100, right: -80, filter: "blur(80px)", background: dark ? "radial-gradient(circle,rgba(192,38,211,0.22) 0%,rgba(244,114,182,0.07) 45%,transparent 70%)" : "radial-gradient(circle,rgba(192,38,211,0.08) 0%,rgba(244,114,182,0.03) 45%,transparent 70%)" }} animate={{ scale: [1, 1.09, 1], y: [0, -22, 0] }} transition={{ duration: 11, repeat: Infinity, ease: "easeInOut", delay: 2 }} />
+        <div className="absolute rounded-full pointer-events-none" style={{ width: 640, height: 640, top: -180, left: -160, background: dark ? "radial-gradient(circle,rgba(99,102,241,0.22) 0%,rgba(124,58,237,0.09) 42%,transparent 70%)" : "radial-gradient(circle,rgba(2,132,199,0.09) 0%,rgba(99,102,241,0.04) 42%,transparent 70%)" }} />
+        <div className="absolute rounded-full pointer-events-none" style={{ width: 560, height: 560, bottom: -120, right: -100, background: dark ? "radial-gradient(circle,rgba(192,38,211,0.18) 0%,rgba(244,114,182,0.06) 42%,transparent 70%)" : "radial-gradient(circle,rgba(192,38,211,0.07) 0%,rgba(244,114,182,0.03) 42%,transparent 70%)" }} />
       </div>
 
       {!introPopupOpen && <StatusBadge dark={dark} badgeText={badgeText} />}
@@ -376,39 +437,33 @@ export default function Hero() {
               {/* Animated Hero Value Statement — Preserving Exact Copy with Smooth Blur Reveal & Flowing Gradients */}
               {/* Mobile View */}
               <motion.p
-                initial={{ opacity: 0, y: 16, filter: "blur(6px)" }}
-                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.65, delay: 0.38, ease: [0.22, 1, 0.36, 1] }}
                 className={`md:hidden w-full text-left text-[13.5px] sm:text-[15px] leading-[1.7] tracking-normal text-pretty ${dark ? "text-slate-300" : "text-slate-600"}`}
               >
                 I transform ideas into{" "}
-                <motion.span
-                  animate={{ backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"] }}
-                  transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-                  style={{ backgroundSize: "200% 200%" }}
+                <span
                   className={`font-semibold bg-clip-text text-transparent ${dark
                     ? "bg-gradient-to-r from-[#00D4FF] via-[#818CF8] to-[#F472B6]"
                     : "bg-gradient-to-r from-[#0284C7] via-[#4F46E5] to-[#7C3AED]"
                     }`}
                 >
                   high-performing digital experiences
-                </motion.span>{" "}
+                </span>{" "}
                 that help{" "}
                 <span className={`font-semibold ${dark ? "text-white" : "text-slate-900"}`}>
                   startups, businesses, and entrepreneurs grow
                 </span>
                 . I build{" "}
-                <motion.span
-                  animate={{ backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"] }}
-                  transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-                  style={{ backgroundSize: "200% 200%" }}
+                <span
                   className={`font-semibold bg-clip-text text-transparent ${dark
                     ? "bg-gradient-to-r from-[#38BDF8] via-[#A855F7] to-[#38BDF8]"
                     : "bg-gradient-to-r from-[#0284C7] via-[#7C3AED] to-[#0284C7]"
                     }`}
                 >
                   fast, scalable, and SEO-friendly
-                </motion.span>{" "}
+                </span>{" "}
                 websites and web apps — from{" "}
                 <span className={`font-semibold ${dark ? "text-white" : "text-slate-900"}`}>
                   landing pages
@@ -418,39 +473,33 @@ export default function Hero() {
                   full-featured applications
                 </span>{" "}
                 — with clean code, modern design, and{" "}
-                <motion.span
-                  animate={{ backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"] }}
-                  transition={{ duration: 6.5, repeat: Infinity, ease: "easeInOut" }}
-                  style={{ backgroundSize: "200% 200%" }}
+                <span
                   className={`font-semibold bg-clip-text text-transparent ${dark
                     ? "bg-gradient-to-r from-[#00D4FF] via-[#8B5CF6] to-[#00D4FF]"
                     : "bg-gradient-to-r from-[#0284C7] via-[#6D28D9] to-[#0284C7]"
                     }`}
                 >
                   long-term business growth
-                </motion.span>{" "}
+                </span>{" "}
                 in mind.
               </motion.p>
 
               {/* Desktop / Tablet View */}
               <motion.p
-                initial={{ opacity: 0, y: 18, filter: "blur(6px)" }}
-                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.72, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
                 className={`hidden md:block w-full md:text-center lg:text-left text-[15px] xl:text-[16.5px] leading-[1.75] tracking-normal text-pretty ${dark ? "text-slate-300" : "text-slate-600"}`}
               >
                 I transform ideas into{" "}
-                <motion.span
-                  animate={{ backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"] }}
-                  transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-                  style={{ backgroundSize: "200% 200%" }}
+                <span
                   className={`font-semibold bg-clip-text text-transparent ${dark
                     ? "bg-gradient-to-r from-[#00D4FF] via-[#818CF8] to-[#F472B6]"
                     : "bg-gradient-to-r from-[#0284C7] via-[#4F46E5] to-[#7C3AED]"
                     }`}
                 >
                   high-performing digital experiences
-                </motion.span>{" "}
+                </span>{" "}
                 that help{" "}
                 <span className={`font-semibold ${dark ? "text-white" : "text-slate-900"}`}>
                   startups, businesses, and entrepreneurs grow
@@ -460,17 +509,14 @@ export default function Hero() {
                   launching a new business, designing a brand-new website, or redesigning an existing one
                 </span>
                 , I build{" "}
-                <motion.span
-                  animate={{ backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"] }}
-                  transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-                  style={{ backgroundSize: "200% 200%" }}
+                <span
                   className={`font-semibold bg-clip-text text-transparent ${dark
                     ? "bg-gradient-to-r from-[#38BDF8] via-[#A855F7] to-[#38BDF8]"
                     : "bg-gradient-to-r from-[#0284C7] via-[#7C3AED] to-[#0284C7]"
                     }`}
                 >
                   fast, scalable, and SEO-friendly
-                </motion.span>{" "}
+                </span>{" "}
                 websites and web apps with clean code, modern design, and a seamless user experience. From{" "}
                 <span className={`font-semibold ${dark ? "text-slate-100" : "text-slate-900"}`}>
                   high-converting landing pages
@@ -480,17 +526,14 @@ export default function Hero() {
                   full-featured web applications
                 </span>{" "}
                 — with{" "}
-                <motion.span
-                  animate={{ backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"] }}
-                  transition={{ duration: 6.5, repeat: Infinity, ease: "easeInOut" }}
-                  style={{ backgroundSize: "200% 200%" }}
+                <span
                   className={`font-semibold bg-clip-text text-transparent ${dark
                     ? "bg-gradient-to-r from-[#00D4FF] via-[#8B5CF6] to-[#00D4FF]"
                     : "bg-gradient-to-r from-[#0284C7] via-[#6D28D9] to-[#0284C7]"
                     }`}
                 >
                   long-term business growth
-                </motion.span>{" "}
+                </span>{" "}
                 in mind.
               </motion.p>
 
@@ -517,8 +560,8 @@ export default function Hero() {
               {/* Laptop mockup */}
               <div className="relative w-full max-w-[600px] lg:max-w-full mx-auto">
                 {/* Glow */}
-                <div className="absolute pointer-events-none" style={{ inset: dark ? "-28px" : "-20px", background: dark ? "radial-gradient(ellipse at 50% 55%,rgba(99,102,241,0.55) 0%,rgba(124,58,237,0.28) 42%,transparent 72%)" : "radial-gradient(ellipse at 50% 55%,rgba(99,102,241,0.38) 0%,rgba(124,58,237,0.18) 40%,transparent 70%)", filter: "blur(45px)" }} />
-                <div className="absolute pointer-events-none" style={{ bottom: -30, left: "10%", right: "10%", height: 60, background: dark ? "rgba(124,58,237,0.45)" : "rgba(192,38,211,0.35)", filter: "blur(30px)", borderRadius: "50%" }} />
+                <div className="absolute pointer-events-none" style={{ inset: dark ? "-36px" : "-28px", background: dark ? "radial-gradient(ellipse at 50% 55%,rgba(99,102,241,0.45) 0%,rgba(124,58,237,0.22) 42%,transparent 72%)" : "radial-gradient(ellipse at 50% 55%,rgba(99,102,241,0.32) 0%,rgba(124,58,237,0.14) 40%,transparent 70%)" }} />
+                <div className="absolute pointer-events-none" style={{ bottom: -26, left: "8%", right: "8%", height: 56, background: dark ? "radial-gradient(ellipse at 50% 50%,rgba(124,58,237,0.42) 0%,transparent 72%)" : "radial-gradient(ellipse at 50% 50%,rgba(192,38,211,0.28) 0%,transparent 72%)" }} />
 
                 {/* Floating laptop */}
                 <motion.div animate={{ y: [0, -14, 0] }} transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }} whileHover={{ rotateY: 5, rotateX: -2, scale: 1.02 }} style={{ transformStyle: "preserve-3d", perspective: 1200 }}>
@@ -554,7 +597,7 @@ export default function Hero() {
       {/* ── Chat widget — fixed bottom-right ── */}
       <div className="fixed right-4 bottom-4 z-[10000] flex flex-col items-end gap-3 sm:right-6 sm:bottom-6">
         {contactOpen && (
-          <div className={`w-[300px] rounded-[32px] border p-3 shadow-2xl backdrop-blur-xl ${dark ? "border-white/10 bg-[#2A2A3C] text-white shadow-[0_12px_48px_rgba(0,0,0,0.55)]" : "border-slate-200 bg-white text-slate-900"}`}>
+          <div className={`w-[300px] rounded-[32px] border p-3 shadow-2xl ${dark ? "border-white/10 bg-[#2A2A3C] text-white shadow-[0_12px_48px_rgba(0,0,0,0.55)]" : "border-slate-200 bg-white text-slate-900"}`}>
             <div className="flex flex-col gap-3">
               <button type="button" onClick={() => window.open(callUrl, "_self")} className={`flex w-full items-center gap-3 rounded-2xl border px-4 py-3 text-left text-sm font-semibold transition ${dark ? "border-white/10 bg-white/[0.05] text-white hover:border-[#00D4FF]/50 hover:bg-[#00D4FF]/10" : "border-slate-200 bg-white text-slate-900 hover:border-[#00D4FF] hover:bg-[#EFF8FF]"}`}>
                 <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#00D4FF]/15 text-[#00D4FF]"><FaPhoneAlt /></span>
@@ -587,7 +630,7 @@ export default function Hero() {
 
       {callbackOpen && (
         <div className="fixed right-4 bottom-24 z-[10000] sm:right-6 sm:bottom-24">
-          <div className={`w-[300px] rounded-[28px] border p-3 shadow-xl backdrop-blur-xl ${dark ? "border-white/10 bg-[#2A2A3C] text-white shadow-[0_12px_48px_rgba(0,0,0,0.55)]" : "border-slate-200 bg-white text-slate-900"}`}>
+          <div className={`w-[300px] rounded-[28px] border p-3 shadow-xl ${dark ? "border-white/10 bg-[#2A2A3C] text-white shadow-[0_12px_48px_rgba(0,0,0,0.55)]" : "border-slate-200 bg-white text-slate-900"}`}>
             <div className={`rounded-[10px] p-3.5 ${dark ? "border border-[#F7C948]/20 bg-[#F7C948]/10" : "bg-[#F7C948]/10"}`}>
               <div className="flex items-start justify-between gap-2">
                 <div>
