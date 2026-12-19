@@ -147,8 +147,8 @@ export default function Certificates() {
   const subtext = dark ? 'text-slate-400' : 'text-slate-600';
 
   return (
-    <section id="certificates" className={`py-24 px-4 section-spotlight transition-colors duration-300 ${dark ? 'bg-[#0A0D14]' : 'bg-[#F4F6FB]'}`}>
-      <div className="max-w-container mx-auto px-4 md:px-6 2xl:px-12">
+    <section id="certificates" className={`py-24 section-spotlight transition-colors duration-300 ${dark ? 'bg-[#0A0D14]' : 'bg-[#F4F6FB]'}`}>
+      <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="text-center mb-14">
           <h2 className="text-3xl sm:text-4xl lg:text-[42px] 2xl:text-5xl font-bold mt-2 font-inter tracking-tight leading-[1.15]">
             <span className={heading}>Verified </span>

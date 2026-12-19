@@ -46,11 +46,10 @@ export default function Testimonials() {
   return (
     <section
       id="testimonials"
-      className={`py-20 px-4 transition-colors duration-300 ${
-        dark ? 'bg-[#0E131F]' : 'bg-[#F4F6FB]'
-      }`}
+      className={`py-20 transition-colors duration-300 ${dark ? 'bg-[#0E131F]' : 'bg-[#F4F6FB]'
+        }`}
     >
-      <div className="max-w-container mx-auto px-4 md:px-6 2xl:px-12">
+      <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -78,11 +77,10 @@ export default function Testimonials() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: i * 0.08 }}
-                className={`rounded-2xl p-6 border transition-colors duration-200 ${
-                  dark
+                className={`rounded-2xl p-6 border transition-colors duration-200 ${dark
                     ? 'bg-[#121826] border-white/10 hover:border-white/20'
                     : 'bg-white border-slate-200 hover:border-slate-300 shadow-sm'
-                }`}
+                  }`}
               >
                 <FaQuoteLeft
                   className={`text-xl mb-4 ${dark ? 'text-sky-400/50' : 'text-sky-600/40'}`}
@@ -94,9 +92,8 @@ export default function Testimonials() {
 
                 <div className="flex items-center gap-3">
                   <div
-                    className={`w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${
-                      dark ? 'text-slate-950' : 'text-white'
-                    }`}
+                    className={`w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${dark ? 'text-slate-950' : 'text-white'
+                      }`}
                     style={{ background: avatarBg }}
                   >
                     {t.initials}
