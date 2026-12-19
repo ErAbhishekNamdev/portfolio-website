@@ -789,31 +789,72 @@ export default function FrontendAdventureBanner() {
   const [walkPct, setWalkPct] = useState(0);
   const [paused, setPaused] = useState(false);
 
+  const bannerRef = useRef(null);
+  const inViewRef = useRef(false);
   const progressRef = useRef(0);
   const lastFrameTimeRef = useRef(null);
 
   useEffect(() => {
-    let rafId;
+    const el = bannerRef.current;
+    if (!el) return undefined;
+
+    let rafId = null;
+    let walkTimer = null;
+
     const tick = (now) => {
-      if (lastFrameTimeRef.current !== null && !paused) {
+      if (lastFrameTimeRef.current !== null && !paused && inViewRef.current) {
         const dt = now - lastFrameTimeRef.current;
         progressRef.current = (progressRef.current + (dt / LOOP_DURATION_MS) * 100) % 100;
         setWalkPct(progressRef.current);
       }
       lastFrameTimeRef.current = now;
-      rafId = window.requestAnimationFrame(tick);
-    };
-    rafId = window.requestAnimationFrame(tick);
-
-    const walkTimer = window.setInterval(() => {
-      if (!paused) {
-        setStepFrame((prev) => (prev === 0 ? 1 : 0));
+      if (inViewRef.current && !paused) {
+        rafId = window.requestAnimationFrame(tick);
+      } else {
+        rafId = null;
       }
-    }, 200);
+    };
+
+    const startLoops = () => {
+      if (paused || !inViewRef.current) return;
+      if (rafId === null) {
+        lastFrameTimeRef.current = performance.now();
+        rafId = window.requestAnimationFrame(tick);
+      }
+      if (walkTimer === null) {
+        walkTimer = window.setInterval(() => {
+          if (!paused && inViewRef.current) {
+            setStepFrame((prev) => (prev === 0 ? 1 : 0));
+          }
+        }, 220);
+      }
+    };
+
+    const stopLoops = () => {
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      if (walkTimer !== null) {
+        window.clearInterval(walkTimer);
+        walkTimer = null;
+      }
+      lastFrameTimeRef.current = null;
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        inViewRef.current = entry.isIntersecting;
+        if (inViewRef.current) startLoops();
+        else stopLoops();
+      },
+      { threshold: 0.05 },
+    );
+    observer.observe(el);
 
     return () => {
-      window.cancelAnimationFrame(rafId);
-      window.clearInterval(walkTimer);
+      stopLoops();
+      observer.disconnect();
     };
   }, [paused]);
 
@@ -828,6 +869,7 @@ export default function FrontendAdventureBanner() {
 
   return (
     <section
+      ref={bannerRef}
       aria-label="Hire a Senior Frontend Developer"
       className={`relative w-full overflow-hidden transition-colors duration-300 ${dark ? 'bg-[#0B1221]' : 'bg-[#DDEAF2]'
         }`}
@@ -845,8 +887,8 @@ export default function FrontendAdventureBanner() {
         {/* Ambient Radial Spotlight */}
         <div
           aria-hidden="true"
-          className={`pointer-events-none absolute top-4 left-1/2 -translate-x-1/2 w-[540px] h-[220px] rounded-full blur-[90px] ${dark ? 'bg-cyan-500/15' : 'bg-sky-300/30'
-            }`}
+          className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[680px] h-[300px] rounded-full"
+          style={{ background: dark ? 'radial-gradient(ellipse, rgba(6,182,212,0.14) 0%, transparent 70%)' : 'radial-gradient(ellipse, rgba(125,211,252,0.28) 0%, transparent 70%)' }}
         />
 
         {/* Twinkling Stars (Dark Mode) */}
@@ -903,13 +945,7 @@ export default function FrontendAdventureBanner() {
 
         {/* CENTERED SENIOR FRONTEND DEVELOPER HIRING CTA & STACK PILLS */}
         <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8 relative z-20 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="max-w-3xl mx-auto"
-          >
+          <div className="max-w-3xl mx-auto">
             <h2 className="text-2xl sm:text-4xl lg:text-[42px] 2xl:text-5xl font-bold font-inter tracking-tight leading-[1.15]">
               <span className={dark ? 'text-white' : 'text-[#0F172A]'}>Hire a </span>
               <span className="gradient-text-cyan-purple">Senior Frontend Developer</span>
@@ -924,7 +960,7 @@ export default function FrontendAdventureBanner() {
 
             {/* Dev Wisdom Quote Carousel */}
             <DevWisdomStrip dark={dark} />
-          </motion.div>
+          </div>
         </div>
       </div>
 

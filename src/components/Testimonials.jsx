@@ -50,13 +50,7 @@ export default function Testimonials() {
         }`}
     >
       <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-12"
-        >
+        <div className="text-center mb-12">
           <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold font-inter tracking-tight">
             <span className={heading}>Client </span>
             <span className="gradient-text-cyan-purple">Testimonials</span>
@@ -64,19 +58,15 @@ export default function Testimonials() {
           <p className={`mt-3 max-w-xl mx-auto text-sm sm:text-base font-inter ${subtext}`}>
             Feedback from engineering leads, startup founders, and design directors.
           </p>
-        </motion.div>
+        </div>
 
         <div className="grid md:grid-cols-2 gap-6">
           {testimonials.map((t, i) => {
             const avatarBg = dark ? t.bgColor : t.lightBgColor;
 
             return (
-              <motion.div
+              <div
                 key={t.name}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: i * 0.08 }}
                 className={`rounded-2xl p-6 border transition-colors duration-200 ${dark
                     ? 'bg-[#121826] border-white/10 hover:border-white/20'
                     : 'bg-white border-slate-200 hover:border-slate-300 shadow-sm'
@@ -103,7 +93,7 @@ export default function Testimonials() {
                     <p className={`text-xs ${subtext}`}>{t.role}</p>
                   </div>
                 </div>
-              </motion.div>
+              </div>
             );
           })}
         </div>
