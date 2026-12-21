@@ -1,6 +1,9 @@
 import { useTheme } from '../ThemeContext';
-import ServiceOfferings from './ServiceOfferings';
-import ServicePackages from './ServicePackages';
+// Commented out freelance/client pricing components — preserved for future use
+// import ServiceOfferings from './ServiceOfferings';
+// import ServicePackages from './ServicePackages';
+import EngineeringCapabilities from './EngineeringCapabilities';
+import EngineeringStrengths from './EngineeringStrengths';
 
 export default function Services({ isFullPage = false }) {
   const { dark } = useTheme();
@@ -20,8 +23,13 @@ export default function Services({ isFullPage = false }) {
       />
 
       <div className="relative mx-auto max-w-container px-4 sm:px-6 lg:px-8">
-        <ServiceOfferings dark={dark} />
-        <ServicePackages dark={dark} />
+        {/*
+          Original freelance pricing & billing packages section (commented out for job-focused portfolio):
+          <ServiceOfferings dark={dark} />
+          <ServicePackages dark={dark} />
+        */}
+        <EngineeringCapabilities dark={dark} />
+        <EngineeringStrengths dark={dark} />
       </div>
     </section>
   );

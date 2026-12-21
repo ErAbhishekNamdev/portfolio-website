@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Accordion, AccordionItem } from '@heroui/react';
-import { FaArrowRight, FaCheck, FaCopy, FaPhoneAlt, FaWhatsapp } from 'react-icons/fa';
+import { FaArrowRight, FaCheck, FaChevronLeft, FaChevronRight, FaCopy, FaPhoneAlt, FaWhatsapp } from 'react-icons/fa';
 import { LuShieldCheck, LuSparkles } from 'react-icons/lu';
 import { PACKAGES, FAQS } from './servicesData';
 
@@ -13,6 +13,24 @@ const PACKAGE_BONUS = {
 
 export default function ServicePackages({ dark }) {
   const [copied, setCopied] = useState(false);
+  const railRef = useRef(null);
+  const [canPrev, setCanPrev] = useState(false);
+  const [canNext, setCanNext] = useState(true);
+
+  const updateScrollButtons = () => {
+    const el = railRef.current;
+    if (!el) return;
+    setCanPrev(el.scrollLeft > 8);
+    setCanNext(el.scrollLeft < el.scrollWidth - el.clientWidth - 8);
+  };
+
+  const scrollRail = (direction) => {
+    const el = railRef.current;
+    if (!el) return;
+    const firstCard = el.querySelector('article');
+    const step = firstCard ? firstCard.offsetWidth + 16 : el.clientWidth * 0.85;
+    el.scrollBy({ left: direction * step, behavior: 'smooth' });
+  };
 
   const heading = dark ? 'text-[#E6F4F0]' : 'text-[#0F172A]';
   const muted = dark ? 'text-[#A3BDB6]' : 'text-[#475569]';
@@ -40,7 +58,11 @@ export default function ServicePackages({ dark }) {
           </p>
         </header>
 
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-4 items-stretch">
+        <div
+          ref={railRef}
+          onScroll={updateScrollButtons}
+          className="flex overflow-x-auto snap-x snap-mandatory gap-4 -mx-4 px-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:px-0 md:pb-0 md:overflow-visible md:grid md:grid-cols-2 xl:grid-cols-4 md:gap-5 items-stretch"
+        >
           {PACKAGES.map((pkg) => {
             const isPopular = Boolean(pkg.popular);
             const bonus = PACKAGE_BONUS[pkg.id] || { label: 'Post-launch support included', tag: 'NEW' };
@@ -48,7 +70,7 @@ export default function ServicePackages({ dark }) {
             return (
               <article
                 key={pkg.id}
-                className={`group flex flex-col rounded-[28px] border p-5 sm:p-6 xl:p-5 2xl:p-6 transition-all duration-200 hover:-translate-y-1 ${
+                className={`group shrink-0 w-[84%] sm:w-[70%] snap-center md:w-auto flex flex-col rounded-[28px] border p-5 sm:p-6 xl:p-5 2xl:p-6 transition-all duration-200 hover:-translate-y-1 ${
                   isPopular
                     ? dark
                       ? 'border-2 border-emerald-400/60 bg-[#071D20] shadow-[0_18px_40px_-20px_rgba(16,185,129,0.32)]'
@@ -181,6 +203,36 @@ export default function ServicePackages({ dark }) {
               </article>
             );
           })}
+        </div>
+
+        {/* Mobile Carousel Arrow Controls */}
+        <div className="mt-5 flex items-center justify-center gap-3 md:hidden">
+          <button
+            type="button"
+            onClick={() => scrollRail(-1)}
+            disabled={!canPrev}
+            aria-label="Previous package"
+            className={`flex h-10 w-10 items-center justify-center rounded-full border shadow-sm transition-all cursor-pointer ${
+              dark
+                ? 'border-white/15 bg-[#071A24] text-white hover:border-emerald-400/50'
+                : 'border-slate-200 bg-white text-slate-700 hover:border-emerald-400'
+            } ${!canPrev ? 'opacity-40 cursor-not-allowed' : ''}`}
+          >
+            <FaChevronLeft className="text-xs" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={() => scrollRail(1)}
+            disabled={!canNext}
+            aria-label="Next package"
+            className={`flex h-10 w-10 items-center justify-center rounded-full border shadow-sm transition-all cursor-pointer ${
+              dark
+                ? 'border-white/15 bg-[#071A24] text-white hover:border-emerald-400/50'
+                : 'border-slate-200 bg-white text-slate-700 hover:border-emerald-400'
+            } ${!canNext ? 'opacity-40 cursor-not-allowed' : ''}`}
+          >
+            <FaChevronRight className="text-xs" aria-hidden="true" />
+          </button>
         </div>
       </div>
 
