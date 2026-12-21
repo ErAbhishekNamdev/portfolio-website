@@ -3,44 +3,95 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { FaArrowRight, FaCheck } from 'react-icons/fa';
 import { SERVICES_DATA, FILTER_TABS } from './servicesData';
 
+const CARD_ACCENTS = {
+  'web-dev': {
+    halo: 'bg-blue-50 ring-1 ring-blue-100/90 dark:bg-blue-500/10 dark:ring-blue-400/20',
+    iconBg: 'bg-gradient-to-br from-blue-500 via-blue-600 to-sky-400 text-white shadow-[0_8px_20px_-6px_rgba(37,99,235,0.55)]',
+    check: 'bg-blue-100 text-blue-600 dark:bg-blue-500/20 dark:text-blue-300',
+    numHover: 'group-hover:text-blue-500/40',
+    btn: 'bg-blue-50 text-blue-700 group-hover:bg-blue-600 group-hover:text-white dark:bg-blue-500/15 dark:text-blue-300 dark:group-hover:bg-blue-500 dark:group-hover:text-white',
+    borderHover: 'hover:border-blue-300/90 dark:hover:border-blue-400/40',
+  },
+  'react-next': {
+    halo: 'bg-indigo-50 ring-1 ring-indigo-100/90 dark:bg-indigo-500/10 dark:ring-indigo-400/20',
+    iconBg: 'bg-gradient-to-br from-indigo-500 via-indigo-600 to-blue-500 text-white shadow-[0_8px_20px_-6px_rgba(79,70,229,0.55)]',
+    check: 'bg-indigo-100 text-indigo-600 dark:bg-indigo-500/20 dark:text-indigo-300',
+    numHover: 'group-hover:text-indigo-500/40',
+    btn: 'bg-indigo-50 text-indigo-700 group-hover:bg-indigo-600 group-hover:text-white dark:bg-indigo-500/15 dark:text-indigo-300 dark:group-hover:bg-indigo-500 dark:group-hover:text-white',
+    borderHover: 'hover:border-indigo-300/90 dark:hover:border-indigo-400/40',
+  },
+  'mobile-dev': {
+    halo: 'bg-violet-50 ring-1 ring-violet-100/90 dark:bg-violet-500/10 dark:ring-violet-400/20',
+    iconBg: 'bg-gradient-to-br from-violet-500 via-purple-600 to-fuchsia-500 text-white shadow-[0_8px_20px_-6px_rgba(124,58,237,0.55)]',
+    check: 'bg-violet-100 text-violet-600 dark:bg-violet-500/20 dark:text-violet-300',
+    numHover: 'group-hover:text-violet-500/40',
+    btn: 'bg-violet-50 text-violet-700 group-hover:bg-violet-600 group-hover:text-white dark:bg-violet-500/15 dark:text-violet-300 dark:group-hover:bg-violet-500 dark:group-hover:text-white',
+    borderHover: 'hover:border-violet-300/90 dark:hover:border-violet-400/40',
+  },
+  'uiux-code': {
+    halo: 'bg-rose-50 ring-1 ring-rose-100/90 dark:bg-rose-500/10 dark:ring-rose-400/20',
+    iconBg: 'bg-gradient-to-br from-rose-500 via-pink-500 to-orange-400 text-white shadow-[0_8px_20px_-6px_rgba(244,63,94,0.5)]',
+    check: 'bg-rose-100 text-rose-600 dark:bg-rose-500/20 dark:text-rose-300',
+    numHover: 'group-hover:text-rose-500/40',
+    btn: 'bg-rose-50 text-rose-700 group-hover:bg-rose-600 group-hover:text-white dark:bg-rose-500/15 dark:text-rose-300 dark:group-hover:bg-rose-500 dark:group-hover:text-white',
+    borderHover: 'hover:border-rose-300/90 dark:hover:border-rose-400/40',
+  },
+  'opt-fixes': {
+    halo: 'bg-amber-50 ring-1 ring-amber-100/90 dark:bg-amber-500/10 dark:ring-amber-400/20',
+    iconBg: 'bg-gradient-to-br from-amber-500 via-orange-500 to-yellow-400 text-white shadow-[0_8px_20px_-6px_rgba(245,158,11,0.55)]',
+    check: 'bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300',
+    numHover: 'group-hover:text-amber-500/40',
+    btn: 'bg-amber-50 text-amber-800 group-hover:bg-amber-500 group-hover:text-white dark:bg-amber-500/15 dark:text-amber-300 dark:group-hover:bg-amber-500 dark:group-hover:text-slate-950',
+    borderHover: 'hover:border-amber-300/90 dark:hover:border-amber-400/40',
+  },
+  'deploy-support': {
+    halo: 'bg-emerald-50 ring-1 ring-emerald-100/90 dark:bg-emerald-500/10 dark:ring-emerald-400/20',
+    iconBg: 'bg-gradient-to-br from-emerald-500 via-teal-500 to-cyan-500 text-white shadow-[0_8px_20px_-6px_rgba(16,185,129,0.55)]',
+    check: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300',
+    numHover: 'group-hover:text-emerald-500/40',
+    btn: 'bg-emerald-50 text-emerald-700 group-hover:bg-emerald-600 group-hover:text-white dark:bg-emerald-500/15 dark:text-emerald-300 dark:group-hover:bg-emerald-500 dark:group-hover:text-slate-950',
+    borderHover: 'hover:border-emerald-300/90 dark:hover:border-emerald-400/40',
+  },
+};
+
 export default function ServiceOfferings({ dark }) {
   const [activeFilter, setActiveFilter] = useState('all');
 
-  const filteredServices =
-    activeFilter === 'all'
-      ? SERVICES_DATA
-      : SERVICES_DATA.filter((s) => {
-        if (activeFilter === 'optimization') {
-          return s.category === 'optimization' || s.category === 'devops';
-        }
-        return s.category === activeFilter;
-      });
+  const matches = (service, tabId) => {
+    if (tabId === 'all') return true;
+    if (tabId === 'optimization') {
+      return service.category === 'optimization' || service.category === 'devops';
+    }
+    return service.category === tabId;
+  };
+
+  const filtered = SERVICES_DATA.filter((s) => matches(s, activeFilter));
+
+  const heading = dark ? 'text-[#D3E4FE]' : 'text-[#0B1C30]';
+  const muted = dark ? 'text-[#9FB2CC]' : 'text-[#434655]';
 
   return (
     <div>
-      {/* Intro */}
-      <header className="mx-auto mb-10 max-w-2xl 2xl:max-w-3xl text-center">
-        <h2
-          className={`font-inter text-3xl sm:text-4xl lg:text-[42px] 2xl:text-5xl font-bold leading-[1.15] tracking-tight ${dark ? 'text-white' : 'text-slate-900'
-            }`}
-        >
-          What I Can <span className="gradient-text-cyan-purple">Build For You</span>
+      {/* Clean Centered Header */}
+      <header className="mx-auto mb-8 max-w-2xl text-center">
+        <h2 className={`text-3xl sm:text-[40px] font-bold tracking-tight leading-tight ${heading}`}>
+          What I <span className="text-[#1D4ED8] dark:text-[#B7C4FF]">Offer</span>
         </h2>
-        <p className={`mt-3 text-sm sm:text-base 2xl:text-lg font-inter font-medium leading-relaxed ${dark ? 'text-slate-400' : 'text-slate-600'}`}>
-          Frontend & UI engineering — React, Next.js, and performance work for startups that need
-          sharp, high-converting web products.
+        <p className={`mt-3 text-sm sm:text-[15px] leading-relaxed ${muted}`}>
+          Clean, fast, and reliable frontend engineering — from landing pages and React dashboards to mobile apps and deployment.
         </p>
       </header>
 
-      {/* Filters — sleek segmented pills */}
+      {/* Filter Pills */}
       <div className="mb-10 flex justify-center">
         <div
-          className={`inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-2xl border p-1.5 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${dark
-            ? 'border-white/10 bg-[#0D1422]/90'
-            : 'border-slate-200/90 bg-white/90 shadow-sm'
-            }`}
           role="tablist"
-          aria-label="Service categories"
+          aria-label="Filter services"
+          className={`inline-flex max-w-full items-center gap-1.5 overflow-x-auto rounded-full border p-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
+            dark
+              ? 'border-white/10 bg-[#05182F]'
+              : 'border-slate-200/85 bg-[#EFF3FA]'
+          }`}
         >
           {FILTER_TABS.map((tab) => {
             const active = activeFilter === tab.id;
@@ -51,140 +102,136 @@ export default function ServiceOfferings({ dark }) {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActiveFilter(tab.id)}
-                className={`relative shrink-0 rounded-xl px-3.5 py-2 text-xs sm:text-[13px] font-semibold transition-colors sm:px-4 ${active
-                  ? dark
-                    ? 'text-slate-950'
-                    : 'text-white'
-                  : dark
-                    ? 'text-slate-400 hover:text-white'
-                    : 'text-slate-600 hover:text-slate-900'
-                  }`}
+                className={`shrink-0 rounded-full px-4 py-1.5 text-xs font-semibold whitespace-nowrap transition-all duration-150 cursor-pointer ${
+                  active
+                    ? 'bg-[#1D4ED8] text-white shadow-sm dark:bg-[#B7C4FF] dark:text-[#001E6C]'
+                    : dark
+                      ? 'text-[#C4C5D7] hover:bg-white/[0.08] hover:text-white'
+                      : 'text-[#434655] hover:bg-white hover:text-[#0B1C30]'
+                }`}
               >
-                {active && (
-                  <motion.span
-                    layoutId="services-filter-line"
-                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                    className={`absolute inset-0 rounded-xl ${dark
-                      ? 'bg-gradient-to-r from-sky-400 to-cyan-400 shadow-[0_0_16px_rgba(56,189,248,0.35)]'
-                      : 'bg-gradient-to-r from-sky-600 to-indigo-600 shadow-sm'
-                      }`}
-                  />
-                )}
-                <span className="relative z-10">{tab.label}</span>
+                {tab.label}
               </button>
             );
           })}
         </div>
       </div>
 
-      {/* Service grid */}
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 2xl:grid-cols-3 lg:gap-5 2xl:gap-6">
+      {/* Crisp Layered 3-Column Service Cards */}
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 items-stretch">
         <AnimatePresence mode="popLayout">
-          {filteredServices.map((service, idx) => {
+          {filtered.map((service) => {
             const Icon = service.icon;
+            const accent = CARD_ACCENTS[service.id] || CARD_ACCENTS['web-dev'];
+            const startPrice = service.price.split('–')[0].trim();
+
             return (
               <motion.article
                 layout
                 key={service.id}
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ opacity: 0.9, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.22, delay: idx * 0.04 }}
-                whileHover={{ y: -3 }}
-                className={`group relative flex flex-col overflow-hidden rounded-2xl border p-5 sm:p-6 transition-all duration-300 ${dark
-                  ? 'border-white/[0.1] bg-gradient-to-b from-[#131C30]/95 to-[#0B101B]/98 shadow-[0_12px_32px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.06)] hover:border-sky-400/40'
-                  : 'border-slate-200/90 bg-white shadow-[0_6px_24px_rgba(15,23,42,0.05)] hover:border-sky-300 hover:shadow-[0_14px_32px_rgba(14,165,233,0.1)]'
-                  }`}
+                exit={{ opacity: 0, scale: 0.97 }}
+                transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                className={`group flex flex-col rounded-3xl border p-6 transition-all duration-200 hover:-translate-y-1 ${
+                  dark
+                    ? `border-white/[0.09] bg-[#06182F] shadow-[0_12px_30px_-18px_rgba(0,0,0,0.7)] ${accent.borderHover}`
+                    : `border-slate-200/85 bg-white shadow-[0_10px_30px_-18px_rgba(11,28,48,0.14)] hover:shadow-[0_22px_44px_-20px_rgba(29,78,216,0.18)] ${accent.borderHover}`
+                }`}
               >
-                {/* Top accent bar */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-sky-400/60 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-                />
-
-                <div className="mb-4 flex items-start justify-between gap-3">
-                  <div className="flex items-start gap-3.5 min-w-0">
+                {/* Top Row: Dimensional Glass Icon Medallion + Subtle Number Watermark */}
+                <div className="mb-5 flex items-center justify-between gap-3">
+                  <div className={`inline-flex shrink-0 rounded-[18px] p-1 transition-transform duration-300 group-hover:scale-105 ${accent.halo}`}>
                     <div
-                      className={`mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-base transition-transform duration-300 group-hover:scale-105 ${dark
-                        ? 'bg-sky-500/15 text-sky-400 ring-1 ring-sky-400/25'
-                        : 'bg-sky-50 text-sky-600 ring-1 ring-sky-200'
-                        }`}
+                      className={`relative flex h-12 w-12 items-center justify-center overflow-hidden rounded-[14px] ring-1 ring-inset ring-white/30 ${accent.iconBg}`}
                     >
-                      <Icon />
-                    </div>
-                    <div className="min-w-0">
                       <span
-                        className={`font-mono text-[10px] font-semibold tracking-wider uppercase ${dark ? 'text-slate-400' : 'text-slate-400'
-                          }`}
-                      >
-                        {service.number}
-                      </span>
-                      <h3
-                        className={`mt-0.5 text-[15px] font-bold leading-snug sm:text-base ${dark ? 'text-white' : 'text-slate-900'
-                          }`}
-                      >
-                        {service.title}
-                      </h3>
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/30 via-transparent to-black/15"
+                      />
+                      <Icon className="relative z-10 h-6 w-6 drop-shadow-[0_1px_2px_rgba(0,0,0,0.2)]" strokeWidth={2} aria-hidden="true" />
                     </div>
                   </div>
                   <span
-                    className={`shrink-0 rounded-full border px-2.5 py-1 font-mono text-[10.5px] font-semibold leading-none ${dark
-                      ? 'border-sky-400/25 bg-sky-500/10 text-sky-300'
-                      : 'border-sky-200 bg-sky-50 text-sky-700'
-                      }`}
+                    className={`font-mono text-2xl font-extrabold tracking-tight transition-colors duration-200 ${
+                      dark ? 'text-white/[0.1]' : 'text-slate-900/[0.08]'
+                    } ${accent.numHover}`}
+                    aria-hidden="true"
                   >
-                    {service.price}
+                    {service.number}
                   </span>
                 </div>
 
-                <p className={`mb-4 text-[13px] leading-relaxed ${dark ? 'text-slate-300' : 'text-slate-600'}`}>
+                {/* Title & Description */}
+                <h3 className={`text-[17px] font-bold leading-snug tracking-[-0.02em] ${heading}`}>
+                  {service.title}
+                </h3>
+                <p className={`mt-2 mb-5 text-[13.5px] leading-relaxed ${muted}`}>
                   {service.description}
                 </p>
 
-                <ul className="mb-5 flex flex-1 flex-col gap-2">
-                  {service.deliverables.slice(0, 3).map((item) => (
-                    <li key={item} className="flex items-start gap-2.5">
-                      <span
-                        className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full ${dark
-                          ? 'bg-sky-500/15 text-sky-400'
-                          : 'bg-sky-100 text-sky-600'
-                          }`}
-                      >
-                        <FaCheck className="text-[8px]" />
-                      </span>
-                      <span className={`text-[12.5px] leading-snug ${dark ? 'text-slate-300' : 'text-slate-700'}`}>
-                        {item}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-
+                {/* Soft Tonal Deliverables Well */}
                 <div
-                  className={`mt-auto flex items-center justify-between gap-2 border-t pt-3.5 ${dark ? 'border-white/[0.08]' : 'border-slate-100'
-                    }`}
+                  className={`mb-5 flex-1 rounded-2xl p-4 ${
+                    dark ? 'bg-white/[0.035]' : 'bg-[#F5F7FC]'
+                  }`}
                 >
-                  <div className="flex flex-wrap items-center gap-1.5 min-w-0">
-                    {service.tech.slice(0, 3).map((t) => (
-                      <span
-                        key={t}
-                        className={`rounded-md border px-2 py-0.5 font-mono text-[10px] font-medium ${dark
-                          ? 'border-white/10 bg-white/[0.04] text-slate-300'
-                          : 'border-slate-200 bg-slate-50 text-slate-600'
-                          }`}
-                      >
-                        {t}
-                      </span>
+                  <ul className="flex flex-col gap-2.5">
+                    {service.deliverables.slice(0, 3).map((item) => (
+                      <li key={item} className="flex items-start gap-2.5">
+                        <span
+                          className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full ${accent.check}`}
+                        >
+                          <FaCheck className="text-[7.5px]" aria-hidden="true" />
+                        </span>
+                        <span className={`text-[12.5px] font-medium leading-snug ${heading}`}>
+                          {item}
+                        </span>
+                      </li>
                     ))}
-                  </div>
-                  <a
-                    href="/#contact"
-                    className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1 text-[12px] font-semibold transition ${dark
-                      ? 'text-sky-400 hover:bg-sky-500/10 hover:text-sky-300'
-                      : 'text-sky-700 hover:bg-sky-50 hover:text-sky-900'
+                  </ul>
+                </div>
+
+                {/* Minimal Tech Chips */}
+                <div className="mb-5 flex flex-wrap items-center gap-1.5">
+                  {service.tech.slice(0, 3).map((t) => (
+                    <span
+                      key={t}
+                      className={`rounded-lg px-2.5 py-1 text-[11px] font-medium ${
+                        dark
+                          ? 'bg-white/[0.06] text-slate-300'
+                          : 'bg-slate-100/90 text-slate-600'
                       }`}
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
+
+                {/* Clean Interactive Footer */}
+                <div
+                  className={`mt-auto flex items-center justify-between gap-3 border-t pt-4 ${
+                    dark ? 'border-white/[0.08]' : 'border-slate-100'
+                  }`}
+                >
+                  <div>
+                    <span className={`block text-[10.5px] font-medium ${muted}`}>
+                      Starting from
+                    </span>
+                    <span className={`block font-inter text-[15.5px] font-extrabold tracking-tight ${heading}`}>
+                      {startPrice}
+                    </span>
+                  </div>
+
+                  <a
+                    href="#contact"
+                    className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl px-4 py-2 text-[12.5px] font-bold transition-all duration-200 ${accent.btn}`}
                   >
-                    Get quote
-                    <FaArrowRight className="text-[9px] transition-transform group-hover:translate-x-0.5" />
+                    <span>Get quote</span>
+                    <FaArrowRight
+                      className="text-[9.5px] transition-transform duration-200 group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
                   </a>
                 </div>
               </motion.article>
