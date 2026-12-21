@@ -455,15 +455,15 @@ export default function Navbar() {
                   transition={{ duration: 0.5, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
                   className={`text-[19px] font-semibold tracking-tight ${dark ? 'text-white' : 'text-slate-950'}`}
                 >
-                  Welcome to Code Craft Journey
+                  Open to Software Engineer Roles
                 </motion.h2>
                 <motion.p
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.45, delay: 0.25 }}
-                  className={`mx-auto max-w-[90%] text-xs leading-5 ${dark ? 'text-slate-400' : 'text-slate-600'}`}
+                  className={`mx-auto max-w-[92%] text-xs leading-5 ${dark ? 'text-slate-400' : 'text-slate-600'}`}
                 >
-                  Grow your business with us. Let's connect and build a strategy that turns your ideas into revenue.
+                  Frontend &amp; Full-Stack Developer building responsive React &amp; Next.js products. Let&apos;s connect for hiring or interview opportunities.
                 </motion.p>
               </div>
             </div>
@@ -489,7 +489,7 @@ export default function Navbar() {
                 <span className="relative z-10 grid w-full place-items-center overflow-hidden">
                   {/* Default Label (slides right & fades out on hover) */}
                   <span className="col-start-1 row-start-1 inline-flex items-center gap-2 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-10 group-hover:opacity-0 group-focus-visible:translate-x-10 group-focus-visible:opacity-0">
-                    <span>Book Appointment</span>
+                    <span>Hire Me / Let&apos;s Connect</span>
                     <FaArrowRight className="text-[11px]" />
                   </span>
 
@@ -498,7 +498,7 @@ export default function Navbar() {
                     aria-hidden="true"
                     className="col-start-1 row-start-1 inline-flex items-center gap-2 -translate-x-10 opacity-0 transition-all duration-500 delay-75 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100"
                   >
-                    <span>Let&apos;s Go</span>
+                    <span>Get in Touch</span>
                     <FaArrowRight className="text-[11px] transition-transform duration-300 delay-150 group-hover:translate-x-1 group-focus-visible:translate-x-1" />
                   </span>
                 </span>
