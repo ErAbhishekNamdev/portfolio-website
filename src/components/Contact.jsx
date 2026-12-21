@@ -74,38 +74,45 @@ export default function Contact() {
           <p className={`mt-3 max-w-2xl mx-auto text-sm sm:text-base 2xl:text-lg font-inter font-medium leading-relaxed ${subtext}`}>Have a project in mind, an open role, or want to collaborate? Send a message and let's talk.</p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-10 2xl:gap-16">
+        <div className="grid lg:grid-cols-2 items-stretch gap-8 lg:gap-10 2xl:gap-16">
           {/* Info Side */}
-          <div className="space-y-6">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className={`flex items-center gap-3.5 rounded-2xl p-5 border card-glow min-w-0 ${cardBg}`}>
+          <div className="flex h-full flex-col gap-5">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 flex-1">
+              <a
+                href="mailto:abhisheknamdev9171@gmail.com"
+                className={`flex h-full lg:col-span-7 min-w-0 items-center gap-3.5 rounded-2xl border p-5 card-glow transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-400/50 ${cardBg}`}
+              >
                 <div className={`w-11 h-11 rounded-2xl flex items-center justify-center text-lg shrink-0 ${dark ? 'bg-[#00D4FF]/15 text-[#00D4FF]' : 'bg-[#0284C7]/15 text-[#0284C7]'
                   }`}>
                   <FaEnvelope />
                 </div>
                 <div className="min-w-0">
-                  <p className={`font-bold text-sm ${heading}`}>Email</p>
-                  <a href="mailto:abhisheknamdev9171@gmail.com" className={`block truncate text-xs sm:text-sm hover:underline ${subtext}`}>
+                  <p className={`font-bold text-sm leading-tight ${heading}`}>Email</p>
+                  <p className={`mt-1 text-[13px] whitespace-nowrap truncate ${subtext}`}>
                     abhisheknamdev9171@gmail.com
-                  </a>
+                  </p>
                 </div>
-              </div>
+              </a>
 
-              <div className={`flex items-center gap-3.5 rounded-2xl p-5 border card-glow min-w-0 ${cardBg}`}>
+              {/* Phone — visible on laptop & desktop only */}
+              <a
+                href="tel:+917024073871"
+                className={`hidden lg:flex h-full lg:col-span-5 min-w-0 items-center gap-3.5 rounded-2xl border p-5 card-glow transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-400/50 ${cardBg}`}
+              >
                 <div className={`w-11 h-11 rounded-2xl flex items-center justify-center text-lg shrink-0 ${dark ? 'bg-emerald-500/15 text-emerald-400' : 'bg-emerald-500/15 text-emerald-600'
                   }`}>
                   <FaPhoneAlt />
                 </div>
                 <div className="min-w-0">
-                  <p className={`font-bold text-sm ${heading}`}>Phone</p>
-                  <a href="tel:+917024073871" className={`block truncate text-xs sm:text-sm hover:underline ${subtext}`}>
-                    +917024073871
-                  </a>
+                  <p className={`font-bold text-sm leading-tight ${heading}`}>Phone</p>
+                  <p className={`mt-1 text-[13px] whitespace-nowrap ${subtext}`}>
+                    +91 7024073871
+                  </p>
                 </div>
-              </div>
+              </a>
             </div>
 
-            <div className={`flex items-center gap-4 rounded-2xl p-6 border card-glow ${cardBg}`}>
+            <div className={`flex flex-1 items-center gap-4 rounded-2xl p-6 border card-glow ${cardBg}`}>
               <div className={`w-12 h-12 rounded-2xl flex items-center justify-center text-xl shrink-0 ${dark ? 'bg-[#9B59FF]/15 text-[#9B59FF]' : 'bg-[#7C3AED]/15 text-[#7C3AED]'
                 }`}>
                 <FaMapMarkerAlt />
@@ -116,7 +123,7 @@ export default function Contact() {
               </div>
             </div>
 
-            <div className={`rounded-2xl p-6 border card-glow ${cardBg}`}>
+            <div className={`flex flex-1 flex-col justify-center rounded-2xl p-6 border card-glow ${cardBg}`}>
               <p className={`font-bold text-sm mb-4 ${heading}`}>Connect on Social Media</p>
               <div
                 className="flex w-full flex-nowrap items-center justify-between gap-1.5 sm:justify-start sm:gap-3.5 2xl:gap-5 perspective-[1000px]"
@@ -167,7 +174,7 @@ export default function Contact() {
           ) : (
             <form
               onSubmit={handleContactSubmit}
-              className={`rounded-2xl p-8 border card-glow space-y-5 ${cardBg}`}
+              className={`flex h-full flex-col rounded-2xl p-8 border card-glow space-y-5 ${cardBg}`}
             >
               <div className="grid md:grid-cols-2 gap-5">
                 <div>
