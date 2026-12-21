@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaArrowRight, FaCheck } from 'react-icons/fa';
+import { FaArrowRight, FaCheck, FaChevronLeft, FaChevronRight } from 'react-icons/fa';
 import { SERVICES_DATA, FILTER_TABS } from './servicesData';
 
 const CARD_ACCENTS = {
@@ -56,6 +56,9 @@ const CARD_ACCENTS = {
 
 export default function ServiceOfferings({ dark }) {
   const [activeFilter, setActiveFilter] = useState('all');
+  const railRef = useRef(null);
+  const [canPrev, setCanPrev] = useState(false);
+  const [canNext, setCanNext] = useState(true);
 
   const matches = (service, tabId) => {
     if (tabId === 'all') return true;
@@ -66,6 +69,30 @@ export default function ServiceOfferings({ dark }) {
   };
 
   const filtered = SERVICES_DATA.filter((s) => matches(s, activeFilter));
+
+  const updateScrollButtons = () => {
+    const el = railRef.current;
+    if (!el) return;
+    setCanPrev(el.scrollLeft > 8);
+    setCanNext(el.scrollLeft < el.scrollWidth - el.clientWidth - 8);
+  };
+
+  useEffect(() => {
+    const el = railRef.current;
+    if (el) {
+      el.scrollTo({ left: 0, behavior: 'auto' });
+    }
+    const id = requestAnimationFrame(updateScrollButtons);
+    return () => cancelAnimationFrame(id);
+  }, [activeFilter]);
+
+  const scrollRail = (direction) => {
+    const el = railRef.current;
+    if (!el) return;
+    const firstCard = el.querySelector('article');
+    const step = firstCard ? firstCard.offsetWidth + 16 : el.clientWidth * 0.85;
+    el.scrollBy({ left: direction * step, behavior: 'smooth' });
+  };
 
   const heading = dark ? 'text-[#D3E4FE]' : 'text-[#0B1C30]';
   const muted = dark ? 'text-[#9FB2CC]' : 'text-[#434655]';
@@ -117,8 +144,12 @@ export default function ServiceOfferings({ dark }) {
         </div>
       </div>
 
-      {/* Crisp Layered 3-Column Service Cards */}
-      <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 items-stretch">
+      {/* Mobile Peek Carousel + Desktop 3-Column Grid */}
+      <div
+        ref={railRef}
+        onScroll={updateScrollButtons}
+        className="flex overflow-x-auto snap-x snap-mandatory gap-4 -mx-4 px-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:px-0 md:pb-0 md:overflow-visible md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-5 items-stretch"
+      >
         <AnimatePresence mode="popLayout">
           {filtered.map((service) => {
             const Icon = service.icon;
@@ -133,7 +164,7 @@ export default function ServiceOfferings({ dark }) {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.97 }}
                 transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                className={`group flex flex-col rounded-3xl border p-6 transition-all duration-200 hover:-translate-y-1 ${
+                className={`group shrink-0 w-[84%] sm:w-[70%] snap-center md:w-auto flex flex-col rounded-3xl border p-6 transition-all duration-200 hover:-translate-y-1 ${
                   dark
                     ? `border-white/[0.09] bg-[#06182F] shadow-[0_12px_30px_-18px_rgba(0,0,0,0.7)] ${accent.borderHover}`
                     : `border-slate-200/85 bg-white shadow-[0_10px_30px_-18px_rgba(11,28,48,0.14)] hover:shadow-[0_22px_44px_-20px_rgba(29,78,216,0.18)] ${accent.borderHover}`
@@ -239,6 +270,38 @@ export default function ServiceOfferings({ dark }) {
           })}
         </AnimatePresence>
       </div>
+
+      {/* Mobile Carousel Arrow Controls */}
+      {filtered.length > 1 && (
+        <div className="mt-5 flex items-center justify-center gap-3 md:hidden">
+          <button
+            type="button"
+            onClick={() => scrollRail(-1)}
+            disabled={!canPrev}
+            aria-label="Previous service"
+            className={`flex h-10 w-10 items-center justify-center rounded-full border shadow-sm transition-all cursor-pointer ${
+              dark
+                ? 'border-white/15 bg-[#06182F] text-white hover:border-[#B7C4FF]/50'
+                : 'border-slate-200 bg-white text-slate-700 hover:border-[#1D4ED8]'
+            } ${!canPrev ? 'opacity-40 cursor-not-allowed' : ''}`}
+          >
+            <FaChevronLeft className="text-xs" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={() => scrollRail(1)}
+            disabled={!canNext}
+            aria-label="Next service"
+            className={`flex h-10 w-10 items-center justify-center rounded-full border shadow-sm transition-all cursor-pointer ${
+              dark
+                ? 'border-white/15 bg-[#06182F] text-white hover:border-[#B7C4FF]/50'
+                : 'border-slate-200 bg-white text-slate-700 hover:border-[#1D4ED8]'
+            } ${!canNext ? 'opacity-40 cursor-not-allowed' : ''}`}
+          >
+            <FaChevronRight className="text-xs" aria-hidden="true" />
+          </button>
+        </div>
+      )}
     </div>
   );
 }
