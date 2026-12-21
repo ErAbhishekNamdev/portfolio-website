@@ -1,129 +1,195 @@
 import { useState } from 'react';
 import { Accordion, AccordionItem } from '@heroui/react';
-import { FaArrowRight, FaCheck, FaWhatsapp } from 'react-icons/fa';
+import { FaArrowRight, FaCheck, FaCopy, FaPhoneAlt, FaWhatsapp } from 'react-icons/fa';
+import { LuShieldCheck, LuSparkles } from 'react-icons/lu';
 import { PACKAGES, FAQS } from './servicesData';
 
+const PACKAGE_BONUS = {
+  p1: { label: '7-day free launch support & fixes', tag: 'INCLUDED' },
+  p2: { label: '95+ Lighthouse audit & 1:1 reviews', tag: 'POPULAR' },
+  p3: { label: 'Shared web + mobile design tokens', tag: 'NEW' },
+  p4: { label: 'Dedicated maintenance & SLA care', tag: 'PRO' },
+};
+
 export default function ServicePackages({ dark }) {
+  const [copied, setCopied] = useState(false);
+
+  const heading = dark ? 'text-[#E6F4F0]' : 'text-[#0F172A]';
+  const muted = dark ? 'text-[#A3BDB6]' : 'text-[#475569]';
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText('abhisheknamdev9171@gmail.com');
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = 'mailto:abhisheknamdev9171@gmail.com';
+    }
+  };
+
   return (
-    <div className="mt-16 space-y-16 md:mt-20 md:space-y-20">
-      {/* Packages */}
+    <div className="mt-16 space-y-16 md:mt-24 md:space-y-20">
+      {/* Fresh Soft-Mint Pricing Cards (Comfortable Full Width, Never Thin) */}
       <div>
-        <header className="mx-auto mb-8 max-w-xl 2xl:max-w-2xl text-center">
-          <h3
-            className={`font-inter text-xl font-bold tracking-tight sm:text-2xl 2xl:text-3xl ${dark ? 'text-white' : 'text-slate-900'
-              }`}
-          >
-            Bundled delivery, clear scope
+        <header className="mx-auto mb-10 max-w-xl text-center">
+          <h3 className={`text-2xl sm:text-3xl font-bold tracking-tight ${heading}`}>
+            Simple <span className="text-[#059669] dark:text-[#6EE7B7]">Packages</span>
           </h3>
-          <p className={`mt-2 text-sm 2xl:text-base ${dark ? 'text-slate-400' : 'text-slate-600'}`}>
-            Pick a package when you want a fixed path — landing, product, or full suite.
+          <p className={`mt-2 text-sm sm:text-[15px] ${muted}`}>
+            Clear scope, fixed milestones, and post-launch support included.
           </p>
         </header>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4 2xl:gap-6">
-          {PACKAGES.map((pkg) => (
-            <div
-              key={pkg.id}
-              className={`relative flex flex-col overflow-hidden rounded-2xl border p-5 transition-all duration-300 hover:-translate-y-1 ${pkg.popular
-                ? dark
-                  ? 'border-sky-400/50 bg-gradient-to-b from-sky-500/15 via-[#131C30] to-[#0B101B] shadow-[0_14px_36px_rgba(14,165,233,0.16)]'
-                  : 'border-sky-400 bg-gradient-to-b from-sky-50/90 to-white shadow-[0_14px_34px_rgba(14,165,233,0.12)]'
-                : dark
-                  ? 'border-white/[0.1] bg-gradient-to-b from-[#131C30]/95 to-[#0B101B]/98 shadow-[0_10px_28px_rgba(0,0,0,0.35)] hover:border-white/25'
-                  : 'border-slate-200/90 bg-white shadow-[0_6px_22px_rgba(15,23,42,0.05)] hover:border-slate-300'
-                }`}
-            >
-              {pkg.popular && (
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 top-0 h-[2.5px] bg-gradient-to-r from-sky-400 via-cyan-400 to-indigo-400"
-                />
-              )}
-              <div className="mb-3 flex items-center justify-between gap-2">
-                <span
-                  className={`text-[10px] font-bold uppercase tracking-[0.14em] ${pkg.popular
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-4 items-stretch">
+          {PACKAGES.map((pkg) => {
+            const isPopular = Boolean(pkg.popular);
+            const bonus = PACKAGE_BONUS[pkg.id] || { label: 'Post-launch support included', tag: 'NEW' };
+
+            return (
+              <article
+                key={pkg.id}
+                className={`group flex flex-col rounded-[28px] border p-5 sm:p-6 xl:p-5 2xl:p-6 transition-all duration-200 hover:-translate-y-1 ${
+                  isPopular
                     ? dark
-                      ? 'text-sky-300'
-                      : 'text-sky-700'
+                      ? 'border-2 border-emerald-400/60 bg-[#071D20] shadow-[0_18px_40px_-20px_rgba(16,185,129,0.32)]'
+                      : 'border-2 border-[#34D399] bg-white shadow-[0_18px_40px_-20px_rgba(16,185,129,0.22)]'
                     : dark
-                      ? 'text-slate-500'
-                      : 'text-slate-400'
-                    }`}
-                >
-                  {pkg.badge}
-                </span>
-                {pkg.popular && (
+                      ? 'border-white/10 bg-[#071A24] shadow-[0_12px_30px_-18px_rgba(0,0,0,0.65)] hover:border-emerald-400/35'
+                      : 'border-slate-200/85 bg-white shadow-[0_10px_30px_-18px_rgba(15,23,42,0.12)] hover:border-emerald-300'
+                }`}
+              >
+                {/* Centered Title & Tier Subtitle */}
+                <div className="text-center">
                   <span
-                    className={`rounded-md px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide ${dark ? 'bg-sky-400 text-slate-950' : 'bg-sky-600 text-white'
-                      }`}
+                    className={`block text-[10.5px] font-bold uppercase tracking-[0.14em] ${
+                      isPopular
+                        ? 'text-[#059669] dark:text-[#6EE7B7]'
+                        : dark
+                          ? 'text-[#86A8A0]'
+                          : 'text-slate-400'
+                    }`}
                   >
-                    Popular
+                    {pkg.badge}
                   </span>
-                )}
-              </div>
+                  <h4 className={`mt-1 text-[20px] font-bold tracking-[-0.02em] ${heading}`}>
+                    {pkg.name}
+                  </h4>
+                </div>
 
-              <h4 className={`text-[15px] font-bold ${dark ? 'text-white' : 'text-slate-900'}`}>
-                {pkg.name}
-              </h4>
-              <p
-                className={`mt-1.5 font-mono text-sm font-semibold ${dark ? 'text-sky-400' : 'text-sky-700'
+                {/* Signature Soft-Mint Rounded Price Box */}
+                <div
+                  className={`mt-5 rounded-2xl px-4 py-5 text-center ${
+                    dark
+                      ? 'bg-[#0E312B] text-[#ECFDF5]'
+                      : 'bg-[#E9F8F1] text-[#0F172A]'
                   }`}
-              >
-                {pkg.price}
-              </p>
-              <p className={`mt-2 mb-4 text-[12.5px] leading-relaxed ${dark ? 'text-slate-400' : 'text-slate-600'}`}>
-                {pkg.desc}
-              </p>
+                >
+                  <p className="font-inter text-[19px] xl:text-[18px] 2xl:text-[21px] font-extrabold leading-tight tracking-tight whitespace-nowrap">
+                    {pkg.price}
+                  </p>
+                  <p
+                    className={`mt-1 text-[11.5px] font-medium ${
+                      dark ? 'text-emerald-200/80' : 'text-[#3B6B5A]'
+                    }`}
+                  >
+                    Fixed milestone · 50% start / 50% launch
+                  </p>
+                </div>
 
-              <ul className="mb-5 flex flex-1 flex-col gap-2">
-                {pkg.features.map((feat) => (
-                  <li key={feat} className="flex items-start gap-2">
-                    <FaCheck
-                      className={`mt-0.5 shrink-0 text-[9px] ${dark ? 'text-sky-400' : 'text-sky-600'}`}
-                    />
-                    <span className={`text-[12px] leading-snug ${dark ? 'text-slate-300' : 'text-slate-700'}`}>
-                      {feat}
-                    </span>
-                  </li>
-                ))}
-              </ul>
+                {/* Primary Feature Checklist with Soft Mint Check Circles */}
+                <ul className="mt-6 flex flex-col gap-3">
+                  {pkg.features.slice(0, 3).map((feat) => (
+                    <li key={feat} className="flex items-center gap-3">
+                      <span
+                        className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${
+                          dark
+                            ? 'bg-emerald-500/20 text-emerald-300'
+                            : 'bg-[#D6F3E6] text-[#047857]'
+                        }`}
+                      >
+                        <FaCheck className="text-[9.5px]" aria-hidden="true" />
+                      </span>
+                      <span className={`text-[13.5px] font-medium leading-snug ${heading}`}>
+                        {feat}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
 
-              <a
-                href="/#contact"
-                className={`mt-auto block rounded-xl py-2.5 text-center text-[12px] font-bold transition ${pkg.popular
-                  ? dark
-                    ? 'bg-sky-400 text-slate-950 hover:bg-sky-300'
-                    : 'bg-sky-600 text-white hover:bg-sky-500'
-                  : dark
-                    ? 'bg-white/[0.06] text-white hover:bg-white/10'
-                    : 'bg-slate-100 text-slate-800 hover:bg-slate-200'
+                {/* Highlighted Soft-Mint Bonus Pill with Amber Tag (Matches Reference) */}
+                <div
+                  className={`relative mt-5 rounded-2xl px-3.5 py-3 flex items-center gap-3 ${
+                    dark
+                      ? 'bg-[#0E2E29] text-[#E6F4F0]'
+                      : 'bg-[#EBF9F3] text-[#0F172A]'
                   }`}
-              >
-                Select package
-              </a>
-            </div>
-          ))}
+                >
+                  <span className="absolute -top-2.5 right-3 rounded-full bg-[#FBBF24] px-2.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-slate-950 shadow-sm">
+                    {bonus.tag}
+                  </span>
+                  <span
+                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${
+                      dark
+                        ? 'bg-emerald-400/20 text-emerald-300'
+                        : 'bg-white text-[#059669] shadow-sm'
+                    }`}
+                  >
+                    {isPopular ? (
+                      <LuSparkles className="h-4 w-4" aria-hidden="true" />
+                    ) : (
+                      <LuShieldCheck className="h-4 w-4" aria-hidden="true" />
+                    )}
+                  </span>
+                  <span className="text-[12.5px] font-semibold leading-snug pr-4">
+                    {bonus.label}
+                  </span>
+                </div>
+
+                {/* Remaining Features */}
+                <ul className="mt-4 mb-7 flex flex-1 flex-col gap-3">
+                  {pkg.features.slice(3).map((feat) => (
+                    <li key={feat} className="flex items-center gap-3">
+                      <span
+                        className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${
+                          dark
+                            ? 'bg-emerald-500/20 text-emerald-300'
+                            : 'bg-[#D6F3E6] text-[#047857]'
+                        }`}
+                      >
+                        <FaCheck className="text-[9.5px]" aria-hidden="true" />
+                      </span>
+                      <span className={`text-[13.5px] font-medium leading-snug ${heading}`}>
+                        {feat}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+
+                {/* Clean Rounded-Full Select Plan Pill Button */}
+                <a
+                  href="#contact"
+                  className={`mt-auto inline-flex w-full items-center justify-center gap-2 rounded-full py-3 text-[13.5px] font-bold transition-all duration-200 ${
+                    isPopular
+                      ? 'bg-[#059669] text-white shadow-[0_8px_20px_-6px_rgba(5,150,105,0.45)] hover:bg-[#047857] dark:bg-emerald-400 dark:text-slate-950 dark:hover:bg-emerald-300'
+                      : dark
+                        ? 'border border-white/20 bg-transparent text-white hover:border-emerald-400 hover:bg-emerald-400 hover:text-slate-950'
+                        : 'border border-slate-300 bg-white text-[#0F172A] hover:border-[#059669] hover:bg-[#059669] hover:text-white'
+                  }`}
+                >
+                  <span>Select Plan</span>
+                </a>
+              </article>
+            );
+          })}
         </div>
       </div>
 
-      {/* FAQs */}
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,280px)_minmax(0,1fr)] lg:gap-12">
-        <header className="lg:pt-1">
-          <p
-            className={`mb-2 text-[11px] font-semibold uppercase tracking-[0.2em] ${dark ? 'text-sky-400' : 'text-sky-700'
-              }`}
-          >
-            FAQ
-          </p>
-          <h3
-            className={`font-inter text-xl font-bold tracking-tight sm:text-2xl ${dark ? 'text-white' : 'text-slate-900'
-              }`}
-          >
-            Before you reach out
+      {/* Simple Centered FAQ */}
+      <div className="mx-auto max-w-3xl">
+        <header className="mb-7 text-center">
+          <h3 className={`text-2xl sm:text-3xl font-bold tracking-tight ${heading}`}>
+            Frequently Asked <span className="text-[#059669] dark:text-[#6EE7B7]">Questions</span>
           </h3>
-          <p className={`mt-2 text-sm leading-relaxed ${dark ? 'text-slate-400' : 'text-slate-600'}`}>
-            Timeline, support, design fidelity, and payment — the usual questions, answered straight.
-          </p>
         </header>
 
         <Accordion
@@ -132,21 +198,15 @@ export default function ServicePackages({ dark }) {
           defaultExpandedKeys={['0']}
           itemClasses={{
             base: [
-              'rounded-xl! shadow-none!',
+              'rounded-2xl! shadow-none!',
               dark
-                ? 'border border-white/[0.08] bg-[#0C121C] data-[open=true]:border-sky-400/35'
-                : 'border border-slate-200 bg-white data-[open=true]:border-sky-300',
+                ? 'border border-white/[0.08] bg-[#071A24] data-[open=true]:border-emerald-400/40'
+                : 'border border-slate-200/80 bg-white data-[open=true]:border-emerald-400/60',
             ].join(' '),
-            title: [
-              'text-[13px] font-semibold sm:text-sm',
-              dark ? 'text-white' : 'text-slate-900',
-            ].join(' '),
-            trigger: 'px-4 py-3.5 sm:px-5',
-            content: [
-              'px-4 pb-4 pt-0 text-[13px] leading-relaxed sm:px-5',
-              dark ? 'text-slate-400' : 'text-slate-600',
-            ].join(' '),
-            indicator: dark ? 'text-sky-400' : 'text-sky-600',
+            title: `text-sm sm:text-[15px] font-semibold ${heading}`,
+            trigger: 'px-5 py-4',
+            content: `px-5 pb-4 pt-0 text-[13.5px] leading-relaxed ${muted}`,
+            indicator: 'text-[#059669] dark:text-[#6EE7B7]',
           }}
           className="gap-2.5 px-0"
         >
@@ -158,73 +218,77 @@ export default function ServicePackages({ dark }) {
         </Accordion>
       </div>
 
-      {/* Bottom CTA strip */}
-      <CtaStrip dark={dark} />
-    </div>
-  );
-}
-
-function CtaStrip({ dark }) {
-  const [copied, setCopied] = useState(false);
-
-  const copyEmail = () => {
-    navigator.clipboard.writeText('er.abhisheknamdev@gmail.com');
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2200);
-  };
-
-  return (
-    <div
-      className={`flex flex-col items-start justify-between gap-6 rounded-2xl border px-5 py-6 sm:flex-row sm:items-center sm:px-7 sm:py-7 ${dark
-        ? 'border-sky-400/20 bg-gradient-to-r from-sky-500/[0.08] via-[#0C121C] to-[#0C121C]'
-        : 'border-sky-200 bg-gradient-to-r from-sky-50 via-white to-white'
+      {/* Integrated Soft-Mint Contact Strip */}
+      <div
+        className={`flex flex-col items-center justify-between gap-5 rounded-3xl border px-6 py-7 text-center lg:flex-row lg:text-left sm:px-8 ${
+          dark
+            ? 'border-emerald-400/20 bg-[#0A2422]'
+            : 'border-emerald-200/90 bg-[#E9F8F1]'
         }`}
-    >
-      <div className="max-w-lg">
-        <h3
-          className={`font-inter text-lg font-bold tracking-tight sm:text-xl ${dark ? 'text-white' : 'text-slate-900'
-            }`}
-        >
-          Let&apos;s build something that converts
-        </h3>
-        <p className={`mt-1.5 text-sm ${dark ? 'text-slate-400' : 'text-slate-600'}`}>
-          Drop a note — I&apos;ll reply with scope, timeline, and a clear quote.
-        </p>
-      </div>
+      >
+        <div>
+          <h3 className={`text-xl font-bold ${heading}`}>
+            Ready to start your project?
+          </h3>
+          <p className={`mt-1 text-sm ${muted}`}>
+            Drop a message or call directly — quick reply within 24 hours.
+          </p>
+        </div>
 
-      <div className="flex flex-wrap items-center gap-2.5">
-        <a
-          href="/#contact"
-          className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-[13px] font-bold transition ${dark
-            ? 'bg-sky-400 text-slate-950 hover:bg-sky-300'
-            : 'bg-sky-600 text-white hover:bg-sky-500'
+        <div className="flex flex-wrap items-center justify-center gap-2.5">
+          <a
+            href="#contact"
+            className="inline-flex items-center gap-2 rounded-full bg-[#059669] px-5 py-2.5 text-[13px] font-bold text-white shadow-sm transition hover:bg-[#047857] dark:bg-emerald-400 dark:text-slate-950"
+          >
+            <span>Contact me</span>
+            <FaArrowRight className="text-[10px]" aria-hidden="true" />
+          </a>
+          <a
+            href="tel:+917024073871"
+            className={`inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-[13px] font-semibold transition ${
+              dark
+                ? 'border-white/15 bg-white/[0.05] text-white hover:bg-white/[0.1]'
+                : 'border-slate-200 bg-white text-[#0F172A] hover:bg-slate-50'
             }`}
-        >
-          Start a project
-          <FaArrowRight className="text-[10px]" />
-        </a>
-        <a
-          href="https://wa.me/917024073871"
-          target="_blank"
-          rel="noreferrer"
-          className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-[13px] font-semibold transition ${dark
-            ? 'border-white/12 text-white hover:bg-white/[0.06]'
-            : 'border-slate-200 text-slate-800 hover:bg-slate-50'
+          >
+            <FaPhoneAlt className="text-xs text-[#059669] dark:text-[#6EE7B7]" aria-hidden="true" />
+            <span>+91 7024073871</span>
+          </a>
+          <a
+            href="https://wa.me/917024073871"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-[13px] font-semibold transition ${
+              dark
+                ? 'border-white/15 bg-white/[0.05] text-white hover:bg-white/[0.1]'
+                : 'border-slate-200 bg-white text-[#0F172A] hover:bg-slate-50'
             }`}
-        >
-          <FaWhatsapp className="text-emerald-500" />
-          WhatsApp
-        </a>
-        <button
-          type="button"
-          onClick={copyEmail}
-          className={`inline-flex items-center rounded-xl border px-4 py-2.5 text-[13px] font-medium transition ${dark
-            ? 'border-white/12 text-slate-300 hover:text-white'
-            : 'border-slate-200 text-slate-600 hover:text-slate-900'
+          >
+            <FaWhatsapp className="text-emerald-500" aria-hidden="true" />
+            <span>WhatsApp</span>
+          </a>
+          <button
+            type="button"
+            onClick={copyEmail}
+            className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2.5 text-[13px] font-semibold transition cursor-pointer ${
+              dark
+                ? 'border-white/15 bg-white/[0.05] text-slate-200 hover:text-white'
+                : 'border-slate-200 bg-white text-[#475569] hover:text-[#0F172A]'
             }`}
-        >
-          {copied ? 'Copied' : 'Copy email'}
-        </button>
+          >
+            {copied ? (
+              <>
+                <FaCheck className="text-xs text-emerald-500" aria-hidden="true" />
+                <span>Copied!</span>
+              </>
+            ) : (
+              <>
+                <FaCopy className="text-xs opacity-75" aria-hidden="true" />
+                <span>Copy email</span>
+              </>
+            )}
+          </button>
+        </div>
       </div>
     </div>
   );
