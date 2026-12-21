@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { FaGithub, FaLinkedin, FaTwitter, FaWhatsapp, FaEnvelope, FaMapMarkerAlt, FaPaperPlane } from 'react-icons/fa';
+import { FaGithub, FaLinkedin, FaTwitter, FaWhatsapp, FaEnvelope, FaMapMarkerAlt, FaPaperPlane, FaPhoneAlt } from 'react-icons/fa';
 import { useTheme } from '../ThemeContext';
 import naukriIcon from '../assets/image copy 2.png';
 
@@ -77,16 +77,31 @@ export default function Contact() {
         <div className="grid lg:grid-cols-2 gap-10 2xl:gap-16">
           {/* Info Side */}
           <div className="space-y-6">
-            <div className={`flex items-center gap-4 rounded-2xl p-6 border card-glow ${cardBg}`}>
-              <div className={`w-12 h-12 rounded-2xl flex items-center justify-center text-xl shrink-0 ${dark ? 'bg-[#00D4FF]/15 text-[#00D4FF]' : 'bg-[#0284C7]/15 text-[#0284C7]'
-                }`}>
-                <FaEnvelope />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className={`flex items-center gap-3.5 rounded-2xl p-5 border card-glow min-w-0 ${cardBg}`}>
+                <div className={`w-11 h-11 rounded-2xl flex items-center justify-center text-lg shrink-0 ${dark ? 'bg-[#00D4FF]/15 text-[#00D4FF]' : 'bg-[#0284C7]/15 text-[#0284C7]'
+                  }`}>
+                  <FaEnvelope />
+                </div>
+                <div className="min-w-0">
+                  <p className={`font-bold text-sm ${heading}`}>Email</p>
+                  <a href="mailto:abhisheknamdev9171@gmail.com" className={`block truncate text-xs sm:text-sm hover:underline ${subtext}`}>
+                    abhisheknamdev9171@gmail.com
+                  </a>
+                </div>
               </div>
-              <div>
-                <p className={`font-bold text-sm ${heading}`}>Email</p>
-                <a href="mailto:abhisheknamdev9171@gmail.com" className={`text-sm hover:underline ${subtext}`}>
-                  abhisheknamdev9171@gmail.com
-                </a>
+
+              <div className={`flex items-center gap-3.5 rounded-2xl p-5 border card-glow min-w-0 ${cardBg}`}>
+                <div className={`w-11 h-11 rounded-2xl flex items-center justify-center text-lg shrink-0 ${dark ? 'bg-emerald-500/15 text-emerald-400' : 'bg-emerald-500/15 text-emerald-600'
+                  }`}>
+                  <FaPhoneAlt />
+                </div>
+                <div className="min-w-0">
+                  <p className={`font-bold text-sm ${heading}`}>Phone</p>
+                  <a href="tel:+917024073871" className={`block truncate text-xs sm:text-sm hover:underline ${subtext}`}>
+                    +917024073871
+                  </a>
+                </div>
               </div>
             </div>
 
