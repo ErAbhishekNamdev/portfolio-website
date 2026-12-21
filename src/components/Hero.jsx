@@ -604,15 +604,6 @@ export default function Hero() {
                         <LaptopScreen speechFinished={speechFinished} />
                       </div>
 
-                      {/* Minimal floating camera dot pill (subtle, edge-free) */}
-                      <div
-                        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 z-20 flex items-center justify-center gap-1 rounded-b-lg px-2.5 py-[3px] bg-slate-900/20 backdrop-blur-[2px]"
-                        aria-hidden="true"
-                      >
-                        <span className="h-[4px] w-[4px] rounded-full bg-slate-800/80 ring-1 ring-white/25" />
-                        <span className="h-[2.5px] w-[2.5px] rounded-full bg-emerald-400/90" />
-                      </div>
-
                       {/* Ultra-subtle glass reflection diagonal sheen */}
                       <div
                         className="absolute inset-0 z-10 pointer-events-none"
