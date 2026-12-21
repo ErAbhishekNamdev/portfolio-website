@@ -148,7 +148,6 @@ function SkillTile({ skill, index, dark }) {
       onDragEnd={handleDragEnd}
       animate={controls}
       initial={false}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ type: 'spring', stiffness: 160, damping: 16, delay: index * 0.04 }}
       style={{
         cursor: isDragging ? 'grabbing' : 'grab',
@@ -180,7 +179,7 @@ function SkillTile({ skill, index, dark }) {
         }
       >
         <div
-          className="flex h-[58px] w-[58px] sm:h-[70px] sm:w-[70px] md:h-[76px] md:w-[76px] flex-col items-center justify-center gap-1 sm:gap-1.5 rounded-[11px] sm:rounded-[13px] transition-all select-none"
+          className="flex aspect-square w-full sm:h-[70px] sm:w-[70px] md:h-[76px] md:w-[76px] flex-col items-center justify-center gap-0.5 sm:gap-1.5 rounded-[10px] sm:rounded-[13px] transition-all select-none"
           style={{
             backgroundColor: tileBg,
             border: `1.5px solid ${borderColor}`,
@@ -189,7 +188,7 @@ function SkillTile({ skill, index, dark }) {
           }}
         >
           <div
-            className="flex h-5 w-5 sm:h-6 sm:w-6 md:h-7 md:w-7 items-center justify-center rounded-full shrink-0"
+            className="flex h-[18px] w-[18px] sm:h-6 sm:w-6 md:h-7 md:w-7 items-center justify-center rounded-full shrink-0"
             style={{
               backgroundColor:
                 skill.textColor === '#000'
@@ -198,7 +197,7 @@ function SkillTile({ skill, index, dark }) {
             }}
           >
             <span
-              className="text-[10px] sm:text-[11.5px] md:text-[12.5px] leading-none"
+              className="text-[8.5px] sm:text-[11.5px] md:text-[12.5px] leading-none"
               style={{
                 color: skill.textColor,
                 fontWeight: 700,
@@ -210,7 +209,7 @@ function SkillTile({ skill, index, dark }) {
           </div>
 
           <span
-            className="text-[9px] sm:text-[10.5px] md:text-[11.5px] max-w-[94%] truncate font-bold leading-tight text-center tracking-[0.05px]"
+            className="text-[7.5px] sm:text-[10.5px] md:text-[11.5px] max-w-[94%] truncate font-bold leading-tight text-center tracking-[0.05px]"
             style={{
               color: skill.textColor,
               fontFamily: 'Inter, sans-serif',
@@ -308,11 +307,10 @@ export default function Skills() {
         </motion.div>
 
         <div
-          className={`relative w-full rounded-2xl border overflow-hidden transition-all duration-300 ${dark
+          className={`relative w-full rounded-2xl border overflow-hidden transition-all duration-300 px-2.5 py-5 sm:px-5 sm:py-10 sm:min-h-[440px] ${dark
             ? 'border-white/15 bg-gradient-to-b from-[#11162B]/85 via-[#0B0E1B]/90 to-[#070913]/95 shadow-[0_20px_60px_rgba(0,0,0,0.75),0_0_50px_rgba(0,212,255,0.06)]'
             : 'border-slate-200/90 bg-white/80 shadow-xl shadow-slate-200/50'
             }`}
-          style={{ minHeight: 440, padding: '40px 20px' }}
         >
           {/* Top highlight glow line in dark mode */}
           {dark && (
@@ -334,7 +332,7 @@ export default function Skills() {
           ))}
 
           <div
-            className="relative z-10 flex flex-wrap justify-center items-center gap-2 sm:gap-2.5 md:gap-3 max-w-6xl"
+            className="relative z-10 grid grid-cols-5 gap-1.5 sm:flex sm:flex-wrap sm:justify-center sm:items-center sm:gap-2.5 md:gap-3 max-w-6xl mx-auto"
           >
             {skills.map((skill, i) => (
               <SkillTile key={skill.name} skill={skill} index={i} dark={dark} />

@@ -1,4 +1,10 @@
-import { FaCode, FaPaintBrush, FaBolt, FaMobileAlt, FaServer } from 'react-icons/fa';
+import {
+  LuCloudUpload,
+  LuLayoutTemplate,
+  LuPenTool,
+  LuSmartphone,
+  LuZap,
+} from 'react-icons/lu';
 import { SiReact } from 'react-icons/si';
 
 export const SERVICES_DATA = [
@@ -11,7 +17,7 @@ export const SERVICES_DATA = [
       'Custom, high-converting landing pages and business websites engineered for speed, SEO, and lead generation.',
     price: '₹3,000 – ₹25,000',
     accent: '#0EA5E9',
-    icon: FaCode,
+    icon: LuLayoutTemplate,
     deliverables: [
       'High-converting SaaS & Startup Landing Pages',
       'Multi-page Corporate & Business Websites',
@@ -47,7 +53,7 @@ export const SERVICES_DATA = [
       'Cross-platform iOS and Android mobile apps with smooth navigation, native performance, and modern UI.',
     price: '₹15,000 – ₹1,20,000',
     accent: '#0EA5E9',
-    icon: FaMobileAlt,
+    icon: LuSmartphone,
     deliverables: [
       'Cross-platform iOS & Android mobile applications',
       'Onboarding, Auth & Profile interactive screens',
@@ -65,7 +71,7 @@ export const SERVICES_DATA = [
       'Transforming UI/UX prototypes from Figma, Adobe XD, or Sketch into responsive, production-ready code.',
     price: '₹3,000 – ₹30,000',
     accent: '#0284C7',
-    icon: FaPaintBrush,
+    icon: LuPenTool,
     deliverables: [
       '100% exact fidelity matching Figma designs',
       'Design token system with Dark / Light mode support',
@@ -83,7 +89,7 @@ export const SERVICES_DATA = [
       'Boosting website performance to 90+ Google PageSpeed scores, fixing React bugs, and legacy refactoring.',
     price: '₹2,000 – ₹20,000',
     accent: '#D97706',
-    icon: FaBolt,
+    icon: LuZap,
     deliverables: [
       '90+ to 100 Google PageSpeed & Core Web Vitals score',
       'Bundle size reduction, lazy loading & image compression',
@@ -101,7 +107,7 @@ export const SERVICES_DATA = [
       'Automated CI/CD pipelines, cloud hosting configurations, and dedicated monthly website maintenance.',
     price: '₹2,000 – ₹25,000',
     accent: '#059669',
-    icon: FaServer,
+    icon: LuCloudUpload,
     deliverables: [
       'Automated Jenkins CI/CD build & test pipelines',
       'Netlify, Vercel & GitHub Actions cloud deployments',
