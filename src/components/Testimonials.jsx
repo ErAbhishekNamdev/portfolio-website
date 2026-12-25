@@ -831,7 +831,7 @@ export default function Testimonials() {
             <div className="grid w-full grid-cols-2 gap-2.5 sm:flex sm:w-auto sm:shrink-0 sm:items-center">
               <a
                 href="#contact"
-                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 px-3 sm:px-5 py-2.5 text-[11.5px] sm:text-xs font-bold text-white shadow-[0_8px_20px_-8px_rgba(37,99,235,0.6)] transition hover:-translate-y-0.5 hover:from-blue-500 hover:to-indigo-500"
+                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap rounded-full bg-gradient-to-r from-[#1E3A8A] via-[#2563EB] to-[#EA580C] px-3 sm:px-5 py-2.5 text-[11.5px] sm:text-xs font-bold text-white shadow-[0_8px_22px_-4px_rgba(30,58,138,0.48)] transition hover:-translate-y-0.5 hover:brightness-105 hover:shadow-[0_12px_26px_-4px_rgba(234,88,12,0.4)]"
               >
                 <span>Start a Conversation</span>
                 <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
