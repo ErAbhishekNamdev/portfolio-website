@@ -1067,7 +1067,7 @@ export default function Experience() {
                           className={`w-7 h-7 rounded-lg inline-flex items-center justify-center shrink-0 transition-colors duration-150 ${isTabActive
                             ? isSecondaryTab
                               ? 'bg-[#006C4A] text-white shadow-sm shadow-emerald-700/20 dark:bg-[#68DBA9] dark:text-[#002114]'
-                              : 'bg-[#1D4ED8] text-white shadow-sm shadow-blue-700/20 dark:bg-[#B7C4FF] dark:text-[#001E6C]'
+                              : 'bg-gradient-to-br from-[#1E3A8A] via-[#2563EB] to-[#EA580C] text-white shadow-sm'
                             : dark
                               ? 'bg-white/[0.07] text-[#94A3B8] group-hover:text-[#D3E4FE]'
                               : 'bg-white border border-slate-200/80 text-slate-500 group-hover:text-[#0B1C30]'
@@ -1501,8 +1501,8 @@ export default function Experience() {
                     key={tab.id}
                     type="button"
                     onClick={() => setActiveDomain(tab.id)}
-                    className={`shrink-0 whitespace-nowrap inline-flex items-center gap-2 rounded-xl sm:rounded-full px-3.5 sm:px-4 py-2 text-xs font-semibold transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] ${isActive
-                      ? 'bg-[#1D4ED8] text-white shadow-[0_6px_16px_-6px_rgba(29,78,216,0.45)] dark:bg-[#B7C4FF] dark:text-[#001E6C]'
+                    className={`shrink-0 whitespace-nowrap inline-flex items-center gap-2 rounded-xl sm:rounded-full px-3.5 sm:px-4 py-2 text-xs font-semibold transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] ${isActive
+                      ? 'bg-gradient-to-r from-[#1E3A8A] via-[#2563EB] to-[#EA580C] text-white shadow-[0_6px_18px_-4px_rgba(30,58,138,0.48)]'
                       : dark
                         ? 'text-[#C4C5D7] hover:bg-white/[0.08] hover:text-white'
                         : 'text-[#434655] hover:bg-white/80 hover:text-[#0B1C30]'
@@ -1511,7 +1511,7 @@ export default function Experience() {
                     <span>{tab.label}</span>
                     <span
                       className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold tabular-nums leading-none ${isActive
-                        ? 'bg-white/20 text-white dark:bg-[#001E6C]/15 dark:text-[#001E6C]'
+                        ? 'bg-white/25 text-white'
                         : dark
                           ? 'bg-white/[0.08] text-[#94A3B8]'
                           : 'bg-slate-200/80 text-slate-600'
