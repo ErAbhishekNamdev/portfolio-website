@@ -383,10 +383,7 @@ export default function Projects() {
                             href={p.live}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className={`group/btn relative overflow-hidden inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-semibold text-sm transition-all duration-300 hover:-translate-y-0.5 ${dark
-                              ? 'bg-gradient-to-r from-[#00D4FF] via-[#38BDF8] to-[#818CF8] text-slate-950 font-bold'
-                              : 'bg-gradient-to-r from-[#0284C7] to-[#7C3AED] text-white hover:opacity-95'
-                              }`}
+                            className="group/btn relative overflow-hidden inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-semibold text-sm text-white bg-gradient-to-r from-[#1E3A8A] via-[#2563EB] to-[#EA580C] shadow-[0_8px_22px_-4px_rgba(30,58,138,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_26px_-4px_rgba(234,88,12,0.38)]"
                           >
                             <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent -translate-x-[120%] group-hover/btn:translate-x-[120%] transition-transform duration-700 ease-out pointer-events-none" />
                             <FaEye className="relative z-10 text-xs" />
@@ -397,10 +394,7 @@ export default function Projects() {
                           <button
                             type="button"
                             onClick={() => setZoomProject(p)}
-                            className={`group/btn relative overflow-hidden inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-semibold text-sm transition-all duration-300 hover:-translate-y-0.5 ${dark
-                              ? 'bg-gradient-to-r from-[#00D4FF] via-[#38BDF8] to-[#818CF8] text-slate-950 font-bold'
-                              : 'bg-gradient-to-r from-[#0284C7] to-[#7C3AED] text-white hover:opacity-95'
-                              }`}
+                            className="group/btn relative overflow-hidden inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-semibold text-sm text-white bg-gradient-to-r from-[#1E3A8A] via-[#2563EB] to-[#EA580C] shadow-[0_8px_22px_-4px_rgba(30,58,138,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_26px_-4px_rgba(234,88,12,0.38)]"
                           >
                             <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent -translate-x-[120%] group-hover/btn:translate-x-[120%] transition-transform duration-700 ease-out pointer-events-none" />
                             <FaExpand className="relative z-10 text-xs" />
