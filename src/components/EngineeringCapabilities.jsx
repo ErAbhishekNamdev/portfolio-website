@@ -111,7 +111,7 @@ export default function EngineeringCapabilities({ dark }) {
       {/* Clean Job-Focused Header */}
       <header className="mx-auto mb-8 max-w-2xl text-center">
         <h2 className={`text-3xl sm:text-[40px] font-bold tracking-tight leading-tight ${heading}`}>
-          What I <span className="text-[#1D4ED8] dark:text-[#B7C4FF]">Build</span>
+          What I <span className="gradient-text-cyan-purple">Build</span>
         </h2>
         <p className={`mt-3 text-sm sm:text-[15px] leading-relaxed ${muted}`}>
           Hands-on frontend and full-stack capabilities — from responsive React &amp; Next.js interfaces to mobile UI, performance tuning, and CI/CD delivery.
@@ -140,7 +140,7 @@ export default function EngineeringCapabilities({ dark }) {
                 onClick={() => setActiveFilter(tab.id)}
                 className={`shrink-0 rounded-full px-4 py-1.5 text-xs font-semibold whitespace-nowrap transition-all duration-150 cursor-pointer ${
                   active
-                    ? 'bg-[#1D4ED8] text-white shadow-sm dark:bg-[#B7C4FF] dark:text-[#001E6C]'
+                    ? 'bg-gradient-to-r from-[#1E3A8A] via-[#2563EB] to-[#EA580C] text-white shadow-[0_6px_16px_-4px_rgba(30,58,138,0.42)]'
                     : dark
                       ? 'text-[#C4C5D7] hover:bg-white/[0.08] hover:text-white'
                       : 'text-[#434655] hover:bg-white hover:text-[#0B1C30]'
