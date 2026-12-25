@@ -61,13 +61,13 @@ html:not(.light) ::-webkit-scrollbar-track {
 
 html.dark ::-webkit-scrollbar-thumb,
 html:not(.light) ::-webkit-scrollbar-thumb {
-  background: rgba(0, 212, 255, 0.3);
+  background: rgba(37, 99, 235, 0.42);
   border-radius: 4px;
 }
 
 html.dark ::-webkit-scrollbar-thumb:hover,
 html:not(.light) ::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 212, 255, 0.6);
+  background: rgba(234, 88, 12, 0.72);
 }
 
 html.light ::-webkit-scrollbar-track {
@@ -75,38 +75,38 @@ html.light ::-webkit-scrollbar-track {
 }
 
 html.light ::-webkit-scrollbar-thumb {
-  background: rgba(124, 58, 237, 0.3);
+  background: rgba(37, 99, 235, 0.35);
   border-radius: 4px;
 }
 
 html.light ::-webkit-scrollbar-thumb:hover {
-  background: rgba(124, 58, 237, 0.6);
+  background: rgba(234, 88, 12, 0.7);
 }
 
-/* Gradient text utilities */
+/* Gradient text utilities — consistent Navy -> Blue -> Orange brand gradient */
 .gradient-text {
-  background: linear-gradient(90deg, #00D4FF, #9B59FF, #FF6EC7);
+  background: linear-gradient(95deg, #60A5FA 0%, #3B82F6 52%, #FB923C 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 html.light .gradient-text {
-  background: linear-gradient(90deg, #0284C7, #7C3AED, #C026D3);
+  background: linear-gradient(95deg, #1E3A8A 0%, #2563EB 52%, #EA580C 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .gradient-text-cyan-purple {
-  background: linear-gradient(90deg, #00D4FF, #9B59FF);
+  background: linear-gradient(95deg, #60A5FA 0%, #3B82F6 52%, #FB923C 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 html.light .gradient-text-cyan-purple {
-  background: linear-gradient(90deg, #0284C7, #6D28D9);
+  background: linear-gradient(95deg, #1E3A8A 0%, #2563EB 52%, #EA580C 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -136,12 +136,12 @@ html.light .glass-card {
 /* Glow line separator */
 .glow-line {
   height: 1px;
-  background: linear-gradient(90deg, transparent, #00D4FF, #9B59FF, transparent);
+  background: linear-gradient(90deg, transparent, #2563EB, #EA580C, transparent);
   opacity: 0.5;
 }
 
 html.light .glow-line {
-  background: linear-gradient(90deg, transparent, #0284C7, #7C3AED, transparent);
+  background: linear-gradient(90deg, transparent, #1E3A8A, #2563EB, #EA580C, transparent);
   opacity: 0.4;
 }
 
@@ -363,13 +363,13 @@ html.light .tech-orbit-icon-inner:hover {
 /* Swiper custom buttons & pagination styling */
 .swiper-button-next,
 .swiper-button-prev {
-  color: #00D4FF !important;
+  color: #2563EB !important;
   transition: transform 0.2s ease;
 }
 
 html.light .swiper-button-next,
 html.light .swiper-button-prev {
-  color: #0284C7 !important;
+  color: #1E3A8A !important;
 }
 
 .swiper-pagination-bullet {
@@ -377,13 +377,13 @@ html.light .swiper-button-prev {
 }
 
 .swiper-pagination-bullet-active {
-  background: #00D4FF !important;
+  background: linear-gradient(90deg, #1E3A8A, #2563EB, #EA580C) !important;
   width: 24px !important;
   border-radius: 6px !important;
 }
 
 html.light .swiper-pagination-bullet-active {
-  background: #0284C7 !important;
+  background: linear-gradient(90deg, #1E3A8A, #2563EB, #EA580C) !important;
 }
 
 /* ===== WORLD-CLASS BENTO & SHIMMER STYLES ===== */
@@ -483,7 +483,7 @@ html.light .bento-card:hover {
   position: absolute;
   inset: -5px;
   border-radius: 1rem;
-  background: linear-gradient(135deg, #00D4FF 0%, #9B59FF 52%, #FF6EC7 100%);
+  background: linear-gradient(135deg, #1E3A8A 0%, #2563EB 54%, #EA580C 100%);
   opacity: 0.38;
   filter: blur(10px);
   animation: skills-icon-pulse 3.5s ease-in-out infinite;
@@ -495,8 +495,8 @@ html.light .bento-card:hover {
   height: 100%;
   padding: 1.5px;
   border-radius: 0.875rem;
-  background: linear-gradient(140deg, #00D4FF 0%, #7C3AED 48%, #FF6EC7 100%);
-  box-shadow: 0 0 22px rgba(0, 212, 255, 0.22);
+  background: linear-gradient(135deg, #1E3A8A 0%, #2563EB 54%, #EA580C 100%);
+  box-shadow: 0 0 22px rgba(37, 99, 235, 0.24);
 }
 
 .skills-header-icon__body {
@@ -526,8 +526,8 @@ html.light .skills-header-icon__body {
   pointer-events: none;
   opacity: 0.45;
   background:
-    radial-gradient(circle at 22% 18%, rgba(0, 212, 255, 0.55) 0%, transparent 42%),
-    radial-gradient(circle at 78% 82%, rgba(155, 89, 255, 0.45) 0%, transparent 42%);
+    radial-gradient(circle at 22% 18%, rgba(37, 99, 235, 0.52) 0%, transparent 44%),
+    radial-gradient(circle at 78% 82%, rgba(234, 88, 12, 0.42) 0%, transparent 44%);
 }
 
 .skills-header-icon__shimmer {
@@ -559,12 +559,12 @@ html.light .skills-header-icon__shimmer::after {
 }
 
 html.dark .skills-header-icon__svg {
-  color: #00D4FF;
-  filter: drop-shadow(0 0 10px rgba(0, 212, 255, 0.55));
+  color: #60A5FA;
+  filter: drop-shadow(0 0 10px rgba(37, 99, 235, 0.55));
 }
 
 html.light .skills-header-icon__svg {
-  color: #0284C7;
+  color: #1E3A8A;
 }
 
 /* Keep container centered at 1340px on large screens so wide displays match desktop proportions cleanly. */
@@ -584,7 +584,7 @@ html.light .skills-header-icon__svg {
 }
 
 .book-btn-color-layer {
-  background-image: linear-gradient(90deg, #0284C7 0%, #7C3AED 33%, #EC4899 66%, #0284C7 100%);
+  background-image: linear-gradient(90deg, #1E3A8A 0%, #2563EB 34%, #EA580C 68%, #1E3A8A 100%);
   background-size: 200% 100%;
   background-position: 100% 50%;
 }
