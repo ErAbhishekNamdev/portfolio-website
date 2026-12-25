@@ -1,13 +1,22 @@
-import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
-import { HiMenuAlt3, HiX } from 'react-icons/hi';
-import { FaSun, FaMoon, FaArrowRight, FaWhatsapp } from 'react-icons/fa';
+import { useState, useEffect, useRef } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { motion, LayoutGroup } from 'framer-motion';
+import { FaSun, FaMoon, FaArrowRight } from 'react-icons/fa';
+import { Home, Users, Briefcase, LayoutGrid, Box, Phone } from 'lucide-react';
 import { useTheme } from '../ThemeContext';
 
 import logoicons from '../assets/logo.jpeg';
 
 const navLinks = ['About', 'Projects', 'Experience', 'Skills', 'Services'];
+
+const BOTTOM_NAV_ITEMS = [
+  { id: 'home', label: 'Home', href: '/#hero', targetId: 'hero', icon: Home },
+  { id: 'about', label: 'About', href: '/#about', targetId: 'about', icon: Users },
+  { id: 'projects', label: 'Projects', href: '/#projects', targetId: 'projects', icon: Briefcase },
+  { id: 'skills', label: 'Skills', href: '/#skills', targetId: 'skills', icon: LayoutGrid },
+  { id: 'services', label: 'Services', href: '/services', isRoute: true, icon: Box },
+  { id: 'contact', label: 'Contact', href: '/#contact', targetId: 'contact', icon: Phone },
+];
 
 const TAGLINES = [
   'From Concept to Creation',
@@ -116,9 +125,24 @@ function NavTagline() {
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState('home');
   const [showIntroPopup, setShowIntroPopup] = useState(false);
   const { dark, toggle, setIntroPopupOpen } = useTheme();
+  const { pathname, hash } = useLocation();
+  const navigate = useNavigate();
+  const scrollLockUntilRef = useRef(0);
+
+  const scrollToSectionById = (sectionId) => {
+    if (!sectionId || sectionId === 'hero') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return true;
+    }
+    const el = document.getElementById(sectionId);
+    if (!el) return false;
+    const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - 68);
+    window.scrollTo({ top, behavior: 'smooth' });
+    return true;
+  };
 
   // Get auto-cropped logo with 0 whitespace padding
   const autoCroppedLogo = useCroppedLogo(logoicons);
@@ -136,6 +160,103 @@ export default function Navbar() {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  // Route & hash synchronization for smooth cross-route scrolling
+  useEffect(() => {
+    if (pathname === '/services') {
+      setActiveTab('services');
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      return undefined;
+    }
+
+    if (pathname === '/' && hash) {
+      const targetId = hash.slice(1);
+      let attempts = 0;
+      let frameId = 0;
+      const tryScroll = () => {
+        if (scrollToSectionById(targetId) || attempts >= 12) return;
+        attempts += 1;
+        frameId = window.requestAnimationFrame(tryScroll);
+      };
+      frameId = window.requestAnimationFrame(tryScroll);
+      return () => window.cancelAnimationFrame(frameId);
+    }
+
+    return undefined;
+  }, [pathname, hash]);
+
+  useEffect(() => {
+    if (pathname === '/services') {
+      setActiveTab('services');
+      return undefined;
+    }
+
+    const trackedSections = [
+      { id: 'contact', tab: 'contact' },
+      { id: 'skills', tab: 'skills' },
+      { id: 'projects', tab: 'projects' },
+      { id: 'about', tab: 'about' },
+      { id: 'hero', tab: 'home' },
+    ];
+
+    const computeActiveTab = () => {
+      if (window.innerWidth >= 1024) return;
+      if (performance.now() < scrollLockUntilRef.current) return;
+
+      if (window.scrollY < 160) {
+        setActiveTab((prev) => (prev === 'home' ? prev : 'home'));
+        return;
+      }
+
+      const triggerY = window.innerHeight * 0.45;
+      for (const section of trackedSections) {
+        const el = document.getElementById(section.id);
+        if (el && el.getBoundingClientRect().top <= triggerY) {
+          setActiveTab((prev) => (prev === section.tab ? prev : section.tab));
+          return;
+        }
+      }
+      setActiveTab((prev) => (prev === 'home' ? prev : 'home'));
+    };
+
+    let rafId = 0;
+    const onScroll = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        computeActiveTab();
+      });
+    };
+
+    const releaseScrollLock = () => {
+      scrollLockUntilRef.current = 0;
+    };
+
+    computeActiveTab();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('wheel', releaseScrollLock, { passive: true });
+    window.addEventListener('touchstart', releaseScrollLock, { passive: true });
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('wheel', releaseScrollLock);
+      window.removeEventListener('touchstart', releaseScrollLock);
+    };
+  }, [pathname]);
+
+  const handleHashNavigation = (e, sectionId, tabId) => {
+    e.preventDefault();
+    if (tabId) {
+      setActiveTab(tabId);
+      scrollLockUntilRef.current = performance.now() + 750;
+    }
+
+    if (pathname === '/') {
+      scrollToSectionById(sectionId);
+    } else {
+      navigate(sectionId === 'hero' ? '/' : `/#${sectionId}`);
+    }
+  };
 
   // Show popup on every page load to track all visits
   useEffect(() => {
@@ -185,7 +306,11 @@ export default function Navbar() {
       >
         <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-between min-h-[64px]">
           {/* Brand Logo Container with World-Class 3D Animation */}
-          <a href="#" className="flex items-center gap-3 group py-1 min-w-0 shrink-0 perspective-[1000px]">
+          <a
+            href="/#hero"
+            onClick={(e) => handleHashNavigation(e, 'hero', 'home')}
+            className="flex items-center gap-3 group py-1 min-w-0 shrink-0 perspective-[1000px]"
+          >
             {/* 3D Floating & Rotating Logo Badge */}
             <motion.div
               whileHover={{ rotateY: 18, rotateX: -12, scale: 1.12, y: -2 }}
@@ -196,13 +321,13 @@ export default function Navbar() {
                 rotateY: { type: "spring", stiffness: 300, damping: 15 },
                 rotateX: { type: "spring", stiffness: 300, damping: 15 },
               }}
-              className="relative w-10 h-10 md:w-11 md:h-11 2xl:w-13 2xl:h-13 flex items-center justify-center shrink-0 rounded-xl 2xl:rounded-2xl p-[2px] transform-gpu shadow-[0_4px_20px_rgba(0,212,255,0.4)] group-hover:shadow-[0_0_30px_rgba(0,212,255,0.7)] transition-shadow duration-300"
+              className="relative w-10 h-10 md:w-11 md:h-11 2xl:w-13 2xl:h-13 flex items-center justify-center shrink-0 rounded-xl 2xl:rounded-2xl p-[2px] transform-gpu shadow-[0_4px_20px_rgba(37,99,235,0.4)] group-hover:shadow-[0_0_28px_rgba(234,88,12,0.5)] transition-shadow duration-300"
               style={{
-                background: "linear-gradient(135deg, #00D4FF 0%, #7C3AED 50%, #F472B6 100%)",
+                background: "linear-gradient(135deg, #1E3A8A 0%, #2563EB 54%, #EA580C 100%)",
               }}
             >
               {/* 3D Rotating Glowing Ring Effect */}
-              <span className="absolute -inset-[3px] rounded-2xl bg-gradient-to-r from-[#00D4FF] via-[#7C3AED] to-[#F472B6] opacity-60 group-hover:opacity-100 blur-sm transition-opacity duration-300 animate-pulse" />
+              <span className="absolute -inset-[3px] rounded-2xl bg-gradient-to-r from-[#1E3A8A] via-[#2563EB] to-[#EA580C] opacity-55 group-hover:opacity-95 blur-sm transition-opacity duration-300 animate-pulse" />
 
               {/* Inner Logo Image Wrapper */}
               <div className="relative z-10 w-full h-full rounded-[10px] 2xl:rounded-[12px] overflow-hidden bg-[#0A0D14] flex items-center justify-center">
@@ -238,26 +363,25 @@ export default function Navbar() {
                   key={link}
                   to="/services"
                   className={`text-[15px] 2xl:text-[17px] font-inter font-medium tracking-[0.3px] transition-colors relative py-1 group ${dark
-                    ? 'text-slate-300 hover:text-[#00D4FF]'
-                    : 'text-slate-700 hover:text-[#0284C7]'
+                    ? 'text-slate-300 hover:text-[#60A5FA]'
+                    : 'text-slate-700 hover:text-[#2563EB]'
                     }`}
                 >
                   {link}
-                  <span className={`absolute bottom-0 left-0 w-0 h-0.5 transition-all duration-300 group-hover:w-full ${dark ? 'bg-[#00D4FF]' : 'bg-[#0284C7]'
-                    }`} />
+                  <span className="absolute bottom-0 left-0 w-0 h-0.5 transition-all duration-300 group-hover:w-full bg-gradient-to-r from-[#1E3A8A] via-[#2563EB] to-[#EA580C]" />
                 </Link>
               ) : (
                 <a
                   key={link}
                   href={`/#${link.toLowerCase()}`}
+                  onClick={(e) => handleHashNavigation(e, link.toLowerCase())}
                   className={`text-[15px] 2xl:text-[17px] font-inter font-medium tracking-[0.3px] transition-colors relative py-1 group ${dark
-                    ? 'text-slate-300 hover:text-[#00D4FF]'
-                    : 'text-slate-700 hover:text-[#0284C7]'
+                    ? 'text-slate-300 hover:text-[#60A5FA]'
+                    : 'text-slate-700 hover:text-[#2563EB]'
                     }`}
                 >
                   {link}
-                  <span className={`absolute bottom-0 left-0 w-0 h-0.5 transition-all duration-300 group-hover:w-full ${dark ? 'bg-[#00D4FF]' : 'bg-[#0284C7]'
-                    }`} />
+                  <span className="absolute bottom-0 left-0 w-0 h-0.5 transition-all duration-300 group-hover:w-full bg-gradient-to-r from-[#1E3A8A] via-[#2563EB] to-[#EA580C]" />
                 </a>
               );
             })}
@@ -289,10 +413,7 @@ export default function Navbar() {
             <div className="flex items-center gap-2.5 sm:gap-3 2xl:gap-3.5">
               <a
                 href="#contact"
-                className={`inline-flex items-center gap-2 px-5 py-2 sm:px-6 sm:py-2.5 2xl:px-8 2xl:py-3.5 rounded-full text-xs sm:text-sm 2xl:text-[16px] font-semibold transition-all duration-300 ${dark
-                  ? 'bg-gradient-to-r from-[#00D4FF]/20 via-[#9B59FF]/20 to-[#FF6EC7]/20 border border-[#00D4FF]/40 text-white hover:border-[#00D4FF] hover:shadow-[0_0_25px_rgba(0,212,255,0.35)] hover:scale-105'
-                  : 'bg-gradient-to-r from-[#0284C7] to-[#7C3AED] text-white shadow-md hover:shadow-indigo-500/25 hover:opacity-95 hover:scale-105'
-                  }`}
+                className="inline-flex items-center gap-2 px-5 py-2 sm:px-6 sm:py-2.5 2xl:px-8 2xl:py-3.5 rounded-full text-xs sm:text-sm 2xl:text-[16px] font-semibold text-white bg-gradient-to-r from-[#1E3A8A] via-[#2563EB] to-[#EA580C] shadow-[0_8px_22px_-4px_rgba(30,58,138,0.45)] hover:shadow-[0_12px_28px_-4px_rgba(234,88,12,0.4)] hover:scale-105 transition-all duration-300"
               >
                 Let's Talk <span className="text-base 2xl:text-lg">→</span>
               </a>
@@ -310,88 +431,108 @@ export default function Navbar() {
                 </svg>
               </a>
             </div>
-
-            {/* Tablet Menu Button (shown on md to lg) */}
-            <button
-              className={`lg:hidden text-2xl p-1.5 rounded-lg border transition-all ${dark
-                ? 'border-white/10 text-white hover:bg-white/10'
-                : 'border-slate-300 text-slate-800 hover:bg-slate-100'
-                }`}
-              onClick={() => setMobileOpen(!mobileOpen)}
-              aria-label="Toggle Menu"
-            >
-              {mobileOpen ? <HiX /> : <HiMenuAlt3 />}
-            </button>
           </div>
 
-          {/* Mobile controls (under md) */}
-          <div className="flex items-center gap-3 md:hidden">
+          {/* Mobile theme control (under md) */}
+          <div className="flex items-center md:hidden">
             <button
               onClick={toggle}
-              className={`p-1 transition-all duration-300 hover:scale-110 flex items-center justify-center ${dark ? 'text-amber-400' : 'text-indigo-600'
+              className={`p-2 rounded-full border transition-all duration-300 flex items-center justify-center ${dark
+                ? 'bg-white/10 border-white/20 text-amber-400'
+                : 'bg-white/90 border-slate-200 text-indigo-600 shadow-sm'
                 }`}
               aria-label="Toggle Theme"
             >
-              {dark ? <FaSun size={18} /> : <FaMoon size={16} />}
-            </button>
-            <button
-              className={`text-2xl p-1 ${dark ? 'text-white' : 'text-slate-800'}`}
-              onClick={() => setMobileOpen(!mobileOpen)}
-              aria-label="Toggle Menu"
-            >
-              {mobileOpen ? <HiX /> : <HiMenuAlt3 />}
+              {dark ? <FaSun size={16} /> : <FaMoon size={15} />}
             </button>
           </div>
         </div>
-
-        {/* Mobile & Tablet Drawer */}
-        <AnimatePresence>
-          {mobileOpen && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              className={`lg:hidden backdrop-blur-xl border-t ${dark ? 'bg-[#0A0D14]/95 border-white/10' : 'bg-white/95 border-slate-200'
-                }`}
-            >
-              <div className="flex flex-col items-center gap-5 py-6">
-                {navLinks.map((link) => {
-                  const isServices = link.toLowerCase() === 'services';
-                  return isServices ? (
-                    <Link
-                      key={link}
-                      to="/services"
-                      onClick={() => setMobileOpen(false)}
-                      className={`text-base font-semibold transition-colors ${dark ? 'text-slate-200 hover:text-[#00D4FF]' : 'text-slate-800 hover:text-[#0284C7]'
-                        }`}
-                    >
-                      {link}
-                    </Link>
-                  ) : (
-                    <a
-                      key={link}
-                      href={`/#${link.toLowerCase()}`}
-                      onClick={() => setMobileOpen(false)}
-                      className={`text-base font-semibold transition-colors ${dark ? 'text-slate-200 hover:text-[#00D4FF]' : 'text-slate-800 hover:text-[#0284C7]'
-                        }`}
-                    >
-                      {link}
-                    </a>
-                  );
-                })}
-                <a
-                  href="/#contact"
-                  onClick={() => setMobileOpen(false)}
-                  className={`px-6 py-2.5 rounded-full text-sm font-semibold ${dark ? 'bg-gradient-to-r from-[#00D4FF] to-[#7C3AED] text-white font-bold shadow-[0_0_20px_rgba(0,212,255,0.3)]' : 'bg-[#0284C7] text-white'
-                    }`}
-                >
-                  Let's Talk →
-                </a>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
       </motion.nav>
+
+      {/* Fixed Bottom Navigation Dock (Mobile & Tablet) */}
+      <nav
+        aria-label="Mobile Navigation"
+        className={`fixed inset-x-0 bottom-0 z-50 lg:hidden border-t backdrop-blur-xl transition-colors duration-300 ${dark
+          ? 'bg-[#0D1322]/92 border-white/10 shadow-[0_-8px_28px_rgba(0,0,0,0.5)]'
+          : 'bg-white/92 border-slate-200/90 shadow-[0_-6px_24px_rgba(15,23,42,0.08)]'
+          }`}
+      >
+        <LayoutGroup id="mobile-bottom-nav">
+          <div className="mx-auto grid max-w-lg grid-cols-6 items-center px-1 pt-2 pb-[max(8px,env(safe-area-inset-bottom))]">
+            {BOTTOM_NAV_ITEMS.map((item) => {
+              const Icon = item.icon;
+              const isActive =
+                pathname === '/services' ? item.id === 'services' : activeTab === item.id;
+
+              const innerContent = (
+                <>
+                  <span className="relative flex h-9 w-9 items-center justify-center rounded-[12px] transition-transform duration-150 group-active:scale-90">
+                    {isActive && (
+                      <motion.span
+                        layoutId="mobileBottomActivePill"
+                        transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                        className="absolute inset-0 rounded-[12px] bg-gradient-to-br from-[#1E3A8A] via-[#2563EB] to-[#EA580C] shadow-[0_6px_16px_-2px_rgba(37,99,235,0.5)] ring-1 ring-white/25"
+                      />
+                    )}
+                    <Icon
+                      size={18}
+                      strokeWidth={isActive ? 2.3 : 2}
+                      aria-hidden="true"
+                      className={`relative z-10 transition-colors duration-200 ${isActive
+                        ? 'text-white'
+                        : dark
+                          ? 'text-slate-400 group-hover:text-slate-200'
+                          : 'text-slate-600 group-hover:text-slate-900'
+                        }`}
+                    />
+                  </span>
+                  <span
+                    className={`text-[11px] leading-none tracking-tight transition-colors duration-200 ${isActive
+                      ? dark
+                        ? 'font-semibold text-[#60A5FA]'
+                        : 'font-semibold text-[#2563EB]'
+                      : dark
+                        ? 'font-medium text-slate-400'
+                        : 'font-medium text-slate-600'
+                      }`}
+                  >
+                    {item.label}
+                  </span>
+                </>
+              );
+
+              if (item.isRoute) {
+                return (
+                  <Link
+                    key={item.id}
+                    to={item.href}
+                    onClick={() => {
+                      setActiveTab(item.id);
+                      if (pathname === '/services') {
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                      }
+                    }}
+                    className="group flex flex-col items-center justify-center gap-1 py-0.5 touch-manipulation select-none [-webkit-tap-highlight-color:transparent]"
+                  >
+                    {innerContent}
+                  </Link>
+                );
+              }
+
+              return (
+                <a
+                  key={item.id}
+                  href={item.href}
+                  onClick={(e) => handleHashNavigation(e, item.targetId, item.id)}
+                  className="group flex flex-col items-center justify-center gap-1 py-0.5 touch-manipulation select-none [-webkit-tap-highlight-color:transparent]"
+                >
+                  {innerContent}
+                </a>
+              );
+            })}
+          </div>
+        </LayoutGroup>
+      </nav>
 
       {showIntroPopup && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center backdrop-blur-[5px] bg-black/40 px-4">
@@ -433,10 +574,10 @@ export default function Navbar() {
                     rotateY: { type: "spring", stiffness: 300, damping: 15 },
                     rotateX: { type: "spring", stiffness: 300, damping: 15 },
                   }}
-                  className="relative w-14 h-14 flex items-center justify-center shrink-0 rounded-2xl p-[2.5px] transform-gpu shadow-[0_4px_22px_rgba(0,212,255,0.4)] hover:shadow-[0_0_35px_rgba(0,212,255,0.75)] transition-shadow duration-300"
-                  style={{ background: "linear-gradient(135deg, #00D4FF 0%, #7C3AED 50%, #F472B6 100%)" }}
+                  className="relative w-14 h-14 flex items-center justify-center shrink-0 rounded-2xl p-[2.5px] transform-gpu shadow-[0_6px_24px_rgba(30,58,138,0.42)] hover:shadow-[0_0_32px_rgba(234,88,12,0.55)] transition-shadow duration-300"
+                  style={{ background: "linear-gradient(135deg, #1E3A8A 0%, #2563EB 54%, #EA580C 100%)" }}
                 >
-                  <span className="absolute -inset-[3px] rounded-2xl bg-gradient-to-r from-[#00D4FF] via-[#7C3AED] to-[#F472B6] opacity-60 blur-md animate-pulse" />
+                  <span className="absolute -inset-[3px] rounded-2xl bg-gradient-to-r from-[#1E3A8A] via-[#2563EB] to-[#EA580C] opacity-55 blur-md animate-pulse" />
                   <div className="relative z-10 w-full h-full rounded-xl overflow-hidden bg-[#0A0D14] flex items-center justify-center">
                     <img
                       src={autoCroppedLogo}
@@ -472,7 +613,7 @@ export default function Navbar() {
               <a
                 href="#contact"
                 onClick={() => closeIntroPopup('book_appointment')}
-                className="group relative inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-[#F97316] px-5 py-2.5 text-xs font-semibold text-white shadow-[0_12px_30px_rgba(249,115,22,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(124,58,237,0.45),0_0_20px_rgba(236,72,153,0.3)] active:scale-[0.98]"
+                className="group relative inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-[#1E3A8A] via-[#2563EB] to-[#EA580C] px-5 py-2.5 text-xs font-semibold text-white shadow-[0_12px_28px_rgba(30,58,138,0.34)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_32px_rgba(234,88,12,0.4)] active:scale-[0.98]"
               >
                 {/* Left-to-right scrolling color wipe + continuous brand gradient animation */}
                 <span
