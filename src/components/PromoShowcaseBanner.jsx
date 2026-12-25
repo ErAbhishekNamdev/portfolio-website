@@ -268,8 +268,15 @@ export default function PromoShowcaseBanner() {
           >
             Build Ideas.
             <br />
-            <span className={`relative inline-block ${dark ? 'text-[#38BDF8]' : 'text-[#0066FF]'}`}>
-              Ship
+            <span className="relative inline-block">
+              <span
+                className={`bg-clip-text text-transparent ${dark
+                  ? 'bg-gradient-to-r from-[#60A5FA] via-[#3B82F6] to-[#FB923C]'
+                  : 'bg-gradient-to-r from-[#1E3A8A] via-[#2563EB] to-[#EA580C]'
+                  }`}
+              >
+                Ship
+              </span>
               <svg
                 className="absolute -bottom-2 left-0 h-2.5 w-[146%]"
                 viewBox="0 0 240 14"
@@ -277,7 +284,14 @@ export default function PromoShowcaseBanner() {
                 preserveAspectRatio="none"
                 aria-hidden="true"
               >
-                <path d="M2 12C64 2 148 1 236 8C152 4 72 7 2 12Z" fill={dark ? '#38BDF8' : '#0066FF'} />
+                <defs>
+                  <linearGradient id={`shipSwoosh-${uid}`} x1="0" y1="0" x2="240" y2="0" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stopColor={dark ? '#60A5FA' : '#1E3A8A'} />
+                    <stop offset="52%" stopColor={dark ? '#3B82F6' : '#2563EB'} />
+                    <stop offset="100%" stopColor={dark ? '#FB923C' : '#EA580C'} />
+                  </linearGradient>
+                </defs>
+                <path d="M2 12C64 2 148 1 236 8C152 4 72 7 2 12Z" fill={`url(#shipSwoosh-${uid})`} />
               </svg>
             </span>{' '}
             Your Vision.
@@ -299,13 +313,10 @@ export default function PromoShowcaseBanner() {
               <Link
                 to="/services"
                 style={{ color: '#ffffff' }}
-                className={`group inline-flex items-center gap-3.5 rounded-full py-2 pl-5 pr-2 text-[14px] sm:text-[15px] sm:pl-6 font-bold transition hover:-translate-y-0.5 ${dark
-                  ? 'bg-gradient-to-r from-[#0066FF] to-[#0099FF] shadow-[0_10px_28px_rgba(0,102,255,0.42)] hover:brightness-110'
-                  : 'bg-[#0066FF] shadow-[0_10px_24px_rgba(0,102,255,0.3)] hover:bg-[#0052CC]'
-                  }`}
+                className="group inline-flex items-center gap-3.5 rounded-full py-2 pl-5 pr-2 text-[14px] sm:text-[15px] sm:pl-6 font-bold bg-gradient-to-r from-[#1E3A8A] via-[#2563EB] to-[#EA580C] shadow-[0_10px_28px_-4px_rgba(30,58,138,0.42)] transition hover:-translate-y-0.5 hover:brightness-105 hover:shadow-[0_14px_30px_-4px_rgba(234,88,12,0.38)]"
               >
                 <span className="text-white">Explore Services</span>
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#0066FF] transition-transform group-hover:translate-x-0.5">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#1E3A8A] transition-transform group-hover:translate-x-0.5">
                   <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.6">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                   </svg>
