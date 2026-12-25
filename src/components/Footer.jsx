@@ -1,294 +1,430 @@
-import { useState } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
-  FaArrowRight,
-  FaBriefcase,
-  FaGithub,
-  FaHeadset,
-  FaLayerGroup,
-  FaLinkedin,
-  FaRocket,
-  FaTwitter,
-  FaWhatsapp,
-  FaCheckCircle,
-} from 'react-icons/fa';
-import footerBg from '../assets/footer.png';
-import mobileFooterBg from '../assets/mobilefooterview.png';
-import logoicons from '../assets/logo.jpeg';
+  ArrowRight,
+  ArrowUp,
+  Award,
+  Bot,
+  Briefcase,
+  Clock,
+  Cloud,
+  Code2,
+  Compass,
+  Cpu,
+  FolderGit2,
+  Gauge,
+  Globe,
+  GraduationCap,
+  HeartPulse,
+  Home,
+  Layers,
+  Mail,
+  MapPin,
+  Monitor,
+  Package,
+  Palette,
+  Rocket,
+  Server,
+  ShieldCheck,
+  ShoppingCart,
+  Sparkles,
+  Users,
+  Zap,
+} from 'lucide-react';
+import logoImg from '../assets/logo.jpeg';
+import { FooterBackground } from './FooterBackground';
+import './Footer.css';
 
-const Footer = () => {
-  const [email, setEmail] = useState('');
-  const [submitted, setSubmitted] = useState(false);
+const EXPERTISE_ITEMS = [
+  { name: 'React 18 & Next.js', href: '/#skills', icon: Monitor },
+  { name: 'TypeScript & JavaScript', href: '/#skills', icon: Code2 },
+  { name: 'WebSockets & Live UI', href: '/#experience', icon: Zap },
+  { name: 'Design Systems & Tailwind', href: '/#skills', icon: Palette },
+  { name: 'Redux & State Architecture', href: '/#experience', icon: Layers },
+  { name: 'Node.js & REST APIs', href: '/#about', icon: Server },
+  { name: 'System Design & DSA', href: '/#about', icon: Cpu },
+  { name: 'Performance & Web Vitals', href: '/services', icon: Gauge },
+  { name: 'AWS, Docker & CI/CD', href: '/#about', icon: Cloud },
+];
 
-  const handleSubmit = (e) => {
+const WORK_ITEMS = [
+  { name: 'BroadChat AI Control Plane', href: '/#experience', icon: Layers },
+  { name: 'Embeddable Chat SDK', href: '/#experience', icon: Bot },
+  { name: 'AI Agent4 Recruiting ATS', href: '/#experience', icon: Briefcase },
+  { name: 'MediBook & Prescripto', href: '/#projects', icon: HeartPulse },
+  { name: 'Astra Academy EdTech', href: '/#projects', icon: GraduationCap },
+  { name: 'Tomato Food Ordering', href: '/#projects', icon: ShoppingCart },
+  { name: 'Patilkaki D2C Storefront', href: '/#experience', icon: Package },
+];
+
+const EXPLORE_ITEMS = [
+  { name: 'Home', href: '/#hero', icon: Home },
+  { name: 'About & Metrics', href: '/#about', icon: Users },
+  { name: 'Work Experience', href: '/#experience', icon: Briefcase },
+  { name: 'Featured Projects', href: '/#projects', icon: FolderGit2 },
+  { name: 'Skills & Stack', href: '/#skills', icon: Zap },
+  { name: 'Certifications', href: '/#certificates', icon: Award },
+  { name: 'Contact & Hiring', href: '/#contact', icon: Mail },
+];
+
+function SocialIcon({ name }) {
+  if (name === 'github') {
+    return (
+      <svg viewBox="0 0 24 24" className="h-[19px] w-[19px] fill-current" aria-hidden="true">
+        <path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.22 10.22 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z" />
+      </svg>
+    );
+  }
+  if (name === 'linkedin') {
+    return (
+      <svg viewBox="0 0 24 24" className="h-[19px] w-[19px] fill-current" aria-hidden="true">
+        <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5a1.96 1.96 0 1 0 0 3.92 1.96 1.96 0 0 0 0-3.92ZM20.44 13.02c0-3.27-1.74-4.79-4.07-4.79-1.88 0-2.72 1.03-3.19 1.76V8.5H9.81c.04.95 0 11 0 11h3.37v-6.14c0-.33.02-.66.12-.9.26-.66.86-1.34 1.86-1.34 1.31 0 1.84 1 1.84 2.46v5.92h3.44v-6.48Z" />
+      </svg>
+    );
+  }
+  if (name === 'twitter') {
+    return (
+      <svg viewBox="0 0 24 24" className="h-[19px] w-[19px] fill-current" aria-hidden="true">
+        <path d="M18.24 2.25h3.31l-7.23 8.26L22.83 21.75h-6.66l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z" />
+      </svg>
+    );
+  }
+  if (name === 'naukri') {
+    return (
+      <svg viewBox="0 0 24 24" className="h-[19px] w-[19px] fill-current" aria-hidden="true">
+        <circle cx="9.6" cy="4.4" r="2.1" />
+        <path d="M15.4 4.8 L9.3 8.6 C8.2 9.3 7.8 10.2 7.8 11.4 L7.8 14.5 C7.8 13.1 8.4 12.2 9.6 11.6 L15.4 9.6 Z" />
+        <path
+          d="M9.6 11.6 C8.4 12.2 7.8 13.1 7.8 14.5 C7.8 15.2 8.2 15.9 9.0 16.5 L15.4 21.6 L15.4 17.0 L9.8 11.8 Z"
+          fillOpacity="0.6"
+        />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 24 24" className="h-[19px] w-[19px] fill-current" aria-hidden="true">
+      <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.84 11.84 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.46-4.44 9.9-9.88 9.9Zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z" />
+    </svg>
+  );
+}
+
+function FooterNavLink({ item, onHashClick }) {
+  const ItemIcon = item.icon;
+  const content = (
+    <>
+      <span className="footer-link-icon" aria-hidden="true">
+        <ItemIcon size={14} strokeWidth={2.1} />
+      </span>
+      <span>{item.name}</span>
+    </>
+  );
+
+  if (item.href === '/services') {
+    return <Link to={item.href}>{content}</Link>;
+  }
+
+  return (
+    <a href={item.href} onClick={(e) => onHashClick(e, item.href)}>
+      {content}
+    </a>
+  );
+}
+
+function FooterColumn({ title, icon, items, accent, onHashClick }) {
+  const Icon = icon;
+  return (
+    <div className={`footer-column ${accent}`}>
+      <div className="footer-column-heading">
+        <span className="footer-heading-icon" aria-hidden="true">
+          <Icon size={18} strokeWidth={2.2} />
+        </span>
+        <h3>{title}</h3>
+      </div>
+
+      <span className="footer-heading-line" aria-hidden="true" />
+
+      <ul>
+        {items.map((item) => (
+          <li key={item.name}>
+            <FooterNavLink item={item} onHashClick={onHashClick} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export default function Footer() {
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+
+  const handleHashClick = (e, href) => {
+    if (!href || !href.startsWith('/#')) return;
     e.preventDefault();
-    if (email.trim()) {
-      setSubmitted(true);
-      const subject = encodeURIComponent("Project Inquiry from Portfolio");
-      const body = encodeURIComponent(
-        `Hi Abhishek,\n\nI visited your portfolio and would like to connect with you regarding a project.\n\nMy Email Address: ${email}\n\nLooking forward to hearing from you!`
-      );
-      window.location.href = `mailto:abhisheknamdev9171@gmail.com?subject=${subject}&body=${body}`;
-
-      setTimeout(() => {
-        setSubmitted(false);
-        setEmail('');
-      }, 5000);
+    const targetId = href.slice(2);
+    if (pathname === '/') {
+      if (targetId === 'hero') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      const el = document.getElementById(targetId);
+      if (el) {
+        const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - 68);
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    } else {
+      navigate(targetId === 'hero' ? '/' : href);
     }
   };
 
-  const socialLinks = [
-    { href: 'https://www.linkedin.com/in/abhishek-namdev-software-engineer/', label: 'LinkedIn', icon: <FaLinkedin className="text-lg" /> },
-    { href: 'https://x.com/Abhishekna78501', label: 'Twitter', icon: <FaTwitter className="text-lg" /> },
-    { href: 'https://github.com/ErAbhishekNamdev', label: 'GitHub', icon: <FaGithub className="text-lg" /> },
-    { href: 'https://wa.me/917024073871', label: 'WhatsApp', icon: <FaWhatsapp className="text-lg" /> },
-    { href: 'https://www.naukri.com/mnjuser/profile', label: 'Naukri Profile', icon: <FaBriefcase className="text-lg" /> },
-  ];
-
-  const whatIBuild = [
-    { title: 'High-converting landing pages', href: '#projects' },
-    { title: 'Scalable React dashboards', href: '#projects' },
-    { title: 'Reusable design systems', href: '#skills' },
-    { title: 'Developer & personal portfolios', href: '#projects' },
-    { title: 'Micro-interactions & animation', href: '#skills' },
-    { title: 'Speed & performance audits', href: '#skills' },
-  ];
-
-  const companyLinks = [
-    { title: 'About me', href: '#about' },
-    { title: 'Services offered', href: '#skills' },
-    { title: 'Case studies', href: '#projects' },
-    { title: 'Get in touch', href: '#contact' },
-  ];
-
-  const supportLinks = [
-    { title: 'Free consultation call', href: '#contact' },
-    { title: 'Post-launch support', href: '#contact' },
-    { title: 'Integration guidance', href: '#skills' },
-    { title: 'Frequently asked questions', href: '#contact' },
-  ];
+  const scrollToTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth',
+    });
+  };
 
   return (
-    <footer className="relative overflow-hidden text-white bg-slate-950" id="footer">
-      {/* Background Images with Rich Gradient Overlay */}
-      <div className="absolute inset-0 pointer-events-none z-0">
-        <img
-          src={mobileFooterBg}
-          alt="Footer background"
-          className="h-full w-full object-cover object-center opacity-95 md:hidden"
-        />
-        <img
-          src={footerBg}
-          alt="Footer background"
-          className="hidden h-full w-full object-cover object-center md:block opacity-95"
-        />
-        {/* Soft background ambient gradient overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-purple-950/20 via-slate-950/10 to-indigo-950/30 pointer-events-none" />
-      </div>
+    <footer className="main-footer" id="footer">
+      {/* 60fps rolling ocean sea-wave backdrop */}
+      <FooterBackground />
 
-      <div className="relative z-10 mx-auto max-w-container px-4 pt-12 pb-12 sm:px-6 lg:px-8">
-
-        {/* Call To Action Glass Card */}
-        <div className="mb-12 flex flex-col gap-4 rounded-[18px] bg-white/14 border border-white/10 px-5 py-6 shadow-2xl shadow-black/20 backdrop-blur-xl sm:px-6 sm:py-8 lg:flex-row lg:items-center lg:justify-between lg:px-8 lg:py-8">
-          <div className="max-w-2xl 2xl:max-w-3xl text-center sm:text-left mx-auto sm:mx-0">
-            <h2 className="text-[20px] leading-[26px] tracking-[-1%] mb-[10px] font-black italic text-white md:text-[22px] 2xl:text-[26px] 2xl:leading-[32px]">
-              Let's build high-converting, world-class web products together
-            </h2>
-            <p className="max-w-full text-[14px] leading-[22px] tracking-[-0.4%] text-white/80 md:max-w-[550px] 2xl:max-w-[650px] 2xl:text-[15px]">
-              Drop your email below to connect directly with me. I'll get back to you within 24 hours with a custom project proposal, timeline, and strategy.
-            </p>
-          </div>
-
-          <form onSubmit={handleSubmit} className="w-full lg:w-auto shrink-0 flex justify-center sm:justify-start">
-            <div className="flex flex-col sm:flex-row gap-3 w-full lg:w-auto items-center justify-center sm:justify-start">
-              <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="Your email address..."
-                required
-                className="h-[48px] w-full sm:w-[300px] md:w-[320px] rounded-[14px] bg-white px-4 text-[15px] leading-[24px] text-slate-900 placeholder:text-slate-500 outline-none shadow-sm focus:ring-2 focus:ring-sky-400 transition-all text-center sm:text-left"
-              />
-              <button
-                type="submit"
-                className="group flex h-[48px] items-center justify-center gap-2 rounded-[14px] bg-slate-100 hover:bg-slate-200 text-slate-950 px-5 text-[15px] font-semibold transition-all duration-200 active:scale-[0.98] w-full sm:w-auto shrink-0 cursor-pointer shadow-sm"
-              >
-                {submitted ? (
-                  <>
-                    <FaCheckCircle className="text-emerald-600 h-4 w-4" />
-                    <span>Opening mail...</span>
-                  </>
-                ) : (
-                  <>
-                    <span>Get in touch</span>
-                    <FaArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-                  </>
-                )}
-              </button>
-            </div>
-          </form>
-        </div>
-
-        {/* Main Footer Columns Grid */}
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-8 text-center sm:text-left">
-
-          {/* Left Column: Brand & Bio Profile (5 cols) */}
-          <div className="lg:col-span-5 flex flex-col items-center sm:items-start text-center sm:text-left">
-
-            {/* Brand Logo & Name Header — always row on all screens */}
-            <div className="flex flex-row items-center justify-center sm:justify-start gap-3.5 mb-4">
-              <div className="w-12 h-12 shrink-0 rounded-2xl bg-gradient-to-tr from-blue-600 via-indigo-500 to-pink-500 p-[2px] shadow-lg shadow-blue-500/20">
+      <div className="footer-container">
+        {/* Main footer (4 balanced columns spanning full width) */}
+        <div className="footer-main">
+          {/* Brand & Recruiter Intro section */}
+          <div className="footer-brand">
+            <a
+              href="/#hero"
+              onClick={(e) => handleHashClick(e, '/#hero')}
+              className="footer-logo"
+            >
+              <div className="footer-logo-mark">
                 <img
-                  src={logoicons}
-                  alt="Abhishek Namdev"
-                  className="h-full w-full object-cover rounded-[14px]"
+                  src={logoImg}
+                  alt="Abhishek Namdev Logo"
+                  className="h-full w-full object-cover"
                 />
               </div>
-              <div className="text-center sm:text-left">
-                <h3 className="text-xl font-bold font-inter tracking-tight text-white">Abhishek Namdev</h3>
-                <p className="text-xs font-semibold text-sky-400 tracking-wide mt-0.5">Specialist Frontend Developer</p>
+
+              <div className="footer-logo-text">
+                <h2>
+                  Abhishek{' '}
+                  <span>Namdev</span>
+                </h2>
+                <p>Specialist Full Stack Developer</p>
+              </div>
+            </a>
+
+            <div className="brand-gradient-line" aria-hidden="true" />
+
+            <p className="footer-description">
+              Specialist Full Stack Developer engineering production React, Next.js, TypeScript, and
+              Node.js applications — from scalable SaaS platforms and real-time WebSocket systems to
+              embeddable SDKs and modern design systems.
+            </p>
+
+            <div className="footer-contact">
+              <a href="mailto:abhisheknamdev9171@gmail.com">
+                <span className="contact-icon contact-icon-blue">
+                  <Mail size={15} strokeWidth={2.1} aria-hidden="true" />
+                </span>
+                abhisheknamdev9171@gmail.com
+              </a>
+
+              <div className="contact-location">
+                <span className="contact-icon contact-icon-green">
+                  <Briefcase size={15} strokeWidth={2.1} aria-hidden="true" />
+                </span>
+                Open to Full-Time SDE Roles
+              </div>
+
+              <div className="contact-location">
+                <span className="contact-icon contact-icon-orange">
+                  <MapPin size={15} strokeWidth={2.1} aria-hidden="true" />
+                </span>
+                Bhopal, India · Open to Remote &amp; Relocation
               </div>
             </div>
 
-            {/* Biography Paragraph */}
-            <p className="mb-6 max-w-lg text-sm sm:text-[15px] leading-relaxed text-slate-300 font-normal text-center sm:text-left">
-              Senior Frontend Developer & UI Engineer specializing in React, Next.js, and modern web applications. Crafting pixel-perfect designs, lightning-fast performance, and exceptional user experiences for ambitious startups and global brands.
-            </p>
+            {/* CTA and recruiter/developer profile links */}
+            <div className="footer-social-area">
+              <a
+                href="/#contact"
+                onClick={(e) => handleHashClick(e, '/#contact')}
+                className="footer-cta"
+              >
+                Hire Me
+                <ArrowRight size={17} strokeWidth={2.2} aria-hidden="true" />
+              </a>
 
-            {/* Specialty Glass Badges */}
-            <div className="mb-6 flex flex-wrap items-center justify-center sm:justify-start gap-2">
-              <span className="rounded-full bg-white/10 border border-white/15 px-3.5 py-1.5 text-xs text-white/90 font-medium backdrop-blur-md shadow-sm transition hover:bg-white/20">
-                Freelance React developer
-              </span>
-              <span className="rounded-full bg-white/10 border border-white/15 px-3.5 py-1.5 text-xs text-white/90 backdrop-blur-md shadow-sm transition hover:bg-white/20">
-                UI/UX web apps
-              </span>
-              <span className="rounded-full bg-white/10 border border-white/15 px-3.5 py-1.5 text-xs text-white/90 backdrop-blur-md shadow-sm transition hover:bg-white/20">
-                Contract & remote work
-              </span>
-              <span className="rounded-full bg-white/10 border border-white/15 px-3.5 py-1.5 text-xs text-white/90 backdrop-blur-md shadow-sm transition hover:bg-white/20">
-                React + Next.js builds
-              </span>
-            </div>
-
-            {/* Blue Square Rounded Social Icon Buttons */}
-            <div className="flex items-center justify-center sm:justify-start gap-2.5">
-              {socialLinks.map((item, index) => (
+              <div className="footer-socials">
                 <a
-                  key={index}
-                  href={item.href}
+                  href="https://www.linkedin.com/in/abhishek-namdev-software-engineer/"
                   target="_blank"
                   rel="noreferrer"
-                  aria-label={item.label}
-                  title={item.label}
-                  className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#1E40AF] text-white border border-white/10 shadow-md transition-all duration-200 hover:bg-[#2563EB] hover:scale-105"
+                  aria-label="LinkedIn"
+                  className="social-linkedin"
                 >
-                  {item.icon}
+                  <SocialIcon name="linkedin" />
                 </a>
-              ))}
+
+                <a
+                  href="https://github.com/ErAbhishekNamdev"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="GitHub"
+                  className="social-github"
+                >
+                  <SocialIcon name="github" />
+                </a>
+
+                <a
+                  href="https://www.naukri.com/mnjuser/profile"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Naukri Profile"
+                  className="social-naukri"
+                >
+                  <SocialIcon name="naukri" />
+                </a>
+
+                <a
+                  href="https://x.com/Abhishekna78501"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="X"
+                  className="social-x"
+                >
+                  <SocialIcon name="twitter" />
+                </a>
+
+                <a
+                  href="https://wa.me/917024073871"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="WhatsApp"
+                  className="social-whatsapp"
+                >
+                  <SocialIcon name="whatsapp" />
+                </a>
+              </div>
             </div>
           </div>
 
-          {/* Column 2: What I build */}
-          <div className="lg:col-span-3 flex flex-col items-center sm:items-start">
-            <div className="flex items-center justify-center sm:justify-start gap-2 mb-5">
-              <span className="w-8 h-8 rounded-lg bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center shrink-0">
-                <FaRocket className="text-cyan-400 text-sm" />
-              </span>
-              <h4 className="text-[15px] font-bold font-inter tracking-tight text-white">What I build</h4>
-            </div>
-            <ul className="flex flex-col gap-0.5 items-center sm:items-start w-full">
-              {whatIBuild.map((item, idx) => (
-                <li key={idx} className="w-full flex justify-center sm:justify-start">
-                  <a
-                    href={item.href}
-                    className="group inline-flex items-start gap-3 py-2 px-1 rounded-xl transition-all duration-200"
-                  >
-                    <span className="mt-0.5 w-5 h-5 rounded-md bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center shrink-0 group-hover:bg-cyan-500/20 group-hover:border-cyan-400/50 transition-all">
-                      <svg className="w-2.5 h-2.5 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-                      </svg>
-                    </span>
-                    <span className="text-[13px] text-white/80 group-hover:text-white transition-colors font-medium leading-snug">{item.title}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {/* Core Engineering Skills */}
+          <FooterColumn
+            title="Core Expertise"
+            icon={Code2}
+            items={EXPERTISE_ITEMS}
+            accent="blue"
+            onHashClick={handleHashClick}
+          />
 
-          {/* Column 3: Company */}
-          <div className="lg:col-span-2 flex flex-col items-center sm:items-start">
-            <div className="flex items-center justify-center sm:justify-start gap-2 mb-5">
-              <span className="w-8 h-8 rounded-lg bg-indigo-500/15 border border-indigo-400/30 flex items-center justify-center shrink-0">
-                <FaLayerGroup className="text-indigo-400 text-sm" />
-              </span>
-              <h4 className="text-[15px] font-bold font-inter tracking-tight text-white">Company</h4>
-            </div>
-            <ul className="flex flex-col gap-0.5 items-center sm:items-start w-full">
-              {companyLinks.map((item, idx) => (
-                <li key={idx} className="w-full flex justify-center sm:justify-start">
-                  <a
-                    href={item.href}
-                    className="group inline-flex items-start gap-3 py-2 px-1 rounded-xl transition-all duration-200"
-                  >
-                    <span className="mt-0.5 w-5 h-5 rounded-md bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center shrink-0 group-hover:bg-indigo-500/20 group-hover:border-indigo-400/50 transition-all">
-                      <svg className="w-2.5 h-2.5 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-                      </svg>
-                    </span>
-                    <span className="text-[13px] text-white/80 group-hover:text-white transition-colors font-medium leading-snug">{item.title}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {/* Production Work */}
+          <FooterColumn
+            title="Shipped Work"
+            icon={Rocket}
+            items={WORK_ITEMS}
+            accent="purple"
+            onHashClick={handleHashClick}
+          />
 
-          {/* Column 4: Support */}
-          <div className="lg:col-span-2 flex flex-col items-center sm:items-start">
-            <div className="flex items-center justify-center sm:justify-start gap-2 mb-5">
-              <span className="w-8 h-8 rounded-lg bg-sky-500/15 border border-sky-400/30 flex items-center justify-center shrink-0">
-                <FaHeadset className="text-sky-400 text-sm" />
-              </span>
-              <h4 className="text-[15px] font-bold font-inter tracking-tight text-white">Support</h4>
-            </div>
-            <ul className="flex flex-col gap-0.5 items-center sm:items-start w-full">
-              {supportLinks.map((item, idx) => (
-                <li key={idx} className="w-full flex justify-center sm:justify-start">
-                  <a
-                    href={item.href}
-                    className="group inline-flex items-start gap-3 py-2 px-1 rounded-xl transition-all duration-200"
-                  >
-                    <span className="mt-0.5 w-5 h-5 rounded-md bg-purple-500/10 border border-purple-500/20 flex items-center justify-center shrink-0 group-hover:bg-purple-500/20 group-hover:border-purple-400/50 transition-all">
-                      <svg className="w-2.5 h-2.5 text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-                      </svg>
-                    </span>
-                    <span className="text-[13px] text-white/80 group-hover:text-white transition-colors font-medium leading-snug">{item.title}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {/* Portfolio Sections */}
+          <FooterColumn
+            title="Portfolio"
+            icon={Compass}
+            items={EXPLORE_ITEMS}
+            accent="orange"
+            onHashClick={handleHashClick}
+          />
 
+          {/* Engineering Motto */}
+          <div className="footer-motto" aria-label="Code Smarter, Scale Faster!">
+            <span className="footer-motto-stars" aria-hidden="true">
+              <Sparkles className="footer-motto-sparkle" size={26} strokeWidth={2.2} />
+              <span className="footer-motto-dot" />
+            </span>
+            <p className="footer-motto-line-one">Code Smarter,</p>
+            <p className="footer-motto-line-two">Scale Faster!</p>
+            <svg
+              className="footer-motto-swoosh"
+              viewBox="0 0 210 14"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient
+                  id="portfolioMottoGrad"
+                  x1="0"
+                  y1="0"
+                  x2="210"
+                  y2="0"
+                  gradientUnits="userSpaceOnUse"
+                >
+                  <stop offset="0%" stopColor="#1E3A8A" />
+                  <stop offset="48%" stopColor="#2563EB" />
+                  <stop offset="100%" stopColor="#EA580C" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M3 10.5 C64 4.5 142 3.2 206 5.5"
+                stroke="url(#portfolioMottoGrad)"
+                strokeWidth="4.2"
+                strokeLinecap="round"
+              />
+            </svg>
+          </div>
         </div>
 
-        {/* Bottom Horizontal Divider & Copyright Bar */}
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/15 pt-6 text-center lg:flex-row lg:text-left">
-          <p className="text-xs sm:text-sm text-white/70 text-center lg:text-left">
-            © {new Date().getFullYear()} Abhishek Namdev — Senior Frontend Developer crafting fast, modern web experiences.
-          </p>
+        {/* Bottom footer */}
+        <div className="footer-bottom">
+          <div className="footer-bottom-left">
+            <span>© {new Date().getFullYear()} Abhishek Namdev.</span>
 
-          <div className="flex flex-wrap items-center justify-center gap-4 text-xs text-white/70">
-            <a href="#" className="transition hover:text-white">Privacy Policy</a>
-            <a href="#" className="transition hover:text-white">Terms of Service</a>
-            <a href="#" className="transition hover:text-white">Cookie Policy</a>
+            <span className="bottom-divider" aria-hidden="true" />
+
+            <span className="trust-item">
+              <ShieldCheck size={19} aria-hidden="true" />
+              Full Stack Engineer
+            </span>
+
+            <span className="bottom-divider" aria-hidden="true" />
+
+            <span className="trust-item">
+              <Globe size={19} aria-hidden="true" />
+              Remote &amp; Relocation Ready
+            </span>
+          </div>
+
+          <div className="footer-bottom-right">
+            <a href="/#experience" onClick={(e) => handleHashClick(e, '/#experience')}>
+              Experience
+            </a>
+            <span aria-hidden="true" />
+            <a href="/#projects" onClick={(e) => handleHashClick(e, '/#projects')}>
+              Projects
+            </a>
+            <span aria-hidden="true" />
+            <Link to="/services">Capabilities</Link>
+            <span aria-hidden="true" />
+            <div className="working-hours">
+              <Clock size={14} aria-hidden="true" />
+              Open to Opportunities
+            </div>
           </div>
         </div>
-
       </div>
+
+      {/* Floating back to top */}
+      <button
+        type="button"
+        className="floating-top"
+        onClick={scrollToTop}
+        aria-label="Back to top"
+      >
+        <ArrowUp size={22} aria-hidden="true" />
+      </button>
     </footer>
   );
-};
-
-export default Footer;
-
-
+}
