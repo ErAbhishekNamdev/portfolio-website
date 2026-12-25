@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import {
   FaArrowRight,
+  FaArrowUp,
   FaDownload,
   FaPhoneAlt,
   FaWhatsapp,
@@ -141,18 +142,30 @@ function WelcomeLine1({ count, dark, showCaret }) {
   return (
     <>
       {welcomePart ? (
-        <span className="bg-gradient-to-r from-[#6366F1] via-[#7C3AED] to-[#C026D3] bg-clip-text text-transparent" style={{ WebkitBackgroundClip: "text" }}>
+        <span
+          className={`bg-clip-text text-transparent ${dark
+            ? "bg-gradient-to-r from-[#60A5FA] via-[#3B82F6] to-[#FB923C]"
+            : "bg-gradient-to-r from-[#1E3A8A] via-[#2563EB] to-[#EA580C]"
+            }`}
+          style={{ WebkitBackgroundClip: "text" }}
+        >
           {welcomePart}
         </span>
       ) : null}
       {middlePart ? <span className={dark ? "text-white" : "text-slate-900"}>{middlePart}</span> : null}
       {creativePart ? (
-        <span className="bg-gradient-to-r from-[#00D4FF] via-[#7C3AED] to-[#F472B6] bg-clip-text text-transparent" style={{ WebkitBackgroundClip: "text" }}>
+        <span
+          className={`bg-clip-text text-transparent ${dark
+            ? "bg-gradient-to-r from-[#60A5FA] via-[#3B82F6] to-[#FB923C]"
+            : "bg-gradient-to-r from-[#1E3A8A] via-[#2563EB] to-[#EA580C]"
+            }`}
+          style={{ WebkitBackgroundClip: "text" }}
+        >
           {creativePart}
         </span>
       ) : null}
       {showCaret ? (
-        <span className={`caret-blink ml-0.5 inline-block h-[1em] w-[2px] shrink-0 rounded-sm align-[-0.05em] ${dark ? "bg-[#7C3AED]" : "bg-[#6366F1]"}`} aria-hidden="true" />
+        <span className={`caret-blink ml-0.5 inline-block h-[1em] w-[2px] shrink-0 rounded-sm align-[-0.05em] ${dark ? "bg-[#60A5FA]" : "bg-[#2563EB]"}`} aria-hidden="true" />
       ) : null}
     </>
   );
@@ -426,7 +439,7 @@ export default function Hero() {
                   </p>
                 )}
                 {welcomeComplete && (
-                  <span className="mt-2 2xl:mt-3 block h-[3px] 2xl:h-[4px] w-12 2xl:w-16 rounded-full shadow-[0_0_12px_rgba(99,102,241,0.8)] animate-pulse md:mx-auto lg:mx-0" style={{ background: "linear-gradient(90deg,#00D4FF,#7C3AED,#F472B6)" }} aria-hidden="true" />
+                  <span className="mt-2 2xl:mt-3 block h-[3px] 2xl:h-[4px] w-12 2xl:w-16 rounded-full shadow-[0_0_12px_rgba(37,99,235,0.65)] animate-pulse md:mx-auto lg:mx-0" style={{ background: "linear-gradient(95deg,#1E3A8A,#2563EB,#EA580C)" }} aria-hidden="true" />
                 )}
               </motion.div>
 
@@ -435,13 +448,13 @@ export default function Hero() {
                 <span className="relative hidden md:inline-grid [grid-template-areas:'stack'] font-bold">
                   <span className="[grid-area:stack] invisible whitespace-nowrap pointer-events-none select-none" aria-hidden="true">{LONGEST_ROLE}</span>
                   <span className="[grid-area:stack] inline-flex items-baseline whitespace-nowrap">
-                    <span className="bg-gradient-to-r from-[#00D4FF] via-[#7C3AED] to-[#F472B6] bg-clip-text text-transparent drop-shadow-[0_0_20px_rgba(0,212,255,0.3)] font-bold">{roleText}</span>
-                    <span className="caret-blink ml-0.5 inline-block h-[1.05em] w-[2px] shrink-0 rounded-sm bg-[#00D4FF]" aria-hidden="true" />
+                    <span className={`bg-clip-text text-transparent font-bold ${dark ? "bg-gradient-to-r from-[#60A5FA] via-[#3B82F6] to-[#FB923C]" : "bg-gradient-to-r from-[#1E3A8A] via-[#2563EB] to-[#EA580C]"}`}>{roleText}</span>
+                    <span className="caret-blink ml-0.5 inline-block h-[1.05em] w-[2px] shrink-0 rounded-sm bg-[#2563EB]" aria-hidden="true" />
                   </span>
                 </span>
                 <span className="inline-flex items-baseline md:hidden font-bold">
-                  <span className="bg-gradient-to-r from-[#00D4FF] via-[#7C3AED] to-[#F472B6] bg-clip-text text-transparent drop-shadow-[0_0_20px_rgba(0,212,255,0.3)] font-bold">{roleText}</span>
-                  <span className="caret-blink ml-0.5 inline-block h-[1.05em] w-[2px] shrink-0 rounded-sm bg-[#00D4FF]" aria-hidden="true" />
+                  <span className={`bg-clip-text text-transparent font-bold ${dark ? "bg-gradient-to-r from-[#60A5FA] via-[#3B82F6] to-[#FB923C]" : "bg-gradient-to-r from-[#1E3A8A] via-[#2563EB] to-[#EA580C]"}`}>{roleText}</span>
+                  <span className="caret-blink ml-0.5 inline-block h-[1.05em] w-[2px] shrink-0 rounded-sm bg-[#2563EB]" aria-hidden="true" />
                 </span>
               </motion.div>
 
@@ -456,8 +469,8 @@ export default function Hero() {
                 I transform ideas into{" "}
                 <span
                   className={`font-semibold bg-clip-text text-transparent ${dark
-                    ? "bg-gradient-to-r from-[#00D4FF] via-[#818CF8] to-[#F472B6]"
-                    : "bg-gradient-to-r from-[#0284C7] via-[#4F46E5] to-[#7C3AED]"
+                    ? "bg-gradient-to-r from-[#60A5FA] via-[#3B82F6] to-[#FB923C]"
+                    : "bg-gradient-to-r from-[#1E3A8A] via-[#2563EB] to-[#EA580C]"
                     }`}
                 >
                   high-performing digital experiences
@@ -469,8 +482,8 @@ export default function Hero() {
                 . I build{" "}
                 <span
                   className={`font-semibold bg-clip-text text-transparent ${dark
-                    ? "bg-gradient-to-r from-[#38BDF8] via-[#A855F7] to-[#38BDF8]"
-                    : "bg-gradient-to-r from-[#0284C7] via-[#7C3AED] to-[#0284C7]"
+                    ? "bg-gradient-to-r from-[#60A5FA] via-[#3B82F6] to-[#FB923C]"
+                    : "bg-gradient-to-r from-[#1E3A8A] via-[#2563EB] to-[#EA580C]"
                     }`}
                 >
                   fast, scalable, and SEO-friendly
@@ -486,8 +499,8 @@ export default function Hero() {
                 — with clean code, modern design, and{" "}
                 <span
                   className={`font-semibold bg-clip-text text-transparent ${dark
-                    ? "bg-gradient-to-r from-[#00D4FF] via-[#8B5CF6] to-[#00D4FF]"
-                    : "bg-gradient-to-r from-[#0284C7] via-[#6D28D9] to-[#0284C7]"
+                    ? "bg-gradient-to-r from-[#60A5FA] via-[#3B82F6] to-[#FB923C]"
+                    : "bg-gradient-to-r from-[#1E3A8A] via-[#2563EB] to-[#EA580C]"
                     }`}
                 >
                   long-term business growth
@@ -505,8 +518,8 @@ export default function Hero() {
                 I transform ideas into{" "}
                 <span
                   className={`font-semibold bg-clip-text text-transparent ${dark
-                    ? "bg-gradient-to-r from-[#00D4FF] via-[#818CF8] to-[#F472B6]"
-                    : "bg-gradient-to-r from-[#0284C7] via-[#4F46E5] to-[#7C3AED]"
+                    ? "bg-gradient-to-r from-[#60A5FA] via-[#3B82F6] to-[#FB923C]"
+                    : "bg-gradient-to-r from-[#1E3A8A] via-[#2563EB] to-[#EA580C]"
                     }`}
                 >
                   high-performing digital experiences
@@ -522,8 +535,8 @@ export default function Hero() {
                 , I build{" "}
                 <span
                   className={`font-semibold bg-clip-text text-transparent ${dark
-                    ? "bg-gradient-to-r from-[#38BDF8] via-[#A855F7] to-[#38BDF8]"
-                    : "bg-gradient-to-r from-[#0284C7] via-[#7C3AED] to-[#0284C7]"
+                    ? "bg-gradient-to-r from-[#60A5FA] via-[#3B82F6] to-[#FB923C]"
+                    : "bg-gradient-to-r from-[#1E3A8A] via-[#2563EB] to-[#EA580C]"
                     }`}
                 >
                   fast, scalable, and SEO-friendly
@@ -539,8 +552,8 @@ export default function Hero() {
                 — with{" "}
                 <span
                   className={`font-semibold bg-clip-text text-transparent ${dark
-                    ? "bg-gradient-to-r from-[#00D4FF] via-[#8B5CF6] to-[#00D4FF]"
-                    : "bg-gradient-to-r from-[#0284C7] via-[#6D28D9] to-[#0284C7]"
+                    ? "bg-gradient-to-r from-[#60A5FA] via-[#3B82F6] to-[#FB923C]"
+                    : "bg-gradient-to-r from-[#1E3A8A] via-[#2563EB] to-[#EA580C]"
                     }`}
                 >
                   long-term business growth
@@ -550,7 +563,7 @@ export default function Hero() {
 
               {/* Buttons */}
               <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.62 }} className="flex flex-wrap items-center md:justify-center lg:justify-start gap-3.5 mt-2 max-md:w-full max-md:flex-row max-md:flex-nowrap max-md:gap-2 relative z-20 perspective-[1000px]">
-                <motion.a href="#contact" whileHover={{ y: -5, scale: 1.05, rotateX: -5, rotateY: 5 }} whileTap={{ y: 1, scale: 0.96 }} transition={{ type: "spring", stiffness: 350, damping: 15 }} className={`group relative inline-flex items-center gap-2.5 px-6 py-3 rounded-full font-bold text-sm xl:text-base text-white transition-all duration-300 max-md:flex-1 max-md:justify-center max-md:gap-1.5 max-md:px-3.5 max-md:py-2.5 max-md:text-xs overflow-hidden border ${dark ? "border-white/20 shadow-[0_8px_28px_rgba(0,212,255,0.45)] hover:shadow-[0_15px_42px_rgba(124,58,237,0.7)]" : "border-transparent shadow-[0_8px_25px_rgba(2,132,199,0.35)] hover:shadow-[0_12px_35px_rgba(37,99,235,0.5)]"}`} style={{ background: dark ? "linear-gradient(135deg,#00D4FF 0%,#7C3AED 50%,#F472B6 100%)" : "linear-gradient(135deg,#0284C7 0%,#2563EB 50%,#7C3AED 100%)" }}>
+                <motion.a href="#contact" whileHover={{ y: -5, scale: 1.05, rotateX: -5, rotateY: 5 }} whileTap={{ y: 1, scale: 0.96 }} transition={{ type: "spring", stiffness: 350, damping: 15 }} className={`group relative inline-flex items-center gap-2.5 px-6 py-3 rounded-full font-bold text-sm xl:text-base text-white transition-all duration-300 max-md:flex-1 max-md:justify-center max-md:gap-1.5 max-md:px-3.5 max-md:py-2.5 max-md:text-xs overflow-hidden border ${dark ? "border-white/20 shadow-[0_10px_28px_rgba(30,58,138,0.5)] hover:shadow-[0_14px_36px_rgba(234,88,12,0.42)]" : "border-transparent shadow-[0_8px_24px_rgba(30,58,138,0.38)] hover:shadow-[0_12px_32px_rgba(234,88,12,0.35)]"}`} style={{ background: "linear-gradient(135deg,#1E3A8A 0%,#2563EB 54%,#EA580C 100%)" }}>
                   <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent translate-x-[-120%] group-hover:translate-x-[120%] transition-transform duration-1000 ease-out pointer-events-none" />
                   <span className="relative z-10 flex items-center gap-2">Get In Touch <FaArrowRight className="text-xs transition-transform duration-300 group-hover:translate-x-1.5 group-hover:scale-110" /></span>
                 </motion.a>
@@ -682,8 +695,8 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* ── Chat widget — fixed bottom-right ── */}
-      <div className="fixed right-4 bottom-4 z-[10000] flex flex-col items-end gap-3 sm:right-6 sm:bottom-6">
+      {/* ── Chat widget — fixed bottom-right (clears mobile/tablet bottom nav dock) ── */}
+      <div className="fixed right-4 bottom-[84px] z-[10000] flex flex-col items-end gap-3 sm:right-6 sm:bottom-[86px] lg:bottom-6">
         {contactOpen && (
           <div className={`w-[300px] rounded-[32px] border p-3 shadow-2xl ${dark ? "border-white/10 bg-[#2A2A3C] text-white shadow-[0_12px_48px_rgba(0,0,0,0.55)]" : "border-slate-200 bg-white text-slate-900"}`}>
             <div className="flex flex-col gap-3">
@@ -699,12 +712,37 @@ export default function Hero() {
                 <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#F6B93B]/15 text-[#F6B93B]"><FaCommentDots /></span>
                 <div><div className="text-sm font-semibold">Request a Callback</div><div className={`text-xs ${dark ? "text-slate-400" : "text-slate-500"}`}>Quick response guaranteed</div></div>
               </button>
+              <button
+                type="button"
+                onClick={() => { window.scrollTo({ top: 0, behavior: "smooth" }); setContactOpen(false); }}
+                className={`flex w-full items-center gap-3 rounded-2xl border px-4 py-3 text-left text-sm font-semibold transition ${dark ? "border-white/10 bg-white/[0.05] text-white hover:border-[#2563EB]/60 hover:bg-[#2563EB]/15" : "border-slate-200 bg-white text-slate-900 hover:border-[#2563EB] hover:bg-[#EFF6FF]"}`}
+              >
+                <span
+                  className="flex h-11 w-11 items-center justify-center rounded-2xl text-white shadow-sm"
+                  style={{ background: "linear-gradient(135deg, #1E3A8A 0%, #2563EB 54%, #EA580C 100%)" }}
+                >
+                  <FaArrowUp />
+                </span>
+                <div>
+                  <div className="text-sm font-semibold">Back to Top</div>
+                  <div className={`text-xs ${dark ? "text-slate-400" : "text-slate-500"}`}>Scroll smoothly to top</div>
+                </div>
+              </button>
             </div>
           </div>
         )}
         <div className="relative">
-          {!contactOpen && <span className="absolute inset-0 rounded-full bg-[#00D4FF]/40 animate-ping" />}
-          <button type="button" onClick={() => setContactOpen((p) => !p)} aria-label={contactOpen ? "Close chat" : "Open chat"} className="relative flex h-20 w-20 items-center justify-center rounded-full text-3xl transition-all duration-300 hover:scale-110 active:scale-95 text-white" style={{ background: "linear-gradient(135deg,#00D4FF,#7C3AED,#C026D3)", boxShadow: dark ? "0 8px 35px rgba(124,58,237,0.65)" : "0 8px 35px rgba(124,58,237,0.55)" }}>
+          {!contactOpen && <span className="absolute inset-0 rounded-full bg-[#2563EB]/40 animate-ping" />}
+          <button
+            type="button"
+            onClick={() => setContactOpen((p) => !p)}
+            aria-label={contactOpen ? "Close chat" : "Open chat"}
+            className="relative flex h-20 w-20 items-center justify-center rounded-full text-3xl transition-all duration-300 hover:scale-110 active:scale-95 text-white ring-1 ring-white/25"
+            style={{
+              background: "linear-gradient(135deg, #1E3A8A 0%, #2563EB 54%, #EA580C 100%)",
+              boxShadow: dark ? "0 10px 36px rgba(30, 58, 138, 0.58)" : "0 10px 32px rgba(30, 58, 138, 0.42)",
+            }}
+          >
             <FaRobot style={{ fontSize: 34 }} />
           </button>
           {!contactOpen && (
@@ -717,7 +755,7 @@ export default function Hero() {
       </div>
 
       {callbackOpen && (
-        <div className="fixed right-4 bottom-24 z-[10000] sm:right-6 sm:bottom-24">
+        <div className="fixed right-4 bottom-[168px] z-[10000] sm:right-6 sm:bottom-[170px] lg:bottom-24">
           <div className={`w-[300px] rounded-[28px] border p-3 shadow-xl ${dark ? "border-white/10 bg-[#2A2A3C] text-white shadow-[0_12px_48px_rgba(0,0,0,0.55)]" : "border-slate-200 bg-white text-slate-900"}`}>
             <div className={`rounded-[10px] p-3.5 ${dark ? "border border-[#F7C948]/20 bg-[#F7C948]/10" : "bg-[#F7C948]/10"}`}>
               <div className="flex items-start justify-between gap-2">
