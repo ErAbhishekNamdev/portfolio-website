@@ -5,7 +5,6 @@ import {
   FaCheck,
   FaChevronLeft,
   FaChevronRight,
-  FaCopy,
   FaPhoneAlt,
   FaWhatsapp,
 } from 'react-icons/fa';
@@ -195,22 +194,22 @@ export default function EngineeringStrengths({ dark }) {
               <article
                 key={pillar.id}
                 className={`group shrink-0 w-[94%] sm:w-[82%] snap-center md:w-auto flex flex-col rounded-[28px] border p-5 sm:p-6 xl:p-5 2xl:p-6 transition-all duration-200 hover:-translate-y-1 ${isPopular
-                    ? dark
-                      ? 'border-2 border-emerald-400/60 bg-[#071D20] shadow-[0_18px_40px_-20px_rgba(16,185,129,0.32)]'
-                      : 'border-2 border-[#34D399] bg-white shadow-[0_18px_40px_-20px_rgba(16,185,129,0.22)]'
-                    : dark
-                      ? 'border-white/10 bg-[#071A24] shadow-[0_12px_30px_-18px_rgba(0,0,0,0.65)] hover:border-emerald-400/35'
-                      : 'border-slate-200/85 bg-white shadow-[0_10px_30px_-18px_rgba(15,23,42,0.12)] hover:border-emerald-300'
+                  ? dark
+                    ? 'border-2 border-emerald-400/60 bg-[#071D20] shadow-[0_18px_40px_-20px_rgba(16,185,129,0.32)]'
+                    : 'border-2 border-[#34D399] bg-white shadow-[0_18px_40px_-20px_rgba(16,185,129,0.22)]'
+                  : dark
+                    ? 'border-white/10 bg-[#071A24] shadow-[0_12px_30px_-18px_rgba(0,0,0,0.65)] hover:border-emerald-400/35'
+                    : 'border-slate-200/85 bg-white shadow-[0_10px_30px_-18px_rgba(15,23,42,0.12)] hover:border-emerald-300'
                   }`}
               >
                 {/* Centered Title & Role Badge */}
                 <div className="text-center">
                   <span
                     className={`block text-[10.5px] font-bold uppercase tracking-[0.14em] ${isPopular
-                        ? 'text-[#059669] dark:text-[#6EE7B7]'
-                        : dark
-                          ? 'text-[#86A8A0]'
-                          : 'text-slate-400'
+                      ? 'text-[#059669] dark:text-[#6EE7B7]'
+                      : dark
+                        ? 'text-[#86A8A0]'
+                        : 'text-slate-400'
                       }`}
                   >
                     {pillar.badge}
@@ -223,8 +222,8 @@ export default function EngineeringStrengths({ dark }) {
                 {/* Soft-Mint Summary Box (Replaces Price Box) */}
                 <div
                   className={`mt-5 rounded-2xl px-4 py-5 text-center ${dark
-                      ? 'bg-[#0E312B] text-[#ECFDF5]'
-                      : 'bg-[#E9F8F1] text-[#0F172A]'
+                    ? 'bg-[#0E312B] text-[#ECFDF5]'
+                    : 'bg-[#E9F8F1] text-[#0F172A]'
                     }`}
                 >
                   <p className="font-inter text-[17px] 2xl:text-[19px] font-extrabold leading-tight tracking-tight">
@@ -244,8 +243,8 @@ export default function EngineeringStrengths({ dark }) {
                     <li key={point} className="flex items-center gap-3">
                       <span
                         className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${dark
-                            ? 'bg-emerald-500/20 text-emerald-300'
-                            : 'bg-[#D6F3E6] text-[#047857]'
+                          ? 'bg-emerald-500/20 text-emerald-300'
+                          : 'bg-[#D6F3E6] text-[#047857]'
                           }`}
                       >
                         <FaCheck className="text-[9.5px]" aria-hidden="true" />
@@ -260,8 +259,8 @@ export default function EngineeringStrengths({ dark }) {
                 {/* Highlighted Soft-Mint Pill with Tag */}
                 <div
                   className={`relative mt-5 rounded-2xl px-3.5 py-3 flex items-center gap-3 ${dark
-                      ? 'bg-[#0E2E29] text-[#E6F4F0]'
-                      : 'bg-[#EBF9F3] text-[#0F172A]'
+                    ? 'bg-[#0E2E29] text-[#E6F4F0]'
+                    : 'bg-[#EBF9F3] text-[#0F172A]'
                     }`}
                 >
                   <span className="absolute -top-2.5 right-3 rounded-full bg-[#FBBF24] px-2.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-slate-950 shadow-sm">
@@ -269,8 +268,8 @@ export default function EngineeringStrengths({ dark }) {
                   </span>
                   <span
                     className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${dark
-                        ? 'bg-emerald-400/20 text-emerald-300'
-                        : 'bg-white text-[#059669] shadow-sm'
+                      ? 'bg-emerald-400/20 text-emerald-300'
+                      : 'bg-white text-[#059669] shadow-sm'
                       }`}
                   >
                     {isPopular ? (
@@ -290,8 +289,8 @@ export default function EngineeringStrengths({ dark }) {
                     <li key={point} className="flex items-center gap-3">
                       <span
                         className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${dark
-                            ? 'bg-emerald-500/20 text-emerald-300'
-                            : 'bg-[#D6F3E6] text-[#047857]'
+                          ? 'bg-emerald-500/20 text-emerald-300'
+                          : 'bg-[#D6F3E6] text-[#047857]'
                           }`}
                       >
                         <FaCheck className="text-[9.5px]" aria-hidden="true" />
@@ -307,10 +306,10 @@ export default function EngineeringStrengths({ dark }) {
                 <a
                   href={pillar.ctaHref}
                   className={`mt-auto inline-flex w-full items-center justify-center gap-2 rounded-full py-3 text-[13px] font-bold transition-all duration-200 ${isPopular
-                      ? 'bg-[#059669] text-white shadow-[0_8px_20px_-6px_rgba(5,150,105,0.45)] hover:bg-[#047857] dark:bg-emerald-400 dark:text-slate-950 dark:hover:bg-emerald-300'
-                      : dark
-                        ? 'border border-white/20 bg-transparent text-white hover:border-emerald-400 hover:bg-emerald-400 hover:text-slate-950'
-                        : 'border border-slate-300 bg-white text-[#0F172A] hover:border-[#059669] hover:bg-[#059669] hover:text-white'
+                    ? 'bg-[#059669] text-white shadow-[0_8px_20px_-6px_rgba(5,150,105,0.45)] hover:bg-[#047857] dark:bg-emerald-400 dark:text-slate-950 dark:hover:bg-emerald-300'
+                    : dark
+                      ? 'border border-white/20 bg-transparent text-white hover:border-emerald-400 hover:bg-emerald-400 hover:text-slate-950'
+                      : 'border border-slate-300 bg-white text-[#0F172A] hover:border-[#059669] hover:bg-[#059669] hover:text-white'
                     }`}
                 >
                   <span>{pillar.ctaLabel}</span>
@@ -328,8 +327,8 @@ export default function EngineeringStrengths({ dark }) {
             disabled={!canPrev}
             aria-label="Previous strength"
             className={`flex h-10 w-10 items-center justify-center rounded-full border shadow-sm transition-all cursor-pointer ${dark
-                ? 'border-white/15 bg-[#071A24] text-white hover:border-emerald-400/50'
-                : 'border-slate-200 bg-white text-slate-700 hover:border-emerald-400'
+              ? 'border-white/15 bg-[#071A24] text-white hover:border-emerald-400/50'
+              : 'border-slate-200 bg-white text-slate-700 hover:border-emerald-400'
               } ${!canPrev ? 'opacity-40 cursor-not-allowed' : ''}`}
           >
             <FaChevronLeft className="text-xs" aria-hidden="true" />
@@ -340,8 +339,8 @@ export default function EngineeringStrengths({ dark }) {
             disabled={!canNext}
             aria-label="Next strength"
             className={`flex h-10 w-10 items-center justify-center rounded-full border shadow-sm transition-all cursor-pointer ${dark
-                ? 'border-white/15 bg-[#071A24] text-white hover:border-emerald-400/50'
-                : 'border-slate-200 bg-white text-slate-700 hover:border-emerald-400'
+              ? 'border-white/15 bg-[#071A24] text-white hover:border-emerald-400/50'
+              : 'border-slate-200 bg-white text-slate-700 hover:border-emerald-400'
               } ${!canNext ? 'opacity-40 cursor-not-allowed' : ''}`}
           >
             <FaChevronRight className="text-xs" aria-hidden="true" />
@@ -386,8 +385,8 @@ export default function EngineeringStrengths({ dark }) {
       {/* Recruiter / Hiring Manager Contact Strip */}
       <div
         className={`flex flex-col items-center justify-between gap-5 rounded-3xl border px-6 py-7 text-center lg:flex-row lg:text-left sm:px-8 ${dark
-            ? 'border-emerald-400/20 bg-[#0A2422]'
-            : 'border-emerald-200/90 bg-[#E9F8F1]'
+          ? 'border-emerald-400/20 bg-[#0A2422]'
+          : 'border-emerald-200/90 bg-[#E9F8F1]'
           }`}
       >
         <div>
@@ -410,8 +409,8 @@ export default function EngineeringStrengths({ dark }) {
           <a
             href="tel:+917024073871"
             className={`inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-[13px] font-semibold transition ${dark
-                ? 'border-white/15 bg-white/[0.05] text-white hover:bg-white/[0.1]'
-                : 'border-slate-200 bg-white text-[#0F172A] hover:bg-slate-50'
+              ? 'border-white/15 bg-white/[0.05] text-white hover:bg-white/[0.1]'
+              : 'border-slate-200 bg-white text-[#0F172A] hover:bg-slate-50'
               }`}
           >
             <FaPhoneAlt className="text-xs text-[#059669] dark:text-[#6EE7B7]" aria-hidden="true" />
@@ -422,8 +421,8 @@ export default function EngineeringStrengths({ dark }) {
             target="_blank"
             rel="noopener noreferrer"
             className={`inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-[13px] font-semibold transition ${dark
-                ? 'border-white/15 bg-white/[0.05] text-white hover:bg-white/[0.1]'
-                : 'border-slate-200 bg-white text-[#0F172A] hover:bg-slate-50'
+              ? 'border-white/15 bg-white/[0.05] text-white hover:bg-white/[0.1]'
+              : 'border-slate-200 bg-white text-[#0F172A] hover:bg-slate-50'
               }`}
           >
             <FaWhatsapp className="text-emerald-500" aria-hidden="true" />

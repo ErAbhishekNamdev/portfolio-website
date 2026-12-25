@@ -222,10 +222,7 @@ export default function Contact() {
               <button
                 type="submit"
                 disabled={loading}
-                className={`inline-flex items-center justify-center gap-2.5 w-full py-4 rounded-xl text-white font-semibold text-sm transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed ${dark
-                  ? 'bg-gradient-to-r from-[#00D4FF] to-[#00B8E0] text-slate-950 font-bold shadow-[0_0_25px_rgba(0,212,255,0.3)] hover:shadow-[0_0_35px_rgba(0,212,255,0.5)]'
-                  : 'bg-gradient-to-r from-[#0284C7] to-[#7C3AED] shadow-lg shadow-indigo-500/25 hover:opacity-95'
-                  }`}
+                className="inline-flex items-center justify-center gap-2.5 w-full py-4 rounded-xl text-white font-semibold text-sm bg-gradient-to-r from-[#1E3A8A] via-[#2563EB] to-[#EA580C] shadow-[0_10px_26px_-4px_rgba(30,58,138,0.45)] hover:shadow-[0_14px_30px_-4px_rgba(234,88,12,0.38)] hover:brightness-105 transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 {loading ? (
                   <>
