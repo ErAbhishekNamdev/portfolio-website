@@ -890,8 +890,8 @@ export default function About() {
             Driven Software Engineer specializing in{' '}
             <span
               className={`font-semibold bg-clip-text text-transparent ${dark
-                ? 'bg-gradient-to-r from-[#00D4FF] via-[#818CF8] to-[#00D4FF]'
-                : 'bg-gradient-to-r from-[#0284C7] via-[#4F46E5] to-[#0284C7]'
+                ? 'bg-gradient-to-r from-[#60A5FA] via-[#3B82F6] to-[#FB923C]'
+                : 'bg-gradient-to-r from-[#1E3A8A] via-[#2563EB] to-[#EA580C]'
                 }`}
             >
               scalable full-stack web applications
@@ -899,8 +899,8 @@ export default function About() {
             , interactive UI components, microservices, and{' '}
             <span
               className={`font-semibold bg-clip-text text-transparent ${dark
-                ? 'bg-gradient-to-r from-[#A855F7] via-[#F472B6] to-[#A855F7]'
-                : 'bg-gradient-to-r from-[#7C3AED] via-[#DB2777] to-[#7C3AED]'
+                ? 'bg-gradient-to-r from-[#60A5FA] via-[#3B82F6] to-[#FB923C]'
+                : 'bg-gradient-to-r from-[#1E3A8A] via-[#2563EB] to-[#EA580C]'
                 }`}
             >
               algorithmic problem solving
@@ -1121,24 +1121,31 @@ export default function About() {
 
             {/* RIGHT SIDE: DEVELOPER_CONFIG.TS TERMINAL CARD */}
             <div
-              className="w-full h-full bento-card hover:!transform-none rounded-3xl flex flex-col justify-between relative overflow-hidden min-h-0 lg:min-h-[460px] 2xl:min-h-[540px]"
+              className={`w-full h-full bento-card hover:!transform-none rounded-3xl flex flex-col justify-between relative overflow-hidden min-h-0 lg:min-h-[460px] 2xl:min-h-[540px] border ${dark
+                ? 'border-white/[0.1] bg-[#0D1322]'
+                : 'border-slate-200/90 bg-white shadow-[0_16px_40px_-22px_rgba(15,23,42,0.16)]'
+                }`}
             >
               {/* Background Ambient Radial Glow */}
               <div
                 className={`absolute inset-0 pointer-events-none ${dark
-                  ? 'bg-[radial-gradient(circle_at_50%_50%,rgba(0,212,255,0.08)_0%,transparent_70%)]'
-                  : 'bg-[radial-gradient(circle_at_50%_50%,rgba(14,165,233,0.1)_0%,transparent_70%)]'
+                  ? 'bg-[radial-gradient(circle_at_80%_15%,rgba(56,189,248,0.09)_0%,transparent_55%)]'
+                  : 'bg-[radial-gradient(circle_at_80%_15%,rgba(14,165,233,0.08)_0%,transparent_55%)]'
                   }`}
-                aria-hidden
+                aria-hidden="true"
               />
 
-              {/* Header: macOS dots + filename on left, Tabs on right */}
-              <div className={`flex items-center justify-between gap-1.5 sm:gap-3 px-3.5 sm:px-5 py-3 sm:py-3.5 border-b z-10 ${dark ? 'border-slate-500/20 bg-white/[0.02]' : 'border-slate-200/80 bg-slate-100/60'}`}>
-                <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+              {/* Header: macOS dots + filename badge on left, Gradient Tabs on right */}
+              <div className={`flex items-center justify-between gap-2 sm:gap-3 px-3.5 sm:px-5 pt-3.5 pb-3 border-b z-10 ${dark ? 'border-white/[0.08] bg-[#10182B]/90' : 'border-slate-200/80 bg-slate-50/95'}`}>
+                <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 min-w-0">
                   <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#FF5F56] shadow-sm" />
                   <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#FEBC2E] shadow-sm" />
                   <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#27C840] shadow-sm" />
-                  <span className={`ml-1.5 sm:ml-2.5 text-[11px] sm:text-xs font-mono font-medium ${dark ? 'text-slate-400' : 'text-slate-500'}`}>
+                  <span className={`ml-1.5 sm:ml-2 inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-[10.5px] sm:text-xs font-mono font-semibold border ${dark
+                    ? 'border-sky-400/20 bg-sky-500/10 text-sky-300'
+                    : 'border-sky-200 bg-sky-50 text-sky-700'
+                    }`}>
+                    <span className="text-[9px] font-extrabold opacity-80">TS</span>
                     <span className="sm:hidden">config.ts</span>
                     <span className="hidden sm:inline">developer_config.ts</span>
                   </span>
@@ -1146,9 +1153,9 @@ export default function About() {
 
                 {/* Tab switcher on the right side */}
                 <LayoutGroup id="about-terminal-tabs">
-                  <div className={`flex items-center gap-0.5 sm:gap-1 p-0.5 sm:p-1 rounded-lg sm:rounded-xl shrink-0 ${dark ? 'bg-black/30 border border-white/10' : 'bg-slate-200/70 border border-slate-300'}`}>
+                  <div className={`flex items-center gap-0.5 sm:gap-1 p-0.5 sm:p-1 rounded-xl shrink-0 ${dark ? 'bg-black/35 border border-white/10' : 'bg-slate-200/65 border border-slate-200'}`}>
                     {[
-                      { id: 'profile', label: 'Profile', fullLabel: 'Profile.json' },
+                      { id: 'profile', label: 'Profile', fullLabel: 'Profile.ts' },
                       { id: 'architecture', label: 'Stack', fullLabel: 'Stack' },
                       { id: 'philosophy', label: 'Focus', fullLabel: 'Focus' },
                     ].map(t => {
@@ -1158,23 +1165,18 @@ export default function About() {
                           key={t.id}
                           type="button"
                           onClick={() => setTerminalTab(t.id)}
-                          className={`relative px-1.5 sm:px-3 py-0.5 sm:py-1 rounded-md sm:rounded-lg text-[10px] sm:text-xs font-mono whitespace-nowrap transition-colors duration-200 ${isActive
-                            ? dark
-                              ? 'text-white font-bold'
-                              : 'text-sky-700 font-bold'
+                          className={`relative px-2 sm:px-3 py-1 rounded-lg text-[10px] sm:text-xs font-mono whitespace-nowrap transition-colors duration-200 cursor-pointer ${isActive
+                            ? 'text-white font-bold'
                             : dark
                               ? 'text-[#8B949E] hover:text-white font-medium'
-                              : 'text-slate-500 hover:text-slate-800 font-medium'
+                              : 'text-slate-600 hover:text-slate-900 font-medium'
                             }`}
                         >
                           {isActive && (
                             <motion.span
                               layoutId="aboutTerminalTabPill"
                               transition={{ type: 'spring', stiffness: 450, damping: 34 }}
-                              className={`absolute inset-0 rounded-md sm:rounded-lg ${dark
-                                ? 'bg-gradient-to-r from-cyan-500 to-blue-600 shadow-[0_0_10px_rgba(6,182,212,0.4)]'
-                                : 'bg-white shadow-sm border border-sky-200'
-                                }`}
+                              className="absolute inset-0 rounded-lg bg-gradient-to-r from-[#1E3A8A] via-[#2563EB] to-[#EA580C] shadow-[0_4px_14px_-2px_rgba(30,58,138,0.45)]"
                             />
                           )}
                           <span className="relative z-10 sm:hidden">{t.label}</span>
@@ -1195,102 +1197,111 @@ export default function About() {
                       initial="hidden"
                       animate="visible"
                       exit={{ opacity: 0, y: -8, transition: { duration: 0.2 } }}
-                      variants={{ visible: { transition: { staggerChildren: 0.07 } } }}
+                      variants={{ visible: { transition: { staggerChildren: 0.05 } } }}
                       className="flex-1 flex flex-col justify-center"
                     >
                       {/* Code body */}
-                      <div className="flex flex-1 overflow-hidden">
+                      <div className="flex flex-1 overflow-x-auto [scrollbar-width:thin]">
                         {/* Line numbers */}
-                        <div className={`select-none font-mono text-[9px] sm:text-[11px] text-right pt-3 sm:pt-4 pb-3 sm:pb-4 px-2 sm:px-3 border-r leading-[1.5rem] sm:leading-[1.75rem] shrink-0 ${dark ? 'text-slate-500 border-slate-500/20' : 'text-slate-400 border-slate-200'}`}>
-                          {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14].map(n => <div key={n}>{n}</div>)}
+                        <div className={`select-none flex flex-col justify-start sm:justify-between font-mono text-[9.5px] sm:text-[11px] text-right pt-3.5 pb-3.5 sm:pt-3 sm:pb-3 px-2 sm:px-4 border-r shrink-0 ${dark ? 'text-slate-600 border-white/[0.06] bg-black/15' : 'text-slate-400/90 border-slate-100 bg-slate-50/80'}`}>
+                          {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].map(n => (
+                            <div key={n} className={`leading-[1.68rem] sm:leading-[1.85rem] ${n === 12 ? (dark ? 'text-emerald-400 font-semibold' : 'text-emerald-600 font-semibold') : ''}`}>
+                              {n}
+                            </div>
+                          ))}
                         </div>
 
                         {/* Animated code lines */}
-                        <div className={`font-mono text-[9px] sm:text-[13px] leading-[1.5rem] sm:leading-[1.75rem] pt-2.5 sm:pt-4 pb-2.5 sm:pb-4 pl-2.5 sm:pl-5 pr-2.5 sm:pr-4 w-full break-words whitespace-normal sm:whitespace-pre ${dark ? 'text-[#C9D1D9]' : 'text-slate-700'}`}>
-                          <motion.div variants={{ hidden: { opacity: 0, x: -10 }, visible: { opacity: 1, x: 0, transition: { duration: 0.3 } } }}>
-                            <span className={dark ? 'text-[#FF7B72]' : 'text-pink-600'}>export const </span>
-                            <span className={dark ? 'text-[#79C0FF]' : 'text-blue-600'}>developer</span>
-                            <span className={dark ? 'text-[#C9D1D9]' : 'text-slate-700'}> = {'{'}</span>
-                          </motion.div>
-                          <motion.div variants={{ hidden: { opacity: 0, x: -10 }, visible: { opacity: 1, x: 0, transition: { duration: 0.3 } } }} className="pl-3 sm:pl-6">
-                            <span className={dark ? 'text-[#7EE787]' : 'text-teal-600'}>name</span>
-                            <span className={dark ? 'text-[#C9D1D9]' : 'text-slate-600'}>: </span>
-                            <span className={dark ? 'text-[#A5D6FF]' : 'text-sky-700'}>"Abhishek Namdev"</span>
-                            <span className={dark ? 'text-[#484F58]' : 'text-slate-400'}>,</span>
-                          </motion.div>
-                          <motion.div variants={{ hidden: { opacity: 0, x: -10 }, visible: { opacity: 1, x: 0, transition: { duration: 0.3 } } }} className="pl-3 sm:pl-6">
-                            <span className={dark ? 'text-[#7EE787]' : 'text-teal-600'}>role</span>
-                            <span className={dark ? 'text-[#C9D1D9]' : 'text-slate-600'}>: </span>
-                            <span className={dark ? 'text-[#A5D6FF]' : 'text-sky-700'}>"Specialist Frontend Developer"</span>
-                            <span className={dark ? 'text-[#484F58]' : 'text-slate-400'}>,</span>
-                          </motion.div>
-                          <motion.div variants={{ hidden: { opacity: 0, x: -10 }, visible: { opacity: 1, x: 0, transition: { duration: 0.3 } } }} className="pl-3 sm:pl-6">
-                            <span className={dark ? 'text-[#7EE787]' : 'text-teal-600'}>location</span>
-                            <span className={dark ? 'text-[#C9D1D9]' : 'text-slate-600'}>: </span>
-                            <span className={dark ? 'text-[#A5D6FF]' : 'text-sky-700'}>"India 🇮🇳 · Open to Global Remote Work"</span>
-                            <span className={dark ? 'text-[#484F58]' : 'text-slate-400'}>,</span>
-                          </motion.div>
-                          <motion.div variants={{ hidden: { opacity: 0, x: -10 }, visible: { opacity: 1, x: 0, transition: { duration: 0.3 } } }} className="pl-3 sm:pl-6">
-                            <span className={dark ? 'text-[#7EE787]' : 'text-teal-600'}>education</span>
-                            <span className={dark ? 'text-[#C9D1D9]' : 'text-slate-600'}>: </span>
-                            <span className={dark ? 'text-[#A5D6FF]' : 'text-sky-700'}>"B.Tech IT · IGEC Sagar '24"</span>
-                            <span className={dark ? 'text-[#484F58]' : 'text-slate-400'}>,</span>
-                          </motion.div>
-                          <motion.div variants={{ hidden: { opacity: 0, x: -10 }, visible: { opacity: 1, x: 0, transition: { duration: 0.3 } } }} className="pl-3 sm:pl-6">
-                            <span className={dark ? 'text-[#7EE787]' : 'text-teal-600'}>experience</span>
-                            <span className={dark ? 'text-[#C9D1D9]' : 'text-slate-600'}>: </span>
-                            <span className={dark ? 'text-[#FFA657] font-semibold' : 'text-amber-600 font-semibold'}>"1.5+ Years · 20+ Projects Shipped"</span>
-                            <span className={dark ? 'text-[#484F58]' : 'text-slate-400'}>,</span>
-                          </motion.div>
-
-                          <motion.div variants={{ hidden: { opacity: 0, x: -10 }, visible: { opacity: 1, x: 0, transition: { duration: 0.3 } } }} className="pl-3 sm:pl-6">
-                            <span className={dark ? 'text-[#7EE787]' : 'text-teal-600'}>specialties</span>
-                            <span className={dark ? 'text-[#C9D1D9]' : 'text-slate-600'}>: </span>
-                            <span className={dark ? 'text-[#A5D6FF]' : 'text-sky-700'}>["Interactive Web Apps","Website Designing"]</span>
-                            <span className={dark ? 'text-[#484F58]' : 'text-slate-400'}>,</span>
-                          </motion.div>
-                          <motion.div variants={{ hidden: { opacity: 0, x: -10 }, visible: { opacity: 1, x: 0, transition: { duration: 0.3 } } }} className="pl-3 sm:pl-6">
-                            <span className={dark ? 'text-[#7EE787]' : 'text-teal-600'}>leetcode</span>
-                            <span className={dark ? 'text-[#C9D1D9]' : 'text-slate-600'}>: </span>
-                            <span className={dark ? 'text-[#FFA657] font-bold' : 'text-amber-600 font-bold'}>1000+</span>
-                            <span className={`ml-1.5 italic text-[9px] sm:text-[11px] ${dark ? 'text-slate-400' : 'text-slate-400'}`}>{'//'} Top 8% Worldwide Ranking</span>
-                            <span className={dark ? 'text-[#484F58]' : 'text-slate-400'}>,</span>
-                          </motion.div>
-                          <motion.div variants={{ hidden: { opacity: 0, x: -10 }, visible: { opacity: 1, x: 0, transition: { duration: 0.3 } } }} className="pl-3 sm:pl-6">
-                            <span className={dark ? 'text-[#7EE787]' : 'text-teal-600'}>coreFocus</span>
-                            <span className={dark ? 'text-[#C9D1D9]' : 'text-slate-600'}>: </span>
-                            <span className={dark ? 'text-[#A5D6FF]' : 'text-sky-700'}>"High-Performance Web Apps & Pixel-Perfect UI/UX"</span>
-                            <span className={dark ? 'text-[#484F58]' : 'text-slate-400'}>,</span>
-                          </motion.div>
-                          <motion.div variants={{ hidden: { opacity: 0, x: -10 }, visible: { opacity: 1, x: 0, transition: { duration: 0.3 } } }} className="pl-3 sm:pl-6">
-                            <span className={dark ? 'text-[#7EE787]' : 'text-teal-600'}>architecture</span>
-                            <span className={dark ? 'text-[#C9D1D9]' : 'text-slate-600'}>: </span>
-                            <span className={dark ? 'text-[#A5D6FF]' : 'text-sky-700'}>"Modular Component Design & State Management"</span>
-                            <span className={dark ? 'text-[#484F58]' : 'text-slate-400'}>,</span>
-                          </motion.div>
-                          <motion.div variants={{ hidden: { opacity: 0, x: -10 }, visible: { opacity: 1, x: 0, transition: { duration: 0.3 } } }} className="pl-3 sm:pl-6">
-                            <span className={dark ? 'text-[#7EE787]' : 'text-teal-600'}>commitment</span>
-                            <span className={dark ? 'text-[#C9D1D9]' : 'text-slate-600'}>: </span>
-                            <span className={dark ? 'text-[#A5D6FF]' : 'text-sky-700'}>"Delivering Production-Ready Applications On Time"</span>
-                            <span className={dark ? 'text-[#484F58]' : 'text-slate-400'}>,</span>
-                          </motion.div>
-                          <motion.div variants={{ hidden: { opacity: 0, x: -10 }, visible: { opacity: 1, x: 0, transition: { duration: 0.3 } } }} className="pl-3 sm:pl-6 flex items-center gap-1.5 flex-wrap">
-                            <span className={dark ? 'text-[#7EE787]' : 'text-teal-600'}>status</span>
-                            <span className={dark ? 'text-[#C9D1D9]' : 'text-slate-600'}>:</span>
-                            <span className={`inline-flex items-center gap-1.5 text-[9px] sm:text-[11px] font-semibold px-2 py-0.5 rounded-md border ${dark
-                              ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30'
-                              : 'bg-emerald-50 text-emerald-700 border-emerald-300'
-                              }`}>
-                              <span className="relative flex h-1.5 w-1.5">
-                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                                <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500" />
-                              </span>
-                              Open to New Opportunities
-                            </span>
-                          </motion.div>
-                          <motion.div variants={{ hidden: { opacity: 0, x: -10 }, visible: { opacity: 1, x: 0, transition: { duration: 0.3 } } }}>
-                            <span className={dark ? 'text-[#C9D1D9]' : 'text-slate-700'}>{'};'}</span>
-                          </motion.div>
+                        <div className={`flex flex-col justify-start sm:justify-between font-mono text-[9.5px] sm:text-[12.5px] leading-[1.68rem] sm:leading-[1.85rem] pt-3.5 pb-3.5 sm:pt-3 sm:pb-3 w-full whitespace-pre overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${dark ? 'text-[#C9D1D9]' : 'text-slate-700'}`}>
+                          {[
+                            {
+                              content: (
+                                <>
+                                  <span className={dark ? 'text-[#FF7B72] font-semibold' : 'text-rose-600 font-semibold'}>export const </span>
+                                  <span className={dark ? 'text-[#79C0FF] font-semibold' : 'text-blue-700 font-semibold'}>developer</span>
+                                  <span className={dark ? 'text-slate-300' : 'text-slate-600'}> = {'{'}</span>
+                                </>
+                              ),
+                              indent: false,
+                            },
+                            { key: 'name', val: '"Abhishek Namdev"', valCls: dark ? 'text-[#A5D6FF] font-medium' : 'text-sky-700 font-medium' },
+                            { key: 'role', val: '"Frontend & Full-Stack Engineer · HighTech"', valCls: dark ? 'text-[#A5D6FF]' : 'text-sky-700' },
+                            { key: 'location', val: '"Bhopal, India · Remote / Hybrid / Onsite"', valCls: dark ? 'text-[#A5D6FF]' : 'text-sky-700' },
+                            { key: 'education', val: '"B.Tech IT · IGEC Sagar (Class of 2024)"', valCls: dark ? 'text-[#A5D6FF]' : 'text-sky-700' },
+                            { key: 'experience', val: '"1.5+ Years · 20+ Live Projects Shipped"', valCls: dark ? 'text-amber-300 font-semibold' : 'text-amber-700 font-semibold' },
+                            { key: 'coreStack', val: '["React", "Next.js", "TypeScript", "Tailwind"]', valCls: dark ? 'text-violet-300' : 'text-violet-700' },
+                            {
+                              content: (
+                                <>
+                                  <span className={dark ? 'text-[#7EE787]' : 'text-teal-700'}>leetcode</span>
+                                  <span className={dark ? 'text-slate-400' : 'text-slate-500'}>: </span>
+                                  <span className={dark ? 'text-amber-300 font-bold' : 'text-amber-700 font-bold'}>1000+</span>
+                                  <span className={dark ? 'text-slate-500' : 'text-slate-400'}>,</span>
+                                  <span className={`ml-2 italic text-[9px] sm:text-[11px] ${dark ? 'text-slate-500' : 'text-slate-400'}`}>{'//'} Top 8% Globally · Consistent DSA</span>
+                                </>
+                              ),
+                              indent: true,
+                            },
+                            { key: 'products', val: '["BroadChat", "AI Agent4", "Portfolio UI"]', valCls: dark ? 'text-[#A5D6FF]' : 'text-sky-700' },
+                            { key: 'engineering', val: '"Clean Architecture, Web Vitals & Testing"', valCls: dark ? 'text-[#A5D6FF]' : 'text-sky-700' },
+                            { key: 'workflow', val: '"Agile Sprints · Git PRs · CI/CD Deploys"', valCls: dark ? 'text-[#A5D6FF]' : 'text-sky-700' },
+                            {
+                              highlight: true,
+                              content: (
+                                <div className="flex items-center gap-1.5 flex-wrap">
+                                  <span className={dark ? 'text-[#7EE787]' : 'text-teal-700'}>status</span>
+                                  <span className={dark ? 'text-slate-400' : 'text-slate-500'}>:</span>
+                                  <span className={`inline-flex items-center gap-1.5 text-[9.5px] sm:text-[11px] font-semibold px-2.5 py-0.5 rounded-full border leading-normal ${dark
+                                    ? 'bg-emerald-500/15 text-emerald-300 border-emerald-400/35'
+                                    : 'bg-emerald-50 text-emerald-700 border-emerald-300'
+                                    }`}>
+                                    <span className="relative flex h-1.5 w-1.5">
+                                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                                      <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500" />
+                                    </span>
+                                    Open to New Opportunities
+                                  </span>
+                                </div>
+                              ),
+                              indent: true,
+                            },
+                            {
+                              content: (
+                                <span className="inline-flex items-center">
+                                  <span className={dark ? 'text-slate-300' : 'text-slate-600'}>{'};'}</span>
+                                  <span
+                                    aria-hidden="true"
+                                    className={`ml-1.5 inline-block h-[15px] w-[2px] animate-pulse rounded-full ${dark ? 'bg-sky-400' : 'bg-blue-600'}`}
+                                  />
+                                </span>
+                              ),
+                              indent: false,
+                            },
+                          ].map((line, i) => (
+                            <motion.div
+                              key={i}
+                              variants={{ hidden: { opacity: 0, x: -8 }, visible: { opacity: 1, x: 0, transition: { duration: 0.25 } } }}
+                              className={`pr-3 sm:pr-5 transition-colors duration-150 ${line.indent === false ? 'pl-2.5 sm:pl-5' : 'pl-5 sm:pl-10'} ${line.highlight
+                                ? dark
+                                  ? 'bg-emerald-500/[0.08] border-l-2 border-emerald-400'
+                                  : 'bg-emerald-50/70 border-l-2 border-emerald-500'
+                                : dark
+                                  ? 'hover:bg-white/[0.03]'
+                                  : 'hover:bg-sky-50/55'
+                                }`}
+                            >
+                              {line.content ? (
+                                line.content
+                              ) : (
+                                <>
+                                  <span className={dark ? 'text-[#7EE787]' : 'text-teal-700'}>{line.key}</span>
+                                  <span className={dark ? 'text-slate-400' : 'text-slate-500'}>: </span>
+                                  <span className={line.valCls}>{line.val}</span>
+                                  <span className={dark ? 'text-slate-500' : 'text-slate-400'}>,</span>
+                                </>
+                              )}
+                            </motion.div>
+                          ))}
                         </div>
                       </div>
                     </motion.div>
@@ -1377,6 +1388,23 @@ export default function About() {
                     </motion.div>
                   )}
                 </AnimatePresence>
+              </div>
+
+              {/* Sleek IDE Bottom Status Bar */}
+              <div className={`relative z-10 flex items-center justify-between gap-2 border-t px-3.5 sm:px-5 py-2 font-mono text-[9.5px] sm:text-[10.5px] ${dark ? 'border-white/[0.08] bg-[#10182B]/90 text-slate-400' : 'border-slate-200/80 bg-slate-50/95 text-slate-500'}`}>
+                <div className="flex items-center gap-3">
+                  <span className="inline-flex items-center gap-1.5 font-semibold text-emerald-600 dark:text-emerald-400">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                    main
+                  </span>
+                  <span className="hidden sm:inline">TypeScript</span>
+                  <span className="hidden sm:inline">UTF-8</span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <span>Ln 13, Col 1</span>
+                  <span className="hidden sm:inline">Spaces: 2</span>
+                  <span className={dark ? 'text-sky-400 font-semibold' : 'text-sky-700 font-semibold'}>Prettier</span>
+                </div>
               </div>
             </div>
           </div>
@@ -1844,9 +1872,7 @@ export default function About() {
                       type="button"
                       onClick={() => setSelectedSkillCategory(cat)}
                       className={`relative px-2.5 sm:px-3 py-1.5 rounded-lg text-[10px] sm:text-xs font-medium whitespace-nowrap transition-colors duration-200 ${isActive
-                        ? dark
-                          ? 'text-slate-950 font-bold'
-                          : 'text-white font-semibold'
+                        ? 'text-white font-semibold'
                         : dark
                           ? 'text-slate-400 hover:text-white'
                           : 'text-slate-600 hover:text-slate-900'
@@ -1856,10 +1882,7 @@ export default function About() {
                         <motion.span
                           layoutId="aboutSkillFilterPill"
                           transition={{ type: 'spring', stiffness: 450, damping: 34 }}
-                          className={`absolute inset-0 rounded-lg ${dark
-                            ? 'bg-gradient-to-r from-[#00D4FF] to-[#3B82F6] shadow-[0_0_14px_rgba(0,212,255,0.35)]'
-                            : 'bg-gradient-to-r from-sky-600 to-indigo-600 shadow-sm'
-                            }`}
+                          className="absolute inset-0 rounded-lg bg-gradient-to-r from-[#1E3A8A] via-[#2563EB] to-[#EA580C] shadow-[0_6px_16px_-2px_rgba(30,58,138,0.42)]"
                         />
                       )}
                       <span className="relative z-10">{cat}</span>
