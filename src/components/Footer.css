@@ -901,11 +901,11 @@
   }
 
   .footer-logo {
-    flex-direction: column;
+    flex-direction: row;
     align-items: center;
     justify-content: center;
-    text-align: center;
-    gap: 10px;
+    text-align: left;
+    gap: 12px;
   }
 
   .footer-logo-mark {
