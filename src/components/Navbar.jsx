@@ -123,6 +123,24 @@ function NavTagline() {
   );
 }
 
+function WhatsAppIconButton({ className = '' }) {
+  return (
+    <a
+      href="https://wa.me/917024073871"
+      target="_blank"
+      rel="noopener noreferrer"
+      title="Chat on WhatsApp"
+      aria-label="Chat on WhatsApp"
+      className={`inline-flex items-center justify-center shrink-0 transition-transform duration-300 hover:scale-110 ${className}`}
+    >
+      <svg className="w-8 h-8 sm:w-9 sm:h-9 2xl:w-11 2xl:h-11 rounded-xl shadow-md hover:shadow-emerald-500/30" viewBox="0 0 48 48" fill="none">
+        <rect width="48" height="48" rx="12" fill="#25D366" />
+        <path fillRule="evenodd" clipRule="evenodd" d="M24 10C16.268 10 10 16.268 10 24C10 26.832 10.842 29.467 12.294 31.67L10.748 37.314L16.541 35.795C18.667 37.086 21.246 37.842 24 37.842C31.732 37.842 38 31.574 38 23.842C38 16.11 31.732 10 24 10ZM24 35.263C21.656 35.263 19.467 34.582 17.618 33.407L13.791 34.41L14.814 30.672C13.504 28.755 12.737 26.46 12.737 23.99C12.737 17.776 17.786 12.727 24 12.727C30.214 12.727 35.263 17.776 35.263 23.99C35.263 30.204 30.214 35.263 24 35.263ZM30.932 27.272C30.552 27.082 28.686 26.164 28.339 26.037C27.992 25.91 27.739 25.847 27.486 26.227C27.233 26.607 26.505 27.462 26.284 27.715C26.063 27.968 25.842 27.999 25.462 27.809C25.082 27.619 23.856 27.217 22.404 25.922C21.272 24.913 20.507 23.668 20.286 23.288C20.065 22.908 20.263 22.702 20.453 22.513C20.624 22.343 20.833 22.07 21.023 21.849C21.213 21.628 21.276 21.469 21.403 21.216C21.53 20.963 21.467 20.742 21.372 20.552C21.277 20.362 20.517 18.495 20.201 17.735C19.893 16.995 19.58 17.095 19.349 17.083C19.127 17.072 18.874 17.072 18.621 17.072C18.368 17.072 17.957 17.167 17.609 17.547C17.261 17.927 16.28 18.845 16.28 20.712C16.28 22.579 17.64 24.383 17.83 24.636C18.02 24.889 20.504 28.71 24.307 30.35C25.211 30.741 25.918 30.975 26.469 31.15C27.377 31.439 28.204 31.398 28.86 31.3C29.592 31.191 31.111 30.381 31.427 29.495C31.743 28.609 31.743 27.849 31.648 27.691C31.553 27.533 31.312 27.462 30.932 27.272Z" fill="white" />
+      </svg>
+    </a>
+  );
+}
+
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [activeTab, setActiveTab] = useState('home');
@@ -418,23 +436,12 @@ export default function Navbar() {
                 Let's Talk <span className="text-base 2xl:text-lg">→</span>
               </a>
 
-              <a
-                href="https://wa.me/917024073871"
-                target="_blank"
-                rel="noopener noreferrer"
-                title="Chat on WhatsApp"
-                className="hidden lg:inline-flex items-center justify-center shrink-0 transition-transform duration-300 hover:scale-110"
-              >
-                <svg className="w-8 h-8 sm:w-9 sm:h-9 2xl:w-11 2xl:h-11 rounded-xl shadow-md hover:shadow-emerald-500/30" viewBox="0 0 48 48" fill="none">
-                  <rect width="48" height="48" rx="12" fill="#25D366" />
-                  <path fillRule="evenodd" clipRule="evenodd" d="M24 10C16.268 10 10 16.268 10 24C10 26.832 10.842 29.467 12.294 31.67L10.748 37.314L16.541 35.795C18.667 37.086 21.246 37.842 24 37.842C31.732 37.842 38 31.574 38 23.842C38 16.11 31.732 10 24 10ZM24 35.263C21.656 35.263 19.467 34.582 17.618 33.407L13.791 34.41L14.814 30.672C13.504 28.755 12.737 26.46 12.737 23.99C12.737 17.776 17.786 12.727 24 12.727C30.214 12.727 35.263 17.776 35.263 23.99C35.263 30.204 30.214 35.263 24 35.263ZM30.932 27.272C30.552 27.082 28.686 26.164 28.339 26.037C27.992 25.91 27.739 25.847 27.486 26.227C27.233 26.607 26.505 27.462 26.284 27.715C26.063 27.968 25.842 27.999 25.462 27.809C25.082 27.619 23.856 27.217 22.404 25.922C21.272 24.913 20.507 23.668 20.286 23.288C20.065 22.908 20.263 22.702 20.453 22.513C20.624 22.343 20.833 22.07 21.023 21.849C21.213 21.628 21.276 21.469 21.403 21.216C21.53 20.963 21.467 20.742 21.372 20.552C21.277 20.362 20.517 18.495 20.201 17.735C19.893 16.995 19.58 17.095 19.349 17.083C19.127 17.072 18.874 17.072 18.621 17.072C18.368 17.072 17.957 17.167 17.609 17.547C17.261 17.927 16.28 18.845 16.28 20.712C16.28 22.579 17.64 24.383 17.83 24.636C18.02 24.889 20.504 28.71 24.307 30.35C25.211 30.741 25.918 30.975 26.469 31.15C27.377 31.439 28.204 31.398 28.86 31.3C29.592 31.191 31.111 30.381 31.427 29.495C31.743 28.609 31.743 27.849 31.648 27.691C31.553 27.533 31.312 27.462 30.932 27.272Z" fill="white" />
-                </svg>
-              </a>
+              <WhatsAppIconButton className="hidden md:inline-flex" />
             </div>
           </div>
 
-          {/* Mobile theme control (under md) */}
-          <div className="flex items-center md:hidden">
+          {/* Mobile theme & WhatsApp controls (under md) */}
+          <div className="flex items-center gap-2.5 md:hidden">
             <button
               onClick={toggle}
               className={`p-2 rounded-full border transition-all duration-300 flex items-center justify-center ${dark
@@ -445,6 +452,7 @@ export default function Navbar() {
             >
               {dark ? <FaSun size={16} /> : <FaMoon size={15} />}
             </button>
+            <WhatsAppIconButton />
           </div>
         </div>
       </motion.nav>
