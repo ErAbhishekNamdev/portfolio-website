@@ -1,0 +1,23 @@
+{
+	"folders": [
+		{
+			"path": "../../../tomato-frontend"
+		},
+		{
+			"path": "../../../backend"
+		},
+		{
+			"path": "../.."
+		},
+		{
+			"path": "../../../frontend"
+		},
+		{
+			"path": "../../../../Downloads/frontend"
+		},
+		{
+			"path": "../../../AI_AGENT4_UI_FrontEnd"
+		}
+	],
+	"settings": {}
+}

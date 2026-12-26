@@ -828,17 +828,17 @@ export default function Testimonials() {
               </p>
             </div>
 
-            <div className="grid w-full grid-cols-2 gap-2.5 sm:flex sm:w-auto sm:shrink-0 sm:items-center">
+            <div className="flex w-full items-center gap-2 sm:w-auto sm:shrink-0 sm:gap-2.5">
               <a
                 href="#contact"
-                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap rounded-full bg-gradient-to-r from-[#1E3A8A] via-[#2563EB] to-[#EA580C] px-3 sm:px-5 py-2.5 text-[11.5px] sm:text-xs font-bold text-white shadow-[0_8px_22px_-4px_rgba(30,58,138,0.48)] transition hover:-translate-y-0.5 hover:brightness-105 hover:shadow-[0_12px_26px_-4px_rgba(234,88,12,0.4)]"
+                className="inline-flex flex-[1.3] sm:flex-none items-center justify-center gap-1 min-[390px]:gap-1.5 sm:gap-2 whitespace-nowrap rounded-full bg-gradient-to-r from-[#1E3A8A] via-[#2563EB] to-[#EA580C] px-2.5 min-[390px]:px-3.5 sm:px-5 py-2.5 text-[11px] min-[390px]:text-xs font-bold text-white shadow-[0_8px_22px_-4px_rgba(30,58,138,0.48)] transition hover:-translate-y-0.5 hover:brightness-105 hover:shadow-[0_12px_26px_-4px_rgba(234,88,12,0.4)]"
               >
                 <span>Start a Conversation</span>
                 <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               </a>
               <a
                 href="#projects"
-                className={`inline-flex items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap rounded-full border px-3 sm:px-5 py-2.5 text-[11.5px] sm:text-xs font-bold transition hover:-translate-y-0.5 ${dark
+                className={`inline-flex flex-1 sm:flex-none items-center justify-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 min-[390px]:px-3.5 sm:px-5 py-2.5 text-[11px] min-[390px]:text-xs font-bold transition hover:-translate-y-0.5 ${dark
                   ? 'border-white/15 bg-white/[0.06] text-white hover:bg-white/[0.12]'
                   : 'border-slate-300 bg-white text-slate-900 hover:border-slate-400 hover:bg-slate-50'
                   }`}
