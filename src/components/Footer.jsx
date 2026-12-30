@@ -5,6 +5,8 @@ import {
   Award,
   Bot,
   Briefcase,
+  ChevronLeft,
+  ChevronRight,
   Clock,
   Cloud,
   Code2,
@@ -31,6 +33,7 @@ import {
   Zap,
 } from 'lucide-react';
 import logoImg from '../assets/logo.jpeg';
+import { useAutoSnapCarousel } from '../hooks/useAutoSnapCarousel';
 import { FooterBackground } from './FooterBackground';
 import './Footer.css';
 
@@ -65,6 +68,8 @@ const EXPLORE_ITEMS = [
   { name: 'Certifications', href: '/#certificates', icon: Award },
   { name: 'Contact & Hiring', href: '/#contact', icon: Mail },
 ];
+
+const FOOTER_SLIDE_LABELS = ['Core Expertise', 'Shipped Work', 'Portfolio'];
 
 function SocialIcon({ name }) {
   if (name === 'github') {
@@ -156,6 +161,10 @@ function FooterColumn({ title, icon, items, accent, onHashClick }) {
 export default function Footer() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
+  const footerCarousel = useAutoSnapCarousel(FOOTER_SLIDE_LABELS.length, {
+    intervalMs: 3000,
+    pauseAfterInteractionMs: 4500,
+  });
 
   const handleHashClick = (e, href) => {
     if (!href || !href.startsWith('/#')) return;
@@ -311,32 +320,94 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Core Engineering Skills */}
-          <FooterColumn
-            title="Core Expertise"
-            icon={Code2}
-            items={EXPERTISE_ITEMS}
-            accent="blue"
-            onHashClick={handleHashClick}
-          />
+          {/* 3-Column Carousel on Mobile / 3 Grid Columns on Desktop */}
+          <div
+            ref={footerCarousel.railRef}
+            onScroll={footerCarousel.handleScroll}
+            {...footerCarousel.pauseHandlers}
+            className="footer-columns-carousel"
+          >
+            {/* Core Engineering Skills */}
+            <FooterColumn
+              title="Core Expertise"
+              icon={Code2}
+              items={EXPERTISE_ITEMS}
+              accent="blue"
+              onHashClick={handleHashClick}
+            />
 
-          {/* Production Work */}
-          <FooterColumn
-            title="Shipped Work"
-            icon={Rocket}
-            items={WORK_ITEMS}
-            accent="purple"
-            onHashClick={handleHashClick}
-          />
+            {/* Production Work */}
+            <FooterColumn
+              title="Shipped Work"
+              icon={Rocket}
+              items={WORK_ITEMS}
+              accent="purple"
+              onHashClick={handleHashClick}
+            />
 
-          {/* Portfolio Sections */}
-          <FooterColumn
-            title="Portfolio"
-            icon={Compass}
-            items={EXPLORE_ITEMS}
-            accent="orange"
-            onHashClick={handleHashClick}
-          />
+            {/* Portfolio Sections */}
+            <FooterColumn
+              title="Portfolio"
+              icon={Compass}
+              items={EXPLORE_ITEMS}
+              accent="orange"
+              onHashClick={handleHashClick}
+            />
+          </div>
+
+          <div
+            className="footer-carousel-controls"
+            aria-label="Footer sections navigation"
+            {...footerCarousel.pauseHandlers}
+          >
+            <button
+              type="button"
+              onClick={() =>
+                footerCarousel.scrollToIndex(footerCarousel.activeIndex - 1, {
+                  userTriggered: true,
+                  wrap: true,
+                })
+              }
+              aria-label="Previous footer section"
+              className="footer-carousel-arrow"
+            >
+              <ChevronLeft size={15} strokeWidth={2.2} aria-hidden="true" />
+            </button>
+
+            <div
+              className="footer-carousel-dots"
+              role="tablist"
+              aria-label="Footer section slides"
+            >
+              {FOOTER_SLIDE_LABELS.map((label, idx) => (
+                <button
+                  key={label}
+                  type="button"
+                  role="tab"
+                  aria-selected={footerCarousel.activeIndex === idx}
+                  aria-label={`Show ${label}`}
+                  onClick={() =>
+                    footerCarousel.scrollToIndex(idx, { userTriggered: true })
+                  }
+                  className={`footer-carousel-dot ${footerCarousel.activeIndex === idx ? 'is-active' : ''}`}
+                />
+              ))}
+            </div>
+
+            <button
+              type="button"
+              onClick={() =>
+                footerCarousel.scrollToIndex(footerCarousel.activeIndex + 1, {
+                  userTriggered: true,
+                  wrap: true,
+                })
+              }
+              aria-label="Next footer section"
+              className="footer-carousel-arrow"
+            >
+              <ChevronRight size={15} strokeWidth={2.2} aria-hidden="true" />
+            </button>
+          </div>
 
           {/* Engineering Motto */}
           <div className="footer-motto" aria-label="Code Smarter, Scale Faster!">
