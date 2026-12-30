@@ -29,6 +29,8 @@ import {
 } from 'lucide-react';
 import {
   FaCheck,
+  FaChevronLeft,
+  FaChevronRight,
   FaQuoteLeft,
 } from 'react-icons/fa';
 import {
@@ -38,6 +40,7 @@ import {
   LuUsers,
 } from 'react-icons/lu';
 import { useTheme } from '../ThemeContext';
+import { useAutoSnapCarousel } from '../hooks/useAutoSnapCarousel';
 
 const FRONTEND_FEATURES = [
   {
@@ -571,8 +574,85 @@ function FeatureCarousel({ items, dark }) {
   );
 }
 
+function MobileCarouselControls({ carousel, count, dark, label, className = 'mt-4' }) {
+  if (count <= 1) return null;
+
+  return (
+    <div
+      className={`${className} flex items-center justify-center gap-3 md:hidden`}
+      {...carousel.pauseHandlers}
+    >
+      <button
+        type="button"
+        onClick={() =>
+          carousel.scrollToIndex(carousel.activeIndex - 1, {
+            userTriggered: true,
+            wrap: true,
+          })
+        }
+        aria-label={`Previous ${label}`}
+        className={`flex h-9 w-9 items-center justify-center rounded-full border shadow-sm transition-all cursor-pointer ${dark
+          ? 'border-white/15 bg-[#121A2D] text-slate-200 hover:border-sky-400/50 hover:text-white'
+          : 'border-slate-200 bg-white text-slate-700 hover:border-blue-500 hover:text-blue-700'
+          }`}
+      >
+        <FaChevronLeft className="text-[11px]" aria-hidden="true" />
+      </button>
+
+      <div className="flex items-center gap-1.5" role="tablist" aria-label={`${label} slides`}>
+        {Array.from({ length: count }).map((_, idx) => {
+          const isActive = carousel.activeIndex === idx;
+          return (
+            <button
+              key={idx}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              aria-label={`Go to ${label} ${idx + 1}`}
+              onClick={() =>
+                carousel.scrollToIndex(idx, { userTriggered: true })
+              }
+              className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${isActive
+                ? 'w-7 bg-gradient-to-r from-[#1E3A8A] via-[#2563EB] to-[#EA580C]'
+                : dark
+                  ? 'w-2 bg-slate-600/70 hover:bg-slate-500'
+                  : 'w-2 bg-slate-300 hover:bg-slate-400'
+                }`}
+            />
+          );
+        })}
+      </div>
+
+      <button
+        type="button"
+        onClick={() =>
+          carousel.scrollToIndex(carousel.activeIndex + 1, {
+            userTriggered: true,
+            wrap: true,
+          })
+        }
+        aria-label={`Next ${label}`}
+        className={`flex h-9 w-9 items-center justify-center rounded-full border shadow-sm transition-all cursor-pointer ${dark
+          ? 'border-white/15 bg-[#121A2D] text-slate-200 hover:border-sky-400/50 hover:text-white'
+          : 'border-slate-200 bg-white text-slate-700 hover:border-blue-500 hover:text-blue-700'
+          }`}
+      >
+        <FaChevronRight className="text-[11px]" aria-hidden="true" />
+      </button>
+    </div>
+  );
+}
+
 export default function Testimonials() {
   const { dark } = useTheme();
+  const collabCarousel = useAutoSnapCarousel(COLLABORATION_CARDS.length, {
+    intervalMs: 3200,
+    pauseAfterInteractionMs: 4500,
+  });
+  const stepsCarousel = useAutoSnapCarousel(SHIPPING_STEPS.length, {
+    intervalMs: 3500,
+    pauseAfterInteractionMs: 4500,
+  });
 
   const heading = dark ? 'text-white' : 'text-slate-900';
   const subtext = dark ? 'text-slate-400' : 'text-slate-600';
@@ -646,22 +726,19 @@ export default function Testimonials() {
           <FeatureCarousel items={FRONTEND_FEATURES} dark={dark} />
         </div>
 
-        {/* 3. Four Equal Collaboration Cards in a Single Row on Desktop */}
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 items-stretch">
-          {COLLABORATION_CARDS.map((card, idx) => {
+        {/* 3. Mobile Swipe Carousel / Desktop 4-Card Collaboration Row */}
+        <div
+          ref={collabCarousel.railRef}
+          onScroll={collabCarousel.handleScroll}
+          {...collabCarousel.pauseHandlers}
+          className="flex overflow-x-auto snap-x snap-mandatory gap-3.5 -mx-4 px-4 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:px-0 md:py-0 md:overflow-visible md:grid md:grid-cols-2 lg:grid-cols-4 md:gap-5 items-stretch"
+        >
+          {COLLABORATION_CARDS.map((card) => {
             const Icon = card.icon;
             return (
-              <motion.article
+              <article
                 key={card.id}
-                initial={{ opacity: 0.94, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '80px 0px' }}
-                transition={{
-                  duration: 0.34,
-                  delay: idx * 0.05,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border p-6 transition-all duration-200 hover:-translate-y-1 ${dark
+                className={`group relative shrink-0 w-[86%] sm:w-[70%] snap-center md:w-auto flex flex-col overflow-hidden rounded-2xl border p-6 transition-all duration-200 hover:-translate-y-1 ${dark
                   ? `border-white/[0.09] bg-[#121A2D]/95 shadow-[0_12px_30px_-20px_rgba(0,0,0,0.65)] ${card.hoverDark}`
                   : `border-slate-200/90 bg-white shadow-[0_10px_28px_-18px_rgba(15,23,42,0.12)] ${card.hoverLight}`
                   }`}
@@ -741,10 +818,17 @@ export default function Testimonials() {
                     </p>
                   </div>
                 </div>
-              </motion.article>
+              </article>
             );
           })}
         </div>
+
+        <MobileCarouselControls
+          carousel={collabCarousel}
+          count={COLLABORATION_CARDS.length}
+          dark={dark}
+          label="pillar"
+        />
 
         {/* 4. Engineering Shipping Workflow Card */}
         <motion.div
@@ -766,14 +850,19 @@ export default function Testimonials() {
             </div>
           </div>
 
-          {/* 4-Step Horizontal Process Row */}
-          <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {/* Mobile Swipe Carousel / 4-Step Horizontal Process Row */}
+          <div
+            ref={stepsCarousel.railRef}
+            onScroll={stepsCarousel.handleScroll}
+            {...stepsCarousel.pauseHandlers}
+            className="mt-6 flex overflow-x-auto snap-x snap-mandatory gap-3.5 -mx-6 px-6 py-2 sm:-mx-8 sm:px-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:px-0 md:py-0 md:overflow-visible md:grid md:grid-cols-2 lg:grid-cols-4 md:gap-4 items-stretch"
+          >
             {SHIPPING_STEPS.map((item, idx) => {
               const Icon = item.icon;
               return (
                 <div
                   key={item.step}
-                  className={`relative flex flex-col rounded-2xl border p-4 transition-colors duration-200 ${dark
+                  className={`relative shrink-0 w-[82%] sm:w-[62%] snap-center md:w-auto flex flex-col rounded-2xl border p-4 transition-colors duration-200 ${dark
                     ? 'border-white/[0.08] bg-white/[0.03] hover:border-white/[0.18]'
                     : 'border-slate-200/80 bg-slate-50/70 hover:border-sky-200 hover:bg-white'
                     }`}
@@ -811,6 +900,13 @@ export default function Testimonials() {
               );
             })}
           </div>
+
+          <MobileCarouselControls
+            carousel={stepsCarousel}
+            count={SHIPPING_STEPS.length}
+            dark={dark}
+            label="sprint step"
+          />
 
           {/* Bottom Availability & Action Strip */}
           <div
