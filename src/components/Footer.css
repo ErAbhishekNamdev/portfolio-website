@@ -70,6 +70,14 @@
   grid-row: 1 / span 2;
 }
 
+.footer-columns-carousel {
+  display: contents;
+}
+
+.footer-carousel-controls {
+  display: none;
+}
+
 .footer-column.blue {
   grid-column: 2;
   grid-row: 1 / span 2;
@@ -572,6 +580,7 @@
 }
 
 @keyframes mottoStarBlink {
+
   0%,
   100% {
     opacity: 0.45;
@@ -585,6 +594,7 @@
 }
 
 @keyframes mottoDotBlink {
+
   0%,
   100% {
     opacity: 0.2;
@@ -758,13 +768,13 @@
   color: var(--primary);
 }
 
-.footer-bottom-right > span {
+.footer-bottom-right>span {
   width: 1px;
   height: 14px;
   background: #cbd6e9;
 }
 
-.dark .footer-bottom-right > span {
+.dark .footer-bottom-right>span {
   background: rgba(255, 255, 255, 0.14);
 }
 
@@ -879,14 +889,14 @@
 /* Mobile */
 @media (max-width: 550px) {
   .footer-container {
-    padding: 36px 20px 0;
+    padding: 36px 16px 0;
     text-align: center;
   }
 
   .footer-main {
     grid-template-columns: 1fr;
     justify-items: center;
-    gap: 28px;
+    gap: 22px;
     padding-bottom: 24px;
   }
 
@@ -950,12 +960,93 @@
     text-align: left;
   }
 
+  .footer-columns-carousel {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 12px;
+    width: calc(100% + 32px);
+    margin: 0 -16px;
+    padding: 4px 16px 8px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .footer-columns-carousel::-webkit-scrollbar {
+    display: none;
+  }
+
+  .footer-carousel-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: -8px;
+  }
+
+  .footer-carousel-arrow {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(30, 58, 138, 0.16);
+    background: rgba(255, 255, 255, 0.9);
+    color: #1e3a8a;
+    box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.18);
+    cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+  }
+
+  .footer-carousel-arrow:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  .dark .footer-carousel-arrow {
+    border-color: rgba(255, 255, 255, 0.16);
+    background: rgba(15, 23, 42, 0.85);
+    color: #e2e8f0;
+  }
+
+  .footer-carousel-dots {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .footer-carousel-dot {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: none;
+    border-radius: 999px;
+    background: rgba(100, 116, 139, 0.38);
+    cursor: pointer;
+    transition: width 0.28s ease, background 0.28s ease;
+  }
+
+  .dark .footer-carousel-dot {
+    background: rgba(148, 163, 184, 0.32);
+  }
+
+  .footer-carousel-dot.is-active {
+    width: 28px;
+    background: linear-gradient(95deg, #1e3a8a 0%, #2563eb 52%, #ea580c 100%);
+  }
+
   .footer-motto {
     grid-column: auto;
     grid-row: auto;
+    min-width: 0;
+    max-width: 100%;
     justify-self: center;
     align-self: center;
-    margin: 4px auto 10px;
+    margin: 2px auto 6px;
     padding: 6px 22px 0;
     text-align: center;
     transform: rotate(-2.5deg);
@@ -964,6 +1055,11 @@
   .footer-motto-stars {
     top: -4px;
     right: 2px;
+  }
+
+  .footer-motto-stars svg {
+    width: 22px;
+    height: 22px;
   }
 
   .footer-motto-line-one {
@@ -1016,44 +1112,99 @@
     height: 15px;
   }
 
+  .footer-column.blue,
+  .footer-column.purple,
+  .footer-column.orange {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
   .footer-column {
-    width: 100%;
+    flex: 0 0 84%;
+    min-width: 0;
+    scroll-snap-align: center;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    text-align: center;
-    padding-left: 0;
+    align-items: flex-start;
+    text-align: left;
+    padding: 18px 16px 20px;
+    border-radius: 20px;
+    border: 1px solid rgba(30, 58, 138, 0.12);
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 10px 26px -14px rgba(15, 23, 42, 0.16);
+  }
+
+  .dark .footer-column {
+    border-color: rgba(255, 255, 255, 0.11);
+    background: rgba(15, 23, 42, 0.76);
+    box-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.52);
   }
 
   .footer-column-heading {
-    justify-content: center;
+    justify-content: flex-start;
+    gap: 10px;
+    min-height: 30px;
+  }
+
+  .footer-heading-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    flex-shrink: 0;
+  }
+
+  .footer-heading-icon svg {
+    width: 16px;
+    height: 16px;
   }
 
   .footer-column-heading h3 {
-    font-size: 17px;
+    font-size: 16.5px;
+    line-height: 1.2;
   }
 
   .footer-heading-line {
-    margin: 10px auto 14px;
+    width: 52px;
+    height: 3.5px;
+    margin: 10px 0 14px;
   }
 
   .footer-column ul {
-    width: fit-content;
+    width: 100%;
     max-width: 100%;
-    margin: 0 auto;
+    margin: 0;
     align-items: flex-start;
     gap: 10px;
   }
 
   .footer-column li {
     width: 100%;
+    min-width: 0;
   }
 
   .footer-column li a {
+    width: 100%;
     justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
     margin: 0;
+    font-size: 13.5px;
+    line-height: 1.35;
     text-align: left;
     white-space: normal;
+  }
+
+  .footer-link-icon {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    flex-shrink: 0;
+  }
+
+  .footer-link-icon svg {
+    width: 13px;
+    height: 13px;
   }
 
   .footer-column li a:hover {
@@ -1077,7 +1228,7 @@
     font-size: 12px;
   }
 
-  .footer-bottom-left > span:first-child {
+  .footer-bottom-left>span:first-child {
     flex-basis: 100%;
     font-size: 13px;
     font-weight: 600;
@@ -1112,7 +1263,7 @@
   }
 
   .bottom-divider,
-  .footer-bottom-right > span {
+  .footer-bottom-right>span {
     display: none;
   }
 
@@ -1219,6 +1370,7 @@
 }
 
 @keyframes seaWaveBobA {
+
   0%,
   100% {
     transform: translate3d(0, 3px, 0);
@@ -1230,6 +1382,7 @@
 }
 
 @keyframes seaWaveBobB {
+
   0%,
   100% {
     transform: translate3d(0, -4px, 0);
@@ -1241,6 +1394,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .main-footer *,
   .main-footer *::before,
   .main-footer *::after {
